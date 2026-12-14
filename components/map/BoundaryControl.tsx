@@ -1,0 +1,64 @@
+"use client";
+import { Layers, ChevronUp } from "lucide-react";
+import { useState } from "react";
+import { availableBases, type BaseKey } from "./base";
+export type LayersState = { current: boolean; old: boolean };
+export default function BoundaryControl({
+  layers,
+  change,
+  base,
+  setBase,
+}: {
+  layers: LayersState;
+  change: (v: LayersState) => void;
+  base: BaseKey;
+  setBase: (v: BaseKey) => void;
+}) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="boundary panel">
+      <button
+        className="control-head"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
+        <Layers size={17} /> Lớp bản đồ{" "}
+        <ChevronUp
+          size={14}
+          style={{ transform: open ? "" : "rotate(180deg)" }}
+        />
+      </button>
+      {open && (
+        <div className="boundary-body">
+          <p className="base-label">Nền bản đồ</p>
+          <div className="base-pick" role="radiogroup" aria-label="Nền bản đồ">
+            {availableBases().map((b) => (
+              <button
+                key={b.key}
+                role="radio"
+                aria-checked={base === b.key}
+                className={base === b.key ? "on" : ""}
+                onClick={() => setBase(b.key)}
+              >
+                {b.label}
+              </button>
+            ))}
+          </div>
+          <p className="base-label">Ranh giới</p>
+          {(["current", "old"] as const).map((k) => (
+            <label key={k}>
+              <span className={"line " + k} />
+              {k === "current" ? "Xã hiện tại" : "Xã trước sáp nhập"}
+              <input
+                type="checkbox"
+                checked={layers[k]}
+                onChange={(e) => change({ ...layers, [k]: e.target.checked })}
+              />
+            </label>
+          ))}
+          <small>Lớp xã cũ mang tính minh họa</small>
+        </div>
+      )}
+    </div>
+  );
+}

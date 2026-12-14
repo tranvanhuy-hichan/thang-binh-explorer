@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {ArrowRight,Clock3,MapPin} from "lucide-react";
+import {availableTrips} from "@/lib/itineraries";
+import type {Place} from "@/types/database";
+export default function TripCards({places}:{places:Place[]}){const trips=availableTrips(places);if(!trips.length)return <p>Chưa có lịch trình đủ điểm dừng. <Link className="text-link" href="/kham-pha">Khám phá địa điểm</Link></p>;return <div className="vt-trips" data-stagger data-reveal>{trips.map((t,i)=><Link style={{"--i":i} as React.CSSProperties} key={t.slug} href={"/lich-trinh/"+t.slug} className="vt-trip"><div className="vt-img"><img src={t.image} alt=""/></div><div className="vt-trip-body"><h3>{t.name}</h3><p className="vt-meta"><span><MapPin size={14}/>{t.stops.map(s=>s.place.commune_new).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}</span><span><Clock3 size={14}/>{t.duration} · {t.stops.length} điểm dừng</span></p><p>{t.intro}</p><em>Khám phá chi tiết <ArrowRight size={15}/></em></div></Link>)}</div>}

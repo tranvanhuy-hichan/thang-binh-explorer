@@ -1,0 +1,146 @@
+# Thăng Bình Explorer
+
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+
+**Khám phá Thăng Bình cùng người địa phương.** Trang cộng đồng phi lợi nhuận giới thiệu du lịch, ẩm thực, di tích, lễ hội và cơ quan hành chính của sáu xã Thăng Bình, Thăng An, Thăng Trường, Thăng Điền, Thăng Phú và Đồng Dương (thuộc thành phố Đà Nẵng sau sắp xếp đơn vị hành chính năm 2025). Ai cũng có thể ghi lại một địa điểm; quản trị viên duyệt trước khi đăng.
+
+![Trang chủ](docs/screenshots/01-trang-chu.jpg)
+
+## Tính năng
+
+- **Khám phá**: lọc theo danh mục (du lịch, ăn uống, vui chơi, di tích), theo xã, tìm kiếm không dấu (hỗ trợ cả tên xã cũ và mới).
+- **Bản đồ**: Leaflet, nền Phố/Vệ tinh/Địa hình/Sáng/Tối, mỗi xã một màu, **gom cụm ghim khi thu nhỏ** và hiện đầy đủ khi phóng to, giới hạn vùng xem quanh Thăng Bình, lớp ranh giới xã hiện tại và xã trước sáp nhập.
+- **Trang địa điểm**: mô tả có mục, thông tin giờ mở cửa/giá, nguồn tham khảo, ghi chú độ chính xác vị trí, ảnh (Cloudinary hoặc ảnh vệ tinh Mapbox khi chưa có ảnh), chỉ đường, báo sai thông tin, chia sẻ ghi chú cộng đồng.
+- **Lễ hội và Giới thiệu**: lịch lễ hội có nguồn, lịch sử, số liệu từng xã, danh nhân.
+- **Cơ quan**: danh bạ 36 cơ quan (UBND, Trung tâm Phục vụ hành chính công, Đảng ủy, HĐND, Công an, Ban Chỉ huy quân sự) kèm điện thoại, địa chỉ; cơ quan đã ghim hiện trên bản đồ với biểu tượng riêng theo loại.
+- **Đóng góp**: biểu mẫu hai cột có xem trước trực tiếp, xã mới/xã cũ dạng chọn phụ thuộc, giờ mở cửa dạng chọn, tải tối đa 3 ảnh.
+- **Quản trị** (`/admin`): duyệt nhanh, sửa trong ngăn bên phải, báo cáo, ghi chú cộng đồng, sửa và ghim vị trí cơ quan.
+- Chuyển động khi cuộn, đếm số, parallax; tôn trọng `prefers-reduced-motion`.
+
+| Khám phá | Địa điểm |
+| --- | --- |
+| ![Khám phá](docs/screenshots/02-kham-pha.jpg) | ![Địa điểm](docs/screenshots/03-dia-diem.jpg) |
+| **Bản đồ** | **Lễ hội** |
+| ![Bản đồ](docs/screenshots/04-ban-do.jpg) | ![Lễ hội](docs/screenshots/05-le-hoi.jpg) |
+
+## Công nghệ
+
+Next.js 15 (App Router, server actions, middleware) · React 19 · TypeScript strict · Tailwind CSS 3 + CSS thủ công · Leaflet / React Leaflet / leaflet.markercluster · PostgreSQL (truy vấn trực tiếp bằng `pg`) · Cloudinary (tải ảnh có ký phía máy chủ) · Mapbox (ô nền, ảnh vệ tinh) · lucide-react.
+
+## Bắt đầu nhanh
+
+Cần Node.js 22 trở lên và npm.
+
+```sh
+git clone https://github.com/tranvanhuy-hichan/thang-binh-explorer.git
+cd thang-binh-explorer
+npm ci
+cp .env.example .env.local   # điền các biến cần dùng
+npm run dev                  # http://127.0.0.1:4317
+```
+
+Không có `DATABASE_URL`, ứng dụng chạy chế độ ngoại tuyến với dữ liệu trong `db/data/` và `lib/seed.json` (chỉ đọc). Lệnh khác: `npm run typecheck`, `npm run build`, `npm start`. Đặt `NEXT_DIST_DIR` để build vào thư mục khác `.next` (hữu ích khi chạy song song với `next dev`).
+
+## Biến môi trường
+
+| Biến | Bắt buộc | Mô tả |
+| --- | --- | --- |
+| `DATABASE_URL` | Khi dùng DB | Chuỗi PostgreSQL (pooler) |
+| `DIRECT_URL` | Khi tạo bảng | Chuỗi kết nối trực tiếp |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Khi dùng `/admin` | Tài khoản quản trị |
+| `ADMIN_SESSION_SECRET` | Khi dùng `/admin` | Khóa ký cookie, từ 32 ký tự |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Khi tải ảnh | Cloudinary |
+| `NEXT_PUBLIC_MAPBOX_TOKEN` | Tùy chọn | Token công khai Mapbox cho ô nền và ảnh vệ tinh |
+| `NEXT_PUBLIC_MAP4D_KEY` | Tùy chọn | Thêm nền Map4D |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Tùy chọn | Thông báo đóng góp mới |
+| `SITE_URL` | Khuyến nghị | URL công khai (Open Graph, cờ Secure của cookie) |
+
+## Cấu trúc thư mục
+
+```
+app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, gioi-thieu, co-quan, dong-gop, admin, api)
+components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
+lib/            Truy cập DB, xã/địa giới, thời gian, giới hạn tần suất, phiên quản trị
+db/             schema.sql, migrations, db/data (địa điểm, lễ hội, cơ quan có nguồn)
+scripts/        apply-schema, migrate, import-data, import-content
+public/         GeoJSON ranh giới xã, ảnh
+docs/           Ảnh chụp màn hình
+```
+
+## Dữ liệu và giấy phép
+
+- **Mã nguồn**: MIT, xem [LICENSE](LICENSE).
+- **Nội dung và dữ liệu** trong `db/data/` có nguồn trích dẫn từng mục (cổng thông tin chính quyền, báo chí, Wikipedia). Tọa độ ghi rõ độ chính xác; xác minh tại chỗ trước khi dùng để dẫn đường.
+- **Ảnh** trong `public/images/` lấy từ Wikimedia Commons theo giấy phép riêng của từng ảnh (xem bảng ghi công bên dưới). Ảnh CC BY-SA vẫn theo CC BY-SA, không thuộc giấy phép MIT.
+- **Bản đồ**: © Mapbox, © OpenStreetMap contributors, Esri, Maxar. Ranh giới xã từ [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database).
+
+## Bảo mật
+
+Truy vấn SQL luôn dùng tham số; địa điểm gửi lên ở trạng thái chờ duyệt; giới hạn tần suất gửi theo IP (trong bộ nhớ tiến trình); đăng nhập quản trị giới hạn 6 lần sai/15 phút, cookie ký HMAC; tải ảnh dùng chữ ký phía máy chủ, API secret không ra trình duyệt. Không commit `.env.local`. Phát hiện lỗ hổng, vui lòng mở issue (không đăng thông tin nhạy cảm).
+
+## Hạn chế đã biết
+
+- Giới hạn tần suất lưu trong bộ nhớ, đặt lại khi khởi động lại và không chia sẻ giữa nhiều máy chủ.
+- Lớp 20 đơn vị cũ là hình học minh họa.
+- Nhiều cơ quan chưa có tọa độ trụ sở chính xác nên chưa ghim trên bản đồ.
+
+## Đóng góp
+
+Mời người dân Thăng Bình ghi lại địa điểm tại `/dong-gop`. Với mã nguồn: fork, tạo nhánh, chạy `npm run typecheck` và `npm run build` trước khi gửi pull request. Khi thêm dữ liệu, ghi rõ nguồn.
+
+---
+
+# Hướng dẫn chi tiết
+
+## Cơ sở dữ liệu PostgreSQL
+
+Ứng dụng truy vấn thẳng PostgreSQL phía máy chủ bằng `DATABASE_URL` (không gọi API từ trình duyệt, không cần khóa `anon`). Dữ liệu nằm trong schema riêng `thangbinh` nên dùng chung được một cơ sở dữ liệu với dự án khác mà không trùng bảng.
+
+1. Điền `DATABASE_URL` (chuỗi pooler) và `DIRECT_URL` (chuỗi trực tiếp, dùng để tạo bảng) trong `.env.local`.
+2. Chạy một lần `node --env-file=.env.local scripts/apply-schema.mjs`. Script tạo schema `thangbinh`, các bảng (`places`, `reports`, `community_notes`), trigger cấp slug, chỉ mục và địa điểm mẫu. Nếu bảng đã có, script bỏ qua và không ghi đè.
+3. Đăng nhập quản trị bằng `ADMIN_EMAIL`, `ADMIN_PASSWORD` và cookie phiên ký bằng `ADMIN_SESSION_SECRET` (tối thiểu 32 ký tự). Đổi mật khẩu bằng cách sửa `.env.local` rồi khởi động lại. Phiên hết hạn sau 8 giờ, đăng nhập sai quá 6 lần trong 15 phút sẽ bị khóa tạm.
+4. Đặt `SITE_URL` thành URL HTTPS của website cho Open Graph (cookie quản trị chỉ bật cờ Secure khi `SITE_URL` bắt đầu bằng `https://`). Khởi động lại hoặc build lại sau khi thay đổi biến môi trường. Biến `NEXT_PUBLIC_*` được nhúng khi build.
+5. Chạy `node --env-file=.env.local scripts/migrate.mjs` để thêm cột nguồn, độ chính xác vị trí và bảng lễ hội, rồi `node --env-file=.env.local scripts/import-data.mjs` để nhập dữ liệu địa điểm và lễ hội có nguồn trong `db/data/` (chạy lại được, cập nhật theo slug hoặc tên). Mỗi mục có danh sách nguồn; vị trí đánh dấu `area` nghĩa là ghim chỉ ở trung tâm xã cũ, chưa chính xác.
+6. Gửi thử một địa điểm tại `/dong-gop`, duyệt tại `/admin`, rồi mở trang chi tiết ở cửa sổ riêng tư. Báo sai từ trang chi tiết để kiểm tra hàng đợi báo cáo.
+
+Mọi truy cập dữ liệu đi qua máy chủ: truy vấn luôn dùng tham số, địa điểm gửi lên có trạng thái chờ duyệt, báo cáo và chia sẻ chỉ nhận cho địa điểm đã duyệt. Giới hạn số lần gửi (địa điểm 5, báo cáo 10, chia sẻ 10 mỗi giờ cho mỗi IP) được đếm trong bộ nhớ của tiến trình, nên bị đặt lại khi khởi động lại và không chia sẻ giữa nhiều máy chủ.
+
+## Cấu hình ảnh Cloudinary
+
+1. Tạo product environment ở gói miễn phí, lấy Cloud name, API key và API secret.
+2. Điền `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` và `CLOUDINARY_API_SECRET` trong `.env.local`. Hai khóa sau chỉ dùng phía máy chủ, không có tiền tố `NEXT_PUBLIC_`.
+3. Không cần upload preset. Trình duyệt xin chữ ký từ `/api/upload-sign` (chỉ nhận cùng nguồn, tối đa 20 lượt mỗi 10 phút cho mỗi IP, ảnh vào thư mục `thangbinh/`, chỉ nhận JPG, PNG, WebP, AVIF) rồi tải thẳng lên Cloudinary. Dung lượng tối đa 3 MB được kiểm tra ở trình duyệt; nên đặt thêm giới hạn dung lượng trong cài đặt tài khoản Cloudinary.
+4. Thử tải ảnh trong biểu mẫu, kiểm tra tiến trình, bỏ ảnh hoặc gửi tối đa ba ảnh. Bỏ ảnh khỏi biểu mẫu chỉ loại URL khỏi đóng góp. Quản trị viên có thể dọn ảnh bỏ dở trong Media Library.
+
+Ứng dụng upload trực tiếp từ trình duyệt bằng chữ ký do máy chủ tạo. API secret của Cloudinary không được đưa vào frontend. [Signed uploads](https://cloudinary.com/documentation/authentication_signatures)
+
+## Telegram tùy chọn
+
+Tạo bot qua BotFather, mở cuộc hội thoại hoặc thêm bot vào nhóm quản trị. Lấy chat ID từ Telegram Bot API sau khi gửi tin nhắn vào cuộc hội thoại. Đặt `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` vào môi trường phía server. Form đã lưu thành công sẽ lên lịch gửi thông báo với thời hạn kết nối 4,5 giây. Có thể để trống hai biến này.
+
+
+## Địa giới và tọa độ
+
+- Lớp hiện tại gồm sáu xã, trích từ bộ GIS Việt Nam và giản lược đường bao để giảm dung lượng. Thuộc tính `merger_note` ghi các đơn vị hợp thành theo khoản 49–54 Điều 1 của Nghị quyết 1659. [Bộ GIS và nguồn gốc dữ liệu](https://github.com/thanglequoc/vietnamese-provinces-database/blob/master/docs/gis/README.md) · [Nghị quyết 1659/NQ-UBTVQH15](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1659-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-da-nang-nam-2025-119250616202714604.htm)
+- Lớp 20 đơn vị cũ là **hình học minh họa** được phân vùng trong sáu xã hiện tại. Chú giải hiển thị rõ giới hạn này. Số địa điểm trong tooltip đếm theo tên xã của dữ liệu đã duyệt, bao gồm tên Bình Định Bắc trong Bình Định.
+- Tọa độ có độ chính xác ghi rõ (`exact` hoặc `area`). Ghim `area` chỉ ở khu vực, giờ mở cửa và giá là tham khảo. Xác minh tại địa phương trước khi dùng để dẫn đường chính xác. Một số ảnh minh họa đặc trưng món ăn hoặc cảnh biển miền Trung. [Phật viện Đồng Dương](https://danangfantasticity.com/en/xem-va-lam-gi/di-tich-khao-co-va-kien-truc-nghe-thuat-phat-vien-dong-duong) · [Căn cứ tại Linh Cang](https://thangbinh.danang.gov.vn/chi-tiet-tin/group/122/nid/13452/can-cu-huyen-uy-thang-binh-tai-linh-cang-binh-phu)
+
+### Thay lớp ranh giới
+
+1. Chọn bộ GIS có giấy phép phù hợp và đúng mốc thời gian. Lấy các xã cũ trước 01/07/2025 từ bản lưu lịch sử. Với dữ liệu OSM, mở Overpass Turbo trên vùng Thăng Bình, dùng Wizard tìm `boundary=administrative and name="Thăng Bình"`, kiểm tra relation và cấp hành chính, rồi Export → GeoJSON. Lặp lại theo tên xã hoặc lọc cả lớp trong QGIS. [Overpass Turbo](https://overpass-turbo.eu/)
+2. Trong QGIS, sửa hình học không hợp lệ, lọc Polygon/MultiPolygon, chuyển sang WGS84 EPSG:4326. Nếu dựng lớp mới từ ranh cũ, dissolve theo tên xã mới và kiểm tra các phần chuyển giao với nghị quyết.
+3. Xuất FeatureCollection theo thứ tự tọa độ kinh độ, vĩ độ. Mỗi feature có `properties.name` trùng cách ghi trong cơ sở dữ liệu và `properties.merger_note` mô tả sáp nhập.
+4. Thay `public/data/thang_binh_new.geojson` và `public/data/thang_binh_old.geojson`, cập nhật ghi công và nhãn độ chính xác trong BoundaryControl sau khi đối chiếu. Bật cả hai lớp, kiểm tra đường bao, tooltip, bộ đếm và thao tác zoom khi chọn vùng.
+
+### Nguồn bản đồ và ảnh
+
+Khung nhìn địa phương dùng ảnh nền kết xuất từ vector OpenFreeMap để mở bản đồ ngay cả khi dịch vụ raster gián đoạn. Người dùng chọn được nền Phố, Vệ tinh, Địa hình, Sáng, Tối (ô nền raster Mapbox khi có token, OSM/Esri khi không). Mức phục vụ của tile công cộng phụ thuộc nhà cung cấp. [OpenFreeMap](https://openfreemap.org/) · [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright) · [Mapbox](https://www.mapbox.com/about/maps/) · [Chính sách tile OSM](https://operations.osmfoundation.org/policies/tiles/)
+
+Ảnh dưới đây đã được chuyển sang WebP. Ảnh có giấy phép CC BY-SA tiếp tục được phân phối theo cùng giấy phép.
+
+| Ảnh | Tác giả | Giấy phép |
+| --- | --- | --- |
+| [Tháp Đồng Dương 2](https://commons.wikimedia.org/wiki/File:Th%C3%A1p_%C4%90%E1%BB%93ng_D%C6%B0%C6%A1ng_2.jpg) | Tycho / shansov.net | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Mì Quảng 1A Đà Nẵng](https://commons.wikimedia.org/wiki/File:Mi_Quang_1A_Danang.jpg) | Jpatokal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Bánh đập](https://commons.wikimedia.org/wiki/File:Banh_dap.jpg) | Meoooooooooo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Bãi biển Mỹ Khê, ảnh minh họa cảnh biển](https://commons.wikimedia.org/wiki/File:Bai_bien_My_Khe.jpg) | Viethavvh | Public domain |

@@ -1,0 +1,2 @@
+export function ago(iso:string,now=Date.now()){const d=Math.floor((now-new Date(iso).getTime())/864e5);if(!Number.isFinite(d)||d<=0)return "hôm nay";if(d===1)return "hôm qua";if(d<7)return d+" ngày trước";if(d<30)return Math.floor(d/7)+" tuần trước";if(d<365)return Math.floor(d/30)+" tháng trước";return Math.floor(d/365)+" năm trước"}
+export const dateVN=(iso:string)=>new Intl.DateTimeFormat("vi-VN",{dateStyle:"medium",timeZone:"Asia/Ho_Chi_Minh"}).format(new Date(iso));

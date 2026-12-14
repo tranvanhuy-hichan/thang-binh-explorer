@@ -1,0 +1,73 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getGuide } from "@/lib/guides";
+type Props = { params: Promise<{ slug: string }> };
+export const dynamic = "force-dynamic";
+async function get({ params }: Props) {
+  const { slug } = await params;
+  return (await getGuide(slug)) ?? notFound();
+}
+export async function generateMetadata(p: Props) {
+  const g = await get(p);
+  return { title: g.name, description: g.intro };
+}
+export default async function Article(p: Props) {
+  const g = await get(p);
+  return (
+    <main className="travel-shell subpage reading">
+      <Link href="/cam-nang">← Cẩm nang Thăng Bình</Link>
+      <article>
+        <p>
+          {g.area} · {g.old} cũ
+        </p>
+        <h1>{g.name}</h1>
+        <p>
+          <b>{g.intro}</b>
+        </p>
+        {g.photo && (
+          <figure>
+            <Image
+              priority
+              sizes="100vw"
+              width={960}
+              height={600}
+              src={"/images/" + g.slug + ".webp"}
+              alt={g.name}
+            />
+            <figcaption>
+              Ảnh từ{" "}
+              {g.slug === "nam-hoi-an"
+                ? "VinWonders"
+                : "Báo Quảng Nam, đăng trên trang Cục Du lịch Quốc gia Việt Nam"}
+            </figcaption>
+          </figure>
+        )}
+        {g.body
+          .split("\n")
+          .map((s, i) =>
+            s.startsWith("#") ? (
+              <h2 key={i}>{s.slice(1)}</h2>
+            ) : (
+              <p key={i}>{s}</p>
+            ),
+          )}
+      </article>
+      <h3>Nguồn tham khảo</h3>
+      <ul>
+        {g.links.map((l) => (
+          <li key={l.url}>
+            <a href={l.url} target="_blank" rel="noreferrer">
+              {l.label} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="reading-links">
+        <Link href={"/kham-pha?xa=" + g.area}>Khám phá {g.area} →</Link>
+        <Link href="/co-quan">Liên hệ cơ quan xã →</Link>
+        <Link href="/dong-gop">Góp chuyện địa phương →</Link>
+      </div>
+    </main>
+  );
+}

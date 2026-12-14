@@ -1,0 +1,57 @@
+{
+  "name": "thang-binh-explorer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4317",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 4317",
+    "typecheck": "tsc --noEmit",
+    "db:content": "node --env-file=.env.local scripts/import-content.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9",
+    "@types/node": "^22",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
+  },
+  "description": "Trang cộng đồng giới thiệu du lịch, ẩm thực, di tích, lễ hội và cơ quan của sáu xã Thăng Bình, Đà Nẵng",
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "tourism",
+    "vietnam",
+    "da-nang",
+    "thang-binh",
+    "leaflet",
+    "community",
+    "local-guide"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tranvanhuy-hichan/thang-binh-explorer.git"
+  }
+}

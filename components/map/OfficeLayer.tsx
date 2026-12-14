@@ -1,0 +1,135 @@
+"use client";
+import L from "leaflet";
+import { useEffect, useState } from "react";
+import { MapContainer, Marker, Popup, GeoJSON, useMap } from "react-leaflet";
+import type { FeatureCollection } from "geojson";
+import type { Office } from "@/lib/guides";
+import { center } from "@/lib/geo";
+import { Base } from "./base";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Landmark, FileText, Flag, Users, ShieldCheck, Star, MapPin } from "lucide-react";
+
+/** Biểu tượng và màu theo loại cơ quan. */
+const KIND: Record<string, { Icon: typeof Landmark; color: string }> = {
+  UBND: { Icon: Landmark, color: "#c8202f" },
+  HCC: { Icon: FileText, color: "#0f766e" },
+  "ĐU": { Icon: Flag, color: "#b91c1c" },
+  "HĐND": { Icon: Users, color: "#1d4ed8" },
+  CA: { Icon: ShieldCheck, color: "#15803d" },
+  BCHQS: { Icon: Star, color: "#4d5a2b" },
+};
+const pinHTML = (code: string, extra: number) => {
+  const { Icon, color } = KIND[code] ?? { Icon: MapPin, color: "#334155" };
+  return (
+    '<span style="--c:' + color + '">' + renderToStaticMarkup(<Icon size={18} strokeWidth={2.2} />) +
+    (extra ? "<b>+" + extra + "</b>" : "") + "</span>"
+  );
+};
+
+const isPinned = (o: Office): o is Office & { lat: number; lng: number } =>
+  typeof o.lat === "number" && typeof o.lng === "number";
+/** Chỉ cơ quan đã được ghim vị trí (có lat, lng) mới hiện trên bản đồ. Cơ quan chưa ghim chỉ có trong danh sách. */
+export function OfficeLayer({
+  rows,
+  focus = false,
+  outline = false,
+}: {
+  rows: Office[];
+  focus?: boolean;
+  outline?: boolean;
+}) {
+  const map = useMap();
+  const [data, setData] = useState<FeatureCollection>();
+  const [failed, fail] = useState(false);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("/data/thang_binh_new.geojson", { signal: ctrl.signal })
+      .then((r) => r.json())
+      .then(setData)
+      .catch(() => {
+        if (!ctrl.signal.aborted) fail(true);
+      });
+    return () => ctrl.abort();
+  }, []);
+  const pins = rows.filter(isPinned);
+  // Gom các cơ quan cùng một vị trí vào một ghim.
+  const groups = new Map<string, typeof pins>();
+  for (const o of pins) {
+    const k = o.lat.toFixed(5) + "," + o.lng.toFixed(5);
+    groups.set(k, [...(groups.get(k) ?? []), o]);
+  }
+  const names = Array.from(new Set(rows.map((o) => o.name))).sort().join("|");
+  const pinKey = pins.map((o) => o.lat + "," + o.lng).join(";");
+  useEffect(() => {
+    if (!focus) return;
+    if (pinKey) {
+      const bounds = L.latLngBounds(pins.map((o) => [o.lat, o.lng] as [number, number]));
+      if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16, animate: false });
+      return;
+    }
+    if (!data || !names) return;
+    const bounds = L.geoJSON(data.features.filter((f) => names.split("|").includes(f.properties?.name))).getBounds();
+    if (bounds.isValid()) map.fitBounds(bounds, { padding: [15, 15], maxZoom: 13, animate: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, focus, names, pinKey, map]);
+  if (failed) return <span className="office-map-error">Không tải được ranh giới xã</span>;
+  return (
+    <>
+      {outline &&
+        data?.features
+          .filter((f) => names.split("|").includes(String(f.properties?.name)))
+          .map((f) => (
+            <GeoJSON
+              key={String(f.properties?.name)}
+              data={f}
+              style={{ color: "#c8202f", weight: 2, fillOpacity: 0.06 }}
+            />
+          ))}
+      {Array.from(groups.entries()).map(([k, group]) => {
+        const first = group[0];
+        return (
+          <Marker
+            key={k}
+            title={group.map((o) => o.title).join(", ")}
+            position={[first.lat, first.lng]}
+            icon={L.divIcon({
+              className: "office-pin",
+              iconSize: [36, 46],
+              iconAnchor: [18, 46],
+              popupAnchor: [0, -42],
+              html: pinHTML(first.code, group.length - 1),
+            })}
+          >
+            <Popup maxHeight={220} minWidth={200} maxWidth={260}>
+              <strong>Xã {first.name}</strong>
+              {group.map((o) => (
+                <div className="office-row" key={o.code + o.name}>
+                  <b>{o.title}</b>
+                  {o.address && <span>{o.address}</span>}
+                  <small>{o.label}</small>
+                  {(o.phone || (o as { via?: string }).via) && (
+                    <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
+                  )}
+                  <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">Chỉ đường ↗</a>
+                </div>
+              ))}
+            </Popup>
+          </Marker>
+        );
+      })}
+    </>
+  );
+}
+export default function OfficeMap({ rows }: { rows: Office[] }) {
+  return (
+    <MapContainer
+      center={center}
+      zoom={11}
+      scrollWheelZoom={false}
+      className="office-map"
+    >
+      <Base style="streets" />
+      <OfficeLayer rows={rows} focus outline />
+    </MapContainer>
+  );
+}
