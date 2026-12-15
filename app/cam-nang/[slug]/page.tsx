@@ -16,7 +16,6 @@ export default async function Article(p: Props) {
   const g = await get(p);
   return (
     <main className="travel-shell subpage reading">
-      <Link href="/cam-nang">← Cẩm nang Thăng Bình</Link>
       <article>
         <p>
           {g.area} · {g.old} cũ

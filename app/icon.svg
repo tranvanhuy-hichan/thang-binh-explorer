@@ -1,1 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c8202f"/><path d="M32 9.5c-9.4 0-16.8 7.5-16.8 16.8 0 11.7 13.8 23.3 16.2 25.2a.9.9 0 0 0 1.2 0c2.4-1.9 16.2-13.5 16.2-25.2C48.8 17 41.4 9.5 32 9.5Z" fill="#fff"/><circle cx="32" cy="22" r="3.2" fill="#c8202f"/><path d="M22 29.3q2.9-3.3 5.8 0t5.8 0 5.8 0M22 35.3q2.9-3.3 5.8 0t5.8 0 5.8 0" fill="none" stroke="#c8202f" stroke-width="2.4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tb-sky" x1="32" y1="6" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4da" />
+      <stop offset="55%" stop-color="#fde0a6" />
+      <stop offset="100%" stop-color="#f7be7c" />
+    </linearGradient>
+    <linearGradient id="tb-sun" x1="40" y1="12" x2="40" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffdf7d" />
+      <stop offset="100%" stop-color="#e4682b" />
+    </linearGradient>
+    <linearGradient id="tb-sea" x1="32" y1="36" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b746f" />
+      <stop offset="100%" stop-color="#13453d" />
+    </linearGradient>
+    <clipPath id="tb-clip">
+      <rect x="4" y="4" width="56" height="56" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Nền khung biểu trưng địa phương -->
+  <rect width="64" height="64" rx="16" fill="#203d35" />
+
+  <g clip-path="url(#tb-clip)">
+    <!-- Bầu trời bình minh xứ Quảng -->
+    <rect x="4" y="4" width="56" height="56" fill="url(#tb-sky)" />
+
+    <!-- Mặt trời mọc trên biển Đông ("Thăng") -->
+    <circle cx="42" cy="22" r="8.5" fill="url(#tb-sun)" />
+    <circle cx="42" cy="22" r="12" fill="#f7be7c" fill-opacity="0.28" />
+
+    <!-- Gò đồi phía tây Thăng Bình -->
+    <path d="M4 37 Q16 25 32 33 T60 32 L60 46 L4 46 Z" fill="#2b6b53" />
+    <path d="M4 39 Q20 31 37 37 T60 36 L60 48 L4 48 Z" fill="#1e5240" />
+
+    <!-- Tháp Sáng Phật viện Đồng Dương (gạch Chăm Pa đỏ đất) -->
+    <g fill="#b73826">
+      <!-- Bệ tháp -->
+      <rect x="13" y="34" width="12" height="4" rx="0.6" />
+      <!-- Thân tháp -->
+      <rect x="14.5" y="23" width="9" height="11.5" rx="0.5" />
+      <!-- Tầng mái giật cấp Chăm Pa -->
+      <polygon points="14,23 24,23 22.8,19.2 15.2,19.2" />
+      <polygon points="15.4,19.2 22.6,19.2 21.4,15.8 16.6,15.8" />
+      <polygon points="17.2,15.8 20.8,15.8 19,12.2" />
+    </g>
+    <!-- Cửa vòm và đường gờ tháp -->
+    <path d="M17.5 34.5 V28.8 A1.5 1.5 0 0 1 20.5 28.8 V34.5 Z" fill="#fff4da" />
+    <rect x="15.2" y="23.4" width="7.6" height="1" fill="#f5b963" fill-opacity="0.7" />
+    <rect x="16" y="19.6" width="6" height="0.9" fill="#f5b963" fill-opacity="0.7" />
+
+    <!-- Sông Trường Giang & Biển Bình Minh -->
+    <path d="M4 41 Q15 36.5 27 40.5 T50 40 Q55 39 60 40.5 L60 60 L4 60 Z" fill="url(#tb-sea)" />
+
+    <!-- Thuyền câu / thuyền thúng ven biển -->
+    <path d="M38 40.2 Q43 43.2 49.5 40.2 L47.5 38.6 L40 38.6 Z" fill="#203d35" />
+    <path d="M43.8 38.6 L43.8 31.8 L48.2 37.4 Z" fill="#fff8eb" />
+
+    <!-- Sóng nước mềm mại -->
+    <path d="M7 46.5 Q14 43.5 21 46.5 T35 46.5 T49 46.5 T59 46.5" stroke="#dff3ee" stroke-width="2" stroke-linecap="round" fill="none" />
+    <path d="M10 52.5 Q17 49.5 24 52.5 T38 52.5 T52 52.5" stroke="#8fd1c6" stroke-width="1.8" stroke-linecap="round" fill="none" />
+  </g>
+
+  <!-- Viền vàng ấm bên trong tạo nét huy hiệu địa phương -->
+  <rect x="4" y="4" width="56" height="56" rx="14" stroke="#f0c475" stroke-width="1.6" stroke-opacity="0.75" />
+</svg>
