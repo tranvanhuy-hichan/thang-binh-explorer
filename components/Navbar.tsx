@@ -3,14 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Bookmark, Plus, Menu, X } from "lucide-react";
-import Logo from "./Logo";
 const entries = [
   ["/", "Khám phá"],
-  ["/gioi-thieu", "Giới thiệu"],
-  ["/le-hoi", "Lễ hội"],
-  ["/lich-trinh", "Lịch trình"],
-  ["/cong-dong", "Cộng đồng"],
   ["/ban-do", "Bản đồ"],
+  ["/lich-trinh", "Lịch trình"],
+  ["/le-hoi", "Lễ hội"],
+  ["/gioi-thieu", "Giới thiệu"],
+  ["/cong-dong", "Cộng đồng"],
   ["/co-quan", "Cơ quan"],
 ] as const;
 export default function Navbar() {
@@ -18,20 +17,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      {!path.startsWith("/ban-do") && (
-        <div className="vt-strip">
-          <div>
-            <span>Cẩm nang địa phương · Thăng Bình, Đà Nẵng</span>
-            <Link href="/dong-gop">Ghi lại một nơi →</Link>
-          </div>
-        </div>
-      )}
       <header className="mast">
         <div className="mast-inner">
           <Link onClick={() => setOpen(false)} className="brand" href="/">
-            <Logo size={40} />
             <b>Thăng Bình</b>
-            <em>Explorer</em>
+            <em>Quê Tôi</em>
           </Link>
           <nav
             id="main-nav"

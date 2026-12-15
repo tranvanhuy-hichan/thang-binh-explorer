@@ -99,7 +99,7 @@ export function Base({ style = "streets" }: { style?: BaseKey }) {
           {...(stage.hd ? { tileSize: 512, zoomOffset: -1, maxZoom: 19 } : {})}
           url={stage.url}
           attribution={stage.attribution}
-          eventHandlers={{ tileerror: () => setFail((v) => v + 1) }}
+          eventHandlers={{ tileerror: () => setFail((current) => current === fail ? fail + 1 : current) }}
         />
       )}
     </>

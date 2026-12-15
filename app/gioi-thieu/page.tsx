@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { communes } from "@/lib/communes";
 import CountUp from "@/components/CountUp";
 export const metadata = {
-  title: "Giới thiệu Thăng Bình · Thăng Bình Explorer",
+  title: "Giới thiệu Thăng Bình · Thăng Bình Quê Tôi",
   description:
     "Thăng Bình, Quảng Nam: vị trí, lịch sử hình thành và phát triển, văn hóa và sáu xã sau năm 2025.",
 };

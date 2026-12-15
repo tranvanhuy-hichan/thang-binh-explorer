@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Search,
   Phone,
@@ -17,11 +17,11 @@ import { officeSearch, filterOffices } from "@/lib/offices";
 import { communeNames } from "@/lib/communes";
 import type { Office } from "@/lib/guides";
 import { services, helpSource } from "@/lib/offices";
+import { discoveryFilters, updateDiscovery } from "@/lib/discovery";
 const icons = [Landmark, FileText, Flag, UsersRound, Shield, Building2];
 export default function Directory({ offices }: { offices: Office[] }) {
-  const [q, query] = useState(""),
-    [area, choose] = useState(""),
-    [type, filter] = useState("");
+  const { query: q, area, service } = discoveryFilters(useSearchParams());
+  const type = services.some(({ code }) => code === service) ? service : "";
   const matches = filterOffices(offices, q, area, type);
   const mapQuery = new URLSearchParams({
     cat: "offices",
@@ -38,14 +38,14 @@ export default function Directory({ offices }: { offices: Office[] }) {
             type="search"
             aria-label="Tìm cơ quan"
             value={q}
-            onChange={(e) => query(e.target.value)}
+            onChange={(e) => updateDiscovery({ q: e.target.value })}
             placeholder="Ví dụ: UBND Bình Sa, tạm trú, HĐND…"
           />
         </label>
         <select
           aria-label="Xã hiện tại"
           value={area}
-          onChange={(e) => choose(e.target.value)}
+          onChange={(e) => updateDiscovery({ xa: e.target.value })}
         >
           <option value="">Tất cả 6 xã</option>
           {communeNames.map((n) => (
@@ -55,7 +55,7 @@ export default function Directory({ offices }: { offices: Office[] }) {
         <select
           aria-label="Loại cơ quan"
           value={type}
-          onChange={(e) => filter(e.target.value)}
+          onChange={(e) => updateDiscovery({ service: e.target.value })}
         >
           <option value="">Tất cả cơ quan</option>
           {services.map((s) => (
@@ -88,11 +88,7 @@ export default function Directory({ offices }: { offices: Office[] }) {
           </Link>
           <button
             className="text-link"
-            onClick={() => {
-              query("");
-              choose("");
-              filter("");
-            }}
+            onClick={() => updateDiscovery({ q: "", xa: "", service: "" })}
           >
             Xóa bộ lọc
           </button>
@@ -140,19 +136,12 @@ export default function Directory({ offices }: { offices: Office[] }) {
                         <MapPin size={15} />
                         Xem vị trí trên bản đồ
                       </Link>
-                    ) : (
-                      <a
-                        className="office-view"
-                        target="_blank"
-                        rel="noreferrer"
-                        href={officeSearch(o)}
-                        title="Chưa ghim trên bản đồ của trang, mở Google Maps để tìm"
-                      >
-                        <MapPin size={15} />
-                        Xem vị trí
-                        <ExternalLink size={12} />
-                      </a>
-                    )}
+                    ) : <>
+                      <small className="office-unpinned">Chưa xác minh tọa độ</small>
+                      {!o.address && <a className="office-view" target="_blank" rel="noreferrer" href={officeSearch(o)}>
+                        <MapPin size={15} /> Tìm theo tên cơ quan <ExternalLink size={12} />
+                      </a>}
+                    </>}
                     <div>
                       <a
                         aria-label={

@@ -1,3 +1,5 @@
+import type { Place } from "@/types/database";
+
 export const center: [number, number] = [15.7412, 108.3525];
 export const normalize = (value: string) =>
   value
@@ -42,5 +44,20 @@ export function pointInPolygon(lng: number, lat: number, ring: number[][]) {
   }
   return inside;
 }
-export const directions = (p: { lat: number; lng: number }) =>
-  "https://www.google.com/maps/dir/?api=1&destination=" + p.lat + "," + p.lng;
+export function visitLocation(place: Pick<Place, "name" | "address_new" | "commune_new" | "lat" | "lng" | "location_precision">) {
+  const approximate = place.location_precision !== "exact";
+  if (approximate) {
+    const query = [place.name, place.address_new || `xã ${place.commune_new}`, "Đà Nẵng"].join(", ");
+    return {
+      approximate,
+      label: "Xem khu vực",
+      href: `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query })}`,
+    };
+  }
+
+  return {
+    approximate,
+    label: "Chỉ đường",
+    href: `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`,
+  };
+}

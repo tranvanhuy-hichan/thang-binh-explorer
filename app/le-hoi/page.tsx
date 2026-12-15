@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { listFestivals } from "@/lib/festivals";
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Lễ hội Thăng Bình · Thăng Bình Explorer",
+  title: "Lễ hội Thăng Bình · Thăng Bình Quê Tôi",
   description: "Lễ hội Bà Chợ Được, lễ hội cầu ngư Bình Minh và các sinh hoạt văn hóa của vùng đất Thăng Bình.",
 };
 export default async function Page() {

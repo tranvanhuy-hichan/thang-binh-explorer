@@ -1,60 +1,32 @@
 "use client";
 import { useEffect } from "react";
 
-/**
- * Đăng ký Service Worker cho PWA và chặn thao tác zoom ngoài ý muốn trên thiết bị di động
- * (vẫn giữ nguyên thao tác phóng to/thu nhỏ bên trong bản đồ Leaflet).
- */
 export default function PwaManager() {
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      "serviceWorker" in navigator &&
-      process.env.NODE_ENV === "production"
-    ) {
+    if (!("serviceWorker" in navigator)) return;
+
+    if (process.env.NODE_ENV === "production") {
       navigator.serviceWorker
         .register("/sw.js", { scope: "/" })
         .catch(() => {});
+      return;
     }
 
-    const insideMap = (target: EventTarget | null) =>
-      target instanceof Element && Boolean(target.closest(".leaflet-container"));
+    async function removePreviewCache() {
+      const workerURL = new URL("/sw.js", window.location.origin).href;
+      const controlsPage = navigator.serviceWorker.controller?.scriptURL === workerURL;
+      const registration = await navigator.serviceWorker.getRegistration("/");
+      const worker = registration?.active ?? registration?.waiting ?? registration?.installing;
+      if (worker?.scriptURL !== workerURL) return;
 
-    const blockGesture = (e: Event) => {
-      if (!insideMap(e.target)) {
-        e.preventDefault();
-      }
-    };
+      const removed = await registration?.unregister();
+      if (!removed) return;
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key.startsWith("thang-binh-v")).map((key) => caches.delete(key)));
+      if (controlsPage) window.location.reload();
+    }
 
-    const blockPinchTouch = (e: TouchEvent) => {
-      if (e.touches.length > 1 && !insideMap(e.target)) {
-        e.preventDefault();
-      }
-    };
-
-    let lastTouchEnd = 0;
-    const blockDoubleTap = (e: TouchEvent) => {
-      if (insideMap(e.target)) return;
-      const now = Date.now();
-      if (now - lastTouchEnd <= 300) {
-        e.preventDefault();
-      }
-      lastTouchEnd = now;
-    };
-
-    document.addEventListener("gesturestart", blockGesture, { passive: false });
-    document.addEventListener("gesturechange", blockGesture, { passive: false });
-    document.addEventListener("gestureend", blockGesture, { passive: false });
-    document.addEventListener("touchmove", blockPinchTouch, { passive: false });
-    document.addEventListener("touchend", blockDoubleTap, { passive: false });
-
-    return () => {
-      document.removeEventListener("gesturestart", blockGesture);
-      document.removeEventListener("gesturechange", blockGesture);
-      document.removeEventListener("gestureend", blockGesture);
-      document.removeEventListener("touchmove", blockPinchTouch);
-      document.removeEventListener("touchend", blockDoubleTap);
-    };
+    removePreviewCache().catch(() => {});
   }, []);
 
   return null;

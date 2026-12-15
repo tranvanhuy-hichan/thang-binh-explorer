@@ -17,17 +17,15 @@ import "./travel.css";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: "cover",
   themeColor: "#203d35",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: "Thăng Bình Explorer",
+  title: "Thăng Bình Quê Tôi",
   description: "Bản đồ du lịch, ẩm thực và di sản Thăng Bình, Đà Nẵng.",
-  applicationName: "Thăng Bình Explorer",
+  applicationName: "Thăng Bình Quê Tôi",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

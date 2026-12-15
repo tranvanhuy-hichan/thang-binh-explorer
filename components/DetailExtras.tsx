@@ -3,37 +3,20 @@ import { useState } from "react";
 import { Copy } from "lucide-react";
 import type { Place } from "@/types/database";
 import PlacePhoto, { satelliteURL } from "./PlacePhoto";
-import localPhotos from "@/lib/local-photos.json";
-import { photoCredits } from "@/lib/photo-credits";
+import { getPhotoCredit } from "@/lib/photo-credits";
 export function Gallery({ p }: { p: Place }) {
   const [index, setIndex] = useState(0);
-  const local = localPhotos[p.images[index] as keyof typeof localPhotos];
-  const credit = photoCredits[p.images[index]];
+  const credit = getPhotoCredit(p.images[index]);
   return (
     <>
       <div className="hero-photo">
         <PlacePhoto place={p} src={p.images[index]} size={[900, 560]} />
       </div>
-      {local && (
-        <small className="photo-credit">
-          {local.description} ·{" "}
-          <a href={local.url} target="_blank" rel="noreferrer">
-            {local.by}
-          </a>
-        </small>
-      )}
       {credit && (
         <small className="photo-credit">
           {credit.description} ·{" "}
-          <a
-            href={
-              "https://commons.wikimedia.org/wiki/File:" +
-              encodeURIComponent(credit.file)
-            }
-            target="_blank"
-            rel="noreferrer"
-          >
-            {credit.by} · {credit.license}
+          <a href={credit.url} target="_blank" rel="noreferrer">
+            {credit.by}
           </a>
         </small>
       )}

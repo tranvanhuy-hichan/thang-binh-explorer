@@ -14,22 +14,25 @@ export default function BoundaryControl({
   base: BaseKey;
   setBase: (v: BaseKey) => void;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1024px)").matches);
   return (
-    <div className="boundary panel">
+    <div className={`boundary panel tb-map-layer-control${open ? " is-open" : ""}`}>
       <button
         className="control-head"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
+        aria-controls="tb-map-layers"
+        aria-label="Lớp bản đồ"
       >
-        <Layers size={17} /> Lớp bản đồ{" "}
+        <Layers size={18} /> <span>Lớp bản đồ</span>
         <ChevronUp
           size={14}
+          className="tb-layer-chevron"
           style={{ transform: open ? "" : "rotate(180deg)" }}
         />
       </button>
       {open && (
-        <div className="boundary-body">
+        <div className="boundary-body" id="tb-map-layers">
           <p className="base-label">Nền bản đồ</p>
           <div className="base-pick" role="radiogroup" aria-label="Nền bản đồ">
             {availableBases().map((b) => (
@@ -56,7 +59,7 @@ export default function BoundaryControl({
               />
             </label>
           ))}
-          <small>Lớp xã cũ mang tính minh họa</small>
+          <small>Ranh giới 20 xã/thị trấn trước 07/2025</small>
         </div>
       )}
     </div>

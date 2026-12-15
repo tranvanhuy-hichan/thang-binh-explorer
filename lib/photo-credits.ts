@@ -1,4 +1,6 @@
 /** Ghi công ảnh theo đường dẫn tệp trong /public/images. Nguồn: Wikimedia Commons. */
+import localPhotos from "./local-photos.json";
+
 export type PhotoCredit = { file: string; by: string; license: string; description: string };
 export const photoCredits: Record<string, PhotoCredit> = {
   "/images/temple.webp": { file: "Tháp_Đồng_Dương_2.jpg", by: "Tycho", license: "CC BY-SA 3.0", description: "Tháp Đồng Dương" },
@@ -10,3 +12,16 @@ export const photoCredits: Record<string, PhotoCredit> = {
   "/images/cracker.webp": { file: "Banh_dap.jpg", by: "Meoooooooooo", license: "CC BY-SA 4.0", description: "Ảnh minh họa bánh đập" },
   "/images/beach.webp": { file: "Bai_bien_My_Khe.jpg", by: "Viethavvh", license: "Public domain", description: "Ảnh minh họa bờ biển miền Trung, chụp tại Mỹ Khê" },
 };
+
+export function getPhotoCredit(path: string | undefined) {
+  if (!path?.startsWith("/images/")) return null;
+  const local = localPhotos[path as keyof typeof localPhotos];
+  if (local) return local;
+  const credit = photoCredits[path];
+  if (!credit) return null;
+  return {
+    description: credit.description,
+    by: `${credit.by} · ${credit.license}`,
+    url: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(credit.file)}`,
+  };
+}

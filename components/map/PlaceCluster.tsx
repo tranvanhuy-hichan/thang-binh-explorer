@@ -46,21 +46,25 @@ export default function PlaceCluster({
     for (const p of places) {
       const c = categories[p.category],
         Icon = c.icon;
+      const approximate = p.location_precision !== "exact";
+      const label = approximate ? `${p.name} · vị trí gần đúng` : p.name;
       const marker = L.marker([p.lat, p.lng], {
-        title: p.name,
-        alt: p.name,
+        title: label,
+        alt: label,
         icon: L.divIcon({
-          className: "map-marker " + (p.id === selectedId ? "active" : ""),
+          className: ["map-marker", approximate && "is-approximate", p.id === selectedId && "active"].filter(Boolean).join(" "),
           iconSize: [34, 42],
           iconAnchor: [17, 40],
           html: renderToStaticMarkup(
-            <span className="pin" style={{ background: c.color }}>
+            <span className="pin" style={approximate ? { color: c.color } : { background: c.color }}>
               <Icon size={17} strokeWidth={2.4} />
             </span>,
           ),
         }),
       });
-      marker.bindTooltip(p.name, { direction: "bottom", permanent: true, className: "place-label" });
+      const tooltip = document.createElement("span");
+      tooltip.textContent = label;
+      marker.bindTooltip(tooltip, { direction: "bottom", permanent: true, className: "place-label" });
       marker.on("click", () => pick.current(p));
       group.addLayer(marker);
     }

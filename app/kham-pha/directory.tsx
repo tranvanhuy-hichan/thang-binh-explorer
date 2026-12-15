@@ -4,10 +4,11 @@ import type { Summary } from "@/lib/guides";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Map, Search, Bookmark } from "lucide-react";
-import { normalize } from "@/lib/geo";
+import { Map, Search, Bookmark, MapPin, Building2, ArrowRight } from "lucide-react";
 import { categories } from "@/lib/categories";
-import { communeNames } from "@/lib/communes";
+import { communeNames, findCommune } from "@/lib/communes";
+import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
+import { getPhotoCredit } from "@/lib/photo-credits";
 import type { Place } from "@/types/database";
 import { PlaceGrid, useSavedPlaces } from "@/components/place-grid";
 export default function Directory({
@@ -19,85 +20,92 @@ export default function Directory({
 }) {
   const params = useSearchParams(),
     { saved, toggle } = useSavedPlaces();
-  const query = params.get("q") || "",
-    cat = params.get("cat") || "",
-    area = params.get("xa") || "",
-    onlySaved = params.get("view") === "saved";
-  function update(k: string, v: string) {
-    const url = new URL(location.href);
-    if (v) url.searchParams.set(k, v);
-    else url.searchParams.delete(k);
-    history.replaceState(null, "", url);
-  }
-  const sort = params.get("sort") || "";
-  const places = all.filter(
-    (p) =>
-      (!onlySaved || saved.includes(p.id)) &&
-      (!cat || cat === p.category) &&
-      (!area || p.commune_new === area) &&
-      normalize(
-        [
-          p.name,
-          p.short_description,
-          p.commune_old,
-          p.commune_new,
-          p.address_new,
-        ].join(" "),
-      ).includes(normalize(query)),
-  );
+  const filters = discoveryFilters(params);
+  const { query, area, onlySaved, sort, suggestedCommune } = filters;
+  const cat = filters.officeMode ? "" : filters.cat;
+  const selectedCommune = findCommune(area);
+  const photo = selectedCommune?.image ? getPhotoCredit(selectedCommune.image) : null;
+  const { places: scopedPlaces, stories: scopedStories } = filterDiscovery(all, summaries, saved, filters);
+  const places = scopedPlaces.filter((p) => !cat || cat === p.category);
   if (sort === "az") places.sort((a, b) => a.name.localeCompare(b.name, "vi"));
-  const stories = onlySaved
-    ? []
-    : summaries.filter(
-        (g) =>
-          (!cat || cat === g.cat) &&
-          (!area || area === g.area) &&
-          normalize([g.name, g.old, g.area, g.intro].join(" ")).includes(
-            normalize(query),
-          ),
-      );
+  const stories = scopedStories.filter((g) => !cat || cat === g.cat);
   if (sort === "az") stories.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   return (
     <main className="travel-shell subpage">
       <div className="section-heading">
         <div>
           <div className="kicker">
-            <span /> THĂNG BÌNH EXPLORER
+            <span /> {selectedCommune ? "GIỚI THIỆU XÃ" : "THĂNG BÌNH QUÊ TÔI"}
           </div>
-          <h1>{onlySaved ? "Địa điểm đã lưu" : "Khám phá địa điểm"}</h1>
+          <h1>
+            {onlySaved
+              ? "Địa điểm đã lưu"
+              : selectedCommune
+                ? `Xã ${selectedCommune.name}`
+                : "Khám phá địa điểm"}
+          </h1>
         </div>
-        <Link className="text-link" href={"/ban-do?" + params}>
+        <Link className="text-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
           <Map size={16} />
           Xem bản đồ
         </Link>
       </div>
+      {selectedCommune && (
+        <section className="tb-commune-banner" aria-label={`Giới thiệu xã ${selectedCommune.name}`}>
+          <div className="tb-commune-banner-main">
+            <p className="tb-commune-banner-tag">{selectedCommune.tagline}</p>
+            <p>{selectedCommune.intro}</p>
+            <p className="tb-commune-former"><b>Tên trước sáp nhập</b> · {selectedCommune.old}</p>
+            <div className="tb-commune-banner-actions">
+              <Link className="btn" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
+                <Map size={15} /> Xem bản đồ xã
+              </Link>
+              <Link className="outline" href={officeDirectoryHref(area)}>
+                <Building2 size={15} /> Cơ quan xã <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+          {selectedCommune.image && <figure className="tb-commune-banner-photo">
+            <img src={selectedCommune.image} alt={photo?.description ?? ""} />
+            {photo && <figcaption><a href={photo.url} target="_blank" rel="noreferrer">Ảnh · {photo.by}</a></figcaption>}
+          </figure>}
+        </section>
+      )}
       <div className="directory-bar">
         <label>
           <Search size={18} />
           <input
             aria-label="Từ khóa"
+            type="search"
             value={query}
             placeholder="Tên địa điểm, món ngon, tên xã…"
-            onChange={(e) => update("q", e.target.value)}
+            onChange={(e) => updateDiscovery({ q: e.target.value })}
           />
         </label>
         <select
           aria-label="Xã"
           value={area}
-          onChange={(e) => update("xa", e.target.value)}
+          onChange={(e) => updateDiscovery({ xa: e.target.value })}
         >
           <option value="">Tất cả các xã</option>
           {Array.from(
-            new Set([...communeNames, ...all.map((p) => p.commune_new)]),
+            new Set([...communeNames, ...all.map((p) => findCommune(p.commune_new)?.name || p.commune_new), ...(area ? [area] : [])]),
           ).map((name) => (
             <option key={name}>{name}</option>
           ))}
         </select>
       </div>
-      <div className="dir-chips">
-        <button className={!cat ? "on" : ""} onClick={() => update("cat", "")}>
+      {!area && suggestedCommune && (
+        <p className="tb-commune-suggestion">
+          <Link href={discoveryHref("/kham-pha", params, { xa: suggestedCommune.name })} className="text-link">
+            <MapPin size={16} /> Xem xã {suggestedCommune.name} <ArrowRight size={14} />
+          </Link>
+        </p>
+      )}
+      <div className="dir-chips" role="group" aria-label="Lọc theo danh mục và sắp xếp">
+        <button className={!cat ? "on" : ""} aria-pressed={!cat} onClick={() => updateDiscovery({ cat: "" })}>
           Tất cả{" "}
-          <small>{all.length + (onlySaved ? 0 : summaries.length)}</small>
+          <small>{scopedPlaces.length + scopedStories.length}</small>
         </button>
         {Object.entries(categories).map(([key, c]) => {
           const Icon = c.icon;
@@ -105,15 +113,14 @@ export default function Directory({
             <button
               key={key}
               className={cat === key ? "on" : ""}
-              onClick={() => update("cat", cat === key ? "" : key)}
+              aria-pressed={cat === key}
+              onClick={() => updateDiscovery({ cat: cat === key ? "" : key })}
             >
               <Icon size={14} />
               {c.label}{" "}
               <small>
-                {all.filter((p) => p.category === key).length +
-                  (onlySaved
-                    ? 0
-                    : summaries.filter((g) => g.cat === key).length)}
+                {scopedPlaces.filter((p) => p.category === key).length +
+                  scopedStories.filter((g) => g.cat === key).length}
               </small>
             </button>
           );
@@ -121,7 +128,7 @@ export default function Directory({
         <select
           aria-label="Sắp xếp"
           value={sort}
-          onChange={(e) => update("sort", e.target.value)}
+          onChange={(e) => updateDiscovery({ sort: e.target.value })}
         >
           <option value="">Mới nhất</option>
           <option value="az">Tên A–Z</option>
@@ -131,10 +138,15 @@ export default function Directory({
         {places.length} địa điểm
         {!onlySaved && " · " + stories.length + " bài viết"}
       </p>
-      <PlaceGrid places={places} saved={saved} toggle={toggle} />
+      {(!onlySaved || places.length > 0) && <section className="tb-place-results" aria-label="Địa điểm">
+        <h2>Địa điểm <small>{places.length}</small></h2>
+        {places.length > 0
+          ? <PlaceGrid places={places} saved={saved} toggle={toggle} />
+          : stories.length > 0 && <p>Chưa có địa điểm theo bộ lọc. Bạn có thể xem cẩm nang bên dưới.</p>}
+      </section>}
       {stories.length > 0 && (
-        <section>
-          <h2>Cẩm nang địa phương</h2>
+        <section className="tb-place-results">
+          <h2>Cẩm nang địa phương <small>{stories.length}</small></h2>
           <GuideGrid items={stories} />
         </section>
       )}

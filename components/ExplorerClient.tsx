@@ -1,8 +1,8 @@
 "use client";
 import { filterOffices, officeSearch, services } from "@/lib/offices";
 import type { Office } from "@/lib/guides";
-import { communeNames } from "@/lib/communes";
-import { useState, useEffect, useRef } from "react";
+import { communeNames, findCommune } from "@/lib/communes";
+import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -10,6 +10,7 @@ import {
   MapPin,
   Bookmark,
   ChevronDown,
+  ChevronUp,
   ArrowUpRight,
   Clock3,
   Ticket,
@@ -19,11 +20,14 @@ import {
   Navigation,
   Layers,
   LayoutGrid,
+  Landmark,
 } from "lucide-react";
 import type { Place, PlaceCategory } from "@/types/database";
 import { categories } from "@/lib/categories";
-import { directions, normalize } from "@/lib/geo";
+import { visitLocation } from "@/lib/geo";
+import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
 import PlacePhoto from "./PlacePhoto";
+import { useSavedPlaces } from "./place-grid";
 import { ThangBinhMap } from "./map/MapWrapper";
 const keys = Object.keys(categories) as PlaceCategory[];
 export function Badge({ place }: { place: Place }) {
@@ -43,113 +47,93 @@ export default function ExplorerClient({
   all: Place[];
   offices: Office[];
 }) {
-  const params = useSearchParams(),
-    savedView = params.get("view") === "saved";
-  const [q, setQ] = useState(params.get("q") || ""),
-    [term, setTerm] = useState(q),
-    [cat, setCat] = useState(params.get("cat") || ""),
-    [area, setArea] = useState(params.get("xa") || "");
+  const params = useSearchParams();
+  const discovery = discoveryFilters(params);
+  const { query: q, area, cat, onlySaved: savedView, officeMode, suggestedCommune, sort } = discovery;
+  const service = officeMode ? discovery.service : "";
+  const { saved, toggle } = useSavedPlaces();
   const [selected, select] = useState<Place | null>(null),
-    [saved, setSaved] = useState<string[]>([]),
     [layers, setLayers] = useState({ current: true, old: false }),
-    [sheet, setSheet] = useState(1),
+    [sheet, setSheet] = useState(0),
     [mobileFilters, showFilters] = useState(false);
-  const drag = useRef(0),
-    swiped = useRef(false);
-  useEffect(() => {
-    try {
-      const data: unknown = JSON.parse(
-        localStorage.getItem("tb-saved") || "[]",
-      );
-      if (Array.isArray(data))
-        setSaved(data.filter((v): v is string => typeof v === "string"));
-    } catch {}
-  }, []);
-  const urlQ = params.get("q") || "",
-    urlCat = params.get("cat") || "",
-    urlArea = params.get("xa") || "";
-  useEffect(() => {
-    setQ(urlQ);
-    setTerm(urlQ);
-    setCat(urlCat);
-    setArea(urlArea);
-  }, [urlQ, urlCat, urlArea]);
-  function sync(k: string, v: string) {
-    const u = new URL(location.href);
-    if (v) u.searchParams.set(k, v);
-    else u.searchParams.delete(k);
-    history.replaceState(null, "", u);
-  }
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setTerm(q);
-      sync("q", q);
-    }, 220);
-    return () => clearTimeout(timer);
-  }, [q]);
-  function toggle(id: string) {
-    const next = saved.includes(id)
-      ? saved.filter((v) => v !== id)
-      : [...saved, id];
-    setSaved(next);
-    try {
-      localStorage.setItem("tb-saved", JSON.stringify(next));
-    } catch {}
-  }
-  const base = all.filter(
-    (p) =>
-      (!savedView || saved.includes(p.id)) &&
-      (!area || p.commune_new === area) &&
-      normalize(
-        [
-          p.name,
-          p.short_description,
-          p.address_new,
-          p.commune_new,
-          p.commune_old,
-        ].join(" "),
-      ).includes(normalize(term)),
-  );
-  const officeMode = cat === "offices" && !savedView;
-  const service = officeMode ? params.get("service") || "" : "";
-  const officeResults = filterOffices(offices, term, area, service);
+  const explorer = useRef<HTMLElement>(null);
+  const results = useRef<HTMLElement>(null);
+  const drag = useRef<{ start: number; height: number } | null>(null);
+  const swiped = useRef(false);
+  const { places: base } = filterDiscovery(all, [], saved, discovery);
+  const officeResults = filterOffices(offices, q, area, service);
   const visibleOffices =
     !savedView && (!cat || officeMode) ? officeResults : [];
   const matches = base.filter((p) => !cat || p.category === cat),
     active = matches.find((p) => p.id === selected?.id) || null;
+  const location = active ? visitLocation(active) : null;
+  const mapArea = area || suggestedCommune?.name || "";
+  const resultCount = [
+    !officeMode && `${matches.length} địa điểm`,
+    (officeMode || visibleOffices.length > 0) && `${visibleOffices.length} cơ quan`,
+  ].filter(Boolean).join(" · ");
+  const directoryHref = officeMode
+    ? officeDirectoryHref(area, q, service)
+    : discoveryHref("/kham-pha", params, { xa: area });
+  const resultTitle = savedView ? "Đã lưu" : officeMode ? "Cơ quan" : "Khám phá Thăng Bình";
+  const maxSheet = active ? 1 : 2;
+  if (sort === "az") matches.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   function reset() {
-    setQ("");
-    setTerm("");
-    setCat("");
-    setArea("");
-    for (const k of ["q", "cat", "xa", "service"]) sync(k, "");
+    select(null);
+    updateDiscovery({ q: "", cat: "", xa: "", service: "" });
   }
   function choose(p: Place, fromMap = false) {
     select(p);
-    if (fromMap)
-      document
-        .getElementById("card-" + p.id)
-        ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    if (window.innerWidth < 1024) setSheet(0);
+    setSheet(1);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      showFilters(false);
+    } else if (fromMap) {
+      document.getElementById("card-" + p.id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
+  function clearDrag() {
+    drag.current = null;
+    explorer.current?.style.removeProperty("--map-drag-height");
+    explorer.current?.removeAttribute("data-dragging");
+  }
+  function closePlace() {
+    select(null);
+    setSheet(0);
+  }
+  function toggleList() {
+    if (active) {
+      select(null);
+      setSheet(2);
+    } else {
+      setSheet(sheet === 0 ? 2 : 0);
+    }
   }
   const filters = (
     <>
       <div className="search">
-        <Search size={18} />
+        <Search size={19} aria-hidden="true" />
         <input
+          type="search"
           aria-label="Tìm địa điểm"
-          placeholder="Tìm địa điểm, món ăn, tên xã…"
+          placeholder="Tìm địa điểm hoặc tên xã…"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => updateDiscovery({ q: e.target.value })}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.currentTarget.blur();
+              select(null);
+              setSheet(1);
+            }
+          }}
         />
         {q && (
-          <button onClick={() => setQ("")} aria-label="Xóa từ khóa">
+          <button onClick={() => updateDiscovery({ q: "" })} aria-label="Xóa từ khóa">
             <X size={14} />
           </button>
         )}
       </div>
-      <div className={"filter-options " + (mobileFilters ? "mobile-open" : "")}>
-        <div className="chips">
+      <div className="filter-options">
+        <div className="chips" role="group" aria-label="Danh mục địa điểm">
           {(["", ...keys] as const).map((k) => {
             const c = k ? categories[k] : null,
               Icon = c?.icon || LayoutGrid;
@@ -164,11 +148,7 @@ export default function ExplorerClient({
                 }
                 aria-pressed={k === cat}
                 className={k === cat ? "on" : ""}
-                onClick={() => {
-                  setCat(k);
-                  sync("cat", k);
-                  sync("service", "");
-                }}
+                onClick={() => updateDiscovery({ cat: k, service: "" })}
               >
                 <Icon size={14} />
                 {c?.label || "Tất cả"}
@@ -182,57 +162,53 @@ export default function ExplorerClient({
             <button
               aria-pressed={officeMode}
               className={officeMode ? "on" : ""}
-              onClick={() => {
-                setCat("offices");
-                sync("cat", "offices");
-                sync("service", "");
-              }}
+              onClick={() => updateDiscovery({ cat: "offices", service: "" })}
             >
-              Cơ quan <small>{officeResults.length}</small>
+              <Landmark size={14} aria-hidden="true" /> Cơ quan <small>{officeResults.length}</small>
             </button>
           )}
         </div>
-        {officeMode && (
+        {mapArea && <p className="tb-map-area"><MapPin size={13} aria-hidden="true" /> Xã {mapArea}</p>}
+        <div id="map-extra-filters" className={"tb-map-extra-filters" + (mobileFilters ? " is-open" : "")}>
+          {officeMode && (
+            <label className="select-area">
+              <select
+                aria-label="Loại cơ quan"
+                value={service}
+                onChange={(e) => updateDiscovery({ service: e.target.value })}
+              >
+                <option value="">Tất cả cơ quan</option>
+                {services.map((s) => (
+                  <option key={s.code} value={s.code}>
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={15} />
+            </label>
+          )}
           <label className="select-area">
+            <MapPin size={16} />
             <select
-              aria-label="Loại cơ quan"
-              value={service}
-              onChange={(e) => sync("service", e.target.value)}
+              aria-label="Lọc theo xã"
+              value={area}
+              onChange={(e) => updateDiscovery({ xa: e.target.value })}
             >
-              <option value="">Tất cả cơ quan</option>
-              {services.map((s) => (
-                <option key={s.code} value={s.code}>
-                  {s.title}
-                </option>
+              <option value="">Tất cả các xã</option>
+              {Array.from(
+                new Set([...communeNames, ...all.map((p) => findCommune(p.commune_new)?.name || p.commune_new), ...(area ? [area] : [])]),
+              ).map((name) => (
+                <option key={name}>{name}</option>
               ))}
             </select>
             <ChevronDown size={15} />
           </label>
-        )}
-        <label className="select-area">
-          <MapPin size={16} />
-          <select
-            aria-label="Lọc theo xã"
-            value={area}
-            onChange={(e) => {
-              setArea(e.target.value);
-              sync("xa", e.target.value);
-            }}
-          >
-            <option value="">Tất cả các xã</option>
-            {Array.from(
-              new Set([...communeNames, ...all.map((p) => p.commune_new)]),
-            ).map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-          <ChevronDown size={15} />
-        </label>
+        </div>
       </div>
     </>
   );
   return (
-    <main className={"explorer sheet-" + sheet}>
+    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${active ? " has-selection" : ""}`}>
       <aside className="side">
         <section className="intro">
           <h1>{savedView ? "Địa điểm đã lưu" : "Bản đồ Thăng Bình"}</h1>
@@ -241,48 +217,97 @@ export default function ExplorerClient({
               ? "Những nơi bạn muốn ghé thăm."
               : "Sáu xã thuộc thành phố Đà Nẵng. Chọn một địa điểm để xem trên bản đồ."}
           </p>
+          <Link className="text-link map-results-link" href={directoryHref}>
+            <LayoutGrid size={15} /> {officeMode ? "Danh bạ cơ quan" : "Xem trang Khám phá"}
+          </Link>
         </section>
         <section className="filters">
           {filters}
           <button
             className="mobile-filters"
             aria-label="Bộ lọc"
+            aria-controls="map-extra-filters"
+            aria-expanded={mobileFilters}
             onClick={() => showFilters(!mobileFilters)}
           >
             <SlidersHorizontal size={18} />
           </button>
         </section>
-        <section className="results">
+        <section ref={results} className="results" aria-label="Kết quả trên bản đồ">
           <button
             className="sheet-handle"
-            aria-label="Thay đổi chiều cao danh sách"
+            aria-label="Đổi chiều cao bảng kết quả"
+            aria-expanded={sheet > 0}
+            aria-controls={active ? "map-place-panel" : "map-results-list"}
             onPointerDown={(e) => {
-              drag.current = e.clientY;
+              if (!e.isPrimary || e.button !== 0 || !results.current) return;
+              drag.current = { start: e.clientY, height: results.current.offsetHeight };
               swiped.current = false;
               e.currentTarget.setPointerCapture(e.pointerId);
             }}
+            onPointerMove={(e) => {
+              if (!drag.current) return;
+              const delta = drag.current.start - e.clientY;
+              if (Math.abs(delta) < 6 && !swiped.current) return;
+              swiped.current = true;
+              explorer.current?.setAttribute("data-dragging", "");
+              explorer.current?.style.setProperty("--map-drag-height", `${drag.current.height + delta}px`);
+            }}
             onPointerUp={(e) => {
-              const delta = drag.current - e.clientY;
+              if (!drag.current) return;
+              const delta = drag.current.start - e.clientY;
+              clearDrag();
               if (Math.abs(delta) > 24) {
                 swiped.current = true;
-                setSheet((v) => Math.max(0, Math.min(2, v + Math.sign(delta))));
+                setSheet((v) => Math.max(0, Math.min(maxSheet, v + Math.sign(delta))));
               }
             }}
+            onPointerCancel={clearDrag}
+            onLostPointerCapture={clearDrag}
             onClick={() => {
-              if (!swiped.current) setSheet((sheet + 1) % 3);
+              if (!swiped.current) setSheet((value) => (value + 1) % (maxSheet + 1));
+              swiped.current = false;
+            }}
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+              e.preventDefault();
+              setSheet((value) => Math.max(0, Math.min(maxSheet, value + (e.key === "ArrowUp" ? 1 : -1))));
             }}
           >
             <span />
           </button>
           <div className="results-heading">
             <h2>{savedView ? "Đã lưu" : officeMode ? "Cơ quan" : "Kết quả"}</h2>
-            <span>
-              {!officeMode && matches.length + " địa điểm "}
-              {visibleOffices.length > 0 &&
-                "· " + visibleOffices.length + " cơ quan"}
-            </span>
+            <span>{resultCount}</span>
           </div>
-          <div className="list">
+          <div className="tb-map-sheet-heading">
+            <div>
+              <h2>{active?.name ?? resultTitle}</h2>
+              <p>{active ? `Xã ${active.commune_new}${location?.approximate ? " · Vị trí gần đúng" : ""}` : resultCount}</p>
+            </div>
+            {active && <button type="button" className="tb-map-dismiss" aria-label="Đóng địa điểm" onClick={closePlace}><X size={18} /></button>}
+            <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!active && sheet > 0}>
+              {sheet === 0 || active ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              {sheet === 0 || active ? "Danh sách" : "Thu gọn"}
+            </button>
+          </div>
+          {active && location && <div className="tb-map-place" id="map-place-panel">
+            <div className="tb-map-place-summary">
+              <div className="tb-map-place-photo"><PlacePhoto place={active} /></div>
+              <div><Badge place={active} /><p>{active.short_description}</p></div>
+            </div>
+            <div className="tb-map-place-actions">
+              <a className="btn" href={location.href} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" /> Chỉ đường</a>
+              <Link className="outline" href={`/dia-diem/${active.slug}`}>Chi tiết <ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <button className="outline tb-map-save" aria-label={(saved.includes(active.id) ? "Bỏ lưu " : "Lưu ") + active.name} aria-pressed={saved.includes(active.id)} onClick={() => toggle(active.id)}>
+                <Bookmark size={18} fill={saved.includes(active.id) ? "currentColor" : "none"} />
+              </button>
+            </div>
+          </div>}
+          <div className="list" id="map-results-list">
+            <Link className="text-link tb-mobile-directory" href={directoryHref}>
+              {officeMode ? "Mở danh bạ cơ quan" : "Xem địa điểm và cẩm nang"} <ArrowUpRight size={14} />
+            </Link>
             {matches.map((p) => (
               <article
                 id={"card-" + p.id}
@@ -328,10 +353,7 @@ export default function ExplorerClient({
                 <button
                   className="text-link"
                   onClick={() => {
-                    setCat("offices");
-                    sync("cat", "offices");
-                    setArea(o.name);
-                    sync("xa", o.name);
+                    updateDiscovery({ cat: "offices", xa: o.name, service: o.code });
                     setSheet(0);
                   }}
                 >
@@ -371,17 +393,17 @@ export default function ExplorerClient({
         <div className="side-foot">
           <Layers size={13} />
           {layers.current && layers.old
-            ? "Đang so sánh hai lớp ranh giới"
+            ? "Đang so sánh ranh giới hiện tại và ranh giới cũ minh họa"
             : layers.current
               ? "Đang xem ranh giới xã hiện tại"
               : layers.old
-                ? "Đang xem ranh giới xã cũ"
+              ? "Đang xem ranh giới xã cũ minh họa"
                 : "Đã ẩn ranh giới xã"}
         </div>
       </aside>
       <section className="map-pane" aria-label="Bản đồ Thăng Bình">
         <ThangBinhMap
-          all={all}
+          area={mapArea}
           places={matches}
           offices={visibleOffices}
           officeMode={officeMode}
@@ -390,11 +412,11 @@ export default function ExplorerClient({
           layers={layers}
           setLayers={setLayers}
         />
-        {active && (
+        {active && location && (
           <div className="selection panel">
             <button
               className="close"
-              onClick={() => select(null)}
+              onClick={closePlace}
               aria-label="Đóng"
             >
               <X size={16} />
@@ -414,13 +436,14 @@ export default function ExplorerClient({
                 {active.price_range || "Liên hệ"} <Clock3 size={13} />
                 {active.opening_hours || "Liên hệ"}
               </small>
+              {location.approximate && <p className="tb-location-note">Vị trí gần đúng</p>}
               <div className="actions">
                 <Link href={"/dia-diem/" + active.slug}>
                   Xem chi tiết <ArrowUpRight size={14} />
                 </Link>
-                <a href={directions(active)} target="_blank" rel="noreferrer">
+                <a href={location.href} target="_blank" rel="noreferrer">
                   <Navigation size={13} />
-                  Chỉ đường
+                  {location.label}
                 </a>
               </div>
             </div>

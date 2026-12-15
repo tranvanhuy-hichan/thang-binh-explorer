@@ -1,0 +1,129 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { LocateFixed } from "lucide-react";
+import { Circle, CircleMarker, Pane } from "react-leaflet";
+import type { LatLngTuple } from "leaflet";
+
+type UserPosition = { point: LatLngTuple; accuracy: number };
+type Status = "idle" | "locating" | "ready" | "denied" | "unavailable" | "unsupported";
+
+export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTuple) => void }) {
+  const [position, setPosition] = useState<UserPosition | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const start = useRef<() => void>(() => {});
+  const focusOnFix = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    let watch: number | undefined;
+    let permission: PermissionStatus | undefined;
+
+    function stop() {
+      if (watch === undefined) return;
+      navigator.geolocation.clearWatch(watch);
+      watch = undefined;
+    }
+
+    function update(value: UserPosition | null, state: Status) {
+      if (!active) return;
+      setPosition(value);
+      setStatus(state);
+    }
+
+    function track() {
+      if (!navigator.geolocation) {
+        update(null, "unsupported");
+        return;
+      }
+      if (watch !== undefined) return;
+      setStatus("locating");
+      watch = navigator.geolocation.watchPosition(({ coords }) => {
+        if (!active) return;
+        const point: LatLngTuple = [coords.latitude, coords.longitude];
+        update({ point, accuracy: coords.accuracy }, "ready");
+        if (focusOnFix.current) {
+          focusOnFix.current = false;
+          onLocate(point);
+        }
+      }, (error) => {
+        if (!active) return;
+        if (error.code === error.PERMISSION_DENIED) {
+          stop();
+          update(null, "denied");
+        } else {
+          setStatus((current) => current === "ready" ? current : "unavailable");
+        }
+      }, { maximumAge: 10000, timeout: 15000 });
+    }
+
+    function permissionChanged() {
+      if (permission?.state === "granted") track();
+      if (permission?.state === "denied") {
+        stop();
+        update(null, "denied");
+      }
+    }
+
+    start.current = () => {
+      stop();
+      track();
+    };
+    navigator.permissions?.query({ name: "geolocation" }).then((result) => {
+      if (!active) return;
+      permission = result;
+      permission.addEventListener("change", permissionChanged);
+      permissionChanged();
+    }).catch(() => {});
+
+    return () => {
+      active = false;
+      stop();
+      permission?.removeEventListener("change", permissionChanged);
+    };
+  }, [onLocate]);
+
+  const label = {
+    idle: "Vị trí của tôi",
+    locating: "Đang lấy vị trí…",
+    denied: "Hãy cấp quyền vị trí trong trình duyệt",
+    unavailable: "Thử lấy lại vị trí",
+    unsupported: "Thiết bị chưa hỗ trợ vị trí",
+    ready: "Tới vị trí của tôi",
+  }[status];
+
+  return <>
+    <button
+      className="tb-map-locate"
+      type="button"
+      aria-label="Vị trí của tôi"
+      title={label}
+      data-located={position ? "true" : undefined}
+      onClick={() => {
+        if (position) onLocate(position.point);
+        else {
+          focusOnFix.current = true;
+          start.current();
+        }
+      }}
+      disabled={status === "locating" || status === "unsupported"}
+    >
+      <LocateFixed size={19} aria-hidden="true" />
+    </button>
+    <span className="sr" role="status">{status !== "idle" && label}</span>
+    {position && <Pane name="tb-user-location" style={{ zIndex: 625, pointerEvents: "none" }}>
+      {position.accuracy > 0 && <Circle
+        center={position.point}
+        radius={position.accuracy}
+        interactive={false}
+        pathOptions={{ color: "#1976b6", opacity: 0.45, fillOpacity: 0.13, weight: 1 }}
+      />}
+      <CircleMarker
+        center={position.point}
+        radius={8}
+        interactive={false}
+        pathOptions={{ className: "tb-map-user-position", color: "white", fillColor: "#1678cf", fillOpacity: 1, weight: 3 }}
+      />
+    </Pane>}
+  </>;
+}

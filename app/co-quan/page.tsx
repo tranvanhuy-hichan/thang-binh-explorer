@@ -1,7 +1,7 @@
 import { listOffices } from "@/lib/guides";
 import Directory from "./directory";
 export const metadata = {
-  title: "Tra cứu cơ quan xã · Thăng Bình Explorer",
+  title: "Tra cứu cơ quan xã · Thăng Bình Quê Tôi",
   description:
     "Tìm địa chỉ, số điện thoại và đầu mối hành chính theo tên xã cũ hoặc mới ở Thăng Bình.",
 };

@@ -6,11 +6,10 @@ import {
   GeoJSON,
   useMap,
   ScaleControl,
-  Tooltip,
 } from "react-leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
-import { useEffect, useState } from "react";
-import { Crosshair, Plus, Minus, Layers, Navigation2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Compass, Plus, Minus, Layers, Navigation2 } from "lucide-react";
 import type { FeatureCollection } from "geojson";
 import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
@@ -21,16 +20,21 @@ import { Base, availableBases, type BaseKey } from "./base";
 import { OfficeLayer } from "./OfficeLayer";
 import PlaceCluster from "./PlaceCluster";
 import type { Office } from "@/lib/guides";
+import UserLocation from "./UserLocation";
 type Props = {
   offices: Office[];
   officeMode: boolean;
   places: Place[];
-  all: Place[];
+  area: string;
   selected: Place | null;
   onSelect: (p: Place) => void;
   layers: LayersState;
   setLayers: (x: LayersState) => void;
 };
+const DESKTOP_MIN_ZOOM = 11;
+const MOBILE_MIN_ZOOM = 9;
+const MOBILE_MAP_QUERY = "(max-width: 1023px)";
+const REGION_BOUNDS: L.LatLngTuple[] = [[15.1, 107.75], [16.4, 108.95]];
 /** Mỗi xã một màu riêng để dễ phân biệt. */
 const AREA_COLOR: Record<string, string> = {
   "Thăng Bình": "#e11d48",
@@ -41,22 +45,31 @@ const AREA_COLOR: Record<string, string> = {
   "Đồng Dương": "#f97316",
 };
 const areaColor = (n: unknown) => AREA_COLOR[String(n)] ?? "#059669";
-function Boundaries({ kind, all }: { kind: "new" | "old"; all: Place[] }) {
-  const map = useMap();
+function useBoundaries(kind: "new" | "old", enabled = true) {
   const [data, setData] = useState<FeatureCollection | null>(null);
   useEffect(() => {
+    if (!enabled) return;
     const ctrl = new AbortController();
     fetch("/data/thang_binh_" + kind + ".geojson", { signal: ctrl.signal })
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("Không tải được ranh giới xã");
+        return r.json();
+      })
       .then(setData)
       .catch(() => {});
     return () => ctrl.abort();
-  }, [kind]);
+  }, [kind, enabled]);
+  return data;
+}
+
+function Boundaries({ kind, data }: { kind: "new" | "old"; data: FeatureCollection | null }) {
+  const map = useMap();
   if (!data) return null;
   return (
     <GeoJSON
       data={data}
       style={(f) => ({
+        className: `tb-boundary-${kind}`,
         color: kind === "new" ? areaColor(f?.properties?.name) : "#d97706",
         weight: kind === "new" ? 2.5 : 2,
         dashArray: kind === "old" ? "6, 6" : undefined,
@@ -64,6 +77,14 @@ function Boundaries({ kind, all }: { kind: "new" | "old"; all: Place[] }) {
       })}
       onEachFeature={(f, l) => {
         const name = String(f.properties.name);
+        if (kind === "old") {
+          const fullName = String(f.properties.full_name || name);
+          const note = String(f.properties.merger_note || "");
+          l.bindTooltip(note ? `${fullName} · ${note}` : fullName, {
+            sticky: true,
+            direction: "top",
+          });
+        }
         if (kind === "new" && l instanceof L.Polygon) {
           const middle = l.getBounds().getCenter();
           const label = L.marker(middle, {
@@ -87,11 +108,64 @@ function Boundaries({ kind, all }: { kind: "new" | "old"; all: Place[] }) {
     />
   );
 }
-function Camera({ selected }: { selected: Place | null }) {
+function Camera({ selected, area, boundaries }: { selected: Place | null; area: string; boundaries: FeatureCollection | null }) {
   const map = useMap();
+  const [zoomLimits, setZoomLimits] = useState({ atMin: false, atMax: false });
+  const locate = useCallback((point: L.LatLngTuple) => {
+    const bounds = L.latLngBounds(REGION_BOUNDS);
+    map.stop();
+    map.setMaxBounds(bounds.contains(point) ? bounds : bounds.extend(point).pad(0.12));
+    const zoom = Math.max(map.getZoom(), 14);
+    const offset = window.matchMedia(MOBILE_MAP_QUERY).matches ? Math.min(84, map.getSize().y * 0.13) : 0;
+    const target = map.unproject(map.project(L.latLng(point), zoom).add([0, offset]), zoom);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.setView(target, zoom, { animate: false });
+    else map.flyTo(target, zoom, { duration: 0.55 });
+  }, [map]);
   useEffect(() => {
-    if (selected)
-      map.flyTo([selected.lat, selected.lng], 15, { duration: 0.65 });
+    const viewport = window.matchMedia(MOBILE_MAP_QUERY);
+    function updateZoomButtons() {
+      const zoom = map.getZoom();
+      setZoomLimits({ atMin: zoom <= map.getMinZoom(), atMax: zoom >= map.getMaxZoom() });
+      const container = map.getContainer();
+      container.style.setProperty("--map-pin-scale", String(Math.max(0.58, Math.min(1, 1 - (14 - zoom) * 0.085))));
+      container.classList.toggle("tb-map-wide-view", zoom <= 10);
+    }
+    function updateMinZoom() {
+      map.setMinZoom(viewport.matches ? MOBILE_MIN_ZOOM : DESKTOP_MIN_ZOOM);
+      updateZoomButtons();
+    }
+    map.on("zoomend", updateZoomButtons);
+    viewport.addEventListener("change", updateMinZoom);
+    updateMinZoom();
+    return () => {
+      map.off("zoomend", updateZoomButtons);
+      viewport.removeEventListener("change", updateMinZoom);
+    };
+  }, [map]);
+  useEffect(() => {
+    if (!area || !boundaries) return;
+    const feature = boundaries.features.find((f) => f.properties?.name === area);
+    if (!feature) return;
+    const bounds = L.geoJSON(feature).getBounds();
+    if (!bounds.isValid()) return;
+    const mobile = window.matchMedia(MOBILE_MAP_QUERY).matches;
+    map.fitBounds(bounds, mobile ? {
+      maxZoom: 14, paddingTopLeft: [18, 115], paddingBottomRight: [18, 128], animate: false,
+    } : { maxZoom: 14, padding: [22, 22], animate: false });
+  }, [area, boundaries, map]);
+  useEffect(() => {
+    if (!selected) return;
+    const zoom = selected.location_precision === "exact" ? 15 : 14;
+    const mobile = window.matchMedia(MOBILE_MAP_QUERY).matches;
+    const point = L.latLng(selected.lat, selected.lng);
+    const target = mobile
+      ? map.unproject(map.project(point, zoom).add([0, Math.min(84, map.getSize().y * 0.13)]), zoom)
+      : point;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      map.setView(target, zoom, { animate: false });
+    } else {
+      map.flyTo(target, zoom, { duration: 0.55 });
+    }
   }, [map, selected]);
   useEffect(() => {
     const obs = new ResizeObserver(() => map.invalidateSize());
@@ -100,17 +174,22 @@ function Camera({ selected }: { selected: Place | null }) {
   }, [map]);
   return (
     <div className="map-tools">
+      <UserLocation onLocate={locate} />
       <button
         aria-label="Về trung tâm Thăng Bình"
-        onClick={() => map.flyTo(center, 12)}
+        title="Về trung tâm Thăng Bình"
+        onClick={() => {
+          map.stop().setView(center, 12, { animate: false });
+          map.setMaxBounds(REGION_BOUNDS);
+        }}
       >
-        <Crosshair />
+        <Compass />
       </button>
       <div>
-        <button aria-label="Phóng to" onClick={() => map.zoomIn()}>
+        <button aria-label="Phóng to" disabled={zoomLimits.atMax} onClick={() => map.zoomIn()}>
           <Plus />
         </button>
-        <button aria-label="Thu nhỏ" onClick={() => map.zoomOut()}>
+        <button aria-label="Thu nhỏ" disabled={zoomLimits.atMin} onClick={() => map.zoomOut()}>
           <Minus />
         </button>
       </div>
@@ -119,7 +198,7 @@ function Camera({ selected }: { selected: Place | null }) {
 }
 export default function ThangBinhMap({
   places,
-  all,
+  area,
   selected,
   onSelect,
   layers,
@@ -128,6 +207,8 @@ export default function ThangBinhMap({
   officeMode,
 }: Props) {
   const [base, setBase] = useState<BaseKey>("streets");
+  const currentBoundaries = useBoundaries("new");
+  const oldBoundaries = useBoundaries("old", layers.old);
   useEffect(() => {
     try {
       const v = localStorage.getItem("tb-base");
@@ -146,12 +227,9 @@ export default function ThangBinhMap({
         center={center}
         zoom={12}
         zoomControl={false}
-        minZoom={11}
+        minZoom={DESKTOP_MIN_ZOOM}
         maxZoom={19}
-        maxBounds={[
-          [15.1, 107.75],
-          [16.4, 108.95],
-        ]}
+        maxBounds={REGION_BOUNDS}
         maxBoundsViscosity={0.9}
       >
         <Base style={base} />
@@ -165,15 +243,15 @@ export default function ThangBinhMap({
             iconSize: [110, 25],
           })}
         />
-        <Camera selected={selected} />
-        <OfficeLayer rows={offices} focus={officeMode} />
+        <Camera selected={selected} area={area} boundaries={currentBoundaries} />
+        <OfficeLayer rows={offices} focus={officeMode && !area} />
         <ScaleControl position="bottomleft" imperial={false} />
-        {layers.current && <Boundaries kind="new" all={all} />}{" "}
-        {layers.old && <Boundaries kind="old" all={all} />}
+        {layers.current && <Boundaries kind="new" data={currentBoundaries} />}
+        {layers.old && <Boundaries kind="old" data={oldBoundaries} />}
         <PlaceCluster places={places} selectedId={selected?.id} onSelect={onSelect} />
       </MapContainer>
       <div className="map-title panel">
-        <span className="map-dot" /> Bản đồ trực tuyến
+        <span className="map-dot" /> {area ? `Xã ${area}` : "Bản đồ Thăng Bình"}
       </div>
       <BoundaryControl
         layers={layers}
@@ -196,6 +274,7 @@ export default function ThangBinhMap({
             {c.label}
           </span>
         ))}
+        <span><i className="tb-approx-dot" /> Vị trí gần đúng</span>
       </div>
     </div>
   );

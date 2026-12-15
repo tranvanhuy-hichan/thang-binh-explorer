@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const f = await getFestival((await params).slug);
-  return f ? { title: f.name + " · Thăng Bình Explorer", description: f.summary } : { title: "Không tìm thấy lễ hội" };
+  return f ? { title: f.name + " · Thăng Bình Quê Tôi", description: f.summary } : { title: "Không tìm thấy lễ hội" };
 }
 export default async function Festival({ params }: Props) {
   const f = await getFestival((await params).slug);

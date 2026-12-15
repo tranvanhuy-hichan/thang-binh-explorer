@@ -13,7 +13,6 @@
   box-sizing: border-box;
 }
 html {
-  touch-action: pan-x pan-y;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -22,7 +21,6 @@ body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
   background: var(--paper);
   font-size: 14px;
-  touch-action: pan-x pan-y;
   overscroll-behavior-y: contain;
 }
 @media (max-width: 768px) {
@@ -1681,7 +1679,7 @@ body{background:#fff;color:var(--ink)}
 .vt-foot{background:#17181a}.vt-foot h4{color:#fff;opacity:.7}
 .near-list a{background:#fff;border-radius:8px}
 .sb-count b{font-size:16px}
-@media(max-width:620px){.brand em{display:none}.vt-strip span{display:none}.vt-quick{padding-top:16px}}
+@media(max-width:620px){.brand{gap:6px}.brand b,.brand em{font-size:17px;margin-left:0}.vt-strip span{display:none}.vt-quick{padding-top:16px}}
 .vt-trip p.vt-meta{display:flex;overflow:visible;-webkit-line-clamp:unset;gap:6px 22px;flex-wrap:wrap}
 /* Trang giới thiệu */
 .ab{max-width:1100px;margin:0 auto;padding:0 28px 90px}

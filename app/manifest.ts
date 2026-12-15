@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Thăng Bình Explorer — Cẩm nang địa phương",
+    name: "Thăng Bình Quê Tôi — Cẩm nang địa phương",
     short_name: "Thăng Bình",
     description:
       "Bản đồ du lịch, ẩm thực, di sản, lễ hội và cơ quan hành chính Thăng Bình, Đà Nẵng.",

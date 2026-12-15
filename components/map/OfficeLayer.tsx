@@ -39,9 +39,16 @@ export function OfficeLayer({
   outline?: boolean;
 }) {
   const map = useMap();
+  const [groupByCommune, setGroupByCommune] = useState(() => map.getZoom() <= 10);
   const [data, setData] = useState<FeatureCollection>();
   const [failed, fail] = useState(false);
   useEffect(() => {
+    const updateGroups = () => setGroupByCommune(map.getZoom() <= 10);
+    map.on("zoomend", updateGroups);
+    return () => { map.off("zoomend", updateGroups); };
+  }, [map]);
+  useEffect(() => {
+    if (!focus && !outline) return;
     const ctrl = new AbortController();
     fetch("/data/thang_binh_new.geojson", { signal: ctrl.signal })
       .then((r) => r.json())
@@ -50,12 +57,12 @@ export function OfficeLayer({
         if (!ctrl.signal.aborted) fail(true);
       });
     return () => ctrl.abort();
-  }, []);
+  }, [focus, outline]);
   const pins = rows.filter(isPinned);
-  // Gom các cơ quan cùng một vị trí vào một ghim.
+  // Ở khung nhìn rộng, mỗi xã dùng một ghim chung cho các cơ quan đã có tọa độ.
   const groups = new Map<string, typeof pins>();
   for (const o of pins) {
-    const k = o.lat.toFixed(5) + "," + o.lng.toFixed(5);
+    const k = groupByCommune ? o.name : o.lat.toFixed(5) + "," + o.lng.toFixed(5);
     groups.set(k, [...(groups.get(k) ?? []), o]);
   }
   const names = Array.from(new Set(rows.map((o) => o.name))).sort().join("|");
@@ -87,17 +94,21 @@ export function OfficeLayer({
           ))}
       {Array.from(groups.entries()).map(([k, group]) => {
         const first = group[0];
+        const communeGroup = groupByCommune && group.length > 1;
+        const position = communeGroup
+          ? L.latLngBounds(group.map((office) => [office.lat, office.lng] as L.LatLngTuple)).getCenter()
+          : L.latLng(first.lat, first.lng);
         return (
           <Marker
             key={k}
-            title={group.map((o) => o.title).join(", ")}
-            position={[first.lat, first.lng]}
+            title={communeGroup ? `${group.length} cơ quan · Xã ${first.name}` : group.map((o) => o.title).join(", ")}
+            position={position}
             icon={L.divIcon({
               className: "office-pin",
               iconSize: [36, 46],
               iconAnchor: [18, 46],
               popupAnchor: [0, -42],
-              html: pinHTML(first.code, group.length - 1),
+              html: pinHTML(communeGroup ? "UBND" : first.code, group.length - 1),
             })}
           >
             <Popup maxHeight={220} minWidth={200} maxWidth={260}>

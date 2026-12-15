@@ -5,7 +5,7 @@ import {publicNotes} from "@/lib/community";
 import NoteForm from "@/components/note-form";
 import NoteList from "@/components/note-list";
 export const dynamic="force-dynamic";
-export const metadata={title:"Góc người Thăng Bình · Thăng Bình Explorer"};
+export const metadata={title:"Góc người Thăng Bình · Thăng Bình Quê Tôi"};
 export default async function Community({searchParams}:{searchParams:Promise<{dia_diem?:string}>}){
  const [places,notes,params]=await Promise.all([listPlaces(),publicNotes(),searchParams]);
  const tally=new Map<string,{places:number;notes:number}>();for(const p of places){const t=tally.get(p.contributor_name)||{places:0,notes:0};t.places++;tally.set(p.contributor_name,t)}for(const n of notes){const t=tally.get(n.author)||{places:0,notes:0};t.notes++;tally.set(n.author,t)}
