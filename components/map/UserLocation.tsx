@@ -18,6 +18,7 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
     let active = true;
     let watch: number | undefined;
     let permission: PermissionStatus | undefined;
+    const mobile = window.matchMedia("(max-width: 1023px)").matches;
 
     function stop() {
       if (watch === undefined) return;
@@ -54,7 +55,7 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
         } else {
           setStatus((current) => current === "ready" ? current : "unavailable");
         }
-      }, { maximumAge: 10000, timeout: 15000 });
+      }, { enableHighAccuracy: mobile, maximumAge: 10000, timeout: 15000 });
     }
 
     function permissionChanged() {
@@ -69,6 +70,10 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
       stop();
       track();
     };
+    if (mobile) {
+      focusOnFix.current = true;
+      track();
+    }
     navigator.permissions?.query({ name: "geolocation" }).then((result) => {
       if (!active) return;
       permission = result;
