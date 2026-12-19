@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "thang-binh-v";
-const CACHE_VERSION = `${CACHE_PREFIX}4`;
+const CACHE_VERSION = `${CACHE_PREFIX}5`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
   "/favicon.ico",
+  "/icons/splash-logo.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
@@ -31,6 +32,7 @@ self.addEventListener("activate", (event) => {
             .map((k) => caches.delete(k)),
         ),
       )
+      .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable())
       .then(() => self.clients.claim()),
   );
 });
@@ -49,21 +51,33 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // HTML navigation: Network-First, fallback to cache
+  // Trang HTML: ưu tiên mạng, nhưng nếu mạng chậm hơn 1,2 giây mà đã có bản lưu thì mở ngay bản lưu
+  // (bản mới vẫn được tải và lưu lại cho lần sau). Chưa có bản lưu thì chờ mạng như bình thường.
   if (request.mode === "navigate") {
+    const network = (async () => {
+      const res = (await event.preloadResponse) || (await fetch(request));
+      if (res && res.ok) {
+        const cache = await caches.open(PAGE_CACHE);
+        await cache.put(request, res.clone());
+      }
+      return res;
+    })();
+    event.waitUntil(network.then(() => {}, () => {}));
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(PAGE_CACHE).then((cache) => cache.put(request, clone));
+      (async () => {
+        const cached = await caches.match(request, { cacheName: PAGE_CACHE });
+        if (!cached) {
+          try {
+            return await network;
+          } catch {
+            return (await caches.match("/", { cacheName: STATIC_CACHE })) || Response.error();
           }
-          return res;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request, { cacheName: PAGE_CACHE });
-          return cached || (await caches.match("/", { cacheName: STATIC_CACHE })) || Response.error();
-        }),
+        }
+        return Promise.race([
+          network.catch(() => cached),
+          new Promise((resolve) => setTimeout(() => resolve(cached), 1200)),
+        ]);
+      })(),
     );
     return;
   }

@@ -5,6 +5,11 @@ import Footer from "@/components/Footer";
 import ScrollFX from "@/components/ScrollFX";
 import PwaManager from "@/components/PwaManager";
 import FloatingCta from "@/components/FloatingCta";
+import BottomBar from "@/components/BottomBar";
+import SplashGate from "@/components/SplashGate";
+
+const splashCss = `#splash{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#0f6a43 0%,#0a4a2f 45%,#082f21 100%);color:#fff;transition:opacity .5s ease,visibility .5s}html.standalone #splash{display:flex}#splash.done{opacity:0;visibility:hidden;pointer-events:none}.sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}.sp-logo img{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 40px -8px #000a}.sp-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#f2b84b;animation:sp-spin 1s linear infinite}.sp-name{font:800 26px/1.1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}.sp-name i{font-style:normal;font-weight:500;color:#bcd7c8}.sp-sub{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fc4b1;margin-top:-8px}@keyframes sp-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp-ring{animation-duration:2.6s}}`;
+const splashJs = `(function(){var d=document.documentElement;d.classList.add("fx");if(navigator.standalone||matchMedia("(display-mode: standalone)").matches||/[?&]splash=1/.test(location.search))d.classList.add("standalone");setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("done")},7000)})();`;
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 import "@fontsource/be-vietnam-pro/600.css";
@@ -33,6 +38,17 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "default",
     title: "Thăng Bình",
+    startupImage: [
+      { url: "/splash/ios-1170x2532.png", media: "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-1179x2556.png", media: "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-1284x2778.png", media: "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-1290x2796.png", media: "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-1125x2436.png", media: "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-828x1792.png", media: "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" },
+      { url: "/splash/ios-1242x2688.png", media: "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
+      { url: "/splash/ios-750x1334.png", media: "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" },
+      { url: "/splash/ios-1242x2208.png", media: "(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" }
+    ],
   },
   formatDetection: {
     telephone: false,
@@ -62,13 +78,22 @@ export default function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('fx');",
-          }}
-        />
+        <style dangerouslySetInnerHTML={{ __html: splashCss }} />
+        <script dangerouslySetInnerHTML={{ __html: splashJs }} />
+        <link rel="preload" as="image" href="/icons/splash-logo.png" />
       </head>
       <body>
+        <div id="splash" aria-hidden="true">
+          <div className="sp-logo">
+            <img src="/icons/splash-logo.png" alt="" width={104} height={104} />
+            <span className="sp-ring" />
+          </div>
+          <div className="sp-name">
+            Thăng Bình <i>Quê Tôi</i>
+          </div>
+          <div className="sp-sub">Cẩm nang địa phương</div>
+        </div>
+        <SplashGate />
         <PwaManager />
         <ScrollFX />
         <Suspense>
@@ -80,6 +105,9 @@ export default function RootLayout({
         </Suspense>
         <Suspense>
           <FloatingCta />
+        </Suspense>
+        <Suspense>
+          <BottomBar />
         </Suspense>
       </body>
     </html>
