@@ -175,6 +175,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
+        "/images/ha-lam.webp",
         "/images/ha-lam-2010.webp"
       ],
       "contributor_note": null,
@@ -421,6 +422,289 @@
         }
       ],
       "location_precision": "exact"
+    },
+    {
+      "match": "NEW:Hà Kiều",
+      "name": "Hà Kiều",
+      "category": "historical",
+      "short_description": "Bàu sen chín khúc và cây cầu cổ giữa thị trấn Hà Lam, nơi còn tấm bia năm 1900 ghi việc xây cầu.",
+      "description": "Giữa phố thị Hà Lam vẫn còn một bàu nước trong xanh với cây cầu bắc ngang, những cội cổ thụ in bóng xuống mặt nước. Đó là Hà Kiều, nơi người địa phương hay dẫn khách đến vào buổi sớm hoặc lúc chiều xuống. Cuối tháng 3, hoa sưa nở vàng cả một khoảng trời ở góc phố này.\n\n## Cái tên Hà Kiều\nTheo lời các cụ cao niên ở Hà Lam, “Hà” là chữ chỉ Hà Lam, cũng là chữ có nghĩa là sen, còn “Kiều” là cầu. Hà Kiều vì thế có thể hiểu là cây cầu của làng Hà Lam. Cây cầu bắc ngang bàu sen, bàu này có tên chữ là Hà Trì (bàu có sen).\n\nXưa kia, làng có một khe nước chảy qua, gọi là Hà Khê, ngăn cách ấp Trung và ấp Thị. Để đi lại, dân làng bắc tạm một cây cầu tre qua khe. Tấm bia còn lại ở đây khắc câu “Ngô hương Hà Khê hữu kiều cổ hỷ”, nghĩa là khe sen của làng ta xưa có một cây cầu.\n\n## Hai vị khoa bảng và bàu nước chín khúc\nTruyền tụng rằng bàu Hà Trì có được là nhờ hai người học giỏi của làng. Cụ Hà Đình Nguyễn Thuật (1842 – 1911) đỗ phó bảng, làm đến chức Đông Các Đại học sĩ, một chức vụ được xem như một trong tứ trụ của triều đình Huế. Cụ Sơn Phòng Nguyễn Tạo đỗ cử nhân.\n\nHai cụ đứng ra vận động dân làng đào sâu, mở rộng khe nước, dẫn nước từ sông Ly Ly vào để tưới ruộng, nhất là trong những năm hạn. Khe nhỏ dần thành bàu dài, uốn lượn chín khúc nên người xưa gọi là “cửu khúc Hà Trì”.\n\n## Cây cầu và tấm bia năm 1900\nTheo tài liệu còn lưu lại, năm Thành Thái thứ hai (1890), hai cụ kêu gọi quyên góp để xây lại cây cầu giữa ấp Trung và ấp Thị, vì cầu tre cũ đã xuống cấp, nguy hiểm vào mùa mưa bão. Cầu mới có ba nhịp xây cuốn, ở giữa lót ván nên được gọi là cầu ván. Cụ Nguyễn Tạo đóng góp tổng cộng 300 quan tiền, một số tiền khá lớn thời ấy, cho công trình thủy lợi ở Hà Trì và cây cầu.\n\nCầu gỗ ngày xưa nay không còn, thay bằng những cây cầu xi măng. Di tích quý còn lại là tấm bia lập năm Thành Thái thứ mười hai (1900), ghi việc làm cầu và công sức đóng góp của bà con trong làng.\n\n## Bàu cụ Thượng\nDân gian còn gọi bàu sen là “bàu cụ Thượng”, vì nhà cụ Thượng Hà Đình Nguyễn Thuật xưa quay mặt ra cầu, cổng xây kháng trang cổ kính, bờ bàu có hàng trúc soi bóng. Trước cảnh ấy, cụ làm hai câu thơ: “Thập lý hà phong hương bất đoạn / Bản kiều tây bạn thị ngô gia”, nghĩa là mười dặm hương sen còn thoảng, bờ tây cầu ván ấy là nhà ta.\n\n## Hà Kiều hôm nay\nNgày nay Hà Kiều không chỉ là tên một cây cầu mà còn là tên đất, tên người, là công viên nằm giữa thị trấn, nơi người Hà Lam và khách xa đến dạo chơi, hẹn hò, trò chuyện. Hàng cổ thụ trăm tuổi soi bóng nước, và mỗi lúc bình minh hay hoàng hôn, nơi đây lại có một vẻ riêng. Bạn có thể đi một vòng quanh bàu, tìm tấm bia cũ rồi ghé các quán trong phố Hà Lam.\n\nLưu ý: thông tin trong bài tổng hợp từ báo chí và lời kể địa phương, một số chi tiết (như cách gọi tên, các mốc xây dựng) có thể khác nhau giữa các nguồn.",
+      "address_new": "Khối phố Hà Kiều, thị trấn Hà Lam (nay là xã Thăng Bình), Đà Nẵng",
+      "commune_new": "Thăng Bình",
+      "commune_old": "Hà Lam",
+      "lat": 15.73981,
+      "lng": 108.35289,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/ha-lam.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Báo Pháp Luật: Sự tích Hà Kiều",
+          "url": "https://baophapluat.vn/su-tich-ha-kieu-post133449.html"
+        },
+        {
+          "title": "Bài “Tháng 3 về Hà Kiều, góc phố nhỏ Hà Lam (Thăng Bình)” (ảnh: Lê Trần)"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Cháo lươn xanh làng Bình Định",
+      "name": "Cháo lươn xanh làng Bình Định",
+      "category": "food",
+      "short_description": "Món cháo gạo si với lươn đồng om, được nhiều bài viết nhắc là đặc sản dân dã của làng Bình Định.",
+      "description": "Cháo lươn xanh, còn gọi là cháo lươn gạo si, được nhiều bài viết về ẩm thực xứ Quảng nhắc đến như một món dân dã gắn với làng Bình Định, nay thuộc xã Đồng Dương.\n\n## Món ăn\nCháo nấu loãng từ gạo si cùng đậu xanh xay. Lươn đồng được làm sạch nhớt, cắt khúc rồi om riêng với sả, tiêu, hành, ớt. Khi ăn, người ta múc lươn lên cháo nóng, thêm cải xanh thái mỏng, rau thơm, bẻ bánh tráng nướng vào và cắn thêm trái ớt xanh. Vị cay của cải, vị bùi của đậu và vị béo của lươn là điểm làm nên món này.\n\n## Đi ăn\nTheo một bài du lịch, một tô thường có giá 15.000 – 20.000 đồng, và có một quán nhỏ ở thôn 4 được giới thiệu là nấu ngon, cách đập Phước Hà khoảng 5 km. Bài viết không nêu địa chỉ cụ thể nên chúng tôi chưa gắn vị trí chính xác. Giá và quán có thể đã thay đổi, hãy hỏi người địa phương ở Bình Định trước khi đi.",
+      "address_new": "Làng Bình Định (trước là xã Bình Định), xã Đồng Dương, Đà Nẵng",
+      "commune_new": "Đồng Dương",
+      "commune_old": "Bình Định",
+      "lat": 15.67533,
+      "lng": 108.2944,
+      "price_range": "Khoảng 15.000 – 20.000 đồng/tô (theo bài báo, có thể đã thay đổi)",
+      "opening_hours": null,
+      "images": [
+        "/images/chao-luon.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Mytour: Thưởng thức hương vị đặc sản Quảng Nam",
+          "url": "https://mytour.vn/vi/blog/bai-viet/thuong-thuc-huong-vi-dac-san-quang-nam.html"
+        },
+        {
+          "title": "Báo Đại Đoàn Kết: Cháo lươn, món ngon xứ Quảng",
+          "url": "https://daidoanket.vn/chao-luon-mon-ngon-xu-quang-10191995.html"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Cung đường mì Quảng dọc Quốc lộ 1A (đoạn Bình Nguyên)",
+      "name": "Cung đường mì Quảng dọc Quốc lộ 1A (đoạn Bình Nguyên)",
+      "category": "food",
+      "short_description": "Dải quán mì Quảng gà, cá lóc dọc Quốc lộ 1A qua Bình Nguyên, nơi xe khách và xe tải hay dừng ăn.",
+      "description": "Mì Quảng bán khắp Quảng Nam, nhưng theo một bài báo cũ, nơi dày đặc quán nhất là đoạn Quốc lộ 1A qua Hương An (Quế Sơn) và Bình Nguyên (Thăng Bình).\n\n## Một dải quán ven đường\nBài báo ghi nhận chỉ hơn 1,5 km dọc đường đã có gần 20 quán, có chỗ 3 – 4 quán nằm sát nhau. Quán thường đơn sơ nhưng lúc nào cũng đông. Mỗi nơi có công thức nấu nhưn riêng, phổ biến là gà và cá lóc, cũng có một quán bán mì chay quanh năm. Món ăn kèm quen thuộc là rau sống có thân chuối bào mỏng. Một bài du lịch khác cũng nhắc quán mì gà Bình Nguyên như điểm dừng quen thuộc trên Quốc lộ 1A.\n\n## Lưu ý\nBài báo ghi giá khoảng 15.000 – 20.000 đồng/tô, nhưng đó là bài khoảng năm 2011 nên giá nay chắc chắn cao hơn. Chúng tôi chưa có địa chỉ từng quán và chưa biết quán nào còn mở. Đây là gợi ý về khu vực, không phải khuyến nghị một quán cụ thể; xem thêm mục Mì Quảng Hà Lam.",
+      "address_new": "Quốc lộ 1A, khu vực Bình Nguyên (nay thuộc xã Thăng Bình), Đà Nẵng",
+      "commune_new": "Thăng Bình",
+      "commune_old": "Bình Nguyên",
+      "lat": 15.73981,
+      "lng": 108.35289,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Báo Người Lao Động: “Cung đường” mì Quảng",
+          "url": "https://tuoitre.vn/nld/dia-phuong/cung-duong-mi-quang-2011111205337818.htm"
+        },
+        {
+          "title": "Mytour: Thưởng thức hương vị đặc sản Quảng Nam",
+          "url": "https://mytour.vn/vi/blog/bai-viet/thuong-thuc-huong-vi-dac-san-quang-nam.html"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Chợ cá Bình Minh",
+      "name": "Chợ cá Bình Minh",
+      "category": "food",
+      "short_description": "Phiên chợ cá ngay trên bãi biển Bình Minh: thúng chài đưa cá, tôm, mực vào bờ từ rất sớm.",
+      "description": "Cùng với bãi tắm, chợ cá là nét đặc trưng của xóm biển Bình Minh. Theo một bài ảnh trên VnExpress Du lịch, bãi biển nằm cách trung tâm Hội An chừng 20 km và là nơi những người thích cảnh bình dị tìm đến vì chưa phải điểm du lịch đông đúc.\n\n## Một phiên chợ ngay bên sóng\nMột ngày mùa hè ở đây bắt đầu từ khoảng 4h30. Khi tàu cá về sau đêm đánh bắt, từng nhóm người chèo thúng ra đón cá, tôm, mực đưa vào bờ. Thương lái lội ra biển để mua ngay trên thuyền thúng, còn xe chờ sẵn ngoài bãi để chất hàng đi. Người dân gánh nước biển lên để đựng hải sản tươi sống. Đây cũng là lúc bình minh đẹp nhất trong ngày.\n\n## Gợi ý\nPhiên chợ chủ yếu phục vụ buôn bán nên hãy đi sớm, giữ lối đi cho người làm nghề và hỏi trước khi chụp ảnh. Giờ chợ thay đổi theo chuyến biển và mùa, chúng tôi chưa tìm được lịch cố định. Xem thêm mục Biển Bình Minh.",
+      "address_new": "Bãi biển Bình Minh, thôn Hà Bình, xã Thăng An, Đà Nẵng",
+      "commune_new": "Thăng An",
+      "commune_old": "Bình Minh",
+      "lat": 15.7785,
+      "lng": 108.43103,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/cho-ca.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "VnExpress Du lịch: Bình minh trên biển Bình Minh",
+          "url": "https://vnexpress.net/binh-minh-tren-bien-binh-minh-4500002.html"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Ốc lể (ốc gạo) mùa gai bưởi",
+      "name": "Ốc lể (ốc gạo) mùa gai bưởi",
+      "category": "food",
+      "short_description": "Món ốc nhỏ luộc, lể bằng gai bưởi, vào mùa từ cuối tháng Giêng đến giữa tháng Tư âm lịch.",
+      "description": "Ốc lể là cách gọi ở Thăng Bình và Đà Nẵng cho loại ốc nhỏ sống ở vùng nước lợ, nhỏ bằng đầu ngón tay út, nơi khác còn gọi là ốc gạo hay ốc ruốc. Theo một bài VnExpress, đây là món quen thuộc ở nhiều vùng xứ Quảng.\n\n## Mùa ốc\nMùa ốc từ cuối tháng Giêng đến giữa tháng Tư âm lịch, trùng với mùa bưởi ra gai. Ốc luộc chín rồi được lể thịt bằng chính gai bưởi, người ta tin nhờ vậy món mới đậm đà. Cả nhà thường quây quần bên đĩa ốc nghi ngút khói, vừa lể vừa trò chuyện.\n\n## Cách ăn\nNgoài ăn luộc, thịt ốc còn được trộn thành gỏi với hoa chuối xắt mỏng, củ nén phi thơm, nước mắm chanh, rau thơm, lá gừng, đậu phộng rang, ăn kèm bánh tráng nướng.\n\nĐây là món theo mùa, không gắn với một quán cụ thể. Hãy hỏi người địa phương hoặc chợ ở Hà Lam để biết chỗ bán ốc trong mùa.",
+      "address_new": "Khu vực thị trấn Hà Lam (nay là xã Thăng Bình), Đà Nẵng. Món theo mùa, không gắn với một quán",
+      "commune_new": "Thăng Bình",
+      "commune_old": "Hà Lam",
+      "lat": 15.73981,
+      "lng": 108.35289,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/oc-le.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "VnExpress: Thơm nồng ốc gạo miền Trung",
+          "url": "https://vnexpress.net/thom-nong-oc-gao-mien-trung-2437306.html"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Làng mắm Cửa Khe",
+      "name": "Làng mắm Cửa Khe",
+      "category": "tourism",
+      "short_description": "Làng nghề nước mắm truyền thống ven biển, nơi du khách có thể xem cách ủ chượp trong chum sành và đặt mua mắm.",
+      "description": "Cửa Khe là làng làm nước mắm ven biển ở thôn Duy Hà, nay thuộc xã Thăng An (trước là xã Bình Dương). Làng nằm ngay bên tỉnh lộ 613 và gần biển, nên mùa cá nam cá cơm vừa lên bờ là các hộ bắt tay vào ủ mắm.\n\n## Nghề làm mắm\nTheo tư liệu địa phương, các hộ làm theo lối truyền thống thường trộn cá với muối theo tỷ lệ khoảng năm ký cá hai ký muối, để chum vại ngoài nắng. Khoảng nửa năm sau, khi chượp chín mới rút và lọc. Phần nước đầu trong và đậm vị được gọi là mắm nhất. Tỷ lệ và thời gian mỗi gia đình có kinh nghiệm riêng.\n\n## Du lịch cộng đồng\nNăm 2020 làng thành lập hợp tác xã du lịch cộng đồng để giữ nghề và đón khách tham quan, trải nghiệm. Báo chí địa phương cho biết việc đón khách vẫn còn ở giai đoạn đầu, chưa gắn thành một sản phẩm hoàn chỉnh, nên bạn nên liên hệ trước với hộ đón khách để biết hôm đó có thể xem hay làm công đoạn nào.\n\n## Ghé thăm\nBạn có thể kết hợp với biển Bình Minh hoặc lễ hội cầu ngư ở các làng chài lân cận. Trước khi về, hỏi chủ nhà loại mắm nào hợp để chấm cá hấp, loại nào để kho.",
+      "address_new": "Thôn Duy Hà, đường tỉnh 613, xã Thăng An, Đà Nẵng",
+      "commune_new": "Thăng An",
+      "commune_old": "Bình Dương",
+      "lat": 15.8088145,
+      "lng": 108.4096566,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/cua-khe.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Thăng Bình: Nhất mắm Cửa Khe",
+          "url": "https://thangbinh.danang.gov.vn/chi-tiet-tin/group/111/nid/11793/nhat-mam-cua-khe"
+        },
+        {
+          "title": "Thăng Bình: Hội thảo phát triển du lịch cộng đồng làng Cửa Khe",
+          "url": "https://thangbinh.danang.gov.vn/chi-tiet-tin/group/110/nid/16237/hoi-thao-phat-trien-du-lich-cong-dong-lang-cua-khe"
+        },
+        {
+          "title": "Cục Du lịch Quốc gia Việt Nam",
+          "url": "https://vietnamtourism.vn/index.php/news/items/27511"
+        }
+      ],
+      "location_precision": "exact"
+    },
+    {
+      "match": "NEW:VinWonders Nam Hội An",
+      "name": "VinWonders Nam Hội An",
+      "category": "entertainment",
+      "short_description": "Công viên chủ đề giải trí ven biển trên đường Võ Chí Công, gồm River Safari, Đảo văn hóa dân gian, Thế giới nước.",
+      "description": "VinWonders Nam Hội An là khu vui chơi chủ đề nằm dọc đường Võ Chí Công thuộc xã Thăng An (trước là xã Bình Minh, huyện Thăng Bình), cách phố cổ Hội An khoảng 15 km theo thông tin do đơn vị vận hành công bố.\n\n## Có gì để chơi\nTrong khu có River Safari, nơi khách ngồi thuyền xem thú dọc đôi bờ sông; Bến cảng giao thoa với các dãy mặt tiền kiểu phố cảng; Đảo văn hóa dân gian với nhà truyền thống, làng nghề và sân khấu; Vùng đất phiêu lưu và Thế giới nước dành cho nhóm thích vận động.\n\n## Lưu ý khi đi\nGiờ vận hành, các hạng mục tạm nghỉ và giá vé thay đổi theo ngày nên hãy xem thông báo của đơn vị vận hành trước khi mua vé. Một số trò có yêu cầu chiều cao. Nếu còn thời gian, bạn có thể dành ngày hôm sau ghé làng hương Quán Hương ở Hà Lam hoặc làng mắm Cửa Khe để thấy nghề thủ công thật ngoài đời.",
+      "address_new": "Đường Võ Chí Công, xã Thăng An, Đà Nẵng",
+      "commune_new": "Thăng An",
+      "commune_old": "Bình Minh",
+      "lat": 15.7887796,
+      "lng": 108.4107881,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/nam-hoi-an.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "VinWonders: Bản đồ, giá vé VinWonders Nam Hội An",
+          "url": "https://vinwonders.com/vi/wonderpedia/news/vinwonders-nam-hoi-an-o-dau-ban-do-vui-choi-gia-ve/"
+        },
+        {
+          "title": "VinWonders: Thông báo vận hành",
+          "url": "https://vinwonders.com/vi/wonderpedia/news/vinwonders-nam-hoi-an-thong-bao-van-hanh/"
+        },
+        {
+          "title": "Vinpearl: Khám phá khu nghỉ dưỡng Vinpearl Nam Hội An ở đâu",
+          "url": "https://vinpearl.com/vi/kham-pha-ngay-khu-nghi-duong-vinpearl-nam-hoi-an-o-dau"
+        }
+      ],
+      "location_precision": "exact"
+    },
+    {
+      "match": "NEW:Làng nghề hương Quán Hương",
+      "name": "Làng nghề hương Quán Hương",
+      "category": "tourism",
+      "short_description": "Làng làm hương hơn 250 năm ở cửa ngõ phía nam Hà Lam, nơi có thể xem công đoạn chẻ tăm, giã bột và xe hương.",
+      "description": "Quán Hương nằm cách trung tâm Hà Lam khoảng một cây số về phía nam, bên Quốc lộ 1A, thuộc xã Thăng Bình. Cổng thông tin xã kể lại hơn 250 năm nghề hương của làng, từ cụ Võ Tấn Thơ làm hương dùng trong chùa Ngọc Sơn đến đời con là cụ Võ Tấn Túc cùng vợ mở rộng nghề; người mua quen gọi nơi ấy là Quán Hương bà Túc, về sau tên quán thành tên làng.\n\n## Đường đi của một mùi hương\nNghề hương bắt đầu từ việc tìm lá thơm ở vùng gò đồi, có khi đi tận Tiên Phước, Trà My. Lá được phơi khô trên nong tre, giã trong cối gỗ rồi sàng nhiều lần cho bột mịn. Mỗi nhà phối lá và bột theo kinh nghiệm riêng nên mùi hương cũng khác nhau.\n\n## Ghé làng\nHãy bắt đầu từ cổng làng, hỏi nhà nào đang làm và có thể đón khách. Nếu được xem, thử để ý riêng phần tăm và phần bột trước khi hai thứ gặp nhau trên tay người thợ. Muốn mua làm quà, nhờ người bán giới thiệu các dòng hương và cách đóng gói để tăm khỏi gãy. Nhớ xin phép trước khi chụp ảnh sân phơi vì nhiều nơi cũng là chỗ sinh hoạt của gia đình.",
+      "address_new": "Cổng làng Quán Hương, đường Nguyễn Hoàng, xã Thăng Bình, Đà Nẵng",
+      "commune_new": "Thăng Bình",
+      "commune_old": "Hà Lam",
+      "lat": 15.7335526,
+      "lng": 108.3660058,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/quan-huong.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Cổng thông tin xã Thăng Bình: Làng nghề Quán Hương hơn 250 năm giữ gìn hương xưa đất Thăng Bình",
+          "url": "https://thangbinh.danang.gov.vn/vi/web/xa-thang-binh/w/lang-nghe-quan-huong-hon-250-nam-giu-gin-huong-xua-dat-thang-binh"
+        },
+        {
+          "title": "Báo Nhân Dân: Rực đỏ làng nghề làm hương",
+          "url": "https://nhandan.vn/ruc-do-lang-nghe-lam-huong-post632984.html"
+        }
+      ],
+      "location_precision": "exact"
+    },
+    {
+      "match": "NEW:Hồ Cao Ngạn",
+      "name": "Hồ Cao Ngạn",
+      "category": "tourism",
+      "short_description": "Hồ nước rộng ở vùng Bình Lãnh cũ, gắn với ca khúc “Hồ La Nga Cao Ngạn”; phù hợp ngắm cảnh từ bờ.",
+      "description": "Hồ Cao Ngạn nằm ở vùng La Nga, thuộc xã Đồng Dương (trước là xã Bình Lãnh, huyện Thăng Bình). Địa danh này được nhiều người biết đến qua ca khúc “Hồ La Nga Cao Ngạn” của nhạc sĩ Nguyễn Hoàng Bích.\n\n## Một mặt hồ có người từng đắp\nBáo Đà Nẵng kể lại cuộc gặp giữa nhạc sĩ và ông Nguyễn Đội, người từng góp sức làm hồ, cất tiếng hát giữa vùng Cao Ngạn. Cùng với ông còn có những người khác từng tham gia công trình, cho thấy đây là một mặt nước do nhiều làng cùng làm nên.\n\n## Đi thế nào\nNhiều tài liệu cũ vẫn ghi địa danh là xã Bình Lãnh. Khi tra cứu hôm nay hãy dùng tên xã Đồng Dương, hoặc tìm theo hai từ La Nga, Cao Ngạn. Hiện chưa có thông tin xác nhận về bến thuyền, khu cắm trại hay điểm tắm nên chuyến đi nên dừng ở việc ngắm cảnh từ bờ. Hãy hỏi người địa phương về lối đi công cộng và nơi được phép dừng, đi khi còn đủ sáng cho đường về.",
+      "address_new": "Vùng La Nga, xã Đồng Dương, Đà Nẵng",
+      "commune_new": "Đồng Dương",
+      "commune_old": "Bình Lãnh",
+      "lat": 15.6189878,
+      "lng": 108.2556502,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/ho-cao-ngan.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Báo Đà Nẵng: Về nơi Cao Ngạn thành đồng…",
+          "url": "https://baodanang.vn/ve-noi-cao-ngan-thanh-dong-3133846.html"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Di tích Cuộc đấu tranh Hà Lam – Chợ Được",
+      "name": "Di tích Cuộc đấu tranh Hà Lam – Chợ Được",
+      "category": "historical",
+      "short_description": "Di tích quốc gia với đài tưởng niệm cuộc đấu tranh ngày 4/9/1954 của nhân dân Hà Lam – Chợ Được.",
+      "description": "Từ ngã tư Hà Lam đi về phía đông theo đường tỉnh 613 chừng 5 km là tới di tích quốc gia Cuộc đấu tranh Hà Lam – Chợ Được, thuộc vùng Bình Triều cũ (nay là xã Thăng An).\n\n## Ý nghĩa\nDi tích ghi dấu cuộc đấu tranh ngày 4/9/1954 của nhân dân Hà Lam – Chợ Được. Sách báo địa phương xem đây là một nét son trong lịch sử đấu tranh của Thăng Bình và Quảng Nam, cổ vũ phong trào đấu tranh ở miền Nam lúc bấy giờ.\n\n## Khuôn viên\nĐài tưởng niệm do UBND huyện Thăng Bình xây dựng trên khuôn viên khoảng 8.988 m², có tường rào và cổng bao quanh. Năm 2023 huyện đã trùng tu di tích bằng ngân sách địa phương.\n\n## Đi cùng điểm khác\nDi tích nằm trên cùng trục đường với khu lăng Bà và chợ Được, nên có thể ghé trong cùng một buổi, đặc biệt dịp lễ hội mùa xuân.",
+      "address_new": "Đường tỉnh 613, vùng Bình Triều cũ, xã Thăng An, Đà Nẵng",
+      "commune_new": "Thăng An",
+      "commune_old": "Bình Triều",
+      "lat": 15.75309,
+      "lng": 108.40056,
+      "price_range": null,
+      "opening_hours": null,
+      "images": [
+        "/images/di-tich-ha-lam-cho-duoc.webp"
+      ],
+      "contributor_note": null,
+      "sources": [
+        {
+          "title": "Báo Quảng Nam: Thăng Bình phát huy các giá trị di tích (17/9/2024)",
+          "url": "https://baoquangnam.vn/thang-binh-phat-huy-cac-gia-tri-di-tich-3141238.html"
+        },
+        {
+          "title": "Vietnam.vn: Thăng Bình phát huy các giá trị di tích",
+          "url": "https://www.vietnam.vn/thang-binh-phat-huy-cac-gia-tri-di-tich"
+        }
+      ],
+      "location_precision": "area"
     }
   ],
   "hide": [

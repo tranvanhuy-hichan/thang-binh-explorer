@@ -43,10 +43,12 @@ export default async function Article(p: Props) {
           </figure>
         )}
         {g.body
+          .replace(/\r\n?/g, "\n")
           .split("\n")
+          .filter((s) => s.trim())
           .map((s, i) =>
             s.startsWith("#") ? (
-              <h2 key={i}>{s.slice(1)}</h2>
+              <h2 key={i}>{s.replace(/^#+\s*/, "")}</h2>
             ) : (
               <p key={i}>{s}</p>
             ),

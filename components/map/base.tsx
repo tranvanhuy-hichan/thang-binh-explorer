@@ -66,7 +66,7 @@ function stages(style: BaseKey): Stage[] {
     esri,
   ];
 }
-export function Base({ style = "streets" }: { style?: BaseKey }) {
+export function Base({ style = "satellite" }: { style?: BaseKey }) {
   const [fail, setFail] = useState(0),
     [, update] = useState(0);
   useEffect(() => setFail(0), [style]);

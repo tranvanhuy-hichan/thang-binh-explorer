@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Map as MapIcon, MapPin, MessageCircle, Plus, Search } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
 import type { Festival, Place } from "@/types/database";
 import type { Summary } from "@/lib/guides";
 import { categories } from "@/lib/categories";
 import { communes } from "@/lib/communes";
 import { getPhotoCredit } from "@/lib/photo-credits";
+import { festivalView } from "@/lib/festival-meta";
 import GuideGrid from "./guide-grid";
 import { PlaceGrid, useSavedPlaces } from "./place-grid";
 import FoodPicker from "./food-picker";
@@ -20,6 +21,8 @@ const featuredSlugs = [
   "ho-dong-tien",
   "lang-mo-duc-tien-hien-lang-tien-chau",
   "cho-do-do",
+  "lang-mam-cua-khe",
+  "lang-nghe-huong-quan-huong",
 ];
 
 export default function HomeDiscovery({
@@ -38,31 +41,81 @@ export default function HomeDiscovery({
 
   return (
     <main className="vt tb-home">
-      <section className="tb-cover" aria-labelledby="home-title">
-        <img src={cover} alt="Thuyền thúng trên biển Bình Minh lúc mặt trời lên" fetchPriority="high" />
-        <div className="tb-cover-copy">
-          <p className="tb-cover-region"><MapPin size={15} aria-hidden="true" /> Đà Nẵng · Xứ Quảng</p>
-          <h1 id="home-title">Khám phá Thăng Bình <em>Biển, làng quê và di sản</em></h1>
-          <p className="tb-cover-intro">Từ chợ cá Bình Minh đến dấu tích Chăm Pa ở Đồng Dương, đi qua sáu xã cùng người địa phương.</p>
-          <Link className="btn" href="/kham-pha">Khám phá địa điểm <ArrowRight size={17} aria-hidden="true" /></Link>
-        </div>
-        {coverCredit && <a className="tb-cover-credit" href={coverCredit.url} target="_blank" rel="noreferrer">Biển Bình Minh · {coverCredit.by}</a>}
-      </section>
+      <section className="hm-hero" aria-labelledby="home-title">
+        <img className="hm-bg" src={cover} alt="Thuyền thúng trên biển Bình Minh lúc mặt trời lên" fetchPriority="high" />
+        <div className="hm-shade" />
+        <div className="hm-inner">
+          <h1 id="home-title">
+            Thăng Bình –<br />biển xanh, làng quê, <em>di sản.</em>
+          </h1>
+          <p className="hm-sub">Từ chợ cá Bình Minh đến dấu tích Chăm Pa ở Đồng Dương, đi qua sáu xã cùng người địa phương.</p>
 
-      <form className="tb-home-search" action="/kham-pha" role="search" aria-label="Tìm địa điểm ở Thăng Bình">
-        <label>
-          <span>Tìm theo tên địa điểm, món ăn hoặc tên xã cũ</span>
-          <input name="q" type="search" placeholder="Bình Minh, mì Quảng, Hà Lam…" />
-        </label>
-        <label>
-          <span>Trải nghiệm</span>
-          <select name="cat">
-            <option value="">Tất cả trải nghiệm</option>
-            {Object.entries(categories).map(([key, category]) => <option key={key} value={key}>{category.label}</option>)}
-          </select>
-        </label>
-        <button className="btn"><Search size={17} aria-hidden="true" /> Tìm kiếm</button>
-      </form>
+          <form className="hm-search" action="/kham-pha" role="search" aria-label="Tìm địa điểm ở Thăng Bình">
+            <div className="hm-search-top">
+              <div className="hm-tabs">
+                <span className="hm-tab on"><MapPin size={15} aria-hidden="true" /> Tìm địa điểm</span>
+                <Link className="hm-tab" href="/ban-do"><MapIcon size={15} aria-hidden="true" /> Xem bản đồ</Link>
+              </div>
+              <div className="hm-suggest">
+                <span>Gợi ý:</span>
+                {["Bình Minh", "Mì Quảng", "Hà Lam", "Đồng Dương", "Chợ Được"].map((q) => (
+                  <Link key={q} href={`/kham-pha?${new URLSearchParams({ q })}`}>{q}</Link>
+                ))}
+              </div>
+            </div>
+            <div className="hm-search-row">
+              <label className="hm-field hm-field-q">
+                <Search size={17} aria-hidden="true" />
+                <input name="q" type="search" placeholder="Bình Minh, mì Quảng, Hà Lam…" aria-label="Tìm theo tên địa điểm, món ăn hoặc tên xã cũ" />
+              </label>
+              <label className="hm-field">
+                <small>Trải nghiệm</small>
+                <select name="cat" defaultValue="">
+                  <option value="">Tất cả</option>
+                  {Object.entries(categories).map(([key, category]) => <option key={key} value={key}>{category.label}</option>)}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </label>
+              <label className="hm-field">
+                <small>Xã</small>
+                <select name="xa" defaultValue="">
+                  <option value="">Tất cả sáu xã</option>
+                  {communes.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
+                </select>
+                <ChevronDown size={16} aria-hidden="true" />
+              </label>
+              <button className="hm-go">Tìm kiếm</button>
+            </div>
+          </form>
+
+          {featured.length > 0 && (
+            <div className="hm-strip">
+              <div className="hm-strip-head">
+                <h2>Điểm đến nổi bật</h2>
+                <Link href="/kham-pha">Xem tất cả</Link>
+              </div>
+              <div className="hm-strip-row">
+                {featured.slice(0, 4).map((place) => (
+                  <Link key={place.id} className="hm-card" href={`/dia-diem/${place.slug}`}>
+                    {place.images[0] && <img src={place.images[0]} alt="" loading="lazy" decoding="async" />}
+                    <span className="hm-card-copy">
+                      <b>{place.name}</b>
+                      <small>{categories[place.category].label}<i>Xã {place.commune_new}</i></small>
+                    </span>
+                  </Link>
+                ))}
+                <div className="hm-trust">
+                  <div><ShieldCheck size={18} aria-hidden="true" /><b>Có nguồn tham khảo</b></div>
+                  <div><MapIcon size={18} aria-hidden="true" /><b>Bản đồ sáu xã</b></div>
+                  <div><Users size={18} aria-hidden="true" /><b>Người địa phương chia sẻ</b></div>
+                  <div><CalendarDays size={18} aria-hidden="true" /><b>Lễ hội theo mùa</b></div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+        {coverCredit && <a className="hm-credit" href={coverCredit.url} target="_blank" rel="noreferrer">Ảnh · {coverCredit.by}</a>}
+      </section>
 
       <section className="vt-sec tb-communes" aria-labelledby="communes-title">
         <header>
@@ -98,7 +151,7 @@ export default function HomeDiscovery({
 
       {featured.length > 0 && <section className="vt-sec">
         <header>
-          <h2>Điểm đến nổi bật</h2>
+          <h2>Địa điểm nên ghé</h2>
           <Link className="vt-link" href="/kham-pha">Tất cả địa điểm <ArrowRight size={16} aria-hidden="true" /></Link>
         </header>
         <PlaceGrid places={featured} saved={saved} toggle={toggle} />
@@ -118,15 +171,27 @@ export default function HomeDiscovery({
           <h2>Lễ hội và văn hóa</h2>
           <Link className="vt-link" href="/le-hoi">Tất cả lễ hội <ArrowRight size={16} aria-hidden="true" /></Link>
         </header>
-        <div className="fest-mini">
-          {festivals.slice(0, 3).map((festival) => (
-            <Link key={festival.id} href={`/le-hoi/${festival.slug}`}>
-              <small>{festival.when_text.split(". ")[0]}</small>
-              <h3>{festival.name}</h3>
-              <p>{festival.summary}</p>
-              <em>Xem chi tiết <ArrowRight size={15} aria-hidden="true" /></em>
-            </Link>
-          ))}
+        <div className="fv-grid fv-home">
+          {festivals.slice(0, 4).map((festival) => {
+            const v = festivalView(festival);
+            return (
+              <Link key={festival.id} className="fv-card" href={`/le-hoi/${festival.slug}`}>
+                <div className="fv-card-img">
+                  <img src={v.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: v.position }} />
+                  {v.cal && <span className="fv-chip">{v.cal}</span>}
+                </div>
+                <div className="fv-card-body">
+                  <h3>{festival.name}</h3>
+                  <p>{festival.summary}</p>
+                  <ul className="fv-meta">
+                    <li><CalendarDays size={15} aria-hidden="true" />{v.short}</li>
+                    <li><MapPin size={15} aria-hidden="true" />{v.place}</li>
+                  </ul>
+                  <em>Xem chi tiết <ArrowRight size={15} aria-hidden="true" /></em>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>}
 

@@ -6,7 +6,7 @@ export default function LoginForm() {
     [busy, setBusy] = useState(false);
   return (
     <form
-      className="form-panel"
+      className="lg-form"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);

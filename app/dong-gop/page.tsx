@@ -1,13 +1,14 @@
 "use client";
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { LocateFixed, CheckCircle2, X, Send, ImagePlus, Check, MapPin } from "lucide-react";
+import { LocateFixed, CheckCircle2, X, Send, ImagePlus, Check, MapPin, MapPinned } from "lucide-react";
 import { contribute } from "../actions";
 import { uploadPhoto, maxBytes } from "@/lib/cloudinary";
 import { parseMapsURL, coordinates } from "@/lib/geo";
 import { categories } from "@/lib/categories";
 import { communeNames, oldCommunesOf } from "@/lib/communes";
-import { LocationPickerMap } from "@/components/map/MapWrapper";
+import { LocationPickerMap, LocationPickerModal } from "@/components/map/MapWrapper";
+import PageHero from "@/components/PageHero";
 type Photo = {
   id: string;
   name: string;
@@ -30,6 +31,7 @@ export default function Contribute() {
     [lng, setLng] = useState(""),
     [hint, setHint] = useState(""),
     [locating, locate] = useState(false),
+    [picker, setPicker] = useState(false),
     [photos, setPhotos] = useState<Photo[]>([]),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -155,14 +157,13 @@ export default function Contribute() {
     uploading = photos.some((x) => !x.url && !x.error);
   return (
     <main className="document ct">
-      <header className="ct-head">
-        <p className="sb-eyebrow">Đóng góp</p>
-        <h1>Ghi lại một địa điểm</h1>
-        <p className="lead">
-          Một quán ăn, một góc quê hay một điểm đến bạn yêu thích ở Thăng Bình.
-          Quản trị viên sẽ đọc rồi mới đăng.
-        </p>
-      </header>
+      <PageHero
+        kicker="Đóng góp"
+        title="Ghi lại một địa điểm"
+        lead="Một quán ăn, một góc quê hay một điểm đến bạn yêu thích ở Thăng Bình. Quản trị viên sẽ đọc rồi mới đăng."
+        image="/images/ha-lam.webp"
+        position="center 40%"
+      />
       <div className="ct-grid">
         <form
           id="contribute-form"
@@ -416,6 +417,18 @@ export default function Contribute() {
                     />
                   </label>
                 </div>
+                <button type="button" className="btn ct-locate" onClick={() => setPicker(true)}>
+                  <MapPinned size={17} /> Định vị
+                </button>
+                <LocationPickerModal
+                  open={picker}
+                  point={point}
+                  onClose={() => setPicker(false)}
+                  onConfirm={(p) => {
+                    pick(p);
+                    setPicker(false);
+                  }}
+                />
               </div>
             </div>
           </section>

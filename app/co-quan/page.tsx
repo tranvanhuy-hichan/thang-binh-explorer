@@ -1,4 +1,5 @@
 import { listOffices } from "@/lib/guides";
+import PageHero from "@/components/PageHero";
 import Directory from "./directory";
 export const metadata = {
   title: "Tra cứu cơ quan xã · Thăng Bình Quê Tôi",
@@ -9,13 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function Offices() {
   return (
     <main className="travel-shell subpage civic">
-      <div className="kicker">
-        <span /> DÀNH CHO NGƯỜI DÂN
-      </div>
-      <h1>Tra cứu cơ quan</h1>
-      <p className="lead">
-        Tìm theo việc cần làm, số điện thoại hoặc tên xã trước và sau sáp nhập.
-      </p>
+      <PageHero kicker="Dành cho người dân" title="Tra cứu cơ quan" lead="Tìm theo việc cần làm, số điện thoại hoặc tên xã trước và sau sáp nhập." image="/images/song-truong-giang.webp" position="center 40%" />
       <Directory offices={await listOffices()} />
     </main>
   );

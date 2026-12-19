@@ -14,7 +14,7 @@ export default function BoundaryControl({
   base: BaseKey;
   setBase: (v: BaseKey) => void;
 }) {
-  const [open, setOpen] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 1024px)").matches);
+  const [open, setOpen] = useState(false);
   return (
     <div className={`boundary panel tb-map-layer-control${open ? " is-open" : ""}`}>
       <button

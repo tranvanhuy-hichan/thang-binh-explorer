@@ -27,10 +27,10 @@
     "about": "Liên hệ văn phòng cấp ủy, hỏi về tổ chức đảng, đảng viên và sinh hoạt chi bộ.",
     "name": "Thăng Bình",
     "old": "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
-    "address": "",
+    "address": "49 đường Nguyễn Thuật",
     "phone": "0983028065",
     "label": "Phó Bí thư Thường trực Đảng ủy, Chủ tịch HĐND",
-    "source": "https://thangbinh.danang.gov.vn/gioi-thieu/co-cau-to-chuc/%C4%91ang-uy"
+    "source": "https://thangbinh.danang.gov.vn/"
   },
   {
     "code": "HĐND",
@@ -38,10 +38,10 @@
     "about": "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
     "name": "Thăng Bình",
     "old": "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
-    "address": "",
+    "address": "282 đường Tiểu La",
     "phone": "0983028065",
     "label": "Phó Bí thư Thường trực Đảng ủy, Chủ tịch HĐND",
-    "source": "https://thangbinh.danang.gov.vn/gioi-thieu/co-cau-to-chuc/%C4%91ang-uy"
+    "source": "https://thangbinh.danang.gov.vn/"
   },
   {
     "code": "CA",
@@ -49,10 +49,12 @@
     "about": "Hỏi về đăng ký cư trú, tạm trú, định danh điện tử và an ninh trật tự tại địa phương.",
     "name": "Thăng Bình",
     "old": "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
-    "address": "",
+    "address": "70 đường Nguyễn Thuật",
     "phone": "02353674113",
     "label": "Điện thoại Công an xã · danh bạ Đà Nẵng Plus",
-    "source": "https://danang.plus/sdt-cong-an/"
+    "source": "https://thangbinh.danang.gov.vn/",
+    "lat": 15.73555,
+    "lng": 108.3516
   },
   {
     "code": "BCHQS",
@@ -60,11 +62,13 @@
     "about": "Hỏi về đăng ký nghĩa vụ quân sự, lịch sơ tuyển và chính sách hậu phương quân đội.",
     "name": "Thăng Bình",
     "old": "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
-    "address": "",
+    "address": "72 đường Nguyễn Thuật",
     "phone": "",
     "label": "Chưa xác minh số riêng. Gọi đầu mối xã để hỏi Ban CHQS.",
-    "source": "https://thangan.danang.gov.vn/chi-tiet-tin/group/156/nid/18559/dia-chi-tru-so-va-trung-tam-phuc-vu-hanh-chinh-cong-94-don-vi-cap-xa-cua-tp-da-nang-moi",
-    "via": "0905766369"
+    "source": "https://thangbinh.danang.gov.vn/",
+    "via": "0905766369",
+    "lat": 15.73563,
+    "lng": 108.35185
   },
   {
     "code": "UBND",
@@ -94,7 +98,7 @@
     "about": "Liên hệ văn phòng cấp ủy, hỏi về tổ chức đảng, đảng viên và sinh hoạt chi bộ.",
     "name": "Thăng An",
     "old": "Bình Dương, Bình Giang, Bình Triều, Bình Đào, Bình Minh",
-    "address": "",
+    "address": "Thôn Nam Hà",
     "phone": "0982228519",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://thangan.danang.gov.vn/bo-may-to-chuc"
@@ -105,7 +109,7 @@
     "about": "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
     "name": "Thăng An",
     "old": "Bình Dương, Bình Giang, Bình Triều, Bình Đào, Bình Minh",
-    "address": "",
+    "address": "Thôn Nam Hà",
     "phone": "0982228519",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://thangan.danang.gov.vn/bo-may-to-chuc"
@@ -172,7 +176,7 @@
     "about": "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
     "name": "Thăng Trường",
     "old": "Bình Hải, Bình Nam, Bình Sa",
-    "address": "",
+    "address": "Thôn Bình Trúc",
     "phone": "0905662851",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://thangtruong.danang.gov.vn/gioi-thieu/bo-may-to-chuc/%C4%91ang-uy-xa?dnn_ctr1027_Main_ctl00_rg_danhbaChangePage=2_20"
@@ -294,7 +298,7 @@
     "about": "Liên hệ văn phòng cấp ủy, hỏi về tổ chức đảng, đảng viên và sinh hoạt chi bộ.",
     "name": "Thăng Phú",
     "old": "Bình Phú, Bình Quế",
-    "address": "",
+    "address": "Thôn Tú Trà",
     "phone": "0905472280",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://thangphu.danang.gov.vn/gioi-thieu/danh-ba-%C4%91ien-thoai"
@@ -305,7 +309,7 @@
     "about": "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
     "name": "Thăng Phú",
     "old": "Bình Phú, Bình Quế",
-    "address": "",
+    "address": "Thôn Tú Trà",
     "phone": "0905472280",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://thangphu.danang.gov.vn/gioi-thieu/danh-ba-%C4%91ien-thoai"
@@ -361,7 +365,7 @@
     "about": "Liên hệ văn phòng cấp ủy, hỏi về tổ chức đảng, đảng viên và sinh hoạt chi bộ.",
     "name": "Đồng Dương",
     "old": "Bình Định, Bình Lãnh, Bình Trị",
-    "address": "",
+    "address": "Thôn Châu Lâm",
     "phone": "0917390459",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://dongduong.danang.gov.vn/gioi-thieu/co-cau-to-chuc/hoi-%C4%91ong-nhan-dan"
@@ -372,7 +376,7 @@
     "about": "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
     "name": "Đồng Dương",
     "old": "Bình Định, Bình Lãnh, Bình Trị",
-    "address": "",
+    "address": "Thôn Châu Lâm",
     "phone": "0917390459",
     "label": "Bí thư Đảng ủy, Chủ tịch HĐND",
     "source": "https://dongduong.danang.gov.vn/gioi-thieu/co-cau-to-chuc/hoi-%C4%91ong-nhan-dan"

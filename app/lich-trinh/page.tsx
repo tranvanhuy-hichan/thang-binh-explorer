@@ -1,5 +1,6 @@
 import {listPlaces} from "@/lib/places";
 import TripCards from "@/components/trip-cards";
+import PageHero from "@/components/PageHero";
 export const dynamic="force-dynamic";
 export const metadata={title:"Lịch trình gợi ý · Thăng Bình Quê Tôi"};
-export default async function Page(){return <main className="travel-shell subpage"><div className="kicker"><span/> CẨM NANG ĐỊA PHƯƠNG</div><h1>Lịch trình gợi ý</h1><p className="lead">Chọn một buổi hoặc cả ngày để khám phá Thăng Bình theo từng điểm dừng.</p><TripCards places={await listPlaces()}/></main>}
+export default async function Page(){return <main className="travel-shell subpage"><PageHero kicker="Cẩm nang địa phương" title="Lịch trình gợi ý" lead="Chọn một buổi hoặc cả ngày để khám phá Thăng Bình theo từng điểm dừng." image="/images/thuyen-thung.webp" position="center 70%"/><TripCards places={await listPlaces()}/></main>}

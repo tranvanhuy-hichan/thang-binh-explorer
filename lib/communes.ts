@@ -8,7 +8,7 @@ export const communes = [
     pop: 54415,
     old: "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
     tagline: "Trung tâm Hà Lam, chợ quê & ẩm thực xứ Quảng",
-    image: "/images/ha-lam-2010.webp",
+    image: "/images/ha-lam.webp",
     intro:
       "Là trung tâm hành chính và giao thương sầm uất của vùng Thăng Bình, quy tụ chợ Hà Lam, các hàng quán Mì Quảng lâu năm cùng nhiều di tích lịch sử dọc trục Quốc lộ 1A.",
   },
@@ -38,7 +38,7 @@ export const communes = [
     pop: 42280,
     old: "Bình Tú, Bình Trung, Bình An",
     tagline: "Đồng bằng trù phú, di tích & nếp sống làng quê",
-    image: null,
+    image: "/images/thang-dien.webp",
     intro:
       "Vùng đồng bằng giữa lòng Thăng Bình với những cánh đồng lúa, đường làng rợp bóng cây, lưu giữ nhiều câu chuyện văn hóa và di tích cách mạng địa phương.",
   },

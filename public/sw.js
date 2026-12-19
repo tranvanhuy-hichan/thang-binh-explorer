@@ -1,12 +1,12 @@
 const CACHE_PREFIX = "thang-binh-v";
-const CACHE_VERSION = `${CACHE_PREFIX}3`;
+const CACHE_VERSION = `${CACHE_PREFIX}4`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
 const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
-  "/icon.svg",
+  "/favicon.ico",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
@@ -72,7 +72,7 @@ self.addEventListener("fetch", (event) => {
   const nextAsset = url.pathname.startsWith("/_next/static/");
   const isStatic =
     nextAsset ||
-    url.pathname === "/icon.svg" ||
+    url.pathname === "/favicon.ico" ||
     url.pathname.startsWith("/images/") ||
     url.pathname.startsWith("/icons/") ||
     url.pathname.startsWith("/data/");

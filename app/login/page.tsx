@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { isAdmin } from "@/lib/admin";
 import { adminConfigured } from "@/lib/admin-session";
 import LoginForm from "./sign-in";
@@ -6,15 +8,22 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   if (await isAdmin()) redirect("/admin");
   return (
-    <main className="document narrow">
-      <h1>Đăng nhập quản trị</h1>
-      <p className="lead">Kiểm duyệt địa điểm và xử lý báo cáo cộng đồng.</p>
-      {!adminConfigured() && (
-        <p className="error">
-          Chưa cấu hình ADMIN_EMAIL, ADMIN_PASSWORD và ADMIN_SESSION_SECRET (tối thiểu 32 ký tự).
-        </p>
-      )}
-      <LoginForm />
+    <main className="lg">
+      <img className="lg-bg" src="/images/bien-lang-ong.webp" alt="" />
+      <div className="lg-shade" />
+      <section className="lg-card">
+        <span className="lg-icon"><ShieldCheck size={26} aria-hidden="true" /></span>
+        <p className="lg-kicker">Khu vực quản trị</p>
+        <h1>Đăng nhập</h1>
+        <p className="lg-lead">Kiểm duyệt địa điểm và xử lý báo cáo cộng đồng.</p>
+        {!adminConfigured() && (
+          <p className="error">
+            Chưa cấu hình ADMIN_EMAIL, ADMIN_PASSWORD và ADMIN_SESSION_SECRET (tối thiểu 32 ký tự).
+          </p>
+        )}
+        <LoginForm />
+        <Link className="lg-back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Về trang chủ</Link>
+      </section>
     </main>
   );
 }

@@ -21,6 +21,8 @@ import {
   Layers,
   LayoutGrid,
   Landmark,
+  Phone,
+  MapPinOff,
 } from "lucide-react";
 import type { Place, PlaceCategory } from "@/types/database";
 import { categories } from "@/lib/categories";
@@ -210,17 +212,7 @@ export default function ExplorerClient({
   return (
     <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${active ? " has-selection" : ""}`}>
       <aside className="side">
-        <section className="intro">
-          <h1>{savedView ? "Địa điểm đã lưu" : "Bản đồ Thăng Bình"}</h1>
-          <p>
-            {savedView
-              ? "Những nơi bạn muốn ghé thăm."
-              : "Sáu xã thuộc thành phố Đà Nẵng. Chọn một địa điểm để xem trên bản đồ."}
-          </p>
-          <Link className="text-link map-results-link" href={directoryHref}>
-            <LayoutGrid size={15} /> {officeMode ? "Danh bạ cơ quan" : "Xem trang Khám phá"}
-          </Link>
-        </section>
+        <h1 className="sr">{savedView ? "Địa điểm đã lưu" : "Bản đồ Thăng Bình"}</h1>
         <section className="filters">
           {filters}
           <button
@@ -343,32 +335,60 @@ export default function ExplorerClient({
               </article>
             ))}
             {visibleOffices.length > 0 && (
-              <p>
-                {visibleOffices.filter((o) => typeof o.lat === "number").length}/
-                {visibleOffices.length} cơ quan đã ghim vị trí trên bản đồ.
+              <p className="of-count">
+                <MapPin size={14} aria-hidden="true" />
+                <b>{visibleOffices.filter((o) => typeof o.lat === "number").length}</b>/{visibleOffices.length} cơ quan đã ghim vị trí trên bản đồ
               </p>
             )}
-            {visibleOffices.map((o) => (
-              <div className="office-row" key={o.name + o.code}>
-                <button
-                  className="text-link"
-                  onClick={() => {
-                    updateDiscovery({ cat: "offices", xa: o.name, service: o.code });
-                    setSheet(0);
-                  }}
-                >
-                  {o.title} · {o.name}
-                </button>
-                {o.address && (
-                  <a href={officeSearch(o)} target="_blank" rel="noreferrer">
-                    {o.address} ↗
-                  </a>
-                )}
-                <small>{o.label}</small>
-                <a href={"tel:" + (o.phone || o.via)}>{o.phone || o.via}</a>
-                {typeof o.lat !== "number" && <small className="unpinned">Chưa ghim trên bản đồ</small>}
-              </div>
-            ))}
+            {communeNames.map((cn) => {
+              const rows = visibleOffices.filter((o) => o.name === cn);
+              if (!rows.length) return null;
+              return (
+                <section className="of-group" key={cn}>
+                  <h3 className="of-gh">
+                    Xã {cn}
+                    <small>{rows.filter((o) => typeof o.lat === "number").length}/{rows.length} đã ghim</small>
+                  </h3>
+                  {rows.map((o) => {
+                    const phone = o.phone || (o as { via?: string }).via || "";
+                    const pretty = phone.replace(/^(\d{4})(\d{3,4})(\d{3})$/, "$1 $2 $3");
+                    const pinned = typeof o.lat === "number";
+                    return (
+                    <div className={"of-row" + (pinned ? " pinned" : "")} key={o.name + o.code}>
+                      <button
+                        className="of-main"
+                        onClick={() => {
+                          updateDiscovery({ cat: "offices", xa: o.name, service: o.code });
+                          setSheet(0);
+                        }}
+                      >
+                        <span className="of-ico" title={pinned ? "Đã ghim trên bản đồ" : "Chưa ghim trên bản đồ"}>
+                          {pinned ? <MapPin size={17} aria-hidden="true" /> : <MapPinOff size={17} aria-hidden="true" />}
+                        </span>
+                        <span className="of-text">
+                          <b>{o.title}</b>
+                          <small>{o.address || o.label}</small>
+                        </span>
+                      </button>
+                      <div className="of-act">
+                        {phone && (
+                          <a className="of-tel" href={"tel:" + phone} aria-label={"Gọi " + o.title + " xã " + o.name + " " + phone}>
+                            <Phone size={14} aria-hidden="true" />
+                            <span>{pretty}</span>
+                          </a>
+                        )}
+                        {o.address && (
+                          <a className="of-go" href={officeSearch(o)} target="_blank" rel="noreferrer" aria-label="Mở trên Google Maps" title="Mở trên Google Maps">
+                            <ArrowUpRight size={15} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    );
+                  })}
+                </section>
+              );
+            })}
             {!matches.length && !visibleOffices.length && (
               <div className="empty">
                 <Compass />

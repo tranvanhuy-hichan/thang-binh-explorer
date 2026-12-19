@@ -22,7 +22,7 @@ export type Place = {
   admin_note: string | null;
   created_at: string;
   approved_at: string | null;
-  sources?: { title: string; url: string }[];
+  sources?: { title: string; url?: string }[];
   location_precision?: "exact" | "area";
 };
 export type Report = {

@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, ExternalLink, EyeOff, LogOut, MapPin, MapPinOff, Pencil, Search, Trash2, X } from "lucide-react";
+import { Check, ExternalLink, EyeOff, LogOut, MapPin, MapPinned, MapPinOff, Pencil, Search, Trash2, X } from "lucide-react";
 import type { Place, Report, CommunityNote } from "@/types/database";
 import { categories } from "@/lib/categories";
 import { normalize, parseMapsURL, coordinates } from "@/lib/geo";
 import { communeNames } from "@/lib/communes";
 import type { Office } from "@/lib/guides";
-import { LocationPickerMap } from "@/components/map/MapWrapper";
+import { LocationPickerMap, LocationPickerModal } from "@/components/map/MapWrapper";
 import { ago } from "@/lib/time";
 import { logout } from "../login/actions";
 import { moderate, saveOffice } from "./actions";
@@ -21,6 +21,28 @@ const reasons = {
   spam: "Nội dung rác",
 };
 const statusText: Record<string, string> = { pending: "Chờ duyệt", approved: "Đã đăng", rejected: "Từ chối" };
+function LatLngFields({ lat: lat0, lng: lng0 }: { lat: string; lng: string }) {
+  const [p, setP] = useState({ lat: lat0, lng: lng0 }),
+    [open, setOpen] = useState(false);
+  const point: [number, number] | null = p.lat && p.lng && coordinates(+p.lat, +p.lng) ? [+p.lat, +p.lng] : null;
+  return (
+    <>
+      <label>Vĩ độ<input name="lat" value={p.lat} onChange={(e) => setP({ ...p, lat: e.target.value })} /></label>
+      <label>Kinh độ<input name="lng" value={p.lng} onChange={(e) => setP({ ...p, lng: e.target.value })} /></label>
+      <button type="button" className="btn ct-locate wide" onClick={() => setOpen(true)}><MapPinned size={17} /> Định vị</button>
+      <LocationPickerModal
+        open={open}
+        point={point}
+        onClose={() => setOpen(false)}
+        onConfirm={([a, b]) => {
+          setP({ lat: a.toFixed(6), lng: b.toFixed(6) });
+          setOpen(false);
+        }}
+      />
+    </>
+  );
+}
+
 export default function Dashboard({
   places,
   reports,
@@ -40,6 +62,7 @@ export default function Dashboard({
     [oArea, setOArea] = useState(""),
     [oPin, setOPin] = useState(""),
     [pt, setPt] = useState({ lat: "", lng: "" }),
+    [picker, setPicker] = useState(false),
     [link, setLink] = useState(""),
     [msg, setMsg] = useState(""),
     [busy, lock] = useState(false);
@@ -357,8 +380,7 @@ export default function Dashboard({
                 <label>Xã mới<input name="commune_new" defaultValue={editing.commune_new} /></label>
                 <label>Xã cũ<input name="commune_old" defaultValue={editing.commune_old ?? ""} /></label>
                 <label className="wide">Địa chỉ<input name="address_new" defaultValue={editing.address_new} /></label>
-                <label>Vĩ độ<input name="lat" defaultValue={editing.lat} /></label>
-                <label>Kinh độ<input name="lng" defaultValue={editing.lng} /></label>
+                <LatLngFields key={editing.id} lat={String(editing.lat ?? "")} lng={String(editing.lng ?? "")} />
               </section>
               <section>
                 <h3>Tham quan</h3>
@@ -457,6 +479,16 @@ export default function Dashboard({
                 </label>
                 <label>Vĩ độ<input name="lat" value={pt.lat} onChange={(e) => setPt({ ...pt, lat: e.target.value })} /></label>
                 <label>Kinh độ<input name="lng" value={pt.lng} onChange={(e) => setPt({ ...pt, lng: e.target.value })} /></label>
+                <button type="button" className="btn ct-locate wide" onClick={() => setPicker(true)}><MapPinned size={17} /> Định vị</button>
+                <LocationPickerModal
+                  open={picker}
+                  point={pt.lat && pt.lng && coordinates(+pt.lat, +pt.lng) ? [+pt.lat, +pt.lng] : null}
+                  onClose={() => setPicker(false)}
+                  onConfirm={([a, b]) => {
+                    setPt({ lat: a.toFixed(6), lng: b.toFixed(6) });
+                    setPicker(false);
+                  }}
+                />
                 <p className="ad-meta">Chạm vào bản đồ để đặt ghim. Để trống cả hai ô để bỏ ghim.</p>
               </section>
             </div>

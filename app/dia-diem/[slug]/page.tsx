@@ -12,6 +12,8 @@ import NoteForm from "@/components/note-form";
 import NoteList from "@/components/note-list";
 import ShareLink from "@/components/share-link";
 import ReportModal from "@/components/ReportModal";
+import PageHero from "@/components/PageHero";
+import { paragraphs } from "@/lib/text";
 import { Badge } from "@/components/ExplorerClient";
 import { PlaceMiniMap } from "@/components/map/MapWrapper";
 import { Gallery, CopyCoords } from "@/components/DetailExtras";
@@ -50,13 +52,13 @@ export default async function Detail({ params }: Props) {
 
   return (
     <main className="document">
-      <div className="detail-tags">
-        <Badge place={place} />
-        <Link href={`/kham-pha?${new URLSearchParams({ xa: place.commune_new })}`}>Xã {place.commune_new}</Link>
-        {place.commune_old && <span>Tên cũ · {place.commune_old}</span>}
-      </div>
-      <h1>{place.name}</h1>
-      <p className="lead">{place.short_description}</p>
+      <PageHero title={place.name} lead={place.short_description} image={place.images[0] || "/images/song-truong-giang.webp"}>
+        <div className="detail-tags">
+          <Badge place={place} />
+          <Link href={`/kham-pha?${new URLSearchParams({ xa: place.commune_new })}`}>Xã {place.commune_new}</Link>
+          {place.commune_old && <span>Tên cũ · {place.commune_old}</span>}
+        </div>
+      </PageHero>
       <section className="form-panel tb-visit" aria-labelledby="visit-title">
         <div className="tb-visit-heading">
           <h2 id="visit-title">Thông tin ghé thăm</h2>
@@ -78,10 +80,10 @@ export default async function Detail({ params }: Props) {
           <section className="form-panel">
             <h2>Câu chuyện địa phương</h2>
             <p className="credit"><span className="avatar">{Array.from(place.contributor_name)[0]?.toUpperCase()}</span> <span>Ghi bởi <b>{place.contributor_name}</b>{minutes > 1 && ` · ${minutes} phút đọc`}</span></p>
-            {place.description.split("\n\n").map((text, index) => {
+            {paragraphs(place.description).map((text, index) => {
               if (!text.startsWith("## ")) return <p className="prose" key={index}>{text}</p>;
               const [heading, ...rest] = text.slice(3).split("\n");
-              return <div key={index}><h3 className="prose-h">{heading}</h3>{rest.length > 0 && <p className="prose">{rest.join(" ")}</p>}</div>;
+              return <div key={index}><h3 className="prose-h">{heading}</h3>{rest.length > 0 && <p className="prose">{rest.join("\n")}</p>}</div>;
             })}
             {place.contributor_note && <blockquote><strong>Ghi chú địa phương</strong><p>{place.contributor_note}</p></blockquote>}
           </section>
@@ -102,7 +104,7 @@ export default async function Detail({ params }: Props) {
           </section>
           {place.sources && place.sources.length > 0 && <section className="form-panel sources">
             <h2>Nguồn tham khảo</h2>
-            <ul>{place.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12} /></a></li>)}</ul>
+            <ul>{place.sources.map((source) => <li key={source.url ?? source.title}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12} /></a> : source.title}</li>)}</ul>
           </section>}
           {near.length > 0 && <section className="form-panel">
             <h2>Gợi ý quanh đây</h2>

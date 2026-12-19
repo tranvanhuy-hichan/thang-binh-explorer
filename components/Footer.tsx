@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function Footer() {
-  if (usePathname().startsWith("/ban-do")) return null;
+  const path = usePathname();
+  if (path.startsWith("/ban-do") || path.startsWith("/login")) return null;
   return (
     <footer className="vt-foot">
       <div className="vt-foot-in">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowUp, Bookmark, Copy, Navigation, Trash2 } from "lucide-react";
 import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
+import PageHero from "@/components/PageHero";
 import { visitLocation } from "@/lib/geo";
 import { routeURL } from "@/lib/near";
 import { useSavedPlaces } from "@/components/place-grid";
@@ -39,8 +40,7 @@ export default function MyList({ all }: { all: Place[] }) {
 
   return (
     <main className="travel-shell subpage">
-      <h1>Danh sách của tôi</h1>
-      <p className="lead">Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này.</p>
+      <PageHero kicker="Của bạn" title="Danh sách của tôi" lead="Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này." image="/images/cua-khe.webp" position="center 55%" />
       {list.length > 0 ? <>
         <div className="my-actions">
           {route && <a className="btn" href={route} target="_blank" rel="noreferrer"><Navigation size={16} /> Mở lộ trình trong Google Maps</a>}

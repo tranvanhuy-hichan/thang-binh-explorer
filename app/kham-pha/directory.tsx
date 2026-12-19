@@ -1,5 +1,6 @@
 "use client";
 import GuideGrid from "@/components/guide-grid";
+import PageHero from "@/components/PageHero";
 import type { Summary } from "@/lib/guides";
 
 import Link from "next/link";
@@ -32,24 +33,18 @@ export default function Directory({
   if (sort === "az") stories.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   return (
     <main className="travel-shell subpage">
-      <div className="section-heading">
-        <div>
-          <div className="kicker">
-            <span /> {selectedCommune ? "GIỚI THIỆU XÃ" : "THĂNG BÌNH QUÊ TÔI"}
-          </div>
-          <h1>
-            {onlySaved
-              ? "Địa điểm đã lưu"
-              : selectedCommune
-                ? `Xã ${selectedCommune.name}`
-                : "Khám phá địa điểm"}
-          </h1>
-        </div>
-        <Link className="text-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
+      <PageHero
+        kicker={selectedCommune ? "Giới thiệu xã" : "Thăng Bình quê tôi"}
+        title={onlySaved ? "Địa điểm đã lưu" : selectedCommune ? `Xã ${selectedCommune.name}` : "Khám phá địa điểm"}
+        lead={selectedCommune ? undefined : "Quán ăn, bãi biển, di tích và những lối nhỏ của sáu xã Thăng Bình."}
+        image="/images/bien-lang-ong.webp"
+        position="center 60%"
+      >
+        <Link className="pg-hero-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
           <Map size={16} />
           Xem bản đồ
         </Link>
-      </div>
+      </PageHero>
       {selectedCommune && (
         <section className="tb-commune-banner" aria-label={`Giới thiệu xã ${selectedCommune.name}`}>
           <div className="tb-commune-banner-main">

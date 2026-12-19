@@ -15,6 +15,9 @@ export const LocationPickerMap = dynamic(() => import("./LocationPickerMap"), {
   ssr: false,
   loading,
 });
+export const LocationPickerModal = dynamic(() => import("./LocationPickerModal"), {
+  ssr: false,
+});
 export const PlaceMiniMap = dynamic(() => import("./PlaceMiniMap"), {
   ssr: false,
   loading,

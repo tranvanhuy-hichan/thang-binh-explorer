@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { communes } from "@/lib/communes";
 import CountUp from "@/components/CountUp";
+import PersonCard from "@/components/PersonCard";
+import { people } from "@/lib/people";
 export const metadata = {
   title: "Giới thiệu Thăng Bình · Thăng Bình Quê Tôi",
   description:
@@ -31,19 +33,12 @@ const culture = [
   ["Biển và làng chài", "Bờ biển dài khoảng 25 km. Người dân ven biển ở Bình Minh, Bình Hải, Bình Dương vẫn giữ lễ hội cầu ngư hằng năm.", "/images/beach.webp"],
   ["Lễ hội lăng Bà ở chợ Được", "Diễn ra vào ngày 10 và 11 tháng Giêng âm lịch hằng năm ở vùng Bình Triều, nay thuộc xã Thăng An.", "/images/region.webp"],
 ];
-const people: [string, string, string][] = [
-  ["Nguyễn Tạo", "1822 – 1892", "Quan nhà Nguyễn."],
-  ["Tiểu La Nguyễn Thành", "1863 – 1911", "Nhà yêu nước, một trong những người sáng lập Duy Tân hội cùng Phan Bội Châu."],
-  ["Võ Thị Xuyến", "1924 – 1946", "Nhà cách mạng."],
-  ["Nguyên Ngọc", "sinh 1932", "Nhà văn, nhà báo, dịch giả và nhà nghiên cứu văn hóa, giáo dục."],
-  ["Phan Văn Minh", "sinh 1954", "Nhạc sĩ, Giải thưởng Nhà nước về văn học nghệ thuật năm 2022, tác giả ca khúc “Cả nhà thương nhau”."],
-];
 export default function About() {
   return (
     <main className="ab">
       <section className="ab-hero">
         <img src="/images/song-truong-giang.webp" alt="Sông Trường Giang, Thăng Bình" />
-        <div>
+        <div className="ab-hero-copy">
           <p className="sb-eyebrow">Giới thiệu</p>
           <h1>Thăng Bình, vùng đất ven biển xứ Quảng</h1>
           <p>
@@ -61,7 +56,7 @@ export default function About() {
           </div>
         ))}
       </section>
-      <section className="ab-sec" data-reveal>
+      <section className="ab-sec ab-band" data-reveal>
         <h2>Quá trình hình thành và phát triển</h2>
         <ol className="ab-line">
           {timeline.map(([y, t], i) => (
@@ -98,7 +93,7 @@ export default function About() {
           Vùng đất này là quê hương của nhiều nhà văn, nhà hoạt động và nghệ sĩ; xem phần “Người con Thăng Bình” bên dưới.
         </p>
       </section>
-      <section className="ab-sec" data-reveal>
+      <section className="ab-sec ab-band" data-reveal>
         <h2>Sáu xã sau năm 2025</h2>
         <p className="ab-lead">
           Hai mươi đơn vị cấp xã của huyện cũ (một thị trấn và mười chín xã) được sắp xếp thành sáu xã thuộc thành phố Đà Nẵng.
@@ -113,18 +108,17 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="ab-sec" data-reveal>
+      <section className="ab-sec ab-patriots" data-reveal>
         <h2>Người con Thăng Bình</h2>
-        <div className="ab-people" data-stagger data-reveal>
-          {people.map(([n, y, d], i) => (
-            <article key={n} style={{ "--i": i } as React.CSSProperties}>
-              <b>{n}</b>
-              <small>{y}</small>
-              <p>{d}</p>
-            </article>
+        <p className="ab-lead">
+          Thăng Bình là quê hương của nhiều danh sĩ, nhà yêu nước và chiến sĩ cách mạng qua các thời kỳ — từ phong trào Cần Vương, Duy Tân đến hai cuộc kháng chiến. Nhấn vào từng người để xem tiểu sử.
+        </p>
+        <div className="person-grid" data-stagger data-reveal>
+          {people.map((p, i) => (
+            <PersonCard key={p.slug} p={p} i={i} />
           ))}
         </div>
-        <p className="ab-note">Danh sách tham khảo từ Wikipedia (các bài về huyện và các xã), không đầy đủ.</p>
+        <p className="ab-note">Thông tin tổng hợp từ Wikipedia và các nguồn mở, có thể chưa đầy đủ hoặc còn thiếu chính xác.</p>
       </section>
       <section className="ab-sec ab-src">
         <h2>Nguồn và lưu ý</h2>
@@ -137,7 +131,7 @@ export default function About() {
           <a href="https://thuvienphapluat.vn/hoi-dap-phap-luat/huyen-thang-binh-tinh-quang-nam-doi-thanh-gi-sau-sap-nhap-don-vi-hanh-chinh-2025-138066945.html" target="_blank" rel="noreferrer">
             về việc sắp xếp đơn vị hành chính năm 2025
           </a>{" "}
-          trên thuvienphapluat.vn. Số liệu diện tích và dân số là của huyện cũ.
+          trên thuvienphapluat.vn. Số liệu diện tích và dân số là của huyện cũ. Tiểu sử Nguyễn Văn Trương tham khảo bài viết “Nguyễn Văn Trương – Đệ nhất Ngũ hổ tướng” của tác giả Lê Thí, đăng trên Báo Quảng Nam (22/10/2016).
         </p>
         <p>
           Đây là bản tổng hợp từ nguồn mở, chưa đối chiếu với tư liệu của địa phương như <i>Địa chí Quảng Nam</i> hay tài liệu của chính quyền xã. Nếu bạn có tư liệu chính xác hơn, hoặc thấy chỗ nào cần sửa,{" "}

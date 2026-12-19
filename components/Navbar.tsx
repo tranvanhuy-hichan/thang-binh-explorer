@@ -2,22 +2,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Bookmark, Plus, Menu, X } from "lucide-react";
+import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, Building2 } from "lucide-react";
 const entries = [
-  ["/", "Khám phá"],
-  ["/ban-do", "Bản đồ"],
-  ["/lich-trinh", "Lịch trình"],
-  ["/le-hoi", "Lễ hội"],
-  ["/gioi-thieu", "Giới thiệu"],
-  ["/cong-dong", "Cộng đồng"],
-  ["/co-quan", "Cơ quan"],
+  ["/", "Khám phá", Compass],
+  ["/ban-do", "Bản đồ", MapIcon],
+  ["/lich-trinh", "Lịch trình", Route],
+  ["/le-hoi", "Lễ hội", PartyPopper],
+  ["/gioi-thieu", "Giới thiệu", Info],
+  ["/cong-dong", "Cộng đồng", Users],
+  ["/co-quan", "Cơ quan", Building2],
 ] as const;
 export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   return (
     <>
-      <header className="mast">
+      <header className={"mast" + (path === "/" ? " mast-over" : "")}>
         <div className="mast-inner">
           <Link onClick={() => setOpen(false)} className="brand" href="/">
             <b>Thăng Bình</b>
@@ -29,7 +29,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             aria-label="Điều hướng chính"
           >
-            {entries.map(([href, text]) => {
+            {entries.map(([href, text, Icon]) => {
               const active =
                 href === "/"
                   ? path === "/" ||
@@ -43,6 +43,7 @@ export default function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={active ? "current" : ""}
                 >
+                  <Icon size={16} aria-hidden="true" />
                   {text}
                 </Link>
               );
@@ -54,6 +55,9 @@ export default function Navbar() {
               if ((e.target as Element).closest("a")) setOpen(false);
             }}
           >
+            <Link className="saved-nav search-nav" href="/kham-pha" aria-label="Tìm địa điểm">
+              <Search size={18} />
+            </Link>
             <Link
               className="saved-nav"
               href="/cua-toi"

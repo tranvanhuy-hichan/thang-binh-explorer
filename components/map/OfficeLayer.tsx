@@ -139,7 +139,7 @@ export default function OfficeMap({ rows }: { rows: Office[] }) {
       scrollWheelZoom={false}
       className="office-map"
     >
-      <Base style="streets" />
+      <Base style="satellite" />
       <OfficeLayer rows={rows} focus outline />
     </MapContainer>
   );

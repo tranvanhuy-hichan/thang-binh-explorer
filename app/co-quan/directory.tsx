@@ -101,70 +101,65 @@ export default function Directory({ offices }: { offices: Office[] }) {
         const rows = matches.filter((o) => o.name === name);
         if (!rows.length) return null;
         return (
-          <section className="office-group" key={name}>
-            <h2>Xã {name}</h2>
-            <p>Trước sáp nhập · {rows[0].old}</p>
-            <div className="office-grid">
+          <section className="og" key={name}>
+            <header className="og-head">
+              <h2>Xã {name}</h2>
+              <p>Trước sáp nhập: {rows[0].old}</p>
+            </header>
+            <ul className="og-list">
               {rows.map((o) => {
-                const Icon =
-                  icons[services.findIndex((s) => s.code === o.code)];
+                const Icon = icons[services.findIndex((s) => s.code === o.code)];
                 const phone = o.phone || o.via || "";
+                const pretty = phone.replace(/^(\d{4})(\d{3,4})(\d{3})$/, "$1 $2 $3");
+                const pinned = typeof o.lat === "number" && typeof o.lng === "number";
                 return (
-                  <article key={o.code}>
-                    <h3>
-                      <Icon size={19} />
-                      {o.title}
-                    </h3>
-                    <p>{o.about}</p>
-                    {o.address && (
-                      <a
-                        className="office-address"
-                        target="_blank"
-                        rel="noreferrer"
-                        href={officeSearch(o)}
-                      >
-                        <MapPin size={15} />
-                        {o.address}, xã {name}
-                      </a>
-                    )}
-                    <small>{o.label}</small>
-                    {typeof o.lat === "number" && typeof o.lng === "number" ? (
-                      <Link
-                        className="office-view"
-                        href={"/ban-do?" + new URLSearchParams({ cat: "offices", xa: name, service: o.code })}
-                      >
-                        <MapPin size={15} />
-                        Xem vị trí trên bản đồ
-                      </Link>
-                    ) : <>
-                      <small className="office-unpinned">Chưa xác minh tọa độ</small>
-                      {!o.address && <a className="office-view" target="_blank" rel="noreferrer" href={officeSearch(o)}>
-                        <MapPin size={15} /> Tìm theo tên cơ quan <ExternalLink size={12} />
-                      </a>}
-                    </>}
-                    <div>
-                      <a
-                        aria-label={
-                          "Gọi " +
-                          (o.phone ? o.title : "đầu mối") +
-                          " xã " +
-                          name +
-                          " " +
-                          phone
-                        }
-                        href={"tel:" + phone}
-                      >
-                        <Phone size={15} />
-                        {phone.replace(/^(\d{4})(\d{3,4})(\d{3})$/, "$1 $2 $3")}
-                      </a>
-                      <a href={o.source} target="_blank" rel="noreferrer">
-                        Nguồn <ExternalLink size={12} />
+                  <li key={o.code}>
+                    <span className="og-ico"><Icon size={17} aria-hidden="true" /></span>
+                    <div className="og-main">
+                      <b>{o.title}</b>
+                      <small>{o.address ? `${o.address}, xã ${name}` : o.label}</small>
+                      {phone && <small className="og-num">{pretty}</small>}
+                    </div>
+                    <div className="og-act">
+                      {phone && (
+                        <a
+                          className="og-tel"
+                          href={"tel:" + phone}
+                          aria-label={"Gọi " + (o.phone ? o.title : "đầu mối") + " xã " + name + " " + phone}
+                        >
+                          <Phone size={15} aria-hidden="true" />
+                          <span>{pretty}</span>
+                        </a>
+                      )}
+                      {pinned ? (
+                        <Link
+                          className="og-map"
+                          aria-label={"Xem " + o.title + " xã " + name + " trên bản đồ"}
+                          title="Xem vị trí trên bản đồ"
+                          href={"/ban-do?" + new URLSearchParams({ cat: "offices", xa: name, service: o.code })}
+                        >
+                          <MapPin size={16} aria-hidden="true" />
+                        </Link>
+                      ) : (
+                        <a
+                          className="og-map off"
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={"Tìm " + o.title + " xã " + name + " trên Google Maps"}
+                          title="Chưa có tọa độ trong hệ thống, tìm trên Google Maps"
+                          href={officeSearch(o)}
+                        >
+                          <MapPin size={16} aria-hidden="true" />
+                        </a>
+                      )}
+                      <a className="og-src" href={o.source} target="_blank" rel="noreferrer" aria-label="Nguồn thông tin" title="Nguồn thông tin">
+                        <ExternalLink size={14} aria-hidden="true" />
                       </a>
                     </div>
-                  </article>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </section>
         );
       })}

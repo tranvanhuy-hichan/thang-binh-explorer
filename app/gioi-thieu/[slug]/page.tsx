@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ChevronLeft, ExternalLink, Info } from "lucide-react";
+import { getPerson, initials, people } from "@/lib/people";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return people.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const person = getPerson((await params).slug);
+  if (!person) return { title: "Không tìm thấy nhân vật" };
+  return {
+    title: `${person.name} · Thăng Bình Quê Tôi`,
+    description: person.summary,
+  };
+}
+
+export default async function PersonPage({ params }: Props) {
+  const person = getPerson((await params).slug);
+  if (!person) notFound();
+
+  return (
+    <main className="document person-page">
+      <Link className="back" href="/gioi-thieu">
+        <ChevronLeft size={15} /> Giới thiệu
+      </Link>
+      <div className="person-page-head">
+        {person.photo ? (
+          <img className="person-page-photo" src={person.photo} alt={person.name} />
+        ) : (
+          <span className="person-avatar lg">{initials(person.name)}</span>
+        )}
+        <div>
+          <h1>{person.name}</h1>
+          <p className="person-meta">
+            {person.years} · {person.role}
+          </p>
+        </div>
+      </div>
+      <p className="lead">{person.summary}</p>
+      <div className="person-page-body">
+        {person.bio.map((para, i) => (
+          <div key={i}>
+            {para.heading && <h3 className="prose-h">{para.heading}</h3>}
+            <p className="prose">{para.text}</p>
+          </div>
+        ))}
+      </div>
+      {person.gallery?.map((g) => (
+        <figure className="person-fig" key={g.src}>
+          <img src={g.src} alt={g.caption} loading="lazy" />
+          <figcaption>{g.caption}</figcaption>
+        </figure>
+      ))}
+      {person.photoCredit && <p className="photo-credit">{person.photoCredit}</p>}
+      {person.note && (
+        <p className="area-note">
+          <Info size={15} /> {person.note}
+        </p>
+      )}
+      {person.sources.length > 0 && (
+        <section className="form-panel sources">
+          <h2>Nguồn tham khảo</h2>
+          <ul>
+            {person.sources.map((s) => (
+              <li key={s.title}>
+                {s.url ? (
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    {s.title} <ExternalLink size={12} />
+                  </a>
+                ) : (
+                  s.title
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <p className="ab-note">
+        Nếu bạn có tư liệu chính xác hơn về nhân vật này, hoặc thấy chỗ nào cần sửa,{" "}
+        <Link className="text-link" href="/cong-dong">
+          hãy chia sẻ ở góc cộng đồng
+        </Link>
+        .
+      </p>
+    </main>
+  );
+}

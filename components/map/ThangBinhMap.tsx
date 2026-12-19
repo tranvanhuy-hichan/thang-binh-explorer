@@ -206,19 +206,19 @@ export default function ThangBinhMap({
   offices,
   officeMode,
 }: Props) {
-  const [base, setBase] = useState<BaseKey>("streets");
+  const [base, setBase] = useState<BaseKey>("satellite");
   const currentBoundaries = useBoundaries("new");
   const oldBoundaries = useBoundaries("old", layers.old);
   useEffect(() => {
     try {
-      const v = localStorage.getItem("tb-base");
+      const v = localStorage.getItem("tb-base-v2");
       if (availableBases().some((b) => b.key === v)) setBase(v as BaseKey);
     } catch {}
   }, []);
   function pickBase(v: BaseKey) {
     setBase(v);
     try {
-      localStorage.setItem("tb-base", v);
+      localStorage.setItem("tb-base-v2", v);
     } catch {}
   }
   return (
