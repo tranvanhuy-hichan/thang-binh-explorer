@@ -6,8 +6,7 @@
     "dev": "next dev -H 127.0.0.1 -p 4317",
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 4317",
-    "typecheck": "tsc --noEmit",
-    "db:content": "node --env-file=.env.local scripts/import-content.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/caveat": "^5.3.1",

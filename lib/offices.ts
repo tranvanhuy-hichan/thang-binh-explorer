@@ -81,7 +81,7 @@ export function filterOffices(
     return (
       (!area || o.name === area) &&
       (!type || o.code === type) &&
-      ((/^[0-9]+$/.test(clean(term)) && o.phone.includes(clean(term))) ||
+      ((/^[0-9]+$/.test(clean(term)) && (o.phone ?? "").includes(clean(term))) ||
         words.every((word) =>
           text.split(/[^a-z0-9]+/).some((token) => token === word),
         ))

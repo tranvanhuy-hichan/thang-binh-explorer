@@ -39,7 +39,7 @@ cp .env.example .env.local   # điền các biến cần dùng
 npm run dev                  # http://127.0.0.1:4317
 ```
 
-Không có `DATABASE_URL`, ứng dụng chạy chế độ ngoại tuyến với dữ liệu trong `db/data/` và `lib/seed.json` (chỉ đọc). Lệnh khác: `npm run typecheck`, `npm run build`, `npm start`. Đặt `NEXT_DIST_DIR` để build vào thư mục khác `.next` (hữu ích khi chạy song song với `next dev`).
+Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong DB, không lưu trong file; cần `DATABASE_URL` để hiển thị nội dung. Lệnh khác: `npm run typecheck`, `npm run build`, `npm start`. Đặt `NEXT_DIST_DIR` để build vào thư mục khác `.next` (hữu ích khi chạy song song với `next dev`).
 
 ## Biến môi trường
 
@@ -61,8 +61,8 @@ Không có `DATABASE_URL`, ứng dụng chạy chế độ ngoại tuyến với
 app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, gioi-thieu, co-quan, dong-gop, admin, api)
 components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
 lib/            Truy cập DB, xã/địa giới, thời gian, giới hạn tần suất, phiên quản trị
-db/             schema.sql, migrations, db/data (địa điểm, lễ hội, cơ quan có nguồn)
-scripts/        apply-schema, migrate, import-data, import-content
+db/             schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
+scripts/        apply-schema, migrate, migrate-media
 public/         GeoJSON ranh giới xã, ảnh
 docs/           Ảnh chụp màn hình
 ```
@@ -70,7 +70,7 @@ docs/           Ảnh chụp màn hình
 ## Dữ liệu và giấy phép
 
 - **Mã nguồn**: MIT, xem [LICENSE](LICENSE).
-- **Nội dung và dữ liệu** trong `db/data/` có nguồn trích dẫn từng mục (cổng thông tin chính quyền, báo chí, Wikipedia). Tọa độ ghi rõ độ chính xác; xác minh tại chỗ trước khi dùng để dẫn đường.
+- **Nội dung và dữ liệu** trong DB có nguồn trích dẫn từng mục (cổng thông tin chính quyền, báo chí, Wikipedia). Tọa độ ghi rõ độ chính xác; xác minh tại chỗ trước khi dùng để dẫn đường.
 - **Ảnh** được lưu trên Cloudinary và ghi công theo nguồn, giấy phép riêng của từng ảnh (xem bảng ghi công bên dưới). Ảnh CC BY-SA vẫn theo CC BY-SA, không thuộc giấy phép MIT.
 - **Bản đồ**: © Mapbox, © OpenStreetMap contributors, Esri, Maxar. Ranh giới xã từ [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database).
 
@@ -100,7 +100,7 @@ Mời người dân Thăng Bình ghi lại địa điểm tại `/dong-gop`. V�
 2. Chạy một lần `node --env-file=.env.local scripts/apply-schema.mjs`. Script tạo schema `thangbinh`, các bảng (`places`, `reports`, `community_notes`), trigger cấp slug, chỉ mục và địa điểm mẫu. Nếu bảng đã có, script bỏ qua và không ghi đè.
 3. Đăng nhập quản trị bằng `ADMIN_EMAIL`, `ADMIN_PASSWORD` và cookie phiên ký bằng `ADMIN_SESSION_SECRET` (tối thiểu 32 ký tự). Đổi mật khẩu bằng cách sửa `.env.local` rồi khởi động lại. Phiên hết hạn sau 8 giờ, đăng nhập sai quá 6 lần trong 15 phút sẽ bị khóa tạm.
 4. Đặt `SITE_URL` thành URL HTTPS của website cho Open Graph (cookie quản trị chỉ bật cờ Secure khi `SITE_URL` bắt đầu bằng `https://`). Khởi động lại hoặc build lại sau khi thay đổi biến môi trường. Biến `NEXT_PUBLIC_*` được nhúng khi build.
-5. Chạy `node --env-file=.env.local scripts/migrate.mjs` để thêm cột nguồn, độ chính xác vị trí và bảng lễ hội, rồi `node --env-file=.env.local scripts/import-data.mjs` để nhập dữ liệu địa điểm và lễ hội có nguồn trong `db/data/` (chạy lại được, cập nhật theo slug hoặc tên). Mỗi mục có danh sách nguồn; vị trí đánh dấu `area` nghĩa là ghim chỉ ở trung tâm xã cũ, chưa chính xác.
+5. Chạy `node --env-file=.env.local scripts/migrate.mjs` để thêm cột nguồn, độ chính xác vị trí và bảng lễ hội. Nội dung được sửa trực tiếp trong DB. Mỗi mục có danh sách nguồn; vị trí đánh dấu `area` nghĩa là ghim chỉ ở trung tâm xã cũ, chưa chính xác.
 6. Gửi thử một địa điểm tại `/dong-gop`, duyệt tại `/admin`, rồi mở trang chi tiết ở cửa sổ riêng tư. Báo sai từ trang chi tiết để kiểm tra hàng đợi báo cáo.
 
 Mọi truy cập dữ liệu đi qua máy chủ: truy vấn luôn dùng tham số, địa điểm gửi lên có trạng thái chờ duyệt, báo cáo và chia sẻ chỉ nhận cho địa điểm đã duyệt. Giới hạn số lần gửi (địa điểm 5, báo cáo 10, chia sẻ 10 mỗi giờ cho mỗi IP) được đếm trong bộ nhớ của tiến trình, nên bị đặt lại khi khởi động lại và không chia sẻ giữa nhiều máy chủ.
