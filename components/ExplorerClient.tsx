@@ -316,7 +316,7 @@ export default function ExplorerClient({
           <div className="tb-map-sheet-heading">
             <div>
               <h2>{active?.name ?? (activeOffices.length ? officeTitle : resultTitle)}</h2>
-              <p>{active ? `Xã ${active.commune_new}${location?.approximate ? " · Vị trí gần đúng" : ""}` : activeOffices.length ? officeArea : resultCount}</p>
+              <p>{active ? `Xã ${active.commune_new}` : activeOffices.length ? officeArea : resultCount}</p>
             </div>
             {hasSelection && <button type="button" className="tb-map-dismiss" aria-label="Đóng thông tin" onClick={closePlace}><X size={18} /></button>}
             <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!hasSelection && sheet > 0}>
@@ -503,7 +503,6 @@ export default function ExplorerClient({
                 {active.price_range || "Liên hệ"} <Clock3 size={13} />
                 {active.opening_hours || "Liên hệ"}
               </small>
-              {location.approximate && <p className="tb-location-note">Vị trí gần đúng</p>}
               <div className="actions">
                 <Link href={"/dia-diem/" + active.slug}>
                   Xem chi tiết <ArrowUpRight size={14} />

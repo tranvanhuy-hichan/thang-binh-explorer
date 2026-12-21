@@ -70,7 +70,6 @@ export default async function Detail({ params }: Props) {
         <dl className="info-grid">
           {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
-        {location.approximate && <p className="area-note"><Info size={15} /> Vị trí gần đúng. Tìm theo tên hoặc địa chỉ để xác nhận điểm đến.</p>}
         <div className="button-row">
           <a href={location.href} className="btn" target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" /> Chỉ đường</a>
           <SaveButton id={place.id} name={place.name} />
@@ -105,7 +104,7 @@ export default async function Detail({ params }: Props) {
           <section className="form-panel">
             <h2>{location.approximate ? "Khu vực trên bản đồ" : "Vị trí trên bản đồ"}</h2>
             <div className="mini"><PlaceMiniMap lat={place.lat} lng={place.lng} approximate={location.approximate} /></div>
-            {location.approximate ? <p className="tb-location-note">Vị trí gần đúng</p> : <CopyCoords value={`${place.lat}, ${place.lng}`} />}
+            {location.approximate ? null : <CopyCoords value={`${place.lat}, ${place.lng}`} />}
           </section>
           {place.sources && place.sources.length > 0 && <section className="form-panel sources">
             <h2>Nguồn tham khảo</h2>

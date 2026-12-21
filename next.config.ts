@@ -5,6 +5,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  // Giữ bản trang đã xem trong bộ nhớ trình duyệt để vuốt/nhấn quay lại hiện ngay, không qua skeleton.
+  experimental: { staleTimes: { dynamic: 300, static: 300 } },
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/*/image/upload/**" }],

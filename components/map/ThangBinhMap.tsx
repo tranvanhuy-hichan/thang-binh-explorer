@@ -263,6 +263,10 @@ export default function ThangBinhMap({
         maxZoom={19}
         maxBounds={REGION_BOUNDS}
         maxBoundsViscosity={0.9}
+        wheelPxPerZoomLevel={110}
+        wheelDebounceTime={30}
+        zoomAnimationThreshold={6}
+        bounceAtZoomLimits={false}
       >
         <Base style={base} />
         <Marker
@@ -306,7 +310,6 @@ export default function ThangBinhMap({
             {c.label}
           </span>
         ))}
-        <span><i className="tb-approx-dot" /> Vị trí gần đúng</span>
       </div>
     </div>
   );

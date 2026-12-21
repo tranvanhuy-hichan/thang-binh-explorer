@@ -51,18 +51,17 @@ export default function PlaceCluster({
     for (const p of places) {
       const c = categories[p.category],
         Icon = c.icon;
-      const approximate = p.location_precision !== "exact";
-      const label = approximate ? `${p.name} · vị trí gần đúng` : p.name;
+      const label = p.name;
       const marker = L.marker([p.lat, p.lng], {
         title: label,
         alt: label,
         zIndexOffset: selection.current === p.id ? 1000 : 0,
         icon: L.divIcon({
-          className: ["map-marker", approximate && "is-approximate"].filter(Boolean).join(" "),
+          className: "map-marker",
           iconSize: [34, 42],
           iconAnchor: [17, 40],
           html: renderToStaticMarkup(
-            <span className="pin" style={approximate ? { color: c.color } : { background: c.color }}>
+            <span className="pin" style={{ background: c.color }}>
               <Icon size={17} strokeWidth={2.4} />
             </span>,
           ),

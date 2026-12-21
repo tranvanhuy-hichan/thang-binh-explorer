@@ -98,7 +98,6 @@ export default function MyList({ all }: { all: Place[] }) {
                 <small>{categories[place.category].label} · {place.commune_new}</small>
                 <Link href={`/dia-diem/${place.slug}`}><h2>{place.name}</h2></Link>
                 <p>{place.address_new}</p>
-                {position.approximate && <p className="tb-location-note">Vị trí gần đúng</p>}
                 <a href={position.href} className="text-link" target="_blank" rel="noreferrer">{position.label}</a>
               </div>
               <div className="my-ctl">

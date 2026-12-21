@@ -97,6 +97,9 @@ export function Base({ style = "satellite" }: { style?: BaseKey }) {
         <TileLayer
           key={style + fail}
           zIndex={1}
+          keepBuffer={4}
+          updateWhenZooming={false}
+          updateInterval={120}
           {...(stage.hd ? { tileSize: 512, zoomOffset: -1, maxZoom: 19 } : {})}
           url={stage.url}
           attribution={stage.attribution}

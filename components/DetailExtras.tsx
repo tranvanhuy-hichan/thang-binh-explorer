@@ -23,7 +23,7 @@ export function Gallery({ p }: { p: Place }) {
       {p.images.length === 0 && satelliteURL(p) && (
         <small className="photo-credit">
           Ảnh vệ tinh khu vực này
-          {p.location_precision === "area" ? " (vị trí gần đúng)" : ""} · ©
+          {" "}· ©
           Mapbox © OpenStreetMap © Maxar
         </small>
       )}
