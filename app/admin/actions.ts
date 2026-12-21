@@ -25,6 +25,7 @@ export async function moderate(f: FormData) {
       count = (await sql("update thangbinh.reports set status=$1 where id=$2 and status='open'", [action, id])).rowCount;
     } else {
       const patch: Record<string, unknown> = {};
+      let originalImages: string[] | undefined;
       if (action === "save" || action === "approve") {
         const lat = Number(v("lat")),
           lng = Number(v("lng")),
@@ -44,6 +45,17 @@ export async function moderate(f: FormData) {
           opening_hours: v("opening_hours") || null, price_range: v("price_range") || null,
           admin_note: v("admin_note") || null,
         });
+        if (f.has("images_updated")) {
+          const previous = f.getAll("original_image").map(String);
+          originalImages = previous;
+          const images = f.getAll("image").map(String);
+          const cloud = process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+          const prefix = cloud ? `https://res.cloudinary.com/${cloud}/image/upload/` : "";
+          if (previous.length > 3 || images.length > 3 || images.some((image) =>
+            !previous.includes(image) && (!prefix || !image.startsWith(prefix) || image.length <= prefix.length || /\s/.test(image)),
+          )) return "Chỉ được lưu tối đa 3 ảnh đã tải lên Cloudinary.";
+          patch.images = images;
+        }
       }
       if (action === "approve") Object.assign(patch, { status: "approved", approved_at: new Date() });
       else if (action === "reject") Object.assign(patch, { status: "rejected", approved_at: null, admin_note: v("admin_note") || null });
@@ -55,7 +67,10 @@ export async function moderate(f: FormData) {
       if (!cols.length) return "";
       // Tên cột lấy từ danh sách cố định ở trên, giá trị luôn qua tham số.
       const set = cols.map((c, i) => `${c}=$${i + 3}`).join(",");
-      count = (await sql(`update thangbinh.places set ${set} where id=$1 and status=$2`, [id, old, ...cols.map((c) => patch[c])])).rowCount;
+      const params = [id, old, ...cols.map((c) => patch[c])];
+      const imageCondition = originalImages ? ` and images=$${params.length + 1}::text[]` : "";
+      if (originalImages) params.push(originalImages);
+      count = (await sql(`update thangbinh.places set ${set} where id=$1 and status=$2${imageCondition}`, params)).rowCount;
     }
   } catch {
     return "Không thể lưu thay đổi. Kiểm tra dữ liệu và kết nối.";

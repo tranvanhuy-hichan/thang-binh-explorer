@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
 
 export default function Footer() {
   const path = usePathname();
@@ -39,12 +40,14 @@ export default function Footer() {
           <Link href="/dong-gop">Đóng góp địa điểm</Link>
         </div>
       </div>
-      <p className="vt-foot-note">
-        Thông tin được tổng hợp từ nguồn công khai và đóng góp cộng đồng, cần
-        xác minh tại địa phương (vị trí, giá, giờ mở cửa) trước khi đi. Ranh
-        giới xã chỉ mang tính tham khảo. Ảnh vệ tinh © Mapbox © OpenStreetMap ©
-        Maxar.
-      </p>
+      <div className="vt-foot-note vt-foot-credit">
+        <div className="vt-foot-owner">
+          <span>© {new Date().getFullYear()} <a href="https://tranvanhuy.io.vn" target="_blank" rel="noreferrer"><strong>Toolora</strong></a></span>
+        </div>
+        <Link href="/login?next=/admin" className="vt-foot-admin" aria-label="Đăng nhập quản trị" title="Đăng nhập quản trị">
+          <ShieldCheck size={18} aria-hidden="true" />
+        </Link>
+      </div>
     </footer>
   );
 }

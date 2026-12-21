@@ -9,6 +9,8 @@ import { normalize, parseMapsURL, coordinates } from "@/lib/geo";
 import { communeNames } from "@/lib/communes";
 import type { Office } from "@/lib/guides";
 import { LocationPickerMap, LocationPickerModal } from "@/components/map/MapWrapper";
+import LocationFields from "@/components/LocationFields";
+import PlaceImageEditor from "./place-image-editor";
 import { ago } from "@/lib/time";
 import { logout } from "../login/actions";
 import { moderate, saveOffice } from "./actions";
@@ -22,25 +24,8 @@ const reasons = {
 };
 const statusText: Record<string, string> = { pending: "Chờ duyệt", approved: "Đã đăng", rejected: "Từ chối" };
 function LatLngFields({ lat: lat0, lng: lng0 }: { lat: string; lng: string }) {
-  const [p, setP] = useState({ lat: lat0, lng: lng0 }),
-    [open, setOpen] = useState(false);
-  const point: [number, number] | null = p.lat && p.lng && coordinates(+p.lat, +p.lng) ? [+p.lat, +p.lng] : null;
-  return (
-    <>
-      <label>Vĩ độ<input name="lat" value={p.lat} onChange={(e) => setP({ ...p, lat: e.target.value })} /></label>
-      <label>Kinh độ<input name="lng" value={p.lng} onChange={(e) => setP({ ...p, lng: e.target.value })} /></label>
-      <button type="button" className="btn ct-locate wide" onClick={() => setOpen(true)}><MapPinned size={17} /> Định vị</button>
-      <LocationPickerModal
-        open={open}
-        point={point}
-        onClose={() => setOpen(false)}
-        onConfirm={([a, b]) => {
-          setP({ lat: a.toFixed(6), lng: b.toFixed(6) });
-          setOpen(false);
-        }}
-      />
-    </>
-  );
+  const [p, setP] = useState({ lat: lat0, lng: lng0 });
+  return <LocationFields lat={p.lat} lng={p.lng} onChange={(lat, lng) => setP({ lat, lng })} />;
 }
 
 export default function Dashboard({
@@ -65,12 +50,13 @@ export default function Dashboard({
     [picker, setPicker] = useState(false),
     [link, setLink] = useState(""),
     [msg, setMsg] = useState(""),
+    [imagesBlocked, setImagesBlocked] = useState(false),
     [busy, lock] = useState(false);
   const router = useRouter();
   useEffect(() => {
     if (!editing && !office) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector(".pk")) {
         edit(null);
         editOffice(null);
       }
@@ -83,7 +69,7 @@ export default function Dashboard({
     };
   }, [editing, office]);
   async function run(f: FormData, action: string) {
-    if (busy) return;
+    if (busy || f.has("image_upload_blocked")) return;
     if (action === "delete" && !confirm("Xóa vĩnh viễn địa điểm và các báo cáo liên quan?")) return;
     f.set("action", action);
     lock(true);
@@ -105,6 +91,10 @@ export default function Dashboard({
     f.set("id", id);
     f.set("original_status", status);
     void run(f, action);
+  }
+  function openPlace(place: Place) {
+    setImagesBlocked(false);
+    edit(place);
   }
   function openOffice(o: OfficeRow) {
     editOffice(o);
@@ -166,7 +156,7 @@ export default function Dashboard({
       <header className="ad-head">
         <div>
           <h1>Quản trị</h1>
-          <p>{count("approved")} địa điểm đang đăng · {count("pending")} chờ duyệt · {openReports} báo cáo mở · {pendingNotes} chia sẻ chờ duyệt</p>
+          <p>{count("approved")} đã đăng · {count("pending")} chờ duyệt · {openReports} báo cáo mở · {pendingNotes} chia sẻ chờ duyệt</p>
         </div>
         <button className="outline" onClick={() => void logout()}>
           <LogOut size={15} />Đăng xuất
@@ -177,6 +167,7 @@ export default function Dashboard({
           <button
             key={k}
             className={tab === k ? "on" : ""}
+            aria-pressed={tab === k}
             onClick={() => {
               setTab(k);
               setQ("");
@@ -194,7 +185,7 @@ export default function Dashboard({
           <div className="ad-filter">
             <label>
               <Search size={16} />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên, xã, người đóng góp" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm địa điểm" aria-label="Tìm theo tên, xã, người đóng góp" />
             </label>
             <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Danh mục">
               <option value="">Mọi danh mục</option>
@@ -204,7 +195,7 @@ export default function Dashboard({
             </select>
           </div>
           {rows.length === 0 && <p className="ad-empty">Không có địa điểm phù hợp.</p>}
-          <ul className="ad-list">
+          <ul className="ad-list ad-places">
             {rows.map((p) => {
               const c = categories[p.category];
               return (
@@ -224,7 +215,7 @@ export default function Dashboard({
                         <button className="outline" disabled={busy} onClick={() => quick(p, "reject")}><X size={15} />Từ chối</button>
                       </>
                     )}
-                    <button className="outline" onClick={() => edit(p)}><Pencil size={15} />Sửa</button>
+                    <button className="outline" onClick={() => openPlace(p)}><Pencil size={15} />Sửa</button>
                   </div>
                 </li>
               );
@@ -247,7 +238,7 @@ export default function Dashboard({
                   </div>
                   <span className={"ad-badge " + (r.status === "open" ? "pending" : "approved")}>{r.status === "open" ? "Đang mở" : r.status === "resolved" ? "Đã xử lý" : "Đã bỏ qua"}</span>
                   <div className="ad-act">
-                    {p && <button className="outline" onClick={() => edit(p)}><Pencil size={15} />Sửa địa điểm</button>}
+                    {p && <button className="outline" onClick={() => openPlace(p)}><Pencil size={15} />Sửa địa điểm</button>}
                     {r.status === "open" && (
                       <>
                         <button className="btn" disabled={busy} onClick={() => short(r.id, "resolved")}><Check size={15} />Đã xử lý</button>
@@ -345,7 +336,7 @@ export default function Dashboard({
           <button className="ad-scrim" aria-label="Đóng" onClick={() => edit(null)} />
           <form
             key={editing.id}
-            className="ad-panel"
+            className="ad-panel ad-place-panel"
             onSubmit={(e) => {
               e.preventDefault();
               void run(new FormData(e.currentTarget), ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement)?.value || "save");
@@ -363,8 +354,8 @@ export default function Dashboard({
               <input type="hidden" name="original_status" value={editing.status} />
               <section>
                 <h3>Thông tin chính</h3>
-                <label>Tên địa điểm<input name="name" defaultValue={editing.name} required /></label>
-                <label>
+                <label className="wide">Tên địa điểm<input name="name" defaultValue={editing.name} required /></label>
+                <label className="wide">
                   Danh mục
                   <select name="category" defaultValue={editing.category}>
                     {Object.entries(categories).map(([k, c]) => (
@@ -387,18 +378,12 @@ export default function Dashboard({
                 <label>Khoảng giá<input name="price_range" defaultValue={editing.price_range ?? ""} /></label>
                 <label>Giờ mở cửa<input name="opening_hours" defaultValue={editing.opening_hours ?? ""} /></label>
               </section>
+              <PlaceImageEditor images={editing.images} onBlockedChange={setImagesBlocked} />
               <section>
                 <h3>Quản trị</h3>
                 <label className="wide">Ghi chú quản trị <small>(chỉ quản trị viên thấy)</small><textarea name="admin_note" rows={2} defaultValue={editing.admin_note ?? ""} /></label>
                 <p className="ad-meta">Gửi bởi <b>{editing.contributor_name}</b> · {new Date(editing.created_at).toLocaleString("vi-VN")}</p>
                 {editing.contributor_note && <blockquote>{editing.contributor_note}</blockquote>}
-                {editing.images.length > 0 && (
-                  <div className="ad-imgs">
-                    {editing.images.map((s, i) => (
-                      <a key={i} href={s} target="_blank" rel="noreferrer"><img src={s} alt={editing.name} /></a>
-                    ))}
-                  </div>
-                )}
               </section>
             </div>
             <footer>
@@ -414,11 +399,11 @@ export default function Dashboard({
               <div>
                 {editing.status === "pending" && (
                   <>
-                    <button className="outline" value="reject" disabled={busy}>Từ chối</button>
-                    <button className="btn" value="approve" disabled={busy}>Duyệt và đăng</button>
+                    <button className="outline" value="reject" disabled={busy || imagesBlocked}>Từ chối</button>
+                    <button className="btn" value="approve" disabled={busy || imagesBlocked}>Duyệt và đăng</button>
                   </>
                 )}
-                <button className={editing.status === "pending" ? "outline" : "btn"} value="save" disabled={busy}>Lưu</button>
+                <button className={editing.status === "pending" ? "outline" : "btn"} value="save" disabled={busy || imagesBlocked}>Lưu</button>
               </div>
             </footer>
           </form>

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { Check, Layers, LocateFixed, X } from "lucide-react";
@@ -84,16 +85,20 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
 
   useEffect(() => {
     if (!open) return;
-    setSel(point);
+    setSel(point ?? (matchMedia("(max-width: 768px), (pointer: coarse)").matches ? center : null));
     setTarget(null);
     setMsg("");
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", esc);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      onClose();
+    };
+    addEventListener("keydown", esc, true);
     return () => {
       document.body.style.overflow = prev;
-      removeEventListener("keydown", esc);
+      removeEventListener("keydown", esc, true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -122,7 +127,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
 
   if (!open) return null;
   const start = point || center;
-  return (
+  return createPortal(
     <div className="pk" role="dialog" aria-modal="true" aria-label="Định vị địa điểm">
       <div className="pk-box">
         <header className="pk-head">
@@ -177,6 +182,6 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
           </button>
         </footer>
       </div>
-    </div>
+    </div>, document.body
   );
 }

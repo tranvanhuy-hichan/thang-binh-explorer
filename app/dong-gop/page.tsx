@@ -1,13 +1,13 @@
 "use client";
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { LocateFixed, CheckCircle2, X, Send, ImagePlus, Check, MapPin, MapPinned } from "lucide-react";
+import { CheckCircle2, X, Send, ImagePlus, Check, MapPin } from "lucide-react";
 import { contribute } from "../actions";
 import { uploadPhoto, maxBytes } from "@/lib/cloudinary";
 import { parseMapsURL, coordinates } from "@/lib/geo";
 import { categories } from "@/lib/categories";
 import { communeNames, oldCommunesOf } from "@/lib/communes";
-import { LocationPickerMap, LocationPickerModal } from "@/components/map/MapWrapper";
+import LocationFields from "@/components/LocationFields";
 import PageHero from "@/components/PageHero";
 type Photo = {
   id: string;
@@ -30,8 +30,6 @@ export default function Contribute() {
     [lat, setLat] = useState(""),
     [lng, setLng] = useState(""),
     [hint, setHint] = useState(""),
-    [locating, locate] = useState(false),
-    [picker, setPicker] = useState(false),
     [photos, setPhotos] = useState<Photo[]>([]),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
@@ -43,28 +41,6 @@ export default function Contribute() {
     setLat(a.toFixed(6));
     setLng(b.toFixed(6));
     setHint("");
-  }
-  function here() {
-    if (!navigator.geolocation) {
-      setHint("Thiết bị chưa hỗ trợ định vị.");
-      return;
-    }
-    locate(true);
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        pick([p.coords.latitude, p.coords.longitude]);
-        locate(false);
-      },
-      (e) => {
-        setHint(
-          e.code === 1
-            ? "Bạn đã từ chối quyền vị trí. Hãy chọn trực tiếp trên bản đồ."
-            : "Không lấy được vị trí. Hãy chạm vào bản đồ.",
-        );
-        locate(false);
-      },
-      { timeout: 12000 },
-    );
   }
   async function upload(files: File[]) {
     setError("");
@@ -195,7 +171,7 @@ export default function Contribute() {
               <span>1</span>Giới thiệu địa điểm
             </h2>
             <div className="form-grid">
-              <label>
+              <label className="wide">
                 Tên địa điểm *
                 <input
                   required
@@ -206,7 +182,7 @@ export default function Contribute() {
                   placeholder="Ví dụ: Mì Quảng bà Hai"
                 />
               </label>
-              <label>
+              <label className="wide">
                 Danh mục *
                 <select
                   name="category"
@@ -271,8 +247,8 @@ export default function Contribute() {
                 </select>
               </label>
               <label>
-                Xã cũ trước sáp nhập
-                <select name="commune_old" key={commune} defaultValue="" disabled={!commune}>
+                Xã cũ
+                <select name="commune_old" aria-label="Xã cũ trước sáp nhập" key={commune} defaultValue="" disabled={!commune}>
                   <option value="">
                     {commune ? "Không rõ / không chọn" : "Chọn xã mới trước"}
                   </option>
@@ -297,83 +273,61 @@ export default function Contribute() {
                 Khoảng giá
                 <input name="price_range" placeholder="20.000đ – 40.000đ" />
               </label>
-              <div className="field-group">
-                <label>
-                  Giờ mở cửa
-                  <select
-                    value={hoursMode}
-                    onChange={(e) => setHoursMode(e.target.value)}
-                  >
-                    <option value="">Không rõ</option>
-                    <option value="all">Cả ngày</option>
-                    <option value="range">Giờ cụ thể</option>
-                    <option value="call">Liên hệ trước</option>
-                  </select>
-                </label>
-                {hoursMode === "range" && (
-                  <div className="time-range">
-                    <label>
-                      Mở lúc
-                      <input
-                        type="time"
-                        required
-                        value={openAt}
-                        onChange={(e) => setOpenAt(e.target.value)}
-                      />
-                    </label>
-                    <label>
-                      Đóng lúc
-                      <input
-                        type="time"
-                        required
-                        value={closeAt}
-                        onChange={(e) => setCloseAt(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                )}
-                <input
-                  type="hidden"
-                  name="opening_hours"
-                  value={
-                    hoursMode === "all"
-                      ? "Cả ngày"
-                      : hoursMode === "call"
-                        ? "Liên hệ trước"
-                        : hoursMode === "range"
-                          ? openAt + " – " + closeAt
-                          : ""
-                  }
-                />
-              </div>
+              <label>
+                Giờ mở cửa
+                <select
+                  value={hoursMode}
+                  onChange={(e) => setHoursMode(e.target.value)}
+                >
+                  <option value="">Không rõ</option>
+                  <option value="all">Cả ngày</option>
+                  <option value="range">Giờ cụ thể</option>
+                  <option value="call">Liên hệ trước</option>
+                </select>
+              </label>
+              {hoursMode === "range" && (
+                <>
+                  <label>
+                    Mở lúc
+                    <input type="time" required value={openAt} onChange={(e) => setOpenAt(e.target.value)} />
+                  </label>
+                  <label>
+                    Đóng lúc
+                    <input type="time" required value={closeAt} onChange={(e) => setCloseAt(e.target.value)} />
+                  </label>
+                </>
+              )}
+              <input
+                type="hidden"
+                name="opening_hours"
+                value={
+                  hoursMode === "all"
+                    ? "Cả ngày"
+                    : hoursMode === "call"
+                      ? "Liên hệ trước"
+                      : hoursMode === "range"
+                        ? openAt + " – " + closeAt
+                        : ""
+                }
+              />
             </div>
           </section>
           <section className="ct-step">
             <h2>
               <span>3</span>Vị trí trên bản đồ
             </h2>
-            <div className="ct-map">
-              <div className="mini">
-                <LocationPickerMap point={point} change={pick} />
-              </div>
-              <div className="ct-map-tools">
-                <p>
-                  Chạm vào bản đồ để đặt ghim, dán liên kết Google Maps hoặc
-                  nhập tọa độ.
-                </p>
-                <button
-                  type="button"
-                  className="outline"
-                  disabled={locating}
-                  onClick={here}
-                >
-                  <LocateFixed size={16} />
-                  {locating ? "Đang lấy vị trí…" : "Lấy vị trí hiện tại của tôi"}
-                </button>
+            <div className="form-grid">
+              <LocationFields lat={lat} lng={lng} required onChange={(a, b) => {
+                setLat(a);
+                setLng(b);
+                setHint("");
+              }} />
+              <details className="wide ct-map-link">
+                <summary>Dán liên kết Google Maps</summary>
                 <label>
-                  Dán link Google Maps
                   <input
                     type="text"
+                    aria-label="Liên kết Google Maps"
                     placeholder="https://maps.google.com/…"
                     onChange={(e) => {
                       const v = e.target.value,
@@ -388,48 +342,8 @@ export default function Contribute() {
                     }}
                   />
                 </label>
-                {hint && <p role="status">{hint}</p>}
-                <div className="form-grid">
-                  <label>
-                    Vĩ độ *
-                    <input
-                      name="lat"
-                      type="number"
-                      required
-                      step="any"
-                      min={-90}
-                      max={90}
-                      value={lat}
-                      onChange={(e) => setLat(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    Kinh độ *
-                    <input
-                      name="lng"
-                      type="number"
-                      required
-                      step="any"
-                      min={-180}
-                      max={180}
-                      value={lng}
-                      onChange={(e) => setLng(e.target.value)}
-                    />
-                  </label>
-                </div>
-                <button type="button" className="btn ct-locate" onClick={() => setPicker(true)}>
-                  <MapPinned size={17} /> Định vị
-                </button>
-                <LocationPickerModal
-                  open={picker}
-                  point={point}
-                  onClose={() => setPicker(false)}
-                  onConfirm={(p) => {
-                    pick(p);
-                    setPicker(false);
-                  }}
-                />
-              </div>
+                {hint && <small role="status">{hint}</small>}
+              </details>
             </div>
           </section>
           <section className="ct-step">
@@ -473,7 +387,7 @@ export default function Contribute() {
               </div>
             )}
             <div className="form-grid">
-              <label>
+              <label className="wide">
                 Tên người đóng góp
                 <input
                   name="contributor_name"
