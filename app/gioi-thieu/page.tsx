@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { communes } from "@/lib/communes";
 import CountUp from "@/components/CountUp";
 import PersonCard from "@/components/PersonCard";
+import ThangBinhQuiz from "@/components/ThangBinhQuiz";
 import { people } from "@/lib/people";
 export const metadata = {
   title: "Giới thiệu Thăng Bình · Thăng Bình Quê Tôi",
@@ -119,6 +120,9 @@ export default function About() {
           ))}
         </div>
         <p className="ab-note">Thông tin tổng hợp từ Wikipedia và các nguồn mở, có thể chưa đầy đủ hoặc còn thiếu chính xác.</p>
+      </section>
+      <section className="ab-sec" data-reveal>
+        <ThangBinhQuiz />
       </section>
       <section className="ab-sec ab-src">
         <h2>Nguồn và lưu ý</h2>

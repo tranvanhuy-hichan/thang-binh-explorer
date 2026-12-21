@@ -9,7 +9,6 @@ export default function SplashGate() {
     const wait = Math.max(0, 800 - performance.now());
     const t = setTimeout(() => {
       el.classList.add("done");
-      setTimeout(() => el.remove(), 600);
     }, wait);
     return () => clearTimeout(t);
   }, []);

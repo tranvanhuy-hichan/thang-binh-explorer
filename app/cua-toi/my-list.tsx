@@ -2,18 +2,24 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Bookmark, Copy, Navigation, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, CheckCircle2, Copy, Navigation, Trash2 } from "lucide-react";
 import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
+import { communes } from "@/lib/communes";
 import PageHero from "@/components/PageHero";
 import { visitLocation } from "@/lib/geo";
 import { routeURL } from "@/lib/near";
 import { useSavedPlaces } from "@/components/place-grid";
+import { useVisitedPlaces } from "@/lib/visited";
 import PlacePhoto from "@/components/PlacePhoto";
 
 export default function MyList({ all }: { all: Place[] }) {
   const { saved, toggle, move, clear } = useSavedPlaces();
+  const { visited } = useVisitedPlaces();
   const [status, setStatus] = useState("");
+  const visitedPlaces = all.filter((p) => visited.includes(p.id));
+  const visitedCommunes = new Set(visitedPlaces.map((p) => p.commune_new));
+  const pct = all.length ? Math.round((visitedPlaces.length / all.length) * 100) : 0;
   const list = saved.flatMap((id) => all.find((place) => place.id === id) || []);
   const exactStops = list.filter((place) => place.location_precision === "exact");
   const route = routeURL(exactStops);
@@ -41,6 +47,36 @@ export default function MyList({ all }: { all: Place[] }) {
   return (
     <main className="travel-shell subpage">
       <PageHero kicker="Của bạn" title="Danh sách của tôi" lead="Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này." image="/images/cua-khe.webp" position="center 55%" />
+      <section className="tb-passport" aria-label="Hộ chiếu khám phá Thăng Bình">
+        <div className="tb-passport-head">
+          <div>
+            <h2>Hộ chiếu khám phá 6 xã</h2>
+            <p>
+              Đã check-in <b>{visitedPlaces.length}/{all.length}</b> địa điểm ·{" "}
+              <b>{visitedCommunes.size}/6</b> xã
+            </p>
+          </div>
+          <span className="tb-passport-pct">{pct}%</span>
+        </div>
+        <div className="tb-passport-bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <div className="tb-passport-badges">
+          {communes.map((c) => {
+            const done = visitedCommunes.has(c.name);
+            return (
+              <Link
+                key={c.name}
+                href={`/kham-pha?xa=${encodeURIComponent(c.name)}`}
+                className={`tb-badge-chip${done ? " on" : ""}`}
+              >
+                <CheckCircle2 size={14} />
+                {c.name}
+              </Link>
+            );
+          })}
+        </div>
+      </section>
       {list.length > 0 ? <>
         <div className="my-actions">
           {route && <a className="btn" href={route} target="_blank" rel="noreferrer"><Navigation size={16} /> Mở lộ trình trong Google Maps</a>}

@@ -705,6 +705,206 @@
         }
       ],
       "location_precision": "area"
+    },
+    {
+      "match": "NEW:Mì gà Bình Tú",
+      "name": "Mì gà Bình Tú",
+      "category": "food",
+      "short_description": "Đặc sản mì Quảng gà vườn nức tiếng vùng Bình Tú cũ với sợi mì gạo mới thơm dẻo và nước nhưn đậm vị.",
+      "description": "Nhắc đến ẩm thực vùng đồng bằng Thăng Điền, nhiều người sành ăn xứ Quảng nhớ ngay tới tô mì gà Bình Tú.\n\n## Hương vị đặc trưng\nSợi mì được tráng từ gạo mới, mềm mà vẫn giữ độ dai. Phần nhưn làm từ gà vườn thả rông thịt săn chắc, rim cùng nghệ tươi, nén và đậu phộng rang giòn. Chan thêm ít nước dùng sền sệt, ăn kèm bánh tráng nướng giòn rụm và rổ rau sống tươi.\n\n## Khi ghé thưởng thức\nCác quán mì dọc trục Quốc lộ 1A và đường làng Bình Tú thường đông khách vào buổi sáng sớm và tầm trưa. Nên hỏi người dân địa phương để chọn đúng quán gia truyền.",
+      "address_new": "Khu vực Bình Tú cũ, xã Thăng Điền, Đà Nẵng",
+      "commune_new": "Thăng Điền",
+      "commune_old": "Bình Tú",
+      "lat": 15.68744,
+      "lng": 108.39523,
+      "price_range": "25.000 – 40.000 đ",
+      "opening_hours": "Buổi sáng",
+      "images": [
+        "/images/noodles.webp"
+      ],
+      "contributor_note": "Vị trí ghim theo khu vực xã cũ Bình Tú. Hỏi người địa phương để chọn quán ngon.",
+      "sources": [
+        {
+          "title": "Báo Dân Việt: Mì gà Bình Tú – món ngon đất Quảng",
+          "url": "https://danviet.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Lăng bà Phô Thị",
+      "name": "Lăng bà Phô Thị",
+      "category": "historical",
+      "short_description": "Di tích lịch sử – văn hóa gắn liền với huyền thoại thời vua Lê Thánh Tông Nam chinh ở làng Phô Thị xưa.",
+      "description": "Lăng bà Phô Thị nằm tại khu vực làng Phô Thị xưa, thuộc vùng Bình Tú cũ (nay là xã Thăng Điền).\n\n## Giá trị văn hóa\nDi tích gắn liền với câu chuyện lịch sử và truyền thuyết dân gian từ thời vua Lê Thánh Tông Nam chinh mở cõi. Trải qua nhiều thế hệ, người dân địa phương vẫn gìn giữ, trùng tu và hương khói vào các dịp lễ tiết trong năm.\n\n## Gợi ý khi ghé thăm\nNên ăn mặc lịch sự, giữ yên tĩnh khi vào khuôn viên lăng và có thể kết hợp thưởng thức mì gà Bình Tú gần đó.",
+      "address_new": "Thôn Tú Phương – Tú Cẩm (Bình Tú cũ), xã Thăng Điền, Đà Nẵng",
+      "commune_new": "Thăng Điền",
+      "commune_old": "Bình Tú",
+      "lat": 15.69144,
+      "lng": 108.40023,
+      "price_range": "Miễn phí",
+      "opening_hours": "Ban ngày",
+      "images": [
+        "/images/thang-dien.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Tú cũ.",
+      "sources": [
+        {
+          "title": "Báo Đà Nẵng: Bảo tồn di tích tại Bình Tú",
+          "url": "https://baodanang.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Đình Trà Sơn",
+      "name": "Đình Trà Sơn",
+      "category": "historical",
+      "short_description": "Di tích lịch sử – văn hóa cấp tỉnh lưu giữ kiến trúc đình làng cổ giữa không gian đồng bằng Bình Trung cũ.",
+      "description": "Đình Trà Sơn nằm trên địa bàn xã Bình Trung cũ (nay thuộc xã Thăng Điền), là công trình sinh hoạt văn hóa cộng đồng lâu đời của vùng trung du pha đồng bằng Thăng Bình.\n\n## Kiến trúc và đời sống\nĐình được địa phương quan tâm trùng tu, bảo tồn nhằm gìn giữ giá trị kiến trúc truyền thống và nếp sống làng quê xứ Quảng. Đây là nơi gắn kết các thế hệ dân làng trong những dịp cúng tế, họp mặt truyền thống.\n\n## Lưu ý\nTọa độ hiển thị theo khu vực xã Bình Trung cũ; nên hỏi đường người dân khi đến gần.",
+      "address_new": "Khu vực Bình Trung cũ, xã Thăng Điền, Đà Nẵng",
+      "commune_new": "Thăng Điền",
+      "commune_old": "Bình Trung",
+      "lat": 15.66909,
+      "lng": 108.41084,
+      "price_range": "Miễn phí",
+      "opening_hours": "Ban ngày",
+      "images": [
+        "/images/thang-dien.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Trung cũ.",
+      "sources": [
+        {
+          "title": "Báo Đà Nẵng: Trùng tu các di tích cấp tỉnh tại Thăng Bình",
+          "url": "https://baodanang.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Làng cổ An Thái",
+      "name": "Làng cổ An Thái",
+      "category": "historical",
+      "short_description": "Ngôi làng cổ mang dấu ấn cộng cư Chăm – Việt, nơi từng phát hiện bia Chăm cổ An Thái và dấu tích giếng cổ.",
+      "description": "Làng cổ An Thái thuộc vùng Bình An cũ (nay là xã Thăng Điền), là một trong những vùng đất có bề dày lịch sử giao thoa văn hóa Chăm – Việt ở xứ Quảng.\n\n## Dấu ấn khảo cổ\nTại đây từng phát hiện tấm bia Chăm cổ An Thái (hiện lưu giữ tại Bảo tàng Lịch sử Quốc gia), nhiều dấu tích giếng cổ cùng hệ thống văn khế, thư tịch thời Nguyễn phản ánh rõ quá trình cư trú lâu đời của cộng đồng.\n\n## Trải nghiệm\nPhù hợp cho người yêu thích lịch sử địa phương muốn dạo qua không gian làng quê cổ, tìm hiểu địa danh Miếu Dàng và các dấu tích xưa.",
+      "address_new": "Làng An Thái (Bình An cũ), xã Thăng Điền, Đà Nẵng",
+      "commune_new": "Thăng Điền",
+      "commune_old": "Bình An",
+      "lat": 15.64066,
+      "lng": 108.41738,
+      "price_range": "Miễn phí",
+      "opening_hours": "Ban ngày",
+      "images": [
+        "/images/region.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình An cũ.",
+      "sources": [
+        {
+          "title": "Báo Đà Nẵng: Dấu tích Chăm – Việt ở làng cổ An Thái",
+          "url": "https://baodanang.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Khu du lịch sinh thái Hố Thác",
+      "name": "Khu du lịch sinh thái Hố Thác",
+      "category": "tourism",
+      "short_description": "Thắng cảnh thác nước tự nhiên dài gần 3 km giữa vùng núi thôn Linh Cang với hồ nước trong xanh, mát lạnh.",
+      "description": "Nằm sâu trong vùng đồi núi thôn Linh Cang (xã Bình Phú cũ, nay là xã Thăng Phú), Hố Thác là điểm dã ngoại thiên nhiên hoang sơ được người dân địa phương và du khách yêu thích.\n\n## Cảnh quan thiên nhiên\nDòng thác tự nhiên kéo dài gần 3 km từ vùng giáp ranh Tiên Phước đổ xuống, tạo nên nhiều bậc đá và hồ nước trong xanh dưới tán rừng mát mẻ. Vào mùa hè, không khí ở Hố Thác rất dịu, thích hợp để tắm suối, cắm trại và thưởng thức đặc sản dân dã như gà thả vườn, cá bống suối.\n\n## Lưu ý an toàn\nNên đi theo nhóm vào mùa khô, mang giày bám tốt khi leo bậc đá và luôn dọn sạch rác trước khi rời đi.",
+      "address_new": "Thôn Linh Cang (Bình Phú cũ), xã Thăng Phú, Đà Nẵng",
+      "commune_new": "Thăng Phú",
+      "commune_old": "Bình Phú",
+      "lat": 15.65803,
+      "lng": 108.35657,
+      "price_range": "Tự do tham quan",
+      "opening_hours": "Ban ngày",
+      "images": [
+        "/images/ho-thac.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực thôn Linh Cang, Bình Phú cũ.",
+      "sources": [
+        {
+          "title": "Báo VietNamNet: Vẻ đẹp hoang sơ Hố Thác Thăng Bình",
+          "url": "https://vietnamnet.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Sông Trường Giang (đoạn Thăng Trường)",
+      "name": "Sông Trường Giang",
+      "category": "tourism",
+      "short_description": "Dải sông nước lợ chảy song song bờ biển với nhịp sống làng chài, bến ghe và khung cảnh hoàng hôn yên bình.",
+      "description": "Sông Trường Giang chạy song song với bờ biển Đông, đoạn qua xã Thăng Trường (vùng Bình Sa, Bình Hải cũ) mang vẻ đẹp hiền hòa đặc trưng của miền sông nước xứ Quảng.\n\n## Vẻ đẹp ven sông\nDọc hai bờ sông là những xóm nhỏ thanh bình, vuông tôm, rặng dừa nước và những chiếc ghe neo đậu cuối ngày. Buổi chiều hoàng hôn mặt nước phản chiếu ánh cam dịu nhẹ rất thích hợp để đạp xe dạo ven sông hoặc chụp ảnh phong cảnh.\n\n## Kết nối hành trình\nBạn có thể kết hợp thăm sông Trường Giang cùng chợ Tây Giang và các bãi biển hoang sơ ở Bình Hải – Bình Nam trong cùng một buổi chiều.",
+      "address_new": "Khu vực Bình Sa – Bình Hải cũ, xã Thăng Trường, Đà Nẵng",
+      "commune_new": "Thăng Trường",
+      "commune_old": "Bình Sa",
+      "lat": 15.70626,
+      "lng": 108.44516,
+      "price_range": "Miễn phí",
+      "opening_hours": "Cả ngày",
+      "images": [
+        "/images/song-truong-giang.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực ven sông Trường Giang, Bình Sa cũ.",
+      "sources": [
+        {
+          "title": "Báo Tuổi Trẻ: Hồi sinh dòng sông Trường Giang",
+          "url": "https://tuoitre.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Bãi biển Bình Hải – Bình Nam",
+      "name": "Bãi biển Bình Hải – Bình Nam",
+      "category": "tourism",
+      "short_description": "Dải biển cát trắng còn giữ nét hoang sơ, rặng dương xanh mát và không gian làng chài yên ả.",
+      "description": "Nằm ở phía đông nam Thăng Bình thuộc xã Thăng Trường (gồm vùng Bình Hải và Bình Nam cũ), dải biển này ít bị bê tông hóa và vẫn giữ được nét mộc mạc nguyên bản.\n\n## Trải nghiệm đáng thử\nBuổi sáng sớm có thể ngắm bình minh lên trên mặt biển, đi dạo dọc bờ cát phẳng hoặc trò chuyện với ngư dân kéo lưới. Buổi chiều rất hợp để hóng gió biển dưới những hàng dương xanh rì rào.\n\n## Lưu ý khi tắm biển\nBãi biển còn tự nhiên, không phải khu vực nào cũng có đội cứu hộ thường trực; hãy chọn đoạn biển quen thuộc và chú ý thời tiết, sóng lớn.",
+      "address_new": "Bờ biển Bình Hải – Bình Nam cũ, xã Thăng Trường, Đà Nẵng",
+      "commune_new": "Thăng Trường",
+      "commune_old": "Bình Hải",
+      "lat": 15.70331,
+      "lng": 108.4608,
+      "price_range": "Miễn phí",
+      "opening_hours": "Cả ngày",
+      "images": [
+        "/images/beach.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực bờ biển Bình Hải cũ.",
+      "sources": [
+        {
+          "title": "Báo Đà Nẵng: Tiềm năng du lịch biển vùng Đông Thăng Bình",
+          "url": "https://baodanang.vn/"
+        }
+      ],
+      "location_precision": "area"
+    },
+    {
+      "match": "NEW:Chợ Tây Giang",
+      "name": "Chợ Tây Giang",
+      "category": "tourism",
+      "short_description": "Ngôi chợ quê cổ kính rợp bóng cây sợp ở Bình Sa cũ — bối cảnh quay hình chợ Đo Đo trong phim Mắt Biếc.",
+      "description": "Chợ Tây Giang nằm tại vùng Bình Sa cũ (nay thuộc xã Thăng Trường), nổi tiếng rộng rãi sau khi được chọn làm bối cảnh quay chợ Đo Đo trong bộ phim điện ảnh Mắt Biếc.\n\n## Nét đẹp chân quê\nKhác với chợ Đo Đo nguyên mẫu ở xã Bình Quế (nay thuộc Thăng Phú), chợ Tây Giang còn giữ được khá nguyên vẹn không gian mái ngói xưa, gốc cây sợp cổ thụ và nhịp sinh hoạt mộc mạc của một phiên chợ làng xứ Quảng.\n\n## Gợi ý ghé thăm\nNên ghé vào buổi sáng sớm khi chợ còn đông vui, thưởng thức vài món quà quê giản dị và giữ trật tự, tôn trọng sinh hoạt của bà con tiểu thương.",
+      "address_new": "Thôn Tây Giang (Bình Sa cũ), xã Thăng Trường, Đà Nẵng",
+      "commune_new": "Thăng Trường",
+      "commune_old": "Bình Sa",
+      "lat": 15.71026,
+      "lng": 108.44116,
+      "price_range": "Miễn phí",
+      "opening_hours": "Buổi sáng",
+      "images": [
+        "/images/cho-do-do.webp"
+      ],
+      "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Sa cũ.",
+      "sources": [
+        {
+          "title": "Báo Mới: Ngôi chợ quay cảnh Mắt Biếc ở Quảng Nam",
+          "url": "https://baomoi.com/"
+        }
+      ],
+      "location_precision": "area"
     }
   ],
   "hide": [

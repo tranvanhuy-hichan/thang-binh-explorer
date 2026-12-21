@@ -1395,19 +1395,27 @@ main.reading{padding-bottom:80px}
 
   .tb-visit .button-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 0;
   }
 
   .tb-visit .button-row :is(.btn, .outline) {
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 3px;
     min-height: 44px;
-    padding: 6px 2px;
-    font-size: 13px;
+    padding: 5px 2px;
+    font-size: 12px;
     white-space: nowrap;
+  }
+
+  .tb-visit .button-row svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
 
   .tb-visit .share-link {
@@ -1484,5 +1492,220 @@ main.reading{padding-bottom:80px}
 
   .tb-map-explorer .place-card .save {
     right: 0;
+  }
+}
+
+/* ===== Tính năng tương tác: Check-in, Hộ chiếu 6 xã, Cảm nhận, Lưu tuyến & Quiz ===== */
+.tb-checkin-btn.on {
+  background: #18583f;
+  border-color: #18583f;
+  color: #fff;
+}
+.tb-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+.tb-react-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+}
+@media (max-width: 620px) {
+  .tb-reactions > span {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+}
+.tb-react-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.tb-react-chip.on {
+  background: #fdf0ec;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tb-passport {
+  padding: 20px 24px;
+  margin: 0 0 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #203d35 0%, #17302a 100%);
+  color: #fff;
+  display: grid;
+  gap: 14px;
+}
+.tb-passport-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tb-passport-head h2 {
+  font-size: 20px;
+  color: #fff;
+  margin: 0 0 4px;
+}
+.tb-passport-head p {
+  font-size: 14px;
+  color: #dce7e1;
+}
+.tb-passport-pct {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffd275;
+}
+.tb-passport-bar {
+  height: 8px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.tb-passport-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 100px;
+  background: #ffd275;
+  transition: width 0.4s ease;
+}
+.tb-passport-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tb-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d6e2dc;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tb-badge-chip.on {
+  background: #ffd275;
+  border-color: #ffd275;
+  color: #163f32;
+}
+.tb-save-trip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tb-save-trip small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.tb-quiz {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px #182d230d;
+  display: grid;
+  gap: 18px;
+}
+.tb-quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tb-quiz-step {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: #eef5f0;
+  color: #18583f;
+}
+.tb-quiz-body h3 {
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.tb-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tb-quiz-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fbfbf8;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+.tb-quiz-opt:hover:not(:disabled) {
+  border-color: #18583f;
+  background: #f2f7f3;
+}
+.tb-quiz-opt.is-correct {
+  border-color: #186550;
+  background: #e7f4ee;
+  color: #124838;
+}
+.tb-quiz-opt.is-wrong {
+  border-color: #b73826;
+  background: #fcebe8;
+  color: #8f2617;
+}
+.tb-quiz-feedback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f6f7f1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tb-quiz-feedback p {
+  font-size: 14px;
+  line-height: 1.55;
+  flex: 1;
+  min-width: min(100%, 260px);
+}
+.tb-quiz-result {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 8px;
+}
+.tb-quiz-result svg {
+  color: #d99418;
+}
+@media (max-width: 640px) {
+  .tb-quiz-options {
+    grid-template-columns: 1fr;
   }
 }

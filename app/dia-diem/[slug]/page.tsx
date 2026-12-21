@@ -8,6 +8,8 @@ import { categories } from "@/lib/categories";
 import { visitLocation } from "@/lib/geo";
 import { publicNotes } from "@/lib/community";
 import SaveButton from "@/components/save-button";
+import CheckinButton from "@/components/CheckinButton";
+import PlaceReaction from "@/components/PlaceReaction";
 import NoteForm from "@/components/note-form";
 import NoteList from "@/components/note-list";
 import ShareLink from "@/components/share-link";
@@ -71,8 +73,10 @@ export default async function Detail({ params }: Props) {
         <div className="button-row">
           <a href={location.href} className="btn" target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" /> Chỉ đường</a>
           <SaveButton id={place.id} name={place.name} />
+          <CheckinButton id={place.id} name={place.name} />
           <ShareLink title={place.name} />
         </div>
+        <PlaceReaction placeId={place.id} />
       </section>
       <div className="detail-grid">
         <div className="detail-main">
