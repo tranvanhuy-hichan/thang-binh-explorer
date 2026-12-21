@@ -1,6 +1,6 @@
 "use client";
 import L from "leaflet";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, GeoJSON, useMap } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
 import type { Office } from "@/lib/guides";
@@ -28,15 +28,63 @@ const pinHTML = (code: string, extra: number) => {
 
 const isPinned = (o: Office): o is Office & { lat: number; lng: number } =>
   typeof o.lat === "number" && typeof o.lng === "number";
+
+function OfficeMarker({ group, communeGroup, active, onSelect }: {
+  group: (Office & { lat: number; lng: number })[];
+  communeGroup: boolean;
+  active: boolean;
+  onSelect?: (offices: Office[]) => void;
+}) {
+  const first = group[0];
+  const code = communeGroup ? "UBND" : first.code;
+  const extra = group.length - 1;
+  const point = communeGroup
+    ? L.latLngBounds(group.map((office) => [office.lat, office.lng] as L.LatLngTuple)).getCenter()
+    : L.latLng(first.lat, first.lng);
+  const position = useMemo(() => L.latLng(point.lat, point.lng), [point.lat, point.lng]);
+  const icon = useMemo(() => L.divIcon({
+    className: "office-pin" + (active ? " active" : ""),
+    iconSize: [36, 46],
+    iconAnchor: [18, 46],
+    popupAnchor: [0, -42],
+    html: pinHTML(code, extra),
+  }), [code, extra, active]);
+  return <Marker
+    title={communeGroup ? `${group.length} cơ quan · Xã ${first.name}` : group.map((o) => o.title).join(", ")}
+    position={position}
+    icon={icon}
+    zIndexOffset={active ? 1000 : 0}
+    eventHandlers={onSelect ? { click: () => onSelect(group) } : undefined}
+  >
+    {!onSelect && <Popup maxHeight={220} minWidth={200} maxWidth={260}>
+      <strong>Xã {first.name}</strong>
+      {group.map((o) => (
+        <div className="office-row" key={o.code + o.name}>
+          <b>{o.title}</b>
+          {o.address && <span>{o.address}</span>}
+          <small>{o.label}</small>
+          {(o.phone || (o as { via?: string }).via) && (
+            <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
+          )}
+          <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">Chỉ đường ↗</a>
+        </div>
+      ))}
+    </Popup>}
+  </Marker>;
+}
 /** Chỉ cơ quan đã được ghim vị trí (có lat, lng) mới hiện trên bản đồ. Cơ quan chưa ghim chỉ có trong danh sách. */
 export function OfficeLayer({
   rows,
   focus = false,
   outline = false,
+  onSelect,
+  selected = [],
 }: {
   rows: Office[];
   focus?: boolean;
   outline?: boolean;
+  onSelect?: (offices: Office[]) => void;
+  selected?: Office[];
 }) {
   const map = useMap();
   const [groupByCommune, setGroupByCommune] = useState(() => map.getZoom() <= 10);
@@ -92,42 +140,13 @@ export function OfficeLayer({
               style={{ color: "#c8202f", weight: 2, fillOpacity: 0.06 }}
             />
           ))}
-      {Array.from(groups.entries()).map(([k, group]) => {
-        const first = group[0];
-        const communeGroup = groupByCommune && group.length > 1;
-        const position = communeGroup
-          ? L.latLngBounds(group.map((office) => [office.lat, office.lng] as L.LatLngTuple)).getCenter()
-          : L.latLng(first.lat, first.lng);
-        return (
-          <Marker
-            key={k}
-            title={communeGroup ? `${group.length} cơ quan · Xã ${first.name}` : group.map((o) => o.title).join(", ")}
-            position={position}
-            icon={L.divIcon({
-              className: "office-pin",
-              iconSize: [36, 46],
-              iconAnchor: [18, 46],
-              popupAnchor: [0, -42],
-              html: pinHTML(communeGroup ? "UBND" : first.code, group.length - 1),
-            })}
-          >
-            <Popup maxHeight={220} minWidth={200} maxWidth={260}>
-              <strong>Xã {first.name}</strong>
-              {group.map((o) => (
-                <div className="office-row" key={o.code + o.name}>
-                  <b>{o.title}</b>
-                  {o.address && <span>{o.address}</span>}
-                  <small>{o.label}</small>
-                  {(o.phone || (o as { via?: string }).via) && (
-                    <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
-                  )}
-                  <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">Chỉ đường ↗</a>
-                </div>
-              ))}
-            </Popup>
-          </Marker>
-        );
-      })}
+      {Array.from(groups.entries()).map(([k, group]) => <OfficeMarker
+        key={k}
+        group={group}
+        communeGroup={groupByCommune && group.length > 1}
+        active={group.some((office) => selected.some((item) => item.name === office.name && item.code === office.code))}
+        onSelect={onSelect}
+      />)}
     </>
   );
 }

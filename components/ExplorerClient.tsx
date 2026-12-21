@@ -42,6 +42,28 @@ export function Badge({ place }: { place: Place }) {
     </span>
   );
 }
+
+function OfficeDetails({ offices }: { offices: Office[] }) {
+  return <div className="tb-map-office-details">
+    {offices.map((office) => {
+      const phone = office.phone || (office as { via?: string }).via;
+      const directions = typeof office.lat === "number" && typeof office.lng === "number"
+        ? `https://www.google.com/maps/search/?api=1&query=${office.lat},${office.lng}`
+        : officeSearch(office);
+      return <article key={office.name + office.code} className="tb-map-office-card">
+        {offices.length > 1 && <h3>{office.title}</h3>}
+        {office.address && <p><MapPin size={14} /> {office.address}</p>}
+        {office.label && <p>{office.label}</p>}
+        {phone && <p><Phone size={14} /> {phone}</p>}
+        <div className="tb-map-place-actions tb-map-office-actions">
+          <a className="btn" href={directions} target="_blank" rel="noreferrer"><Navigation size={15} /> Chỉ đường</a>
+          {phone && <a className="outline" href={`tel:${phone}`}><Phone size={15} /> Gọi điện</a>}
+          <Link className="outline" href={officeDirectoryHref(office.name, "", office.code)}>Chi tiết <ArrowUpRight size={14} /></Link>
+        </div>
+      </article>;
+    })}
+  </div>;
+}
 export default function ExplorerClient({
   all,
   offices,
@@ -55,8 +77,10 @@ export default function ExplorerClient({
   const service = officeMode ? discovery.service : "";
   const { saved, toggle } = useSavedPlaces();
   const [selected, select] = useState<Place | null>(null),
+    [selectedOffices, selectOffices] = useState<Office[]>([]),
     [layers, setLayers] = useState({ current: true, old: false }),
     [sheet, setSheet] = useState(0),
+    [selectionRevision, setSelectionRevision] = useState(0),
     [mobileFilters, showFilters] = useState(false);
   const explorer = useRef<HTMLElement>(null);
   const results = useRef<HTMLElement>(null);
@@ -68,6 +92,10 @@ export default function ExplorerClient({
     !savedView && (!cat || officeMode) ? officeResults : [];
   const matches = base.filter((p) => !cat || p.category === cat),
     active = matches.find((p) => p.id === selected?.id) || null;
+  const activeOffices = visibleOffices.filter((office) => selectedOffices.some((item) => item.name === office.name && item.code === office.code));
+  const hasSelection = !!active || activeOffices.length > 0;
+  const officeTitle = activeOffices.length === 1 ? activeOffices[0].title : `${activeOffices.length} cơ quan`;
+  const officeArea = [...new Set(activeOffices.map((office) => `Xã ${office.name}`))].join(" · ");
   const location = active ? visitLocation(active) : null;
   const mapArea = area || suggestedCommune?.name || "";
   const resultCount = [
@@ -78,20 +106,30 @@ export default function ExplorerClient({
     ? officeDirectoryHref(area, q, service)
     : discoveryHref("/kham-pha", params, { xa: area });
   const resultTitle = savedView ? "Đã lưu" : officeMode ? "Cơ quan" : "Khám phá Thăng Bình";
-  const maxSheet = active ? 1 : 2;
+  const maxSheet = hasSelection ? 1 : 2;
   if (sort === "az") matches.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   function reset() {
     select(null);
+    selectOffices([]);
     updateDiscovery({ q: "", cat: "", xa: "", service: "" });
   }
   function choose(p: Place, fromMap = false) {
     select(p);
+    selectOffices([]);
+    setSelectionRevision((value) => value + 1);
     setSheet(1);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       showFilters(false);
     } else if (fromMap) {
       document.getElementById("card-" + p.id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
+  }
+  function chooseOffices(rows: Office[]) {
+    select(null);
+    selectOffices(rows);
+    setSelectionRevision((value) => value + 1);
+    setSheet(1);
+    showFilters(false);
   }
   function clearDrag() {
     drag.current = null;
@@ -100,11 +138,13 @@ export default function ExplorerClient({
   }
   function closePlace() {
     select(null);
+    selectOffices([]);
     setSheet(0);
   }
   function toggleList() {
-    if (active) {
+    if (hasSelection) {
       select(null);
+      selectOffices([]);
       setSheet(2);
     } else {
       setSheet(sheet === 0 ? 2 : 0);
@@ -124,6 +164,7 @@ export default function ExplorerClient({
             if (e.key === "Enter") {
               e.currentTarget.blur();
               select(null);
+              selectOffices([]);
               setSheet(1);
             }
           }}
@@ -210,7 +251,7 @@ export default function ExplorerClient({
     </>
   );
   return (
-    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${active ? " has-selection" : ""}`}>
+    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}`}>
       <aside className="side">
         <h1 className="sr">{savedView ? "Địa điểm đã lưu" : "Bản đồ Thăng Bình"}</h1>
         <section className="filters">
@@ -230,7 +271,7 @@ export default function ExplorerClient({
             className="sheet-handle"
             aria-label="Đổi chiều cao bảng kết quả"
             aria-expanded={sheet > 0}
-            aria-controls={active ? "map-place-panel" : "map-results-list"}
+            aria-controls={hasSelection ? "map-place-panel" : "map-results-list"}
             onPointerDown={(e) => {
               if (!e.isPrimary || e.button !== 0 || !results.current) return;
               drag.current = { start: e.clientY, height: results.current.offsetHeight };
@@ -274,13 +315,13 @@ export default function ExplorerClient({
           </div>
           <div className="tb-map-sheet-heading">
             <div>
-              <h2>{active?.name ?? resultTitle}</h2>
-              <p>{active ? `Xã ${active.commune_new}${location?.approximate ? " · Vị trí gần đúng" : ""}` : resultCount}</p>
+              <h2>{active?.name ?? (activeOffices.length ? officeTitle : resultTitle)}</h2>
+              <p>{active ? `Xã ${active.commune_new}${location?.approximate ? " · Vị trí gần đúng" : ""}` : activeOffices.length ? officeArea : resultCount}</p>
             </div>
-            {active && <button type="button" className="tb-map-dismiss" aria-label="Đóng địa điểm" onClick={closePlace}><X size={18} /></button>}
-            <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!active && sheet > 0}>
-              {sheet === 0 || active ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-              {sheet === 0 || active ? "Danh sách" : "Thu gọn"}
+            {hasSelection && <button type="button" className="tb-map-dismiss" aria-label="Đóng thông tin" onClick={closePlace}><X size={18} /></button>}
+            <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!hasSelection && sheet > 0}>
+              {sheet === 0 || hasSelection ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              {sheet === 0 || hasSelection ? "Danh sách" : "Thu gọn"}
             </button>
           </div>
           {active && location && <div className="tb-map-place" id="map-place-panel">
@@ -296,6 +337,7 @@ export default function ExplorerClient({
               </button>
             </div>
           </div>}
+          {activeOffices.length > 0 && <div className="tb-map-place tb-map-office-panel" id="map-place-panel"><OfficeDetails offices={activeOffices} /></div>}
           <div className="list" id="map-results-list">
             <Link className="text-link tb-mobile-directory" href={directoryHref}>
               {officeMode ? "Mở danh bạ cơ quan" : "Xem địa điểm và cẩm nang"} <ArrowUpRight size={14} />
@@ -357,10 +399,7 @@ export default function ExplorerClient({
                     <div className={"of-row" + (pinned ? " pinned" : "")} key={o.name + o.code}>
                       <button
                         className="of-main"
-                        onClick={() => {
-                          updateDiscovery({ cat: "offices", xa: o.name, service: o.code });
-                          setSheet(0);
-                        }}
+                        onClick={() => chooseOffices([o])}
                       >
                         <span className="of-ico" title={pinned ? "Đã ghim trên bản đồ" : "Chưa ghim trên bản đồ"}>
                           {pinned ? <MapPin size={17} aria-hidden="true" /> : <MapPinOff size={17} aria-hidden="true" />}
@@ -429,9 +468,17 @@ export default function ExplorerClient({
           officeMode={officeMode}
           selected={active}
           onSelect={(p) => choose(p, true)}
+          selectedOffices={activeOffices}
+          onSelectOffices={chooseOffices}
+          onClearSelection={closePlace}
+          selectionRevision={selectionRevision}
           layers={layers}
           setLayers={setLayers}
         />
+        {activeOffices.length > 0 && <div className="selection panel tb-map-office-selection">
+          <button className="close" onClick={closePlace} aria-label="Đóng thông tin cơ quan"><X size={16} /></button>
+          <div><h3>{officeTitle}</h3><p>{officeArea}</p><OfficeDetails offices={activeOffices} /></div>
+        </div>}
         {active && location && (
           <div className="selection panel">
             <button

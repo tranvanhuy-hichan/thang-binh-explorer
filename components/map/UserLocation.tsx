@@ -13,6 +13,8 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
   const [status, setStatus] = useState<Status>("idle");
   const start = useRef<() => void>(() => {});
   const focusOnFix = useRef(false);
+  const locate = useRef(onLocate);
+  locate.current = onLocate;
 
   useEffect(() => {
     let active = true;
@@ -45,12 +47,13 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
         update({ point, accuracy: coords.accuracy }, "ready");
         if (focusOnFix.current) {
           focusOnFix.current = false;
-          onLocate(point);
+          locate.current(point);
         }
       }, (error) => {
         if (!active) return;
         if (error.code === error.PERMISSION_DENIED) {
           stop();
+          focusOnFix.current = false;
           update(null, "denied");
         } else {
           setStatus((current) => current === "ready" ? current : "unavailable");
@@ -62,6 +65,7 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
       if (permission?.state === "granted") track();
       if (permission?.state === "denied") {
         stop();
+        focusOnFix.current = false;
         update(null, "denied");
       }
     }
@@ -70,10 +74,7 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
       stop();
       track();
     };
-    if (mobile) {
-      focusOnFix.current = true;
-      track();
-    }
+    if (mobile) track();
     navigator.permissions?.query({ name: "geolocation" }).then((result) => {
       if (!active) return;
       permission = result;
@@ -86,7 +87,7 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
       stop();
       permission?.removeEventListener("change", permissionChanged);
     };
-  }, [onLocate]);
+  }, []);
 
   const label = {
     idle: "Vị trí của tôi",
@@ -104,14 +105,16 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
       aria-label="Vị trí của tôi"
       title={label}
       data-located={position ? "true" : undefined}
+      data-locating={status === "locating" ? "true" : undefined}
+      aria-busy={status === "locating"}
       onClick={() => {
         if (position) onLocate(position.point);
         else {
           focusOnFix.current = true;
-          start.current();
+          if (status !== "locating") start.current();
         }
       }}
-      disabled={status === "locating" || status === "unsupported"}
+      disabled={status === "unsupported"}
     >
       <LocateFixed size={19} aria-hidden="true" />
     </button>

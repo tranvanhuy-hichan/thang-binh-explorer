@@ -13,7 +13,6 @@ import { Compass, Plus, Minus, Layers, Navigation2 } from "lucide-react";
 import type { FeatureCollection } from "geojson";
 import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
-import { center } from "@/lib/geo";
 import BoundaryControl from "./BoundaryControl";
 import type { LayersState } from "./BoundaryControl";
 import { Base, availableBases, type BaseKey } from "./base";
@@ -28,6 +27,10 @@ type Props = {
   area: string;
   selected: Place | null;
   onSelect: (p: Place) => void;
+  selectedOffices: Office[];
+  onSelectOffices: (offices: Office[]) => void;
+  onClearSelection: () => void;
+  selectionRevision: number;
   layers: LayersState;
   setLayers: (x: LayersState) => void;
 };
@@ -35,6 +38,8 @@ const DESKTOP_MIN_ZOOM = 11;
 const MOBILE_MIN_ZOOM = 9;
 const MOBILE_MAP_QUERY = "(max-width: 1023px)";
 const REGION_BOUNDS: L.LatLngTuple[] = [[15.1, 107.75], [16.4, 108.95]];
+const OVERVIEW_CENTER: L.LatLngTuple = [15.71, 108.365];
+const overviewZoom = () => matchMedia(MOBILE_MAP_QUERY).matches ? 11 : 12;
 /** Mỗi xã một màu riêng để dễ phân biệt. */
 const AREA_COLOR: Record<string, string> = {
   "Thăng Bình": "#e11d48",
@@ -108,19 +113,41 @@ function Boundaries({ kind, data }: { kind: "new" | "old"; data: FeatureCollecti
     />
   );
 }
-function Camera({ selected, area, boundaries }: { selected: Place | null; area: string; boundaries: FeatureCollection | null }) {
+function Camera({ selected, selectedOffices, selectionRevision, onClearSelection, area, boundaries }: {
+  selected: Place | null;
+  selectedOffices: Office[];
+  selectionRevision: number;
+  onClearSelection: () => void;
+  area: string;
+  boundaries: FeatureCollection | null;
+}) {
   const map = useMap();
   const [zoomLimits, setZoomLimits] = useState({ atMin: false, atMax: false });
-  const locate = useCallback((point: L.LatLngTuple) => {
+  const officePoints = selectedOffices.flatMap((office) => typeof office.lat === "number" && typeof office.lng === "number" ? [[office.lat, office.lng] as L.LatLngTuple] : []);
+  const officeCenter = officePoints.length ? L.latLngBounds(officePoints).getCenter() : null;
+  const lat = selected?.lat ?? officeCenter?.lat;
+  const lng = selected?.lng ?? officeCenter?.lng;
+  const singlePoint = !!selected || officePoints.length === 1 || (officePoints.length > 1 && officePoints.every(([lat, lng]) => lat === officePoints[0][0] && lng === officePoints[0][1]));
+
+  const moveTo = useCallback((point: L.LatLng, zoom: number, offset: number) => {
+    const target = map.unproject(map.project(point, zoom).add([0, offset]), zoom);
+    map.stop();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      map.setView(target, zoom, { animate: false });
+    } else if (zoom === map.getZoom() && map.project(map.getCenter(), zoom).distanceTo(map.project(target, zoom)) < map.getSize().y) {
+      map.panTo(target, { animate: true, duration: 0.35 });
+    } else {
+      map.flyTo(target, zoom, { duration: 0.55 });
+    }
+  }, [map]);
+  const locate = (point: L.LatLngTuple) => {
+    onClearSelection();
     const bounds = L.latLngBounds(REGION_BOUNDS);
     map.stop();
     map.setMaxBounds(bounds.contains(point) ? bounds : bounds.extend(point).pad(0.12));
-    const zoom = Math.max(map.getZoom(), 14);
-    const offset = window.matchMedia(MOBILE_MAP_QUERY).matches ? Math.min(84, map.getSize().y * 0.13) : 0;
-    const target = map.unproject(map.project(L.latLng(point), zoom).add([0, offset]), zoom);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) map.setView(target, zoom, { animate: false });
-    else map.flyTo(target, zoom, { duration: 0.55 });
-  }, [map]);
+    const zoom = Math.max(Math.round(map.getZoom()), 14);
+    moveTo(L.latLng(point), zoom, 0);
+  };
   useEffect(() => {
     const viewport = window.matchMedia(MOBILE_MAP_QUERY);
     function updateZoomButtons() {
@@ -154,19 +181,18 @@ function Camera({ selected, area, boundaries }: { selected: Place | null; area: 
     } : { maxZoom: 14, padding: [22, 22], animate: false });
   }, [area, boundaries, map]);
   useEffect(() => {
-    if (!selected) return;
-    const zoom = selected.location_precision === "exact" ? 15 : 14;
-    const mobile = window.matchMedia(MOBILE_MAP_QUERY).matches;
-    const point = L.latLng(selected.lat, selected.lng);
-    const target = mobile
-      ? map.unproject(map.project(point, zoom).add([0, Math.min(84, map.getSize().y * 0.13)]), zoom)
-      : point;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      map.setView(target, zoom, { animate: false });
-    } else {
-      map.flyTo(target, zoom, { duration: 0.55 });
-    }
-  }, [map, selected]);
+    if (typeof lat !== "number" || typeof lng !== "number") return;
+    const frame = requestAnimationFrame(() => {
+      const sheet = map.getContainer().closest(".tb-map-explorer")?.querySelector(".results");
+      const offset = matchMedia(MOBILE_MAP_QUERY).matches && sheet
+        ? Math.min(map.getSize().y * 0.3, Math.max(0, (sheet.clientHeight - 60) / 2))
+        : 0;
+      const currentZoom = Math.round(map.getZoom());
+      const zoom = singlePoint ? Math.max(currentZoom, 15) : currentZoom;
+      moveTo(L.latLng(lat, lng), zoom, offset);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [map, lat, lng, singlePoint, selectionRevision, moveTo]);
   useEffect(() => {
     const obs = new ResizeObserver(() => map.invalidateSize());
     obs.observe(map.getContainer());
@@ -179,8 +205,10 @@ function Camera({ selected, area, boundaries }: { selected: Place | null; area: 
         aria-label="Về trung tâm Thăng Bình"
         title="Về trung tâm Thăng Bình"
         onClick={() => {
-          map.stop().setView(center, 12, { animate: false });
+          onClearSelection();
+          map.stop();
           map.setMaxBounds(REGION_BOUNDS);
+          moveTo(L.latLng(OVERVIEW_CENTER), overviewZoom(), 0);
         }}
       >
         <Compass />
@@ -201,6 +229,10 @@ export default function ThangBinhMap({
   area,
   selected,
   onSelect,
+  selectedOffices,
+  onSelectOffices,
+  onClearSelection,
+  selectionRevision,
   layers,
   setLayers,
   offices,
@@ -224,8 +256,8 @@ export default function ThangBinhMap({
   return (
     <div className="map-frame">
       <MapContainer
-        center={center}
-        zoom={12}
+        center={OVERVIEW_CENTER}
+        zoom={overviewZoom()}
         zoomControl={false}
         minZoom={DESKTOP_MIN_ZOOM}
         maxZoom={19}
@@ -243,8 +275,8 @@ export default function ThangBinhMap({
             iconSize: [110, 25],
           })}
         />
-        <Camera selected={selected} area={area} boundaries={currentBoundaries} />
-        <OfficeLayer rows={offices} focus={officeMode && !area} />
+        <Camera selected={selected} selectedOffices={selectedOffices} selectionRevision={selectionRevision} onClearSelection={onClearSelection} area={area} boundaries={currentBoundaries} />
+        <OfficeLayer rows={offices} focus={officeMode && !area} onSelect={onSelectOffices} selected={selectedOffices} />
         <ScaleControl position="bottomleft" imperial={false} />
         {layers.current && <Boundaries kind="new" data={currentBoundaries} />}
         {layers.old && <Boundaries kind="old" data={oldBoundaries} />}

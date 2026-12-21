@@ -24,7 +24,12 @@ export default function PlaceCluster({
   const map = useMap();
   const pick = useRef(onSelect);
   pick.current = onSelect;
-  const signature = places.map((p) => p.id).join(",");
+  const currentPlaces = useRef(places);
+  currentPlaces.current = places;
+  const selection = useRef(selectedId);
+  selection.current = selectedId;
+  const markers = useRef(new Map<string, L.Marker>());
+  const signature = JSON.stringify(places.map((p) => [p.id, p.lat, p.lng, p.category, p.name, p.location_precision]));
   useEffect(() => {
     const group = new MarkerClusterGroup({
       showCoverageOnHover: false,
@@ -51,8 +56,9 @@ export default function PlaceCluster({
       const marker = L.marker([p.lat, p.lng], {
         title: label,
         alt: label,
+        zIndexOffset: selection.current === p.id ? 1000 : 0,
         icon: L.divIcon({
-          className: ["map-marker", approximate && "is-approximate", p.id === selectedId && "active"].filter(Boolean).join(" "),
+          className: ["map-marker", approximate && "is-approximate"].filter(Boolean).join(" "),
           iconSize: [34, 42],
           iconAnchor: [17, 40],
           html: renderToStaticMarkup(
@@ -65,7 +71,12 @@ export default function PlaceCluster({
       const tooltip = document.createElement("span");
       tooltip.textContent = label;
       marker.bindTooltip(tooltip, { direction: "bottom", permanent: true, className: "place-label" });
-      marker.on("click", () => pick.current(p));
+      marker.on("add", () => marker.getElement()?.classList.toggle("active", selection.current === p.id));
+      marker.on("click", () => {
+        const place = currentPlaces.current.find((item) => item.id === p.id);
+        if (place) pick.current(place);
+      });
+      markers.current.set(p.id, marker);
       group.addLayer(marker);
     }
     map.addLayer(group as unknown as L.Layer);
@@ -76,8 +87,17 @@ export default function PlaceCluster({
     return () => {
       map.off("zoomend", sync);
       map.removeLayer(group as unknown as L.Layer);
+      markers.current.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, signature, selectedId]);
+  }, [map, signature]);
+  useEffect(() => {
+    markers.current.forEach((marker, id) => {
+      const active = id === selectedId;
+      marker.getElement()?.classList.toggle("active", active);
+      const zIndex = active ? 1000 : 0;
+      if (marker.options.zIndexOffset !== zIndex) marker.setZIndexOffset(zIndex);
+    });
+  }, [selectedId]);
   return null;
 }
