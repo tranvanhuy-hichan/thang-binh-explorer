@@ -1,4 +1,5 @@
 "use client";
+import { mediaUrl } from "@/lib/media";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { CheckCircle2, X, Send, ImagePlus, Check, MapPin } from "lucide-react";
@@ -137,7 +138,7 @@ export default function Contribute() {
         kicker="Đóng góp"
         title="Ghi lại một địa điểm"
         lead="Một quán ăn, một góc quê hay một điểm đến bạn yêu thích ở Thăng Bình. Quản trị viên sẽ đọc rồi mới đăng."
-        image="/images/ha-lam.webp"
+        image={mediaUrl("/images/ha-lam.webp")}
         position="center 40%"
       />
       <div className="ct-grid">

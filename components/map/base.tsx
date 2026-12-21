@@ -1,4 +1,5 @@
 "use client";
+import { mediaUrl } from "@/lib/media";
 import { useEffect, useState } from "react";
 import { ImageOverlay, TileLayer, useMapEvents } from "react-leaflet";
 import L from "leaflet";
@@ -85,7 +86,7 @@ export function Base({ style = "satellite" }: { style?: BaseKey }) {
   return (
     <>
       <ImageOverlay
-        url="/images/region.webp"
+        url={mediaUrl("/images/region.webp")}
         bounds={region}
         pane="tilePane"
         zIndex={0}

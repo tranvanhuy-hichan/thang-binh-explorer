@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,11 +28,12 @@ export default async function Article(p: Props) {
         {g.photo && (
           <figure>
             <Image
+              unoptimized
               priority
               sizes="100vw"
               width={960}
               height={600}
-              src={"/images/" + g.slug + ".webp"}
+              src={mediaUrl("/images/" + g.slug + ".webp")}
               alt={g.name}
             />
             <figcaption>

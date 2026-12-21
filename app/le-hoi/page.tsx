@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { listFestivals } from "@/lib/festivals";
@@ -14,7 +15,7 @@ export default async function Page() {
   return (
     <main className="fv">
       <section className="fv-hero">
-        <img src="/images/thuyen-thung.webp" alt="" style={{ objectPosition: "center 70%" }} />
+        <img src={mediaUrl("/images/thuyen-thung.webp")} alt="" style={{ objectPosition: "center 70%" }} />
         <div className="fv-hero-copy">
           <p className="sb-eyebrow">Văn hóa</p>
           <h1>Lễ hội Thăng Bình</h1>

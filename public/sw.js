@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "thang-binh-v";
-const CACHE_VERSION = `${CACHE_PREFIX}5`;
+const CACHE_VERSION = `${CACHE_PREFIX}6`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
@@ -42,6 +42,25 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+  // Ảnh địa điểm và nền bản đồ được chuyển sang Cloudinary, vẫn lưu khi đã xem để dùng offline.
+  const cloudImage = url.origin === "https://res.cloudinary.com" &&
+    url.pathname.includes("/image/upload/") && url.pathname.includes("/thangbinh/") &&
+    request.destination === "image";
+  if (cloudImage) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const result = await fetch(request.url, { mode: "cors", credentials: "omit" });
+        if (result.ok) await cache.put(request, result.clone()).catch(() => {});
+        return result;
+      } catch {
+        return Response.error();
+      }
+    })());
+    return;
+  }
   if (url.origin !== self.location.origin) return;
   if (
     url.pathname.startsWith("/api/") ||

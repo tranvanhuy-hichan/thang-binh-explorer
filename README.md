@@ -71,7 +71,7 @@ docs/           Ảnh chụp màn hình
 
 - **Mã nguồn**: MIT, xem [LICENSE](LICENSE).
 - **Nội dung và dữ liệu** trong `db/data/` có nguồn trích dẫn từng mục (cổng thông tin chính quyền, báo chí, Wikipedia). Tọa độ ghi rõ độ chính xác; xác minh tại chỗ trước khi dùng để dẫn đường.
-- **Ảnh** trong `public/images/` lấy từ Wikimedia Commons theo giấy phép riêng của từng ảnh (xem bảng ghi công bên dưới). Ảnh CC BY-SA vẫn theo CC BY-SA, không thuộc giấy phép MIT.
+- **Ảnh** được lưu trên Cloudinary và ghi công theo nguồn, giấy phép riêng của từng ảnh (xem bảng ghi công bên dưới). Ảnh CC BY-SA vẫn theo CC BY-SA, không thuộc giấy phép MIT.
 - **Bản đồ**: © Mapbox, © OpenStreetMap contributors, Esri, Maxar. Ranh giới xã từ [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database).
 
 ## Bảo mật

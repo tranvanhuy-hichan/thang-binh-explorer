@@ -1,4 +1,5 @@
 "use client";
+import { mediaUrl } from "@/lib/media";
 import GuideGrid from "@/components/guide-grid";
 import PageHero from "@/components/PageHero";
 import type { Summary } from "@/lib/guides";
@@ -37,7 +38,7 @@ export default function Directory({
         kicker={selectedCommune ? "Giới thiệu xã" : "Thăng Bình quê tôi"}
         title={onlySaved ? "Địa điểm đã lưu" : selectedCommune ? `Xã ${selectedCommune.name}` : "Khám phá địa điểm"}
         lead={selectedCommune ? undefined : "Quán ăn, bãi biển, di tích và những lối nhỏ của sáu xã Thăng Bình."}
-        image="/images/bien-lang-ong.webp"
+        image={mediaUrl("/images/bien-lang-ong.webp")}
         position="center 60%"
       >
         <Link className="pg-hero-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>

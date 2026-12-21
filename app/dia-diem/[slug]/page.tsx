@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navigation, ExternalLink, Info } from "lucide-react";
@@ -54,7 +55,7 @@ export default async function Detail({ params }: Props) {
 
   return (
     <main className="document">
-      <PageHero title={place.name} lead={place.short_description} image={place.images[0] || "/images/song-truong-giang.webp"}>
+      <PageHero title={place.name} lead={place.short_description} image={place.images[0] || mediaUrl("/images/song-truong-giang.webp")}>
         <div className="detail-tags">
           <Badge place={place} />
           <Link href={`/kham-pha?${new URLSearchParams({ xa: place.commune_new })}`}>Xã {place.commune_new}</Link>

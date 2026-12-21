@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 // Sáu xã hiện tại và các xã cũ đã sáp nhập (nguồn: public/data/thang_binh_new.geojson).
 import { normalize } from "./geo";
 
@@ -8,7 +9,7 @@ export const communes = [
     pop: 54415,
     old: "Hà Lam, Bình Nguyên, Bình Phục, Bình Quý",
     tagline: "Trung tâm Hà Lam, chợ quê & ẩm thực xứ Quảng",
-    image: "/images/ha-lam.webp",
+    image: mediaUrl("/images/ha-lam.webp"),
     intro:
       "Là trung tâm hành chính và giao thương sầm uất của vùng Thăng Bình, quy tụ chợ Hà Lam, các hàng quán Mì Quảng lâu năm cùng nhiều di tích lịch sử dọc trục Quốc lộ 1A.",
   },
@@ -18,7 +19,7 @@ export const communes = [
     pop: 51988,
     old: "Bình Dương, Bình Giang, Bình Triều, Bình Đào, Bình Minh",
     tagline: "Biển Bình Minh, làng chài & lễ hội Bà Chợ Được",
-    image: "/images/thuyen-thung.webp",
+    image: mediaUrl("/images/thuyen-thung.webp"),
     intro:
       "Vùng ven biển phía đông với bờ cát dài Bình Minh, chợ cá sáng sớm, lễ hội rước cộ Bà Chợ Được đặc sắc và dòng sông Trường Giang uốn lượn.",
   },
@@ -28,7 +29,7 @@ export const communes = [
     pop: 24803,
     old: "Bình Hải, Bình Nam, Bình Sa",
     tagline: "Khoai lang Trà Đóa, sông Trường Giang & cửa biển",
-    image: "/images/tien-chau.webp",
+    image: mediaUrl("/images/tien-chau.webp"),
     intro:
       "Vùng đất ven biển và hạ lưu sông Trường Giang yên bình, nổi tiếng với đặc sản khoai lang Trà Đóa, các làng chài truyền thống và cảnh quan đồng cát ven sông.",
   },
@@ -38,7 +39,7 @@ export const communes = [
     pop: 42280,
     old: "Bình Tú, Bình Trung, Bình An",
     tagline: "Đồng bằng trù phú, di tích & nếp sống làng quê",
-    image: "/images/thang-dien.webp",
+    image: mediaUrl("/images/thang-dien.webp"),
     intro:
       "Vùng đồng bằng giữa lòng Thăng Bình với những cánh đồng lúa, đường làng rợp bóng cây, lưu giữ nhiều câu chuyện văn hóa và di tích cách mạng địa phương.",
   },
@@ -48,7 +49,7 @@ export const communes = [
     pop: 17266,
     old: "Bình Phú, Bình Quế",
     tagline: "Hồ Thác, vùng bán sơn địa & cảnh quan xanh",
-    image: "/images/cho-do-do.webp",
+    image: mediaUrl("/images/cho-do-do.webp"),
     intro:
       "Vùng gò đồi bán sơn địa phía tây nam với Hồ Thác trong xanh, rừng keo đồi núi trập trùng và không gian mộc mạc thích hợp cho những chuyến đi dã ngoại.",
   },
@@ -58,7 +59,7 @@ export const communes = [
     pop: 24773,
     old: "Bình Định, Bình Lãnh, Bình Trị",
     tagline: "Phật viện Đồng Dương & hồ Đông Tiển",
-    image: "/images/temple.webp",
+    image: mediaUrl("/images/temple.webp"),
     intro:
       "Vùng đất di sản phía tây, nơi lưu giữ dấu tích Phật viện Đồng Dương xây dựng năm 875 (di tích quốc gia đặc biệt của vương quốc Chăm Pa) cùng mặt hồ Đông Tiển rộng lớn.",
   },

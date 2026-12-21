@@ -1,4 +1,5 @@
 "use client";
+import { mediaUrl } from "@/lib/media";
 
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
@@ -13,7 +14,7 @@ import { PlaceGrid, useSavedPlaces } from "./place-grid";
 import FoodPicker from "./food-picker";
 import TripCards from "./trip-cards";
 
-const cover = "/images/binh-minh.webp";
+const cover = mediaUrl("/images/binh-minh.webp");
 const featuredSlugs = [
   "bien-binh-minh",
   "phat-vien-dong-duong",

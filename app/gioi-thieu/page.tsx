@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { communes } from "@/lib/communes";
@@ -30,15 +31,15 @@ const timeline: [string, string][] = [
   ["2025", "Quảng Nam hợp nhất với Đà Nẵng thành thành phố Đà Nẵng mới. Cấp huyện không còn, 20 đơn vị cấp xã của huyện cũ được sắp xếp thành 6 xã."],
 ];
 const culture = [
-  ["Phật viện Đồng Dương", "Tại làng cổ Đồng Dương có di tích Phật viện Đồng Dương, một trung tâm Phật giáo quan trọng của Chăm Pa, nay thuộc xã Đồng Dương.", "/images/temple.webp"],
-  ["Biển và làng chài", "Bờ biển dài khoảng 25 km. Người dân ven biển ở Bình Minh, Bình Hải, Bình Dương vẫn giữ lễ hội cầu ngư hằng năm.", "/images/beach.webp"],
-  ["Lễ hội lăng Bà ở chợ Được", "Diễn ra vào ngày 10 và 11 tháng Giêng âm lịch hằng năm ở vùng Bình Triều, nay thuộc xã Thăng An.", "/images/region.webp"],
+  ["Phật viện Đồng Dương", "Tại làng cổ Đồng Dương có di tích Phật viện Đồng Dương, một trung tâm Phật giáo quan trọng của Chăm Pa, nay thuộc xã Đồng Dương.", mediaUrl("/images/temple.webp")],
+  ["Biển và làng chài", "Bờ biển dài khoảng 25 km. Người dân ven biển ở Bình Minh, Bình Hải, Bình Dương vẫn giữ lễ hội cầu ngư hằng năm.", mediaUrl("/images/beach.webp")],
+  ["Lễ hội lăng Bà ở chợ Được", "Diễn ra vào ngày 10 và 11 tháng Giêng âm lịch hằng năm ở vùng Bình Triều, nay thuộc xã Thăng An.", mediaUrl("/images/region.webp")],
 ];
 export default function About() {
   return (
     <main className="ab">
       <section className="ab-hero">
-        <img src="/images/song-truong-giang.webp" alt="Sông Trường Giang, Thăng Bình" />
+        <img src={mediaUrl("/images/song-truong-giang.webp")} alt="Sông Trường Giang, Thăng Bình" />
         <div className="ab-hero-copy">
           <p className="sb-eyebrow">Giới thiệu</p>
           <h1>Thăng Bình, vùng đất ven biển xứ Quảng</h1>

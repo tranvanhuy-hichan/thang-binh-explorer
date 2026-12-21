@@ -14,9 +14,9 @@
       "price_range": "Miễn phí",
       "opening_hours": null,
       "images": [
-        "/images/temple.webp",
-        "/images/dong-duong-bo.webp",
-        "/images/dong-duong-2011.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827139/thangbinh/assets/temple-10de34665f7a.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827130/thangbinh/assets/dong-duong-bo-b8a62f0e279d.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827130/thangbinh/assets/dong-duong-2011-45315a80ba99.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -65,9 +65,9 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/binh-minh.webp",
-        "/images/thuyen-thung.webp",
-        "/images/cho-ca.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827126/thangbinh/assets/binh-minh-7af20ecfdec9.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827139/thangbinh/assets/thuyen-thung-0e78f2a9ad3a.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827127/thangbinh/assets/cho-ca-51f0f7011a38.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -104,8 +104,8 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/ruoc-co.webp",
-        "/images/lang-ba.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827138/thangbinh/assets/ruoc-co-56e49c4bc4cf.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827132/thangbinh/assets/lang-ba-0b5063d706b1.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -142,7 +142,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/noodles.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827135/thangbinh/assets/noodles-d96e49fad93a.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -175,8 +175,8 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/ha-lam.webp",
-        "/images/ha-lam-2010.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827131/thangbinh/assets/ha-lam-76d58eaae5cf.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827131/thangbinh/assets/ha-lam-2010-3daa8abcfd75.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -200,7 +200,7 @@
       "name": "Địa đạo Bình Túy",
       "category": "historical",
       "short_description": "Di tích lịch sử cấp tỉnh ở xã Bình Giang cũ (nay là xã Thăng An), được xếp hạng năm 2017.",
-      "description": "Câu chuyện địa đạo Bình Túy trở lại trên mặt báo từ một việc rất đỗi thường ngày. Tháng 4 năm 2015, một người dân đào gốc tre trong vườn nhà ở vùng Bình Giang. Dưới lớp đất là dấu vết một đường hầm từng bị vùi lấp suốt nửa thế kỷ.\n\nVới người đọc ở xa, đó là tin về một phát hiện. Với những người cao tuổi trong thôn từng biết đường hầm, việc đất vườn mở ra lại gợi nhớ một thời cả xóm sống cùng một khoảng không gian dưới chân mình.\n\n## Một khu vườn, hai thời điểm\n\nNgày 18 tháng 4 năm ấy, phóng sự của VnExpress ghi lại cảnh người dân thôn Bình Túy cùng tìm lại dấu tích. Những bức ảnh cho thấy sự chênh lệch rất rõ giữa mặt đất quen thuộc và độ sâu nơi người ta tìm thấy đường hầm. Trong loạt ảnh, dáng người đứng dưới hố đất cho người xem một thước đo gần gũi hơn bất cứ bản vẽ nào.\n\nCác bản tin thời điểm ấy còn ghi lại lời của những người từng tham gia đào hầm. Có những chi tiết mà một bức ảnh chụp vào năm 2015 khó thể hiện được, như quãng thời gian người làng góp công, những ai đã từng trú ở đây và biến cố khiến địa đạo bị lấp.\n\n## Ký ức kéo dài qua hai cuộc chiến\n\nTheo các lời kể được báo chí ghi lại, công việc đào hầm bắt đầu từ thời kháng chiến chống Pháp, khoảng năm 1947. Qua nhiều năm, địa đạo gắn với đời sống của dân làng và những người hoạt động tại địa phương. Báo chí nhắc đến chiều dài ước chừng sáu cây số theo hồi ức và thông tin từ xã lúc đó.\n\nTháng 2 năm 1965 là mốc người dân nhắc đến khi kể về việc địa đạo bị phá hủy. Câu chuyện nữ anh hùng Trương Thị Xang cũng gắn với những ngày ấy. Trong ký ức của làng, bà đã giúp nhiều người thoát nạn và hy sinh khi còn rất trẻ. Đặt năm sinh 1947 của bà cạnh mốc bắt đầu đào hầm, ta thấy quãng đời ấy gần như trùng với một chặng lịch sử của địa đạo.\n\n## Từ lời kể đến hồ sơ di tích\n\nHai năm sau đợt phát lộ, ngày 29 tháng 6 năm 2017, UBND tỉnh Quảng Nam ban hành Quyết định 2330/QĐ-UBND xếp hạng Địa đạo Bình Túy là di tích lịch sử cấp tỉnh. Trong văn bản, địa chỉ được ghi theo xã Bình Giang, huyện Thăng Bình. Ngày nay, khi tìm đường về Bình Túy, bạn sẽ gặp tên xã Thăng An.\n\nĐọc những nguồn này cạnh nhau giúp phân biệt ba điều. Quyết định xếp hạng xác định tên di tích. Phóng sự ảnh cho thấy một phần dấu tích vào năm 2015. Lời kể của người dân giúp hình dung phạm vi trước kia. Chiều dài trong ký ức địa phương không cho biết khách hôm nay có thể đi được bao xa.\n\n## Một chuyến về làng để nghe chuyện\n\nTrước khi đến, nên liên hệ địa phương để hỏi nơi đón khách và phần di tích được phép xem. Ghim trên bản đồ chỉ vùng Bình Giang cũ. Vì điểm phát lộ từng nằm trong vườn nhà dân, hãy đi theo hướng dẫn tại chỗ và tôn trọng không gian sinh hoạt của gia đình.\n\nNếu có dịp trò chuyện với người làng, hãy mang theo ảnh tư liệu năm 2015. Hỏi xem khu vườn trong ảnh bây giờ ra sao, ai còn nhớ ngày bà con cùng đến xem. Đó là cách để câu chuyện về Bình Túy đi thêm một đoạn, từ trang báo trở về với những người đã chứng kiến buổi sáng ấy.",
+      "description": "Câu chuyện địa đạo Bình Túy trở lại trên mặt báo từ một việc rất đỗi thường ngày. Tháng 4 năm 2015, một người dân đào gốc tre trong vườn nhà ở vùng Bình Giang. Dưới lớp đất là dấu vết một đường hầm từng bị vùi lấp suốt nửa thế kỷ.\n\nVới người đọc ở xa, đó là tin về một phát hiện. Với những người cao tuổi trong thôn từng biết đường hầm, việc đất vườn mở ra lại gợi nhớ một thời cả xóm sống cùng một khoảng không gian dưới chân mình.\n\n## Một khu vườn, hai thời điểm\n\nNgày 18 tháng 4 năm ấy, phóng sự của VnExpress ghi lại cảnh người dân thôn Bình Túy cùng tìm lại dấu tích. Những bức ảnh cho thấy sự chênh lệch rất rõ giữa mặt đất quen thuộc và độ sâu nơi người ta tìm thấy đường hầm. Trong loạt ảnh, dáng người đứng dưới hố đất cho người xem một thước đo gần gũi hơn bất cứ bản vẽ nào.\n\nCác bản tin thời điểm ấy còn ghi lại lời của những người từng tham gia đào hầm. Có những chi tiết mà một bức ảnh chụp vào năm 2015 khó thể hiện được, như quãng thời gian người làng góp công, những ai đã từng trú ở đây và biến cố khiến địa đạo bị lấp.\n\n## Ký ức kéo dài qua hai cuộc chiến\n\nTheo các lời kể được báo chí ghi lại, công việc đào hầm bắt đầu từ thời kháng chiến chống Pháp, khoảng năm 1947. Qua nhiều năm, địa đạo gắn với đời sống của dân làng và những người hoạt động tại địa phương. Báo chí nhắc đến chiều dài ước chừng sáu cây số theo hồi ức và thông tin từ xã lúc đó.\n\nTháng 2 năm 1965 là mốc người dân nhắc đến khi kể về việc địa đạo bị phá hủy. Câu chuyện nữ anh hùng Trương Thị Xang cũng gắn với những ngày ấy. Trong ký ức của làng, bà đã giúp nhiều người thoát nạn và hy sinh khi còn rất trẻ. Đặt năm sinh 1947 của bà cạnh mốc bắt đầu đào hầm, ta thấy quãng đời ấy gần như trùng với một chặng lịch sử của địa đạo.\n\n## Lời kể của nhân chứng trước khi được xếp hạng\nTrước đợt phát lộ năm 2015, báo chí địa phương từng ghi lại những lời kể rất cụ thể. Theo lịch sử Đảng bộ xã Bình Giang, những năm 1963 - 1965 địch liên tục càn quét các xã vùng đông Thăng Bình, Bình Giang là nơi bị càn ác liệt, nhiều chiến sĩ và đồng bào bị sát hại. Để đối phó, nhân dân thôn Bình Túy sáng kiến đào địa đạo bí mật làm nơi che giấu, nuôi dưỡng cán bộ. Mỗi người trung bình đào hơn 3 m một ngày, và theo bản tin ấy địa đạo dài hơn 3 km, nằm sâu hơn 3 m dưới lòng đất.\n\nÔng Trương Hoàng Lâm, em ruột nữ anh hùng liệt sĩ Trương Thị Xáng, nhớ miệng địa đạo bắt đầu ngay trong vườn nhà, chạy dích dắc và lấy các bụi tre làm điểm nối ống thông hơi lên mặt đất. Hai ông Võ Rân và Võ Bửu (tổ 19, thôn Bình Túy), từng sống và chiến đấu dưới địa đạo, cũng xác nhận như vậy. Theo các ông, đêm 22/2/1964, bằng sự mưu trí và dũng cảm, chị Xáng đã giải cứu hơn 300 cán bộ, nhân dân, du kích đang ẩn náu trong địa đạo thoát vòng vây. Khi người cuối cùng rời hầm cũng là lúc chị ngã xuống trước họng súng quân thù, khi đang mang thai chưa đầy 3 tháng. Sau đó địa đạo bị quân Mỹ cho nổ mìn đánh sập.\n\nCác nguồn kể hơi khác nhau về chi tiết: chiều dài (hơn 3 km hay khoảng 6 km), thời điểm hầm bị phá (tháng 2/1964 hay tháng 2/1965) và cách viết tên chị (Xáng hay Xang). Vì vậy, khi đọc, hãy xem đây là ký ức người làng và đối chiếu với quyết định xếp hạng. Ở thời điểm bản tin đó được viết, chính quyền xã chưa tìm được miệng hầm cụ thể, hồ sơ còn thiếu thống nhất vì các nhân chứng đã cao tuổi, và huyện lên kế hoạch khảo sát để lập hồ sơ di tích. Mong muốn của địa phương là khôi phục địa đạo, đưa vào hệ thống di tích và làm nơi giáo dục truyền thống cho thế hệ trẻ.\n\n## Từ lời kể đến hồ sơ di tích\n\nHai năm sau đợt phát lộ, ngày 29 tháng 6 năm 2017, UBND tỉnh Quảng Nam ban hành Quyết định 2330/QĐ-UBND xếp hạng Địa đạo Bình Túy là di tích lịch sử cấp tỉnh. Trong văn bản, địa chỉ được ghi theo xã Bình Giang, huyện Thăng Bình. Ngày nay, khi tìm đường về Bình Túy, bạn sẽ gặp tên xã Thăng An.\n\nĐọc những nguồn này cạnh nhau giúp phân biệt ba điều. Quyết định xếp hạng xác định tên di tích. Phóng sự ảnh cho thấy một phần dấu tích vào năm 2015. Lời kể của người dân giúp hình dung phạm vi trước kia. Chiều dài trong ký ức địa phương không cho biết khách hôm nay có thể đi được bao xa.\n\n## Một chuyến về làng để nghe chuyện\n\nTrước khi đến, nên liên hệ địa phương để hỏi nơi đón khách và phần di tích được phép xem. Ghim trên bản đồ chỉ vùng Bình Giang cũ. Vì điểm phát lộ từng nằm trong vườn nhà dân, hãy đi theo hướng dẫn tại chỗ và tôn trọng không gian sinh hoạt của gia đình.\n\nNếu có dịp trò chuyện với người làng, hãy mang theo ảnh tư liệu năm 2015. Hỏi xem khu vườn trong ảnh bây giờ ra sao, ai còn nhớ ngày bà con cùng đến xem. Đó là cách để câu chuyện về Bình Túy đi thêm một đoạn, từ trang báo trở về với những người đã chứng kiến buổi sáng ấy.",
       "address_new": "Xã Thăng An (trước là xã Bình Giang), Đà Nẵng",
       "commune_new": "Thăng An",
       "commune_old": "Bình Giang",
@@ -209,7 +209,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/binh-tuy.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827126/thangbinh/assets/binh-tuy-3814077add16.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -250,7 +250,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/tieu-la.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827143/thangbinh/assets/tieu-la-8537c4f61496.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -274,7 +274,7 @@
       "name": "Lăng mộ Đức Tiền Hiền, làng Tiên Châu",
       "category": "historical",
       "short_description": "Từ đôi cổng có hổ trấn giữ đến bức bình phong hoa sen, lần theo câu chuyện lập làng Tiên Châu ở Châu Khê.",
-      "description": "Muốn tìm một chi tiết dễ bỏ lỡ ở lăng Tiền hiền làng Tiên Châu, hãy đi vòng ra sau bức bình phong. Ở mặt trước, hoa sen nằm dọc hai bên một cuốn thư lớn. Ở mặt sau, người thợ đắp cả những chùm rễ sen chìm dưới nước. Thứ thường bị khuất trong bùn lại là phần được chăm chút để người bước vào bên trong nhìn thấy.\n\nChi tiết ấy gợi một cách đọc câu chuyện Tiên Châu. Người làng nhớ về một vùng đất đã có tên, có xóm, có những dòng họ sống bên nhau. Đi ngược về buổi đầu, ký ức ấy dẫn đến những người đã mở đất, trong đó có ông Chu Công Đình.\n\n## Từ Cổ Đạm đến vùng đất Thăng Hoa\n\nGia phả các dòng họ mà tác giả Châu Phải dẫn lại cho biết quê của ông Chu Công Đình ở Cổ Đạm, huyện Nghi Xuân, Hà Tĩnh. Trong hành trình về phương Nam, ông cùng những người thuộc các họ khác đến vùng đất thuộc phủ Thăng Hoa xưa. Họ khai khẩn, quy tụ dân cư rồi đặt tên cho làng mới là Tiên Châu.\n\nViệc đặt tên làng đánh dấu một bước khác với việc khai phá một khoảnh ruộng. Từ đây, những gia đình khác họ đã có chung một quê để ghi vào gia phả và kể cho con cháu. Trong chuyện làng còn lưu một chi tiết đáng chú ý. Các tộc họ cùng lập văn bản ghi nhận công lao của người đứng đầu cuộc khai khẩn.\n\nÔng Chu Công Đình là thủy tổ của tộc Châu ở đây. Khi người dân gọi ông là Tiền hiền làng Tiên Châu, phạm vi tưởng nhớ đã rộng ra cả làng. Một danh xưng kể về nguồn gốc gia đình, danh xưng kia kể về công việc chung của những người gây dựng xóm ấp.\n\n## Hai lối vào và con hổ ở giữa\n\nBài khảo tả của địa phương xác định nơi an táng ở tổ 3, thôn Châu Khê, thuộc xã Bình Sa trước đây. Tên làng Tiên Châu và tên thôn Châu Khê vì thế cùng xuất hiện khi người ta chỉ đường đến mộ. Khu đất đặt mộ cao và bằng phẳng. Từ bên ngoài, hãy dành chút thời gian nhìn hết chiều ngang bức tường phía trước.\n\nSáu trụ chia mặt tường thành từng khoảng. Bốn đầu trụ mang hình sen. Ở giữa hai lối vào, một con hổ nổi lên trên mặt vữa. Người làm lăng đặt hình tượng canh giữ ngay nơi khách phải chọn lối rẽ. Qua cổng, nếu quay nhìn lại, bạn sẽ thấy những câu đối chữ Hán ở phía trong. Mặt ngoài cổng cũng có câu đối riêng.\n\nCó thể hình dung công việc của người thợ qua hai kiểu trang trí đặt gần nhau. Hình hổ cần những khối nổi đủ rõ để nhìn từ xa. Chữ trên cổng lại đòi hỏi từng nét được giữ cân đối trong một khoảng hẹp. Đứng gần rồi lùi lại vài bước, mỗi lần nhìn bạn sẽ thấy một phần khác của mặt tiền.\n\n## Một cuốn thư có hai mặt\n\nBức bình phong nằm giữa lối vào và phần mộ. Theo số đo trong bài giới thiệu di tích, tấm bình phong rộng khoảng hai mét, cao khoảng hai mét rưỡi. Hai mép uốn cong gợi hình một cuốn thư đang mở. Phía trên là đôi cá chép, bên dưới là những cánh sen.\n\nĐiều thú vị nằm ở cách người làng giải nghĩa hình ảnh ấy. Rễ và thân sen sống trong phần nước tối, còn lá và hoa đón nắng trên mặt nước. Trong cách kể của tác giả địa phương, cây sen gửi gắm lời nhắn đến con cháu về sức vươn lên khi gặp cảnh khó. Nhìn sang mặt sau, ta hiểu vì sao người thợ đã dành chỗ cho cả phần rễ.\n\n## Trong khoảng trời của hậu tẩm\n\nSau bình phong là hậu tẩm, nơi đặt mộ. Khoảng này để hở phía trên. Đường viền tường lại gợi những lớp mái chồng lên nhau, dễ khiến khách đứng phía ngoài nghĩ rằng bên trong có mái che. Hai bên còn có câu đối. Trên bia đá và ở hai đầu hậu tẩm, người thợ dùng hình dơi ngậm đồng tiền để gửi ước nguyện về phúc lộc.\n\nGiữa những lớp trang trí ấy, nấm mộ có hình chữ nhật giản dị, xây bằng vôi vữa và quét vôi trắng. Từ hình hổ ở cổng, đôi cá trên cao đến những đường nét nhỏ quanh bia, mọi thứ được sắp xếp dọc quãng đường rất ngắn mà người đến viếng đi qua.\n\n## Tìm về Châu Khê\n\nNgày 16 tháng 7 năm 2020, tỉnh Quảng Nam ban hành Quyết định 1903/QĐ-UBND xếp hạng Mộ Tiền hiền làng Tiên Châu là di tích lịch sử cấp tỉnh. Bài khảo tả của Châu Phải đăng tháng 1 năm sau lưu lại nhiều chi tiết giúp khách hôm nay đọc được công trình.\n\nKhi hỏi đường ở vùng Bình Sa cũ, hãy nhắc cả tên thôn Châu Khê và tên ông Chu Công Đình. Nếu gặp người trông coi, một câu đáng hỏi là con cháu các họ về làng vào dịp nào. Câu trả lời có thể đưa bạn từ những hình đắp trên tường trở lại với những gia đình vẫn giữ chuyện làng Tiên Châu.",
+      "description": "Muốn tìm một chi tiết dễ bỏ lỡ ở lăng Tiền hiền làng Tiên Châu, hãy đi vòng ra sau bức bình phong. Ở mặt trước, hoa sen nằm dọc hai bên một cuốn thư lớn. Ở mặt sau, người thợ đắp cả những chùm rễ sen chìm dưới nước. Thứ thường bị khuất trong bùn lại là phần được chăm chút để người bước vào bên trong nhìn thấy.\n\nChi tiết ấy gợi một cách đọc câu chuyện Tiên Châu. Người làng nhớ về một vùng đất đã có tên, có xóm, có những dòng họ sống bên nhau. Đi ngược về buổi đầu, ký ức ấy dẫn đến những người đã mở đất, trong đó có ông Chu Công Đình.\n\n## Từ Cổ Đạm đến vùng đất Thăng Hoa\n\nGia phả các dòng họ mà tác giả Châu Phải dẫn lại cho biết quê của ông Chu Công Đình ở Cổ Đạm, huyện Nghi Xuân, Hà Tĩnh. Trong hành trình về phương Nam, ông cùng những người thuộc các họ khác đến vùng đất thuộc phủ Thăng Hoa xưa. Họ khai khẩn, quy tụ dân cư rồi đặt tên cho làng mới là Tiên Châu.\n\nViệc đặt tên làng đánh dấu một bước khác với việc khai phá một khoảnh ruộng. Từ đây, những gia đình khác họ đã có chung một quê để ghi vào gia phả và kể cho con cháu. Trong chuyện làng còn lưu một chi tiết đáng chú ý. Các tộc họ cùng lập văn bản ghi nhận công lao của người đứng đầu cuộc khai khẩn.\n\nÔng Chu Công Đình là thủy tổ của tộc Châu ở đây. Khi người dân gọi ông là Tiền hiền làng Tiên Châu, phạm vi tưởng nhớ đã rộng ra cả làng. Một danh xưng kể về nguồn gốc gia đình, danh xưng kia kể về công việc chung của những người gây dựng xóm ấp.\n\n## Hai lối vào và con hổ ở giữa\n\nBài khảo tả của địa phương xác định nơi an táng ở tổ 3, thôn Châu Khê, thuộc xã Bình Sa trước đây. Tên làng Tiên Châu và tên thôn Châu Khê vì thế cùng xuất hiện khi người ta chỉ đường đến mộ. Khu đất đặt mộ cao và bằng phẳng. Từ bên ngoài, hãy dành chút thời gian nhìn hết chiều ngang bức tường phía trước.\n\nSáu trụ chia mặt tường thành từng khoảng. Bốn đầu trụ mang hình sen. Ở giữa hai lối vào, một con hổ nổi lên trên mặt vữa. Người làm lăng đặt hình tượng canh giữ ngay nơi khách phải chọn lối rẽ. Qua cổng, nếu quay nhìn lại, bạn sẽ thấy những câu đối chữ Hán ở phía trong. Mặt ngoài cổng cũng có câu đối riêng.\n\nCó thể hình dung công việc của người thợ qua hai kiểu trang trí đặt gần nhau. Hình hổ cần những khối nổi đủ rõ để nhìn từ xa. Chữ trên cổng lại đòi hỏi từng nét được giữ cân đối trong một khoảng hẹp. Đứng gần rồi lùi lại vài bước, mỗi lần nhìn bạn sẽ thấy một phần khác của mặt tiền.\n\n## Một cuốn thư có hai mặt\n\nBức bình phong nằm giữa lối vào và phần mộ. Theo số đo trong bài giới thiệu di tích, tấm bình phong rộng khoảng hai mét, cao khoảng hai mét rưỡi. Hai mép uốn cong gợi hình một cuốn thư đang mở. Phía trên là đôi cá chép, bên dưới là những cánh sen.\n\nĐiều thú vị nằm ở cách người làng giải nghĩa hình ảnh ấy. Rễ và thân sen sống trong phần nước tối, còn lá và hoa đón nắng trên mặt nước. Trong cách kể của tác giả địa phương, cây sen gửi gắm lời nhắn đến con cháu về sức vươn lên khi gặp cảnh khó. Nhìn sang mặt sau, ta hiểu vì sao người thợ đã dành chỗ cho cả phần rễ.\n\n## Trong khoảng trời của hậu tẩm\n\nSau bình phong là hậu tẩm, nơi đặt mộ. Khoảng này để hở phía trên. Đường viền tường lại gợi những lớp mái chồng lên nhau, dễ khiến khách đứng phía ngoài nghĩ rằng bên trong có mái che. Hai bên còn có câu đối. Trên bia đá và ở hai đầu hậu tẩm, người thợ dùng hình dơi ngậm đồng tiền để gửi ước nguyện về phúc lộc.\n\nGiữa những lớp trang trí ấy, nấm mộ có hình chữ nhật giản dị, xây bằng vôi vữa và quét vôi trắng. Từ hình hổ ở cổng, đôi cá trên cao đến những đường nét nhỏ quanh bia, mọi thứ được sắp xếp dọc quãng đường rất ngắn mà người đến viếng đi qua.\n\n## Thêm vài chi tiết từ tài liệu địa phương\nTheo gia phả tộc Châu và một số tộc phái còn lưu tại làng, vào khoảng đầu thế kỷ XVI, thủy tổ Chu Công Đình, quê xã Cổ Đạm (nay thuộc xã Cương Gián), huyện Nghi Xuân, Hà Tĩnh, theo chỉ của triều vua Lê Thánh Tông vào Nam mở cõi. Sau khi ông khai cơ lập ấp, dân làng và các tộc bạn ký văn bản suy tôn thủy tổ tộc Châu là Châu Văn Đình, và ông được vua ban sắc phong Tiền hiền làng Tiên Châu. Tên ông vì thế có thể gặp dưới các dạng Chu Công Đình, Châu Công Đình hay Châu Văn Đình.\n\nTheo lệ làng, từ khi ông được an táng đến nay đã hơn 300 năm, khu đất bằng phẳng, rộng và cao này chỉ dành riêng cho ngài Tiền hiền. Những người mất sau đó đều được an táng ở nơi rất xa lăng. Mặt ngoài cổng (môn ngoại) có hai câu đối chữ Hán, mặt trong cũng có hai câu đối, và hậu tẩm có thêm một cặp câu đối hai bên. Hậu tẩm hình chữ nhật rộng 12 m², không có mái che, tường làm kiểu \"mái chồng diêm\". Nấm mộ xây kín bằng vôi vữa, dài 2 m, rộng 1,2 m, cao 0,4 m, quét vôi trắng đã rêu phong. Hai bên tả hữu bình phong còn có các linh vật ngồi trấn giữ.\n\n## Tìm về Châu Khê\n\nNgày 16 tháng 7 năm 2020, tỉnh Quảng Nam ban hành Quyết định 1903/QĐ-UBND xếp hạng Mộ Tiền hiền làng Tiên Châu là di tích lịch sử cấp tỉnh. Bài khảo tả của Châu Phải đăng tháng 1 năm sau lưu lại nhiều chi tiết giúp khách hôm nay đọc được công trình.\n\nKhi hỏi đường ở vùng Bình Sa cũ, hãy nhắc cả tên thôn Châu Khê và tên ông Chu Công Đình. Nếu gặp người trông coi, một câu đáng hỏi là con cháu các họ về làng vào dịp nào. Câu trả lời có thể đưa bạn từ những hình đắp trên tường trở lại với những gia đình vẫn giữ chuyện làng Tiên Châu.",
       "address_new": "Làng Tiên Châu, xã Thăng Trường (trước là xã Bình Sa), Đà Nẵng",
       "commune_new": "Thăng Trường",
       "commune_old": "Bình Sa",
@@ -283,7 +283,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/tien-chau.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827140/thangbinh/assets/tien-chau-72fc1d7f25ed.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -312,7 +312,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/cho-do-do.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827127/thangbinh/assets/cho-do-do-d8dae38cddab.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -345,7 +345,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/dong-tien.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827130/thangbinh/assets/dong-tien-0d4c93519a95.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -374,7 +374,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/bien-lang-ong.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827126/thangbinh/assets/bien-lang-ong-147eaaceddb9.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -403,8 +403,8 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/khoai-tra-doa.webp",
-        "/images/dong-tra-doa.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827132/thangbinh/assets/khoai-tra-doa-c47a92889e05.webp",
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827130/thangbinh/assets/dong-tra-doa-45d1e3d507a2.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -437,7 +437,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/ha-lam.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827131/thangbinh/assets/ha-lam-76d58eaae5cf.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -465,7 +465,7 @@
       "price_range": "Khoảng 15.000 – 20.000 đồng/tô (theo bài báo, có thể đã thay đổi)",
       "opening_hours": null,
       "images": [
-        "/images/chao-luon.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827127/thangbinh/assets/chao-luon-d57e161bfd8c.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -521,7 +521,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/cho-ca.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827127/thangbinh/assets/cho-ca-51f0f7011a38.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -546,7 +546,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/oc-le.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827135/thangbinh/assets/oc-le-8a1bf69d25a6.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -571,7 +571,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/cua-khe.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827128/thangbinh/assets/cua-khe-8b8946ba5287.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -604,7 +604,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/nam-hoi-an.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827133/thangbinh/assets/nam-hoi-an-e4f4e23d6fe0.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -637,7 +637,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/quan-huong.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827136/thangbinh/assets/quan-huong-04ae4bbc36fb.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -666,7 +666,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/ho-cao-ngan.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827131/thangbinh/assets/ho-cao-ngan-4d003a59d5e8.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -691,7 +691,7 @@
       "price_range": null,
       "opening_hours": null,
       "images": [
-        "/images/di-tich-ha-lam-cho-duoc.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827128/thangbinh/assets/di-tich-ha-lam-cho-duoc-8dd8629c2bc0.webp"
       ],
       "contributor_note": null,
       "sources": [
@@ -720,7 +720,7 @@
       "price_range": "25.000 – 40.000 đ",
       "opening_hours": "Buổi sáng",
       "images": [
-        "/images/noodles.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827135/thangbinh/assets/noodles-d96e49fad93a.webp"
       ],
       "contributor_note": "Vị trí ghim theo khu vực xã cũ Bình Tú. Hỏi người địa phương để chọn quán ngon.",
       "sources": [
@@ -735,8 +735,8 @@
       "match": "NEW:Lăng bà Phô Thị",
       "name": "Lăng bà Phô Thị",
       "category": "historical",
-      "short_description": "Di tích lịch sử – văn hóa gắn liền với huyền thoại thời vua Lê Thánh Tông Nam chinh ở làng Phô Thị xưa.",
-      "description": "Lăng bà Phô Thị nằm tại khu vực làng Phô Thị xưa, thuộc vùng Bình Tú cũ (nay là xã Thăng Điền).\n\n## Giá trị văn hóa\nDi tích gắn liền với câu chuyện lịch sử và truyền thuyết dân gian từ thời vua Lê Thánh Tông Nam chinh mở cõi. Trải qua nhiều thế hệ, người dân địa phương vẫn gìn giữ, trùng tu và hương khói vào các dịp lễ tiết trong năm.\n\n## Gợi ý khi ghé thăm\nNên ăn mặc lịch sự, giữ yên tĩnh khi vào khuôn viên lăng và có thể kết hợp thưởng thức mì gà Bình Tú gần đó.",
+      "short_description": "Lăng miếu thờ liệt nữ Phô Thị theo vua Lê Thánh Tông Nam chinh năm 1471, di tích cấp tỉnh từ năm 2013 ở Bình Tú cũ.",
+      "description": "Lăng mộ bà Phô Thị (thôn Tú Phương, xã Bình Tú cũ, nay thuộc xã Thăng Điền) thờ một liệt nữ vì nước quên mình, được xây từ lâu đời và được người dân địa phương rất sùng kính. Chuyện về bà truyền tụng trong dân gian luôn mang nhiều sắc màu huyền bí.\n\n## Bà Phô Thị là ai\nBà Phô Thị có chính danh là Nguyễn Thị Ngọc Liên, còn có tên Nguyễn Thị Thái Dương, nguyên quán Gia Miêu, huyện Tống Sơn, thừa tuyên Thanh Hóa, được vua Lê Thánh Tông sắc phong \"Phô Thị công chúa\". Bà là vợ tả tướng Khắc Vũ hầu Lê Thập (còn gọi Lê Công Quận, Lê Đại Lang). Văn bia ở lăng Lê Thập tại xã Quế Phú (Quế Sơn) ghi bà là phu nhân Nguyễn Thị Mười (Thập), người đời quen lấy tên chồng để gọi.\n\nTheo sự tích kể lại, trong cuộc thân chinh bình Chiêm của vua Lê Thánh Tông năm Tân Mão 1471, tướng Lê Thập chỉ huy đạo tả quân, còn bà theo vua phụ trách quân lương cho tiền tuyến. Đầu tháng 2 năm 1471, đoàn thuyền chở quân lương từ cửa Đại vào Hội An, theo Trường Giang rẽ vào nhánh suối Ngọc Phô thuộc xứ Phú Vinh thì bị quân Chiêm chặn đánh. Để giữ quân lương khỏi rơi vào tay giặc, bà xông pha trước mũi tên hòn đạn và bị tử thương ở cánh rừng (sau thành cánh đồng làng) cách bờ sông khoảng 300 m. Sự hy sinh ấy tiếp thêm khí thế cho quân Đại Việt phá tan quân Chiêm.\n\n## Truyền thuyết hiển linh\nTương truyền sau khi mất bà rất hiển linh. Một đêm bà báo mộng cho vua Lê Thánh Tông và thân phụ mình rằng quân Chiêm dưới quyền Thân vương Trà Toại sẽ rút về Đồ Bàn qua ngả Thượng đạo. Vua sai tướng Nguyễn Đức Trung đem 2 vạn quân bộ phục ở núi Mộ Nô (Mộ Đức, Quảng Ngãi), còn tiên phong Lê Thế, Trịnh Văn Sái cùng tả tướng Lê Thập đem hơn 500 thuyền chiến, 3 vạn tinh binh vào cửa biển Sa Kỳ đào hào đắp lũy chặn đường rút. Ngày mùng 7 tháng 2 năm 1471 vua dựng cờ Thiên tử, quân Chiêm tan vỡ, một đại tướng và 300 quân chết trận, 60 quân bị bắt sống. Chiến thắng đưa đến việc chiếm kinh thành Đồ Bàn ngày 1/3/1471.\n\nĐể tưởng nhớ, vua Lê Thánh Tông sắc chỉ lập đền thờ nơi bà mất, và xứ Phú Vinh đông được đổi thành làng Phô Thị. Năm Gia Long thứ 4 (1805), đền được vua cho tu sửa kiên cố hơn.\n\n## Chuyện tổng trấn Lê Văn Duyệt\nDân gian còn kể: đầu tháng 3 năm 1820, đoàn voi ngựa của Tả quân Lê Văn Duyệt, Tổng trấn Gia Định thành, đi qua địa phận hai làng Phô Thị và Trà Long (huyện Lễ Dương, phủ Thăng Hoa) thì bỗng khựng lại, ngựa hí chồm lên, voi cắm vòi xuống đất. Nghe bô lão kể về ngôi đền thờ bà cách đó 2.500 m, ông chắp tay khấn xin bà phù hộ cho kịp ra kinh đô Phú Xuân dự lễ đăng quang, hứa khi về sẽ tôn tạo lăng miếu. Mùa thu năm 1820, ông phái tùy tướng từ Gia Định ra phối hợp với quan huyện Lễ Dương và dân hai làng dựng lại lăng miếu trang trọng hơn.\n\n## Kiến trúc và vật thờ\nKhác với nhiều lăng miếu thờ Mẫu ở Quảng Nam thường quay mặt ra sông, lăng mộ bà dựng trên trục tây bắc - đông nam. Đây là một trong những công trình còn lưu khá nguyên vẹn lối kiến trúc thời Nguyễn. Trên bàn thờ, ngoài hương án và bình hoa sứ còn có hòm đựng sắc phong \"Liệt nữ Dực Chấn linh nhân chi đẳng thần\" (nay không còn) cùng các vật thờ như cái chang tóc, chiếc áo dài hạt mè, đôi hài và binh khí. Đặc biệt, trong lăng thờ một chiếc \"vỏ trấu\", biểu tượng lương thực chính của quân đội thời mang gươm mở cõi mà bà được giao đảm nhiệm. Tháng 12/2013, lăng được xếp hạng di tích lịch sử - văn hóa cấp tỉnh.\n\n## Lễ tế và cách ghé thăm\nLăng miếu quanh năm hương khói. Những ngày rằm, mùng một, dân làng và Hội đồng gia tộc Võ Đức, đơn vị quản lý lăng, chuẩn bị hoa quả, thắp nhang cho bà. Để nhớ ngày 25/12 năm Canh Dần 1470, ngày bà theo vua từ cửa Thuận An đi hải trình Nam tiến, nhân dân chọn ngày này làm ngày tế lễ thường niên. Khi vào lăng nên ăn mặc lịch sự, giữ yên tĩnh. Ghim trên bản đồ chỉ khu vực Bình Tú cũ, có thể ghé thưởng thức mì gà Bình Tú gần đó.",
       "address_new": "Thôn Tú Phương – Tú Cẩm (Bình Tú cũ), xã Thăng Điền, Đà Nẵng",
       "commune_new": "Thăng Điền",
       "commune_old": "Bình Tú",
@@ -745,7 +745,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Ban ngày",
       "images": [
-        "/images/thang-dien.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827139/thangbinh/assets/thang-dien-3300e1f9dd17.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Tú cũ.",
       "sources": [
@@ -760,8 +760,8 @@
       "match": "NEW:Đình Trà Sơn",
       "name": "Đình Trà Sơn",
       "category": "historical",
-      "short_description": "Di tích lịch sử – văn hóa cấp tỉnh lưu giữ kiến trúc đình làng cổ giữa không gian đồng bằng Bình Trung cũ.",
-      "description": "Đình Trà Sơn nằm trên địa bàn xã Bình Trung cũ (nay thuộc xã Thăng Điền), là công trình sinh hoạt văn hóa cộng đồng lâu đời của vùng trung du pha đồng bằng Thăng Bình.\n\n## Kiến trúc và đời sống\nĐình được địa phương quan tâm trùng tu, bảo tồn nhằm gìn giữ giá trị kiến trúc truyền thống và nếp sống làng quê xứ Quảng. Đây là nơi gắn kết các thế hệ dân làng trong những dịp cúng tế, họp mặt truyền thống.\n\n## Lưu ý\nTọa độ hiển thị theo khu vực xã Bình Trung cũ; nên hỏi đường người dân khi đến gần.",
+      "short_description": "Đình làng dựng giữa thế kỷ XIX, di tích lịch sử cấp tỉnh: còn dòng chữ Hán trên đòn đông, hai cây rõi cổ thụ và vết đạn pháo trên mái, cột, kèo.",
+      "description": "Đình Trà Sơn (thôn Tứ Phương, có bài viết là Tứ Sơn, xã Bình Trung cũ, nay thuộc xã Thăng Điền) mang dáng vẻ uy nghiêm, trầm mặc. Sự độc đáo xen chút kỳ bí của di tích này, qua bao thăng trầm, là điều ai ghé qua cũng muốn khám phá. Cùng 12 di tích khác trong tỉnh, đình được UBND tỉnh Quảng Nam ban hành Quyết định 619/QĐ-UBND công nhận là di tích lịch sử cấp tỉnh, một niềm vui lớn với các cụ cao niên luôn đau đáu giữ gìn di sản tiền nhân.\n\n## Dòng chữ Hán trên đòn đông\nTư liệu xác tín nhất về tuổi ngôi đình là dòng chữ Hán khắc trên đòn đông, còn nguyên vẹn đến nay. Dòng chữ ghi đình hoàn thành vào giờ Mậu Dần, ngày Kỷ Sửu, tháng Quý Đông, năm Tự Đức thứ ba, Canh Tuất. Báo chí thường quy đổi thành năm 1849, nhưng năm Canh Tuất theo lịch dương là 1850, nên bạn có thể gặp cả hai mốc trong tài liệu. Muốn chắc chắn, hãy hỏi người trông coi và đối chiếu thêm.\n\n## Từ \"chùa làng\" đến Sở tiền hiền\nTheo cụ Trần Đại Kha, gần 80 tuổi, trưởng ban quản lý đình khi bài báo được viết, thời phong kiến đình gọi là \"Chùa làng\", sang thời Pháp đổi thành \"Sở tiền hiền\" rồi mới có tên như hôm nay. Xưa quanh đây là rừng rậm, từng là nơi hội tụ của nghĩa sĩ phong trào Cần Vương chống Pháp, tiêu biểu là ông cử nhân Trần Chiểu (Trần Chiếu) người làng Trà Sơn, nay còn bia lưu niệm ở thị trấn Hà Lam. Có thời nơi này là chỗ lý trưởng xử kiện. Làng có \"thủ khoán\" canh giữ rừng, chỉ khi người này cho phép mới được đốn cây. Trước cổng rừng đóng cọc cao treo rọ heo, ai vi phạm phải nộp heo bắt vạ.\n\n## Qua những năm chiến tranh\nSau Cách mạng tháng Tám, đình làm lớp học bình dân học vụ. Một số am thờ trong đình bị dỡ để lấy chỗ dạy và học, mãi mấy chục năm sau mới được dựng lại. Năm 1968, khi gần như toàn bộ dân làng theo cách mạng, quân Mỹ ép dân xã Bình Trung phát quang rừng quanh đình, nơi họ cho là căn cứ đầu não của vùng. Nhiều cây rõi cổ thụ bị chặt, nay còn hai cây như chứng tích một thời.\n\nDân làng truyền miệng giai thoại: những người định chặt nốt hai cây rõi ấy bỗng ốm đau dặt dẹo nên từ đó không dám bén mảng tới. Cũng lạ là dù nhiều năm bị pháo và bom dội vào khu vực, ngôi đình hầu như nguyên vẹn. Trên mái, cột, kèo giờ vẫn còn vài vết thủng do mảnh đạn pháo.\n\n## Tín ngưỡng và lễ hội\nÔng Trần Vỵ, 103 tuổi, nhớ lại rằng vào những thập niên đầu thế kỷ XX, kể cả sau năm 1945, mỗi khi thôn bị dịch kiết lỵ, đậu mùa hoành hành, các bậc cao niên lại ngày đêm đến quỳ lạy, cúng bái ở đình cầu bình an. Trước đây, từ mùng 1 đến mùng 7 tháng Giêng đình có hội Gò đu (đánh đu quay), vừa là cuộc vui ngày xuân vừa là nghi thức mở ngõ, khai ấn, tiễn vong hồn qua đường.\n\nNgày nay đình có hai ngày lễ hằng năm: 13 tháng Giêng cúng cô bác, tức những vong hồn lưu lạc vì chiến tranh loạn lạc, và 12 tháng Ba âm lịch giỗ ông tiền hiền của làng. Nhờ các cụ cao niên, hai năm gần đây nhiều trò vui xuân như kéo co, đập om, bắt vịt đã được tổ chức lại trong ngày hội đình, con cháu khắp nơi về tế lễ và dự rất đông.\n\n## Quanh đình\nXung quanh đình còn hai di tích khác là nghĩa trủng và Sở tam vị. Từ quần thể này nhìn ra xa, một con lạch nhỏ chảy quanh co giữa đồng lúa bát ngát, đem lại cảm giác yên bình của làng quê xứ Quảng.\n\n## Lưu ý\nĐây là nơi thờ cúng, nên ăn mặc kín đáo, nói khẽ và hỏi người trông coi trước khi chụp ảnh. Ghim trên bản đồ chỉ khu vực Bình Trung cũ, nên hỏi đường người dân khi đến gần.",
       "address_new": "Khu vực Bình Trung cũ, xã Thăng Điền, Đà Nẵng",
       "commune_new": "Thăng Điền",
       "commune_old": "Bình Trung",
@@ -770,7 +770,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Ban ngày",
       "images": [
-        "/images/thang-dien.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827139/thangbinh/assets/thang-dien-3300e1f9dd17.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Trung cũ.",
       "sources": [
@@ -785,8 +785,8 @@
       "match": "NEW:Làng cổ An Thái",
       "name": "Làng cổ An Thái",
       "category": "historical",
-      "short_description": "Ngôi làng cổ mang dấu ấn cộng cư Chăm – Việt, nơi từng phát hiện bia Chăm cổ An Thái và dấu tích giếng cổ.",
-      "description": "Làng cổ An Thái thuộc vùng Bình An cũ (nay là xã Thăng Điền), là một trong những vùng đất có bề dày lịch sử giao thoa văn hóa Chăm – Việt ở xứ Quảng.\n\n## Dấu ấn khảo cổ\nTại đây từng phát hiện tấm bia Chăm cổ An Thái (hiện lưu giữ tại Bảo tàng Lịch sử Quốc gia), nhiều dấu tích giếng cổ cùng hệ thống văn khế, thư tịch thời Nguyễn phản ánh rõ quá trình cư trú lâu đời của cộng đồng.\n\n## Trải nghiệm\nPhù hợp cho người yêu thích lịch sử địa phương muốn dạo qua không gian làng quê cổ, tìm hiểu địa danh Miếu Dàng và các dấu tích xưa.",
+      "short_description": "Thôn cổ quanh đồi An Thái với hai xóm Văn An, Thăng An: giếng cổ Tây An, nhà thờ họ Trần, họ Nguyễn Đào, nhà thờ tiền hiền và dấu tích Miếu Dàng.",
+      "description": "Thôn An Thái (xã Bình An cũ, nay thuộc xã Thăng Điền) nằm quanh một ngọn đồi cùng tên, gồm hai xóm ấp Văn An và Thăng An được lập từ rất xưa. Thư tịch, kiến trúc và di tích còn lại cho ta cái nhìn về một thời xa.\n\n## Tên làng trong thư tịch\nSách Phủ biên tạp lục (1776) chưa ghi hai địa danh này. Một văn khế mua bán ruộng niên hiệu Gia Long thứ 9 (1810) còn ở địa phương đã ghi hai ấp thuộc tổng An Thái, huyện Lễ Dương, phủ Thăng Hoa. Sách Đồng Khánh địa dư chí ghi xã Văn An và xã An Thái, không thấy tên Thăng An. Bản đồ của người Pháp vẽ sau năm 1916 cũng ghi cả hai xã, với tứ cận là Địch An, Tuân Dưỡng, Kế Xuyên, Trà Long, Trà Sơn, Cổ Linh, Đông Tác, Thạch Tân, Tứ Chánh An Hà.\n\n## Miếu Dàng\nỞ xóm Thăng An có các địa danh Nỗng Dàng, Đồng Dàng, Rừng Dàng quanh ngôi Miếu Dàng, được người lớn tuổi nhớ là nơi từng đặt nhiều tượng của người Chăm. Chữ \"Dàng\" hẳn xuất phát từ âm Yàng (ông trời) theo cách gọi của người Chăm, và ít ai dám vào miếu vì sợ \"ma Hời\". Theo hồi ức, khoảng năm 1972 - 1973, khi chính quyền tỉnh Quảng Tín cho đắp hai con đập Đồng Hòe và Cồn Thầy gần đó, các tượng bị nhóm phụ trách xây đập chở đi không rõ đâu. Nay cây cối um tùm, chưa tìm ra nền miếu. Các nhà khảo cổ Pháp từng ghi nhận bia Chăm An Thái được phát hiện ở tổng An Thái, nhưng chưa rõ có phải tấm bia ở Miếu Dàng hay không.\n\n## Giếng cổ Tây An\nKhi chưa có nước thủy lợi, vùng này có nhiều giếng cổ được cho là không cạn dù hạn hán, nay còn các giếng Đình, Xuân, Hồng. Giếng Tây An ở rìa tây xóm Văn An, đối diện nhà ông Phan Khâm (tổ 7), có vòng thành bề thế, lòng giếng sâu, đáy vuông miệng tròn. Ông Khâm, năm nay tròn 100 tuổi, kể năm 1939, khi tu tạo vòng thành, lý trưởng Nguyễn Đào Thám (thầy Cửu Ba) cho dựng tấm bia đá khắc bảng yết thị chữ Nho nêu bốn điều cấm: không cho trâu bò vào giếng làm lay động thành trụ (hư hại phải bồi hoàn), không cho trẻ con đến chơi đùa, không cho phụ nữ giặt giũ, không ném vật ô uế gần giếng. Bia ghi \"Bổn ấp đồng ký. 1939 - Tây An tỉnh\".\n\n## Nhà xưa và văn khế\nAn Thái còn hai ngôi nhà rường tiêu biểu của kiến trúc Trung Bộ xưa. Chủ nhân cả hai còn giữ nhiều văn bản chữ Nho, đa số là văn khế giao dịch ruộng đất.\n\nNhà thờ họ Trần ở xóm Thăng An có khu vườn bố trí cây cảnh khá giống vườn Huế. Nhà thờ và nhà ngang nối nhau bằng nhà cầu hai tầng, kiểu nhà Pháp đầu thế kỷ XX, thuận tiện tránh lụt. Nhà cẩn hai chiếc đĩa sứ: một đĩa vẽ bốn nghề ngư, tiều, canh, mục (đánh cá, hái củi, dệt vải, chăn nuôi), một đĩa có câu đối \"Độc lập thiên quân thạch / Song hoành bách xích tùng\", tạm dịch \"Chễm chệ nghìn đá núi / Dàn ngang trăm thức cây\". Nuôi tằm dệt vải là nghề chính của ấp Văn An xưa, còn dân Thăng An làm nông, đánh cá ở đầm và thu lâm sản ở núi.\n\nNhà thờ họ Nguyễn Đào ở Văn An là nơi ở của gia đình nhiều đời làm thuốc gia truyền chữa phong, dị ứng, da liễu. Nội thất theo đúng bài bản nhà rường cao cấp, đặc biệt có cặp liễn đối tặng thầy thuốc Nguyễn Đào Cừ, do Hiệp biện Đại học sĩ, Tổng đốc Nam Ngãi Hồ Đắc Trung (sau làm thượng thư triều Nguyễn) tặng sau khi người nhà ông được chữa lành bệnh khó.\n\n## Nhà thờ tiền hiền\nNhà thờ những người mở đất lập ấp Thăng An được tu tạo bề thế năm Ất Mùi 2015, cổng có câu đối cầu mưa thuận gió hòa, đất lành bền nghìn năm. Ở nhà thờ tiền hiền ấp Văn An, ông trưởng làng Nguyễn Đây (sinh 1964) cho xem văn bản chữ Nho trong hòm hương phổ, ghi công tích tiền hiền, hậu hiền, hậu hậu hiền cùng nơi an táng từng vị (như tiền hiền Lê Đình Quý, Nguyễn Viết Rộng). Bản \"hương phổ tự\" còn có câu \"Quân công, Hương công các Phái liệt vị chư anh linh\": quân công là công mở đất, hương công là công lập làng, cho thấy người xưa trân trọng các tộc phái đến sau không kém các tộc tiền hiền đến trước.\n\n## Gợi ý khi ghé thăm\nPhù hợp với ai thích lịch sử địa phương và muốn đi bộ giữa làng quê cổ. Các nhà thờ là nơi thờ tự của gia tộc, nên liên hệ người trông coi trước và hỏi phép khi chụp ảnh.",
       "address_new": "Làng An Thái (Bình An cũ), xã Thăng Điền, Đà Nẵng",
       "commune_new": "Thăng Điền",
       "commune_old": "Bình An",
@@ -795,7 +795,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Ban ngày",
       "images": [
-        "/images/region.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827138/thangbinh/assets/region-6a7f2df96252.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình An cũ.",
       "sources": [
@@ -820,7 +820,7 @@
       "price_range": "Tự do tham quan",
       "opening_hours": "Ban ngày",
       "images": [
-        "/images/ho-thac.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827132/thangbinh/assets/ho-thac-747af19cd841.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực thôn Linh Cang, Bình Phú cũ.",
       "sources": [
@@ -845,7 +845,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/song-truong-giang.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827137/thangbinh/assets/song-truong-giang-f7c5af06f58c.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực ven sông Trường Giang, Bình Sa cũ.",
       "sources": [
@@ -870,7 +870,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Cả ngày",
       "images": [
-        "/images/beach.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827126/thangbinh/assets/beach-537aa970309a.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực bờ biển Bình Hải cũ.",
       "sources": [
@@ -885,8 +885,8 @@
       "match": "NEW:Chợ Tây Giang",
       "name": "Chợ Tây Giang",
       "category": "tourism",
-      "short_description": "Ngôi chợ quê cổ kính rợp bóng cây sợp ở Bình Sa cũ — bối cảnh quay hình chợ Đo Đo trong phim Mắt Biếc.",
-      "description": "Chợ Tây Giang nằm tại vùng Bình Sa cũ (nay thuộc xã Thăng Trường), nổi tiếng rộng rãi sau khi được chọn làm bối cảnh quay chợ Đo Đo trong bộ phim điện ảnh Mắt Biếc.\n\n## Nét đẹp chân quê\nKhác với chợ Đo Đo nguyên mẫu ở xã Bình Quế (nay thuộc Thăng Phú), chợ Tây Giang còn giữ được khá nguyên vẹn không gian mái ngói xưa, gốc cây sợp cổ thụ và nhịp sinh hoạt mộc mạc của một phiên chợ làng xứ Quảng.\n\n## Gợi ý ghé thăm\nNên ghé vào buổi sáng sớm khi chợ còn đông vui, thưởng thức vài món quà quê giản dị và giữ trật tự, tôn trọng sinh hoạt của bà con tiểu thương.",
+      "short_description": "Chợ quê bên sông Trường Giang, dưới tán cây sợp cổ thụ, nơi có lăng Bà, nhà đình và là bối cảnh chợ Đo Đo trong phim Mắt Biếc.",
+      "description": "Chợ Tây Giang nằm sát sông Trường Giang, thuộc thôn Tây Giang, vùng Bình Sa cũ (nay là xã Thăng Trường). Vào cuối chiều chợ vắng, gió sông xào xạc trên tán cây sợp cổ thụ cách chợ vài mét, lau lách phất phơ và vài chiếc thuyền nhỏ dập dềnh theo sóng. Khó mà hình dung đây từng là bến chợ nổi tiếng hàng trăm năm trước, tấp nập ghe thuyền và khách thương hồ. Theo ông Hoàng Minh Đặng, làng nằm sát sông về hướng tây nên có tên Tây Giang.\n\n## Bến, lăng, chợ, đình\nTừ dòng Trường Giang đi thẳng vào làng, bạn lần lượt gặp bến sông, lăng Bà, cây sợp, chợ Tây Giang và nhà đình còn gọi là \"Võ ca\" (nhà hát tuồng). Hai bên trục này là nhà dân, nghe nói xưa là các ki ốt làm nên cảnh chợ sầm uất.\n\nLăng Bà là lăng thờ nhỏ ngay sát bến sông, thờ một vị thần nữ linh ứng che chở dân làng. Tấm bảng đá trên cửa gian thờ ghi Bà là người hiển linh lập nên chợ Tây Giang và tổ chức hội đua thuyền hằng năm vào mùng 8 tháng Giêng trên sông Trường Giang. Bà qua đời năm 1858, dân làng lập lăng thờ để tưởng nhớ.\n\nNhờ bến sông thuận lợi, chợ Tây Giang xưa là nơi dừng chân của thuyền buôn, một đầu mối giao thương giữa Hội An, Thăng Bình, Cửa Lở, An Hòa (Núi Thành) hoặc từ Trường Giang ngược lên vùng cao xứ Quảng.\n\n## Địa điểm thành lập Chi bộ Tây Giang\nNhờ giao thông thủy bộ và dân cư tập trung buôn bán, trước Cách mạng Tháng Tám 1945 Tây Giang là địa bàn hoạt động của cán bộ cách mạng. Bên phải cổng chợ là nhà ông Trịnh Phương, nơi có hiệu thuốc Đông y Nghĩa Hòa Đường. Đây cũng là hội đọc sách, tổ chức ái hữu đầu tiên của Bình Sa, lập ra để che mắt địch, tiện hoạt động và giác ngộ thanh niên tiến bộ. Hiệu thuốc khám bệnh, bốc thuốc công khai cho dân nên uy tín lan rộng, thu hút cả nhiều sĩ phu yêu nước.\n\nNgày 19/6/1936, tại nhà ông Trịnh Phương, Tỉnh ủy viên Trần Học Giới quyết định thành lập Chi bộ Tây Giang, gồm Bí thư Nguyễn Niệm cùng các đồng chí Nguyễn Ngẫu, Hoàng Tánh. Đây là chi bộ đảng đầu tiên của Thăng Bình, có ảnh hưởng đến các vùng đông nam huyện và một số nơi giáp Tam Kỳ, đóng góp tích cực cho phong trào của huyện những năm 1936 - 1939. Địa điểm này được UBND tỉnh xếp hạng di tích lịch sử cấp tỉnh năm 2021.\n\n## Bối cảnh \"chợ Đo Đo\" trong Mắt Biếc\nNgười xem phim \"Mắt biếc\" của đạo diễn Victor Vũ, chuyển thể từ truyện của nhà văn Nguyễn Nhật Ánh, sẽ thấy nét chợ quê xưa làm nền cho chuyện tình của Ngạn và Hà Lan. Chợ Tây Giang là nơi đoàn phim dựng phim trường \"chợ Đo Đo\". Khác với chợ Đo Đo nguyên mẫu ở Bình Quế (nay thuộc Thăng Phú), nơi đây còn giữ không gian mái ngói xưa, gốc sợp cổ thụ và nhịp sinh hoạt mộc mạc của phiên chợ làng.\n\n## Gợi ý ghé thăm\nNên đến vào buổi sáng khi chợ còn đông, đi dọc trục bến sông - lăng Bà - cây sợp - chợ - nhà đình, và giữ trật tự, tôn trọng sinh hoạt của bà con tiểu thương.",
       "address_new": "Thôn Tây Giang (Bình Sa cũ), xã Thăng Trường, Đà Nẵng",
       "commune_new": "Thăng Trường",
       "commune_old": "Bình Sa",
@@ -895,7 +895,7 @@
       "price_range": "Miễn phí",
       "opening_hours": "Buổi sáng",
       "images": [
-        "/images/cho-do-do.webp"
+        "https://res.cloudinary.com/r5egtdiu/image/upload/v1797827127/thangbinh/assets/cho-do-do-d8dae38cddab.webp"
       ],
       "contributor_note": "Vị trí ghim khu vực tham khảo tại Bình Sa cũ.",
       "sources": [

@@ -1,5 +1,6 @@
-/** Ghi công ảnh theo đường dẫn tệp trong /public/images. Nguồn: Wikimedia Commons. */
+/** Ghi công ảnh theo tên tệp gốc, kể cả sau khi chuyển ảnh lên Cloudinary. */
 import localPhotos from "./local-photos.json";
+import { originalMediaPath } from "./media";
 
 export type PhotoCredit = { file: string; by: string; license: string; description: string };
 export const photoCredits: Record<string, PhotoCredit> = {
@@ -14,10 +15,12 @@ export const photoCredits: Record<string, PhotoCredit> = {
 };
 
 export function getPhotoCredit(path: string | undefined) {
-  if (!path?.startsWith("/images/")) return null;
-  const local = localPhotos[path as keyof typeof localPhotos];
+  if (!path) return null;
+  const source = originalMediaPath(path);
+  if (!source.startsWith("/images/")) return null;
+  const local = localPhotos[source as keyof typeof localPhotos];
   if (local) return local;
-  const credit = photoCredits[path];
+  const credit = photoCredits[source];
   if (!credit) return null;
   return {
     description: credit.description,

@@ -1,4 +1,5 @@
 "use client";
+import { mediaUrl } from "@/lib/media";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -46,7 +47,7 @@ export default function MyList({ all }: { all: Place[] }) {
 
   return (
     <main className="travel-shell subpage">
-      <PageHero kicker="Của bạn" title="Danh sách của tôi" lead="Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này." image="/images/cua-khe.webp" position="center 55%" />
+      <PageHero kicker="Của bạn" title="Danh sách của tôi" lead="Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này." image={mediaUrl("/images/cua-khe.webp")} position="center 55%" />
       <section className="tb-passport" aria-label="Hộ chiếu khám phá Thăng Bình">
         <div className="tb-passport-head">
           <div>

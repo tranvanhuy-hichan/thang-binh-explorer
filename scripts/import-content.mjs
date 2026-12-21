@@ -1,5 +1,6 @@
 import pg from "pg";
 import { readFileSync } from "node:fs";
+const media = JSON.parse(readFileSync(new URL("../lib/media-assets.json", import.meta.url), "utf8"));
 const data = (name) =>
   JSON.parse(
     readFileSync(
@@ -63,7 +64,7 @@ try {
     if (!g || !originalCopy.has(p.hash)) continue;
     const images = [
       ...new Set([
-        ...p.images.filter((x) => x != "/images/beach.webp"),
+        ...p.images.map((image) => media[image] ?? image).filter((image) => image !== media["/images/beach.webp"]),
         ...g.images,
       ]),
     ];

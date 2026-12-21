@@ -1,10 +1,11 @@
+import { mediaUrl } from "@/lib/media";
 import type { Place } from "@/types/database";
 
 export const itineraries = [
   {
     slug: "buoi-sang-mien-bien",
     name: "Một buổi sáng miền biển",
-    image: "/images/thuyen-thung.webp",
+    image: mediaUrl("/images/thuyen-thung.webp"),
     duration: "Nửa ngày",
     intro:
       "Ra bãi biển Bình Minh khi chợ cá còn họp, ghé lăng cá Ông của ngư dân rồi về thăm lăng Bà và chợ Được.",
@@ -29,7 +30,7 @@ export const itineraries = [
   {
     slug: "tu-ha-lam-ve-dong-duong",
     name: "Từ Hà Lam về Đồng Dương",
-    image: "/images/temple.webp",
+    image: mediaUrl("/images/temple.webp"),
     duration: "Một ngày",
     intro:
       "Bắt đầu ở thị trấn Hà Lam, ghé mộ chí sĩ Tiểu La rồi về dấu tích Phật viện Chăm Pa ở Đồng Dương.",
@@ -54,7 +55,7 @@ export const itineraries = [
   {
     slug: "ve-mien-go-doi-ho-thac",
     name: "Về miền đồng bằng & Hố Thác",
-    image: "/images/ho-thac.webp",
+    image: mediaUrl("/images/ho-thac.webp"),
     duration: "Một ngày",
     intro:
       "Ăn sáng mì gà Bình Tú ở Thăng Điền, ghé chợ Đo Đo hoài niệm rồi vào vùng núi Thăng Phú tắm mát ở Hố Thác.",
@@ -79,7 +80,7 @@ export const itineraries = [
   {
     slug: "chieu-ven-song-truong-giang",
     name: "Chiều ven sông Trường Giang",
-    image: "/images/song-truong-giang.webp",
+    image: mediaUrl("/images/song-truong-giang.webp"),
     duration: "Nửa ngày",
     intro:
       "Khám phá vẻ đẹp mộc mạc của xã Thăng Trường từ chợ Tây Giang, dòng sông Trường Giang đến biển Bình Hải – Bình Nam.",

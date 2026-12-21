@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
@@ -9,7 +10,7 @@ export default async function Page() {
   if (await isAdmin()) redirect("/admin");
   return (
     <main className="lg">
-      <img className="lg-bg" src="/images/bien-lang-ong.webp" alt="" />
+      <img className="lg-bg" src={mediaUrl("/images/bien-lang-ong.webp")} alt="" />
       <div className="lg-shade" />
       <section className="lg-card">
         <span className="lg-icon"><ShieldCheck size={26} aria-hidden="true" /></span>

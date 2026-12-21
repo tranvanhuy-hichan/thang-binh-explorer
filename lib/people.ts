@@ -1,3 +1,4 @@
+import { mediaUrl } from "@/lib/media";
 export type Source = { title: string; url?: string };
 
 export type Person = {
@@ -44,7 +45,7 @@ export const people: Person[] = [
         text: "Tên tuổi Tiểu La Nguyễn Thành được người đời sau ghi nhớ như một trong những người đặt nền móng cho phong trào Duy Tân — bước chuyển quan trọng trong tư duy cứu nước của các sĩ phu Việt Nam, từ đấu tranh vũ trang truyền thống sang con đường canh tân, kết hợp vận động quốc tế. Ngày nay, tên ông được đặt cho nhiều con đường và trường học tại Quảng Nam và Đà Nẵng.",
       },
     ],
-    photo: "/images/nguyen-tieu-la.png",
+    photo: mediaUrl("/images/nguyen-tieu-la.png"),
     photoCredit: "Ảnh tư liệu lịch sử.",
     sources: [
       { title: "Wikipedia (tiếng Anh), mục từ \"Nguyễn Thành\" (Tiểu La)" },
@@ -78,10 +79,10 @@ export const people: Person[] = [
         text: "Lăng mộ của ông hiện được dòng họ gìn giữ. Tấm bảng ở lăng ghi ông là đệ thập thế tổ của tộc Nguyễn Công, mất ngày 2 tháng 10 năm 1891 (thọ 70 tuổi), và ghi lại các mốc khoa bảng, chức tước và những lần được vua khen tặng. Bảng được dựng lại vào năm 2022.",
       },
     ],
-    photo: "/images/nguyen-tao.jpg",
+    photo: mediaUrl("/images/nguyen-tao.jpg"),
     photoCredit: "Ảnh: lăng mộ cụ Nguyễn Tạo, theo Báo Đà Nẵng. Chưa có ảnh chân dung.",
     gallery: [
-      { src: "/images/nguyen-tao-bia.jpg", caption: "Lăng mộ và bảng tiểu sử cụ Nguyễn Tạo (ảnh: Báo Đà Nẵng)." },
+      { src: mediaUrl("/images/nguyen-tao-bia.jpg"), caption: "Lăng mộ và bảng tiểu sử cụ Nguyễn Tạo (ảnh: Báo Đà Nẵng)." },
     ],
     note: "Năm sinh, năm mất lấy theo bảng tiểu sử ở lăng mộ (1821 – 1891). Một số tài liệu khác, như Wikipedia, ghi 1822 – 1892. Các mốc làm quan chỉ ghi những chức vụ đọc rõ trên bảng, các năm là ước chừng theo niên hiệu ghi trên đó.",
     sources: [
@@ -124,10 +125,10 @@ export const people: Person[] = [
         text: "Ông mất năm 1810 tại Huế, hưởng thọ 71 tuổi. Vua Gia Long đích thân ban quan tài gỗ giáng hương, cấp 1.000 quan tiền lo hậu sự và ngự thuyền rồng đi tiễn đưa. Sau khi mất, ông được truy tôn thờ tại miếu Trung Hưng (1815), Thế Miếu (1817), Võ Miếu (1835), liệt vào hàng công thần vọng các, và được truy phong tước Đoan hùng Quận công dưới triều Minh Mạng. Đại Nam liệt truyện dành gần nửa quyển 8 ghi chép về công trạng của ông. Văn bia ghi công trạng của ông hiện còn lưu tại đình Tiền hiền làng Hà Lam, thị trấn Hà Lam, huyện Thăng Bình.",
       },
     ],
-    photo: "/images/nguyen-van-truong.jpg",
+    photo: mediaUrl("/images/nguyen-van-truong.jpg"),
     photoCredit: "Ảnh tư liệu: văn bia cổ ở Hà Lam. Chưa có ảnh chân dung.",
     gallery: [
-      { src: "/images/nguyen-van-truong.jpg", caption: "Văn bia cổ ở Hà Lam. Bia ghi công trạng của ông được lưu ở đình Tiền hiền làng Hà Lam (ảnh tư liệu)." },
+      { src: mediaUrl("/images/nguyen-van-truong.jpg"), caption: "Văn bia cổ ở Hà Lam. Bia ghi công trạng của ông được lưu ở đình Tiền hiền làng Hà Lam (ảnh tư liệu)." },
     ],
     note: "Phần lớn nội dung dựa theo một bài báo duy nhất; chưa đối chiếu độc lập với các nguồn khác ngoài Đại Nam liệt truyện được trích dẫn trong bài đó.",
     sources: [
@@ -159,7 +160,7 @@ export const people: Person[] = [
         text: "Phan Thanh qua đời ngày 1 tháng 5 năm 1939 tại Hà Nội. Theo tư liệu dẫn lại tại một cuộc hội thảo kỷ niệm 70 năm ngày mất của ông tổ chức tại Đà Nẵng năm 2009, đám tang của ông từng được lãnh tụ Nguyễn Ái Quốc nhắc đến trong một báo cáo gửi Quốc tế Cộng sản cùng năm 1939. Cũng tại hội thảo này, nhà cách mạng Phạm Văn Đồng được dẫn lại nhận xét rằng ông đã lĩnh hội và vận dụng đường lối của Đảng một cách nhuần nhuyễn trong hoạt động nghị trường.",
       },
     ],
-    photo: "/images/phan-thanh.jpg",
+    photo: mediaUrl("/images/phan-thanh.jpg"),
     photoCredit: "Ảnh: Nguyễn Bá Khoản, phạm vi công cộng, theo Wikipedia tiếng Việt.",
     note: "Tư liệu công khai, đã kiểm chứng về Phan Thanh còn khá ít; một số chi tiết như quê quán cụ thể chưa được xác minh độc lập trong lần biên soạn này.",
     sources: [
@@ -179,7 +180,7 @@ export const people: Person[] = [
         text: "Người con gái Thăng Bình tham gia hoạt động cách mạng từ khi còn rất trẻ trong giai đoạn tiền khởi nghĩa và kháng chiến chống Pháp, hy sinh khi tuổi đời còn đôi mươi. Theo tư liệu ảnh lưu truyền, bà được truy tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân.",
       },
     ],
-    photo: "/images/vo-thi-xuyen.png",
+    photo: mediaUrl("/images/vo-thi-xuyen.png"),
     photoCredit: "Ảnh tư liệu.",
     note: "Tư liệu công khai, có thể kiểm chứng độc lập về nhân vật này hiện còn rất hạn chế. Trang này dựa trên thông tin từ một bức ảnh lưu truyền có ghi danh hiệu Anh hùng LLVTND; chưa tìm được nguồn thứ hai xác nhận chi tiết tiểu sử. Nếu bạn có tư liệu chính thức (hồ sơ khen thưởng, địa chí xã…), rất mong được bổ sung.",
     sources: [{ title: "Tổng hợp từ tư liệu lưu truyền, thông tin còn hạn chế và chưa được xác minh độc lập" }],
@@ -212,7 +213,7 @@ export const people: Person[] = [
         text: "Những năm sau này, Nguyên Ngọc dành nhiều tâm huyết trở lại với giáo dục và văn hóa. Ông từng giữ vai trò Chủ tịch Hội đồng quản trị Trường Đại học Phan Châu Trinh tại Hội An, đồng thời là một trong những người đồng sáng lập Quỹ Văn hóa Phan Châu Trinh (2007) — tổ chức thúc đẩy dịch thuật các tác phẩm tư tưởng, giáo dục, văn hóa có giá trị ra tiếng Việt. Ông cũng thường xuyên viết bài về cải cách giáo dục và văn hóa Tây Nguyên. Ông mất ngày 20/3/2021.",
       },
     ],
-    photo: "/images/nguyen-ngoc.png",
+    photo: mediaUrl("/images/nguyen-ngoc.png"),
     photoCredit: "Ảnh tư liệu báo chí.",
     note: "Chi tiết xã cụ thể trong Thăng Bình (Bình Triều) xuất hiện ở một số nguồn nhưng chưa được kiểm chứng độc lập hoàn toàn.",
     sources: [
@@ -243,7 +244,7 @@ export const people: Person[] = [
         text: "Từ dấu mốc đó, ông tiếp tục sáng tác đều đặn, mở rộng đề tài sang hình ảnh quê hương xứ Quảng, dòng sông Hoài, phố cổ Hội An và thành phố Đà Nẵng. Tính đến nay, sự nghiệp âm nhạc của ông đã có hơn 400 ca khúc.",
       },
     ],
-    photo: "/images/phan-van-minh.png",
+    photo: mediaUrl("/images/phan-van-minh.png"),
     photoCredit: "Ảnh tư liệu báo chí.",
     note: "Chưa tìm được nguồn độc lập xác nhận việc ông được trao Giải thưởng Nhà nước về Văn học Nghệ thuật năm 2022; chi tiết này cần kiểm chứng thêm trước khi khẳng định chắc chắn.",
     sources: [{ title: "Dân Việt, \"Nhạc sĩ 'Cả nhà thương nhau' mê đồng dao\" (24/04/2013)" }],
