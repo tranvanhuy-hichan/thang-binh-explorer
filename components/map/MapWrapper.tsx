@@ -26,3 +26,7 @@ export const OfficeMap = dynamic(() => import("./OfficeLayer"), {
   ssr: false,
   loading,
 });
+export const TripMap = dynamic(() => import("./TripMap"), {
+  ssr: false,
+  loading,
+});

@@ -31,7 +31,7 @@ export const isUUID = (v: string) =>
 export const iso = (d: Date | string | null) =>
   d === null ? null : new Date(d).toISOString();
 export const PUBLIC_PLACE_COLUMNS =
-  "id,slug,name,category,short_description,description,commune_new,commune_old,address_new,lat,lng,price_range,opening_hours,images,contributor_name,contributor_note,status,created_at,approved_at,sources,location_precision";
+  "id,slug,name,category,short_description,description,commune_new,commune_old,address_new,lat,lng,price_range,opening_hours,images,contributor_name,contributor_note,status,created_at,approved_at,sources,location_precision,featured";
 type PlaceRow = Omit<Place, "created_at" | "approved_at" | "admin_note"> & {
   created_at: Date;
   approved_at: Date | null;

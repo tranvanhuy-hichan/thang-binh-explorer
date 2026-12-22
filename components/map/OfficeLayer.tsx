@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import L from "leaflet";
 import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, GeoJSON, useMap } from "react-leaflet";
@@ -35,6 +36,8 @@ function OfficeMarker({ group, communeGroup, active, onSelect }: {
   active: boolean;
   onSelect?: (offices: Office[]) => void;
 }) {
+  const t = useT();
+  
   const first = group[0];
   const code = communeGroup ? "UBND" : first.code;
   const extra = group.length - 1;
@@ -50,14 +53,14 @@ function OfficeMarker({ group, communeGroup, active, onSelect }: {
     html: pinHTML(code, extra),
   }), [code, extra, active]);
   return <Marker
-    title={communeGroup ? `${group.length} cơ quan · Xã ${first.name}` : group.map((o) => o.title).join(", ")}
+    title={communeGroup ? t("{n} cơ quan · Xã {name}", { n: group.length, name: first.name }) : group.map((o) => o.title).join(", ")}
     position={position}
     icon={icon}
     zIndexOffset={active ? 1000 : 0}
     eventHandlers={onSelect ? { click: () => onSelect(group) } : undefined}
   >
     {!onSelect && <Popup maxHeight={220} minWidth={200} maxWidth={260}>
-      <strong>Xã {first.name}</strong>
+      <strong>{t("Xã {name}", { name: first.name })}</strong>
       {group.map((o) => (
         <div className="office-row" key={o.code + o.name}>
           <b>{o.title}</b>
@@ -66,7 +69,7 @@ function OfficeMarker({ group, communeGroup, active, onSelect }: {
           {(o.phone || (o as { via?: string }).via) && (
             <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
           )}
-          <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">Chỉ đường ↗</a>
+          <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">{t("Chỉ đường ↗")}</a>
         </div>
       ))}
     </Popup>}
@@ -86,6 +89,8 @@ export function OfficeLayer({
   onSelect?: (offices: Office[]) => void;
   selected?: Office[];
 }) {
+  const t = useT();
+  
   const map = useMap();
   const [groupByCommune, setGroupByCommune] = useState(() => map.getZoom() <= 10);
   const [data, setData] = useState<FeatureCollection>();
@@ -127,7 +132,7 @@ export function OfficeLayer({
     if (bounds.isValid()) map.fitBounds(bounds, { padding: [15, 15], maxZoom: 13, animate: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, focus, names, pinKey, map]);
-  if (failed) return <span className="office-map-error">Không tải được ranh giới xã</span>;
+  if (failed) return <span className="office-map-error">{t("Không tải được ranh giới xã")}</span>;
   return (
     <>
       {outline &&

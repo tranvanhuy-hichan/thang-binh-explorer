@@ -1,5 +1,7 @@
 const CACHE_PREFIX = "thang-binh-v";
-const CACHE_VERSION = `${CACHE_PREFIX}6`;
+const CACHE_VERSION = `${CACHE_PREFIX}7`;
+// Trang người dùng chủ động lưu; giữ nguyên qua các phiên bản.
+const OFFLINE_CACHE = "thang-binh-offline";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
@@ -62,6 +64,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/le-hoi/") && url.pathname.endsWith("/ics")) return;
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/admin") ||
@@ -89,6 +92,8 @@ self.addEventListener("fetch", (event) => {
           try {
             return await network;
           } catch {
+            const saved = await caches.match(request, { cacheName: OFFLINE_CACHE, ignoreSearch: true });
+            if (saved) return saved;
             return (await caches.match("/", { cacheName: STATIC_CACHE })) || Response.error();
           }
         }
@@ -123,7 +128,7 @@ self.addEventListener("fetch", (event) => {
             }
             return res;
           })
-          .catch(() => cached || Response.error());
+          .catch(async () => cached || (await caches.match(request, { cacheName: OFFLINE_CACHE })) || Response.error());
         return cached || networkFetch;
       }),
     );

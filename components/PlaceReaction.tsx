@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { Sparkles, Heart, Utensils } from "lucide-react";
 import { usePlaceReactions, type ReactionKey } from "@/lib/visited";
 
@@ -9,11 +10,13 @@ const items: { key: ReactionKey; label: string; Icon: typeof Heart }[] = [
 ];
 
 export default function PlaceReaction({ placeId }: { placeId: string }) {
+  const t = useT();
+  
   const { picked, toggleReaction } = usePlaceReactions(placeId);
 
   return (
-    <div className="tb-reactions" role="group" aria-label="Cảm nhận nhanh">
-      <span>Cảm nhận nhanh:</span>
+    <div className="tb-reactions" role="group" aria-label={t("Cảm nhận nhanh")}>
+      <span>{t("Cảm nhận nhanh:")}</span>
       {items.map(({ key, label, Icon }) => {
         const active = picked.includes(key);
         return (
@@ -25,7 +28,7 @@ export default function PlaceReaction({ placeId }: { placeId: string }) {
             onClick={() => toggleReaction(key)}
           >
             <Icon size={14} fill={active ? "currentColor" : "none"} />
-            {label}
+            {t(label)}
           </button>
         );
       })}

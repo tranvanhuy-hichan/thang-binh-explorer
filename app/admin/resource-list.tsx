@@ -1,0 +1,85 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { Check, ExternalLink, Pencil, Search, X } from "lucide-react";
+import { normalize } from "@/lib/geo";
+import { moderate } from "./actions";
+import Paged from "@/components/Paged";
+
+export type Item = { id: string; title: string; sub: string; image?: string; status?: string; group?: string; href?: string; missingEn: boolean };
+const STATUS: Record<string, string> = { approved: "Đã đăng", pending: "Chờ duyệt / ẩn", rejected: "Từ chối" };
+
+export default function ResourceList({ slug, items, filterStatus, groupAll }: { slug: string; items: Item[]; filterStatus?: boolean; groupAll?: string }) {
+  const [q, setQ] = useState("");
+  const [status, setStatus] = useState("");
+  const [group, setGroup] = useState("");
+  const groups = groupAll ? [...new Set(items.map((x) => x.group).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, "vi")) : [];
+  const [onlyMissing, setOnlyMissing] = useState(false);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const term = normalize(q);
+  const rows = items.filter((x) => (!status || x.status === status) && (!group || x.group === group) && (!onlyMissing || x.missingEn) && normalize(x.title + " " + x.sub).includes(term));
+  const missing = items.filter((x) => x.missingEn).length;
+
+  async function quick(action: string, id: string) {
+    setBusy(true);
+    try {
+      setMessage((await moderate(action, id)) || "Đã lưu thay đổi.");
+    } catch {
+      setMessage("Không thể kết nối. Vui lòng thử lại.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="al-filter">
+        <label><Search size={16} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên" aria-label="Tìm" /></label>
+        {groupAll && (
+          <select value={group} onChange={(e) => setGroup(e.target.value)} aria-label={groupAll}>
+            <option value="">{groupAll} ({items.length})</option>
+            {groups.map((g) => <option key={g} value={g}>{g} ({items.filter((x) => x.group === g).length})</option>)}
+          </select>
+        )}
+        {filterStatus && (
+          <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Trạng thái">
+            <option value="">Mọi trạng thái ({items.length})</option>
+            {Object.entries(STATUS).map(([k, name]) => <option key={k} value={k}>{name} ({items.filter((x) => x.status === k).length})</option>)}
+          </select>
+        )}
+        {missing > 0 && <label className="al-check"><input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />Thiếu tiếng Anh ({missing})</label>}
+      </div>
+      {message && <p role="status">{message}</p>}
+      {!rows.length && <p>Không có mục nào.</p>}
+      <Paged as="ul" size={20} className={"al" + (items.some((x) => x.image) ? "" : " al-noimg")} resetKey={[q, status, group, onlyMissing].join("|")}>
+        {rows.map((x) => {
+          const href = `/admin/${slug}/${encodeURIComponent(x.id)}`;
+          return (
+            <li key={x.id}>
+              {items.some((i) => i.image) && <div className="al-thumb">{x.image ? <img src={x.image} alt="" loading="lazy" /> : null}</div>}
+              <Link className="al-main" href={href}>
+                <b>{x.title}</b>
+                <span>{x.sub}</span>
+              </Link>
+              <div className="al-badges">
+                {x.status && <em className={"al-" + x.status}>{STATUS[x.status]}</em>}
+                {x.missingEn && <em>Thiếu tiếng Anh</em>}
+              </div>
+              <div className="al-actions">
+                {filterStatus && slug === "dia-diem" && x.status === "pending" && (
+                  <>
+                    <button className="btn" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={15} />Duyệt</button>
+                    <button className="outline" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={15} />Từ chối</button>
+                  </>
+                )}
+                {x.href && <a className="outline" href={x.href} target="_blank" rel="noreferrer" aria-label="Xem trên trang web" title="Xem trên trang web"><ExternalLink size={15} /></a>}
+                <Link className="outline" href={href}><Pencil size={15} />Sửa</Link>
+              </div>
+            </li>
+          );
+        })}
+      </Paged>
+    </>
+  );
+}

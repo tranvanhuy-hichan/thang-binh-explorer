@@ -1,8 +1,11 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { useRef, useState } from "react";
 import { Flag, X } from "lucide-react";
 import { reportPlace } from "@/app/actions";
 export default function ReportModal({ id }: { id: string }) {
+  const t = useT();
+  
   const dialog = useRef<HTMLDialogElement>(null),
     [message, setMessage] = useState(""),
     [done, setDone] = useState(false),
@@ -10,26 +13,22 @@ export default function ReportModal({ id }: { id: string }) {
   return (
     <>
       <button className="outline" onClick={() => dialog.current?.showModal()}>
-        <Flag size={15} />
-        Báo cáo thông tin sai / Đã đóng cửa
-      </button>
+        <Flag size={15} />{t("Báo cáo thông tin sai / Đã đóng cửa")}</button>
       <dialog ref={dialog} aria-labelledby="report-title">
         <button
           className="close"
           onClick={() => dialog.current?.close()}
-          aria-label="Đóng"
+          aria-label={t("Đóng")}
         >
           <X size={19} />
         </button>
         <h2 id="report-title">
-          {done ? "Đã nhận báo cáo" : "Báo cáo thông tin địa điểm"}
+          {done ? t("Đã nhận báo cáo") : t("Báo cáo thông tin địa điểm")}
         </h2>
         {done ? (
           <>
-            <p>Cảm ơn bạn. Quản trị viên sẽ kiểm tra thông tin này.</p>
-            <button className="btn" onClick={() => dialog.current?.close()}>
-              Đóng
-            </button>
+            <p>{t("Cảm ơn bạn. Quản trị viên sẽ kiểm tra thông tin này.")}</p>
+            <button className="btn" onClick={() => dialog.current?.close()}>{t("Đóng")}</button>
           </>
         ) : (
           <form
@@ -42,29 +41,23 @@ export default function ReportModal({ id }: { id: string }) {
                 if (r.ok) setDone(true);
                 else setMessage(r.message);
               } catch {
-                setMessage("Chưa gửi được báo cáo. Hãy thử lại.");
+                setMessage(t("Chưa gửi được báo cáo. Hãy thử lại."));
               } finally {
                 setBusy(false);
               }
             }}
           >
             <input type="hidden" name="place_id" value={id} />
-            <label>
-              Lý do
-              <select name="report_type">
-                <option value="wrong_info">Thông tin chưa đúng</option>
-                <option value="closed">Đã đóng cửa</option>
-                <option value="wrong_address">Sai địa chỉ</option>
-                <option value="spam">Nội dung rác</option>
+            <label>{t("Lý do")}<select name="report_type">
+                <option value="wrong_info">{t("Thông tin chưa đúng")}</option>
+                <option value="closed">{t("Đã đóng cửa")}</option>
+                <option value="wrong_address">{t("Sai địa chỉ")}</option>
+                <option value="spam">{t("Nội dung rác")}</option>
               </select>
             </label>
-            <label>
-              Mô tả sai sót *
-              <textarea name="details" required maxLength={4000} />
+            <label>{t("Mô tả sai sót *")}<textarea name="details" required maxLength={4000} />
             </label>
-            <label>
-              Liên hệ của bạn (tùy chọn)
-              <input name="reporter_contact" />
+            <label>{t("Liên hệ của bạn (tùy chọn)")}<input name="reporter_contact" />
             </label>
             <input
               className="trap"
@@ -79,7 +72,7 @@ export default function ReportModal({ id }: { id: string }) {
               </p>
             )}
             <button disabled={busy} className="btn">
-              {busy ? "Đang gửi…" : "Gửi báo cáo"}
+              {busy ? t("Đang gửi…") : t("Gửi báo cáo")}
             </button>
           </form>
         )}

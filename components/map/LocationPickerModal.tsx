@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
@@ -68,6 +69,8 @@ function Inner({
 }
 
 export default function LocationPickerModal({ open, point, onClose, onConfirm }: Props) {
+  const t = useT();
+  
   const [mobile, setMobile] = useState(false),
     [sel, setSel] = useState<P | null>(point),
     [style, setStyle] = useState<BaseKey>("satellite"),
@@ -105,7 +108,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
 
   function here() {
     if (!navigator.geolocation) {
-      setMsg("Thiết bị chưa hỗ trợ định vị.");
+      setMsg(t("Thiết bị chưa hỗ trợ định vị."));
       return;
     }
     setLocating(true);
@@ -118,7 +121,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
         setLocating(false);
       },
       (e) => {
-        setMsg(e.code === 1 ? "Bạn đã từ chối quyền vị trí." : "Không lấy được vị trí hiện tại.");
+        setMsg(e.code === 1 ? t("Bạn đã từ chối quyền vị trí.") : t("Không lấy được vị trí hiện tại."));
         setLocating(false);
       },
       { timeout: 12000 },
@@ -128,18 +131,18 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
   if (!open) return null;
   const start = point || center;
   return createPortal(
-    <div className="pk" role="dialog" aria-modal="true" aria-label="Định vị địa điểm">
+    <div className="pk" role="dialog" aria-modal="true" aria-label={t("Định vị địa điểm")}>
       <div className="pk-box">
         <header className="pk-head">
           <div>
-            <b>Định vị địa điểm</b>
+            <b>{t("Định vị địa điểm")}</b>
             <small>
               {mobile
-                ? "Kéo bản đồ để ghim nằm đúng vị trí cần chọn."
-                : "Bấm vào bản đồ để đặt ghim, kéo ghim để chỉnh lại."}
+                ? t("Kéo bản đồ để ghim nằm đúng vị trí cần chọn.")
+                : t("Bấm vào bản đồ để đặt ghim, kéo ghim để chỉnh lại.")}
             </small>
           </div>
-          <button type="button" className="pk-x" onClick={onClose} aria-label="Đóng">
+          <button type="button" className="pk-x" onClick={onClose} aria-label={t("Đóng")}>
             <X size={20} />
           </button>
         </header>
@@ -157,13 +160,13 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
           </MapContainer>
           {mobile && <div className="pk-center" dangerouslySetInnerHTML={{ __html: PIN }} />}
           <div className="pk-tools">
-            <button type="button" onClick={here} disabled={locating} aria-label="Vị trí của tôi">
+            <button type="button" onClick={here} disabled={locating} aria-label={t("Vị trí của tôi")}>
               <LocateFixed size={18} />
             </button>
             <button
               type="button"
               onClick={() => setStyle(style === "streets" ? "satellite" : "streets")}
-              aria-label="Đổi kiểu bản đồ"
+              aria-label={t("Đổi kiểu bản đồ")}
               className={style === "satellite" ? "on" : ""}
             >
               <Layers size={18} />
@@ -173,13 +176,12 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
         <footer className="pk-foot">
           <div>
             <span className="pk-coords">
-              {sel ? `${sel[0].toFixed(6)}, ${sel[1].toFixed(6)}` : "Chưa chọn vị trí"}
+              {sel ? `${sel[0].toFixed(6)}, ${sel[1].toFixed(6)}` : t("Chưa chọn vị trí")}
             </span>
             {msg && <small role="status">{msg}</small>}
           </div>
           <button type="button" className="btn" disabled={!sel} onClick={() => sel && onConfirm(sel)}>
-            <Check size={17} /> Xác nhận vị trí
-          </button>
+            <Check size={17} />{" "}{t("Xác nhận vị trí")}</button>
         </footer>
       </div>
     </div>, document.body

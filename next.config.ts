@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import mediaAssets from "./lib/media-assets.json";
 
 const config: NextConfig = {
   reactStrictMode: true,
@@ -10,9 +9,6 @@ const config: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/*/image/upload/**" }],
-  },
-  async redirects() {
-    return Object.entries(mediaAssets).map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   async headers() {
     return [

@@ -1,7 +1,7 @@
+import { findCommune, type Commune } from "./communes";
+import type { Service } from "./offices";
 import { categories } from "./categories";
-import { findCommune } from "./communes";
 import { normalize } from "./geo";
-import { services } from "./offices";
 import type { Place } from "@/types/database";
 import type { Summary } from "./guides";
 
@@ -9,10 +9,12 @@ const filterKeys = ["q", "xa", "cat", "view", "sort", "service"] as const;
 type FilterKey = (typeof filterKeys)[number];
 type Query = Pick<URLSearchParams, "get">;
 
-export function discoveryFilters(params: Query) {
+type Ref = { communes: Commune[] };
+
+export function discoveryFilters(params: Query, { communes }: Ref) {
   const query = params.get("q") || "";
   const rawArea = params.get("xa") || "";
-  const area = findCommune(rawArea)?.name || rawArea;
+  const area = findCommune(communes, rawArea)?.name || rawArea;
   const category = params.get("cat") || "";
   const onlySaved = params.get("view") === "saved";
   const officeMode = category === "offices" && !onlySaved;
@@ -24,7 +26,7 @@ export function discoveryFilters(params: Query) {
     officeMode,
     sort: params.get("sort") === "az" ? "az" : "",
     service: params.get("service") || "",
-    suggestedCommune: findCommune(query),
+    suggestedCommune: findCommune(communes, query),
   };
 }
 
@@ -45,7 +47,7 @@ export function updateDiscovery(changes: Partial<Record<FilterKey, string>>) {
   }
 }
 
-export function officeDirectoryHref(area: string, query = "", service = "") {
+export function officeDirectoryHref(services: Service[], area: string, query = "", service = "") {
   const params = new URLSearchParams();
   if (area) params.set("xa", area);
   if (query) params.set("q", query);
@@ -58,10 +60,11 @@ export function filterDiscovery(
   summaries: Summary[],
   saved: string[],
   { query, area, onlySaved, suggestedCommune }: ReturnType<typeof discoveryFilters>,
+  { communes }: Ref,
 ) {
   const term = normalize(query);
   const matches = (commune: string, fields: (string | null)[]) => {
-    const name = findCommune(commune)?.name || commune;
+    const name = findCommune(communes, commune)?.name || commune;
     return (
       (!area || name === area) &&
       (name === suggestedCommune?.name || normalize(fields.join(" ")).includes(term))

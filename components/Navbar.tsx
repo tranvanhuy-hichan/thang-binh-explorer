@@ -1,8 +1,10 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, Building2 } from "lucide-react";
+import LangSwitch from "./LangSwitch";
 const entries = [
   ["/", "Khám phá", Compass],
   ["/ban-do", "Bản đồ", MapIcon],
@@ -13,21 +15,24 @@ const entries = [
   ["/co-quan", "Cơ quan", Building2],
 ] as const;
 export default function Navbar() {
+  const t = useT();
+  
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  if (path.startsWith("/admin")) return null;
   return (
     <>
       <header className={"mast" + (path === "/" ? " mast-over" : "")}>
         <div className="mast-inner">
           <Link onClick={() => setOpen(false)} className="brand" href="/">
-            <b>Thăng Bình</b>
-            <em>Quê Tôi</em>
+            <b>{t("Thăng Bình")}</b>
+            <em>{t("Quê Tôi")}</em>
           </Link>
           <nav
             id="main-nav"
             className={open ? "menu-open" : ""}
             onClick={() => setOpen(false)}
-            aria-label="Điều hướng chính"
+            aria-label={t("Điều hướng chính")}
           >
             {entries.map(([href, text, Icon]) => {
               const active =
@@ -44,10 +49,13 @@ export default function Navbar() {
                   className={active ? "current" : ""}
                 >
                   <Icon size={16} aria-hidden="true" />
-                  {text}
+                  {t(text)}
                 </Link>
               );
             })}
+            {/* Hai nút này chỉ hiện trong menu trên điện thoại; máy tính đã có ở góc phải. */}
+            <Link href="/cua-toi" className="only-menu"><Bookmark size={16} aria-hidden="true" />{t("Danh sách của tôi")}</Link>
+            <Link href="/dong-gop" className="only-menu"><Plus size={16} aria-hidden="true" />{t("Ghi lại một nơi")}</Link>
           </nav>
           <div
             className="mast-actions"
@@ -55,23 +63,24 @@ export default function Navbar() {
               if ((e.target as Element).closest("a")) setOpen(false);
             }}
           >
-            <Link className="saved-nav search-nav" href="/kham-pha" aria-label="Tìm địa điểm">
+            <LangSwitch />
+            <Link className="saved-nav search-nav" href="/kham-pha" aria-label={t("Tìm địa điểm")}>
               <Search size={18} />
             </Link>
             <Link
               className="saved-nav"
               href="/cua-toi"
-              aria-label="Danh sách của tôi"
+              aria-label={t("Danh sách của tôi")}
             >
               <Bookmark size={19} />
             </Link>
             <Link className="contribute-nav" href="/dong-gop">
               <Plus size={16} />
-              <span>Ghi lại một nơi</span>
+              <span>{t("Ghi lại một nơi")}</span>
             </Link>
             <button
               className="mobile-menu"
-              aria-label={open ? "Đóng menu" : "Mở menu"}
+              aria-label={open ? t("Đóng menu") : t("Mở menu")}
               aria-expanded={open}
               aria-controls="main-nav"
               onClick={() => setOpen(!open)}

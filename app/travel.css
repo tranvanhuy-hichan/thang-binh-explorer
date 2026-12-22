@@ -834,7 +834,7 @@ main.reading{padding-bottom:80px}
   padding: 3px 5px;
 }
 .ad-image-actions button,
-.ad-body .ad-image-file {
+.af .ad-image-file {
   position: relative;
   display: flex;
   justify-content: center;
@@ -850,8 +850,8 @@ main.reading{padding-bottom:80px}
   cursor: pointer;
 }
 .ad-image-actions button { width: 28px; color: #b42318; }
-.ad-body .ad-image-file:focus-within { outline: 2px solid var(--accent); }
-.ad-body .ad-image-file input[type="file"] {
+.af .ad-image-file:focus-within { outline: 2px solid var(--accent); }
+.af .ad-image-file input[type="file"] {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -860,7 +860,7 @@ main.reading{padding-bottom:80px}
   opacity: 0;
   cursor: pointer;
 }
-.ad-body .ad-image-add {
+.af .ad-image-add {
   flex-direction: column;
   min-height: 106px;
   padding: 8px;

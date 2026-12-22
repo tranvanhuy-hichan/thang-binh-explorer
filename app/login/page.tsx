@@ -1,16 +1,17 @@
-import { mediaUrl } from "@/lib/media";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { isAdmin } from "@/lib/admin";
 import { adminConfigured } from "@/lib/admin-session";
 import LoginForm from "./sign-in";
+import { getSite } from "@/lib/content";
 export const dynamic = "force-dynamic";
 export default async function Page() {
+  const site = await getSite();
   if (await isAdmin()) redirect("/admin");
   return (
     <main className="lg">
-      <img className="lg-bg" src={mediaUrl("/images/bien-lang-ong.webp")} alt="" />
+      <img className="lg-bg" src={site.banners.login?.image} style={{ objectPosition: site.banners.login?.crop }} alt="" />
       <div className="lg-shade" />
       <section className="lg-card">
         <span className="lg-icon"><ShieldCheck size={26} aria-hidden="true" /></span>

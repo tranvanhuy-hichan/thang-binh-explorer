@@ -1,0 +1,25 @@
+import { Suspense } from "react";
+import { isAdmin } from "@/lib/admin";
+import { connected } from "@/lib/config";
+import { sql } from "@/lib/db";
+import Sidebar, { type Counts } from "./sidebar";
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  let counts: Counts = { places: 0, reports: 0, notes: 0 };
+  if (connected && (await isAdmin())) {
+    const r = await sql<Counts>(
+      `select (select count(*) from thangbinh.places where status='pending')::int as places,
+        (select count(*) from thangbinh.reports where status='open')::int as reports,
+        (select count(*) from thangbinh.community_notes where status='pending')::int as notes`,
+    );
+    counts = r.rows[0];
+  }
+  return (
+    <div className="adm-shell">
+      <Suspense>
+        <Sidebar counts={counts} />
+      </Suspense>
+      <div className="adm-content">{children}</div>
+    </div>
+  );
+}

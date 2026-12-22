@@ -1,8 +1,12 @@
+"use client";
+import { useT } from "@/lib/i18n/client";
 /** Các khung xương tải trang (Skeleton Loading) đồng bộ bố cục, chuyển động mượt bằng GPU. */
 
 export function HomeSkeleton() {
+  const t = useT();
+  
   return (
-    <main aria-busy="true" aria-label="Đang tải trang chủ">
+    <main aria-busy="true" aria-label={t("Đang tải trang chủ")}>
       <div className="sk-box sk-hero" />
       <div className="sk-shell">
         <div className="sk-box" style={{ height: 78, borderRadius: 18 }} />
@@ -32,8 +36,10 @@ export function HomeSkeleton() {
 }
 
 export function GridSkeleton({ cards = 8 }: { cards?: number }) {
+  const t = useT();
+  
   return (
-    <main aria-busy="true" aria-label="Đang tải danh sách">
+    <main aria-busy="true" aria-label={t("Đang tải danh sách")}>
       <div className="sk-shell">
         <div className="sk-box" style={{ width: 120, height: 16 }} />
         <div className="sk-box" style={{ width: "min(420px, 85%)", height: 38 }} />
@@ -63,8 +69,10 @@ export function GridSkeleton({ cards = 8 }: { cards?: number }) {
 }
 
 export function DetailSkeleton() {
+  const t = useT();
+  
   return (
-    <main aria-busy="true" aria-label="Đang tải chi tiết">
+    <main aria-busy="true" aria-label={t("Đang tải chi tiết")}>
       <div className="sk-shell">
         <div className="sk-box" style={{ width: 180, height: 16 }} />
         <div
@@ -92,8 +100,10 @@ export function DetailSkeleton() {
 }
 
 export function ListSkeleton({ rows = 5 }: { rows?: number }) {
+  const t = useT();
+  
   return (
-    <main aria-busy="true" aria-label="Đang tải nội dung">
+    <main aria-busy="true" aria-label={t("Đang tải nội dung")}>
       <div className="sk-shell">
         <div className="sk-box" style={{ width: 110, height: 16 }} />
         <div className="sk-box" style={{ width: "min(380px, 80%)", height: 38 }} />
@@ -113,8 +123,10 @@ export function ListSkeleton({ rows = 5 }: { rows?: number }) {
 }
 
 export function MapSkeleton() {
+  const t = useT();
+  
   return (
-    <main className="explorer" aria-busy="true" aria-label="Đang tải bản đồ">
+    <main className="explorer" aria-busy="true" aria-label={t("Đang tải bản đồ")}>
       <div className="sk-map-shell">
         <div style={{ padding: 20, display: "grid", gap: 14, alignContent: "start" }}>
           <div className="sk-box" style={{ width: "100%", height: 42, borderRadius: 10 }} />

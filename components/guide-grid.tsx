@@ -1,31 +1,34 @@
-import { mediaUrl } from "@/lib/media";
+"use client";
+import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import Image from "next/image";
 import type { Summary } from "@/lib/guides";
+import Paged from "@/components/Paged";
 export default function GuideGrid({ items }: { items: Summary[] }) {
+  const t = useT();
+  
   return (
-    <div className="reading-grid">
+    <Paged size={9} className="reading-grid" resetKey={items.map((g) => g.slug).join()}>
       {items.map((g) => (
         <Link key={g.slug} href={"/cam-nang/" + g.slug}>
-          {g.photo && (
+          {g.image && (
             <Image
               unoptimized
               width={600}
               height={360}
-              src={mediaUrl("/images/" + g.slug + ".webp")}
+              src={g.image}
               alt={g.name}
             />
           )}
           <div>
             <small>
-              {g.area} · {g.old} cũ
-            </small>
+              {t("{area} · {old} cũ", { area: g.area, old: g.old })}</small>
             <h3>{g.name}</h3>
             <p>{g.intro}</p>
-            <strong>Đọc bài →</strong>
+            <strong>{t("Đọc bài →")}</strong>
           </div>
         </Link>
       ))}
-    </div>
+    </Paged>
   );
 }

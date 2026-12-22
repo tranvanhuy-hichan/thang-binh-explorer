@@ -1,32 +1,33 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, ExternalLink, Info } from "lucide-react";
-import { getPerson, initials, people } from "@/lib/people";
+import { initials } from "@/lib/people";
+import { getPerson } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return people.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props) {
-  const person = getPerson((await params).slug);
-  if (!person) return { title: "Không tìm thấy nhân vật" };
+  const t = await getT();
+  const person = await getPerson((await params).slug);
+  if (!person) return { title: t("Không tìm thấy nhân vật") };
   return {
-    title: `${person.name} · Thăng Bình Quê Tôi`,
+    title: t("{name} · Thăng Bình Quê Tôi", { name: person.name }),
     description: person.summary,
   };
 }
 
 export default async function PersonPage({ params }: Props) {
-  const person = getPerson((await params).slug);
+  const t = await getT();
+  const person = await getPerson((await params).slug);
   if (!person) notFound();
 
   return (
     <main className="document person-page">
       <Link className="back" href="/gioi-thieu">
-        <ChevronLeft size={15} /> Giới thiệu
-      </Link>
+        <ChevronLeft size={15} />{" "}{t("Giới thiệu")}</Link>
       <div className="person-page-head">
         {person.photo ? (
           <img className="person-page-photo" src={person.photo} alt={person.name} />
@@ -42,7 +43,7 @@ export default async function PersonPage({ params }: Props) {
       </div>
       <p className="lead">{person.summary}</p>
       <div className="person-page-body">
-        {person.bio.map((para, i) => (
+        {(person.bio ?? []).map((para, i) => (
           <div key={i}>
             {para.heading && <h3 className="prose-h">{para.heading}</h3>}
             <p className="prose">{para.text}</p>
@@ -61,9 +62,9 @@ export default async function PersonPage({ params }: Props) {
           <Info size={15} /> {person.note}
         </p>
       )}
-      {person.sources.length > 0 && (
+      {!!person.sources?.length && (
         <section className="form-panel sources">
-          <h2>Nguồn tham khảo</h2>
+          <h2>{t("Nguồn tham khảo")}</h2>
           <ul>
             {person.sources.map((s) => (
               <li key={s.title}>
@@ -79,11 +80,8 @@ export default async function PersonPage({ params }: Props) {
           </ul>
         </section>
       )}
-      <p className="ab-note">
-        Nếu bạn có tư liệu chính xác hơn về nhân vật này, hoặc thấy chỗ nào cần sửa,{" "}
-        <Link className="text-link" href="/cong-dong">
-          hãy chia sẻ ở góc cộng đồng
-        </Link>
+      <p className="ab-note">{t("Nếu bạn có tư liệu chính xác hơn về nhân vật này, hoặc thấy chỗ nào cần sửa,")}{" "}
+        <Link className="text-link" href="/cong-dong">{t("hãy chia sẻ ở góc cộng đồng")}</Link>
         .
       </p>
     </main>

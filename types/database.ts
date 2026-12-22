@@ -24,6 +24,7 @@ export type Place = {
   approved_at: string | null;
   sources?: { title: string; url?: string }[];
   location_precision?: "exact" | "area";
+  featured?: number | null;
 };
 export type Report = {
   id: string;
@@ -48,8 +49,16 @@ export type Festival = {
   lat: number | null;
   lng: number | null;
   heritage: string | null;
+  short_when?: string | null;
+  image_position?: string | null;
   images: string[];
   sources: { title: string; url: string }[];
+  event_calendar?: "lunar" | "solar" | null;
+  event_month?: number | null;
+  event_day?: number | null;
+  event_days?: number;
+  event_every?: number;
+  event_base_year?: number | null;
   status: PlaceStatus;
   created_at: string;
 };

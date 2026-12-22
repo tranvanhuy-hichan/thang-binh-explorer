@@ -14,7 +14,7 @@
 - **Lễ hội và Giới thiệu**: lịch lễ hội có nguồn, lịch sử, số liệu từng xã, danh nhân.
 - **Cơ quan**: danh bạ 36 cơ quan (UBND, Trung tâm Phục vụ hành chính công, Đảng ủy, HĐND, Công an, Ban Chỉ huy quân sự) kèm điện thoại, địa chỉ; cơ quan đã ghim hiện trên bản đồ với biểu tượng riêng theo loại.
 - **Đóng góp**: biểu mẫu hai cột có xem trước trực tiếp, xã mới/xã cũ dạng chọn phụ thuộc, giờ mở cửa dạng chọn, tải tối đa 3 ảnh.
-- **Quản trị** (`/admin`): duyệt nhanh, sửa trong ngăn bên phải, báo cáo, ghi chú cộng đồng, sửa và ghim vị trí cơ quan.
+- **Quản trị** (`/admin`): thanh bên, giao diện toàn chiều ngang; danh sách, trang thêm và trang sửa riêng cho mọi loại nội dung (tiếng Việt cạnh tiếng Anh); duyệt địa điểm, báo cáo và chia sẻ.
 - Chuyển động khi cuộn, đếm số, parallax; tôn trọng `prefers-reduced-motion`.
 
 | Khám phá | Địa điểm |
@@ -22,6 +22,12 @@
 | ![Khám phá](docs/screenshots/02-kham-pha.jpg) | ![Địa điểm](docs/screenshots/03-dia-diem.jpg) |
 | **Bản đồ** | **Lễ hội** |
 | ![Bản đồ](docs/screenshots/04-ban-do.jpg) | ![Lễ hội](docs/screenshots/05-le-hoi.jpg) |
+
+- **Tiếng Anh**: nút VI/EN, hoặc thêm `?lang=en` vào liên kết. Câu giao diện ở `lib/i18n/dict.ts`; bản dịch nội dung ở cột `i18n` trong DB, sửa ngay trong trang sửa từng mục. Chọn ngôn ngữ bằng cookie nên công cụ tìm kiếm chỉ lập chỉ mục bản tiếng Việt.
+- **Đếm ngược lễ hội** theo âm lịch hoặc dương lịch, tải tệp `.ics` thêm vào lịch điện thoại.
+- **Lịch trình**: tự tạo theo thời gian và sở thích, bản đồ đánh số, chia sẻ bằng liên kết, lưu để xem khi mất sóng.
+- **Gần tôi** (`/gan-toi`), **thuyết minh bằng giọng máy** kèm mã QR in đặt tại chỗ, **ảnh hộ chiếu** 6 xã.
+- **Quản trị nội dung**: địa điểm, lễ hội, cẩm nang, lịch trình, danh nhân, câu đố, trang giới thiệu, xã, cơ quan, ảnh đầu trang, đoạn văn, thư viện ảnh; **thống kê** ẩn danh theo ngày và mã QR.
 
 ## Công nghệ
 
@@ -60,10 +66,10 @@ Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong 
 ```
 app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, gioi-thieu, co-quan, dong-gop, admin, api)
 components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
-lib/            Truy cập DB, xã/địa giới, thời gian, giới hạn tần suất, phiên quản trị
+lib/            Truy cập DB, khai báo trang quản trị (lib/admin), thời gian, giới hạn tần suất
 db/             schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
-scripts/        apply-schema, migrate, migrate-media
-public/         GeoJSON ranh giới xã, ảnh
+scripts/        apply-schema, migrate, import-english
+public/         GeoJSON ranh giới xã, biểu tượng ứng dụng
 docs/           Ảnh chụp màn hình
 ```
 
@@ -100,10 +106,14 @@ Mời người dân Thăng Bình ghi lại địa điểm tại `/dong-gop`. V�
 2. Chạy một lần `node --env-file=.env.local scripts/apply-schema.mjs`. Script tạo schema `thangbinh`, các bảng (`places`, `reports`, `community_notes`), trigger cấp slug, chỉ mục và địa điểm mẫu. Nếu bảng đã có, script bỏ qua và không ghi đè.
 3. Đăng nhập quản trị bằng `ADMIN_EMAIL`, `ADMIN_PASSWORD` và cookie phiên ký bằng `ADMIN_SESSION_SECRET` (tối thiểu 32 ký tự). Đổi mật khẩu bằng cách sửa `.env.local` rồi khởi động lại. Phiên hết hạn sau 8 giờ, đăng nhập sai quá 6 lần trong 15 phút sẽ bị khóa tạm.
 4. Đặt `SITE_URL` thành URL HTTPS của website cho Open Graph (cookie quản trị chỉ bật cờ Secure khi `SITE_URL` bắt đầu bằng `https://`). Khởi động lại hoặc build lại sau khi thay đổi biến môi trường. Biến `NEXT_PUBLIC_*` được nhúng khi build.
-5. Chạy `node --env-file=.env.local scripts/migrate.mjs` để thêm cột nguồn, độ chính xác vị trí và bảng lễ hội. Nội dung được sửa trực tiếp trong DB. Mỗi mục có danh sách nguồn; vị trí đánh dấu `area` nghĩa là ghim chỉ ở trung tâm xã cũ, chưa chính xác.
+5. Chạy `node --env-file=.env.local scripts/migrate.mjs` để thêm cột nguồn, độ chính xác vị trí và bảng lễ hội. Mọi nội dung nằm trong DB và được thêm, sửa tại `/admin`; bảng `thangbinh.content` giữ xã, lịch trình, danh nhân, câu đố, đoạn văn, ảnh đầu trang… Cơ sở dữ liệu mới tạo sẽ chưa có nội dung. Mỗi mục có danh sách nguồn; vị trí đánh dấu `area` nghĩa là ghim chỉ ở trung tâm xã cũ, chưa chính xác.
 6. Gửi thử một địa điểm tại `/dong-gop`, duyệt tại `/admin`, rồi mở trang chi tiết ở cửa sổ riêng tư. Báo sai từ trang chi tiết để kiểm tra hàng đợi báo cáo.
 
 Mọi truy cập dữ liệu đi qua máy chủ: truy vấn luôn dùng tham số, địa điểm gửi lên có trạng thái chờ duyệt, báo cáo và chia sẻ chỉ nhận cho địa điểm đã duyệt. Giới hạn số lần gửi (địa điểm 5, báo cáo 10, chia sẻ 10 mỗi giờ cho mỗi IP) được đếm trong bộ nhớ của tiến trình, nên bị đặt lại khi khởi động lại và không chia sẻ giữa nhiều máy chủ.
+
+## Nâng cấp cơ sở dữ liệu
+
+Chạy trước khi triển khai mã mới: `node --env-file=.env.local scripts/migrate.mjs`. Để nạp bản dịch và ngày lễ từ một thư mục JSON (`places.en.json`, `festivals.en.json`, `guides.en.json`, `offices.en.json`, `events.json`): `node --env-file=.env.local scripts/import-english.mjs <thư-mục>`. Script chỉ điền chỗ còn trống.
 
 ## Cấu hình ảnh Cloudinary
 

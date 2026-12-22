@@ -2,6 +2,7 @@ import { listSummaries } from "@/lib/guides";
 import { redirect } from "next/navigation";
 import { listPlaces } from "@/lib/places";
 import { listFestivals } from "@/lib/festivals";
+import { listItineraries } from "@/lib/content";
 import HomeDiscovery from "@/components/home-discovery";
 export const dynamic = "force-dynamic";
 export default async function Page({
@@ -16,10 +17,11 @@ export default async function Page({
     if (typeof value === "string" && value) kept.set(key, value);
   }
   if (kept.size) redirect("/kham-pha?" + kept);
-  const [all, festivals, summaries] = await Promise.all([
+  const [all, festivals, summaries, itineraries] = await Promise.all([
     listPlaces(),
     listFestivals(),
     listSummaries(),
+    listItineraries(),
   ]);
-  return <HomeDiscovery summaries={summaries} all={all} festivals={festivals} />;
+  return <HomeDiscovery summaries={summaries} itineraries={itineraries} all={all} festivals={festivals} />;
 }

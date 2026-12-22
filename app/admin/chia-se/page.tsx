@@ -1,0 +1,36 @@
+import { sql, iso } from "@/lib/db";
+import { ago } from "@/lib/time";
+import { requireAdmin } from "../require";
+import ModerateButtons from "../moderate-buttons";
+import Paged from "@/components/Paged";
+
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  await requireAdmin();
+  const { rows } = await sql(
+    `select n.*, p.name as place from thangbinh.community_notes n join thangbinh.places p on p.id=n.place_id
+     where n.status<>'rejected' order by (n.status='pending') desc, n.created_at desc limit 500`,
+  );
+  return (
+    <main className="document ad">
+      <h1>Chia sẻ cộng đồng</h1>
+      {!rows.length && <p>Chưa có chia sẻ cần quản lý.</p>}
+      <Paged as="ul" size={20} className="al">
+        {rows.map((n) => (
+          <li key={n.id} className="al-note">
+            <div className="al-main">
+              <b>{n.place} · {n.author}</b>
+              <span>{ago(iso(n.created_at)!)}</span>
+              <p>{n.body}</p>
+            </div>
+            <div className="al-badges"><em className={"al-" + n.status}>{n.status === "pending" ? "Chờ duyệt" : "Đã đăng"}</em></div>
+            <div className="al-actions">
+              <ModerateButtons id={n.id} actions={n.status === "pending" ? [["publish_note", "Duyệt"], ["reject_note", "Từ chối"]] : [["hide_note", "Ẩn"]]} />
+            </div>
+          </li>
+        ))}
+      </Paged>
+    </main>
+  );
+}

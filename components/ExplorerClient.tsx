@@ -1,7 +1,7 @@
 "use client";
-import { filterOffices, officeSearch, services } from "@/lib/offices";
+import { useT } from "@/lib/i18n/client";
+import { filterOffices, officeSearch } from "@/lib/offices";
 import type { Office } from "@/lib/guides";
-import { communeNames, findCommune } from "@/lib/communes";
 import { useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -31,19 +31,25 @@ import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, 
 import PlacePhoto from "./PlacePhoto";
 import { useSavedPlaces } from "./place-grid";
 import { ThangBinhMap } from "./map/MapWrapper";
+import { findCommune } from "@/lib/communes";
+import { useSite } from "@/lib/site-context";
 const keys = Object.keys(categories) as PlaceCategory[];
 export function Badge({ place }: { place: Place }) {
+  const t = useT();
   const c = categories[place.category],
     Icon = c.icon;
   return (
     <span className="badge" style={{ background: c.soft, color: c.color }}>
       <Icon size={12} />
-      {c.label}
+      {t(c.label)}
     </span>
   );
 }
 
 function OfficeDetails({ offices }: { offices: Office[] }) {
+  const t = useT();
+  const { services } = useSite();
+  
   return <div className="tb-map-office-details">
     {offices.map((office) => {
       const phone = office.phone || (office as { via?: string }).via;
@@ -56,9 +62,9 @@ function OfficeDetails({ offices }: { offices: Office[] }) {
         {office.label && <p>{office.label}</p>}
         {phone && <p><Phone size={14} /> {phone}</p>}
         <div className="tb-map-place-actions tb-map-office-actions">
-          <a className="btn" href={directions} target="_blank" rel="noreferrer"><Navigation size={15} /> Chỉ đường</a>
-          {phone && <a className="outline" href={`tel:${phone}`}><Phone size={15} /> Gọi điện</a>}
-          <Link className="outline" href={officeDirectoryHref(office.name, "", office.code)}>Chi tiết <ArrowUpRight size={14} /></Link>
+          <a className="btn" href={directions} target="_blank" rel="noreferrer"><Navigation size={15} />{" "}{t("Chỉ đường")}</a>
+          {phone && <a className="outline" href={`tel:${phone}`}><Phone size={15} />{" "}{t("Gọi điện")}</a>}
+          <Link className="outline" href={officeDirectoryHref(services, office.name, "", office.code)}>{t("Chi tiết")}{" "}<ArrowUpRight size={14} /></Link>
         </div>
       </article>;
     })}
@@ -71,8 +77,12 @@ export default function ExplorerClient({
   all: Place[];
   offices: Office[];
 }) {
+  const t = useT();
+  const site = useSite();
+  const { services } = site;
+  const communeNames = site.communes.map((c) => c.name);
   const params = useSearchParams();
-  const discovery = discoveryFilters(params);
+  const discovery = discoveryFilters(params, site);
   const { query: q, area, cat, onlySaved: savedView, officeMode, suggestedCommune, sort } = discovery;
   const service = officeMode ? discovery.service : "";
   const { saved, toggle } = useSavedPlaces();
@@ -86,7 +96,7 @@ export default function ExplorerClient({
   const results = useRef<HTMLElement>(null);
   const drag = useRef<{ start: number; height: number } | null>(null);
   const swiped = useRef(false);
-  const { places: base } = filterDiscovery(all, [], saved, discovery);
+  const { places: base } = filterDiscovery(all, [], saved, discovery, site);
   const officeResults = filterOffices(offices, q, area, service);
   const visibleOffices =
     !savedView && (!cat || officeMode) ? officeResults : [];
@@ -94,18 +104,18 @@ export default function ExplorerClient({
     active = matches.find((p) => p.id === selected?.id) || null;
   const activeOffices = visibleOffices.filter((office) => selectedOffices.some((item) => item.name === office.name && item.code === office.code));
   const hasSelection = !!active || activeOffices.length > 0;
-  const officeTitle = activeOffices.length === 1 ? activeOffices[0].title : `${activeOffices.length} cơ quan`;
-  const officeArea = [...new Set(activeOffices.map((office) => `Xã ${office.name}`))].join(" · ");
+  const officeTitle = activeOffices.length === 1 ? activeOffices[0].title : t("{n} cơ quan", { n: activeOffices.length });
+  const officeArea = [...new Set(activeOffices.map((office) => t("Xã {name}", { name: office.name })))].join(" · ");
   const location = active ? visitLocation(active) : null;
   const mapArea = area || suggestedCommune?.name || "";
   const resultCount = [
-    !officeMode && `${matches.length} địa điểm`,
-    (officeMode || visibleOffices.length > 0) && `${visibleOffices.length} cơ quan`,
+    !officeMode && t("{n} địa điểm", { n: matches.length }),
+    (officeMode || visibleOffices.length > 0) && t("{n} cơ quan", { n: visibleOffices.length }),
   ].filter(Boolean).join(" · ");
   const directoryHref = officeMode
-    ? officeDirectoryHref(area, q, service)
+    ? officeDirectoryHref(services, area, q, service)
     : discoveryHref("/kham-pha", params, { xa: area });
-  const resultTitle = savedView ? "Đã lưu" : officeMode ? "Cơ quan" : "Khám phá Thăng Bình";
+  const resultTitle = savedView ? t("Đã lưu") : officeMode ? t("Cơ quan") : t("Khám phá Thăng Bình");
   const maxSheet = hasSelection ? 1 : 2;
   if (sort === "az") matches.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   function reset() {
@@ -156,8 +166,8 @@ export default function ExplorerClient({
         <Search size={19} aria-hidden="true" />
         <input
           type="search"
-          aria-label="Tìm địa điểm"
-          placeholder="Tìm địa điểm hoặc tên xã…"
+          aria-label={t("Tìm địa điểm")}
+          placeholder={t("Tìm địa điểm hoặc tên xã…")}
           value={q}
           onChange={(e) => updateDiscovery({ q: e.target.value })}
           onKeyDown={(e) => {
@@ -170,13 +180,13 @@ export default function ExplorerClient({
           }}
         />
         {q && (
-          <button onClick={() => updateDiscovery({ q: "" })} aria-label="Xóa từ khóa">
+          <button onClick={() => updateDiscovery({ q: "" })} aria-label={t("Xóa từ khóa")}>
             <X size={14} />
           </button>
         )}
       </div>
       <div className="filter-options">
-        <div className="chips" role="group" aria-label="Danh mục địa điểm">
+        <div className="chips" role="group" aria-label={t("Danh mục địa điểm")}>
           {(["", ...keys] as const).map((k) => {
             const c = k ? categories[k] : null,
               Icon = c?.icon || LayoutGrid;
@@ -184,17 +194,17 @@ export default function ExplorerClient({
               <button
                 key={k}
                 title={
-                  (c?.label || "Tất cả") +
+                  t(c?.label || "Tất cả") +
                   " · " +
                   base.filter((p) => !k || p.category === k).length +
-                  " địa điểm"
+                  t(" địa điểm")
                 }
                 aria-pressed={k === cat}
                 className={k === cat ? "on" : ""}
                 onClick={() => updateDiscovery({ cat: k, service: "" })}
               >
                 <Icon size={14} />
-                {c?.label || "Tất cả"}
+                {t(c?.label || "Tất cả")}
                 <small>
                   {base.filter((p) => !k || p.category === k).length}
                 </small>
@@ -207,23 +217,23 @@ export default function ExplorerClient({
               className={officeMode ? "on" : ""}
               onClick={() => updateDiscovery({ cat: "offices", service: "" })}
             >
-              <Landmark size={14} aria-hidden="true" /> Cơ quan <small>{officeResults.length}</small>
+              <Landmark size={14} aria-hidden="true" />{" "}{t("Cơ quan")}{" "}<small>{officeResults.length}</small>
             </button>
           )}
         </div>
-        {mapArea && <p className="tb-map-area"><MapPin size={13} aria-hidden="true" /> Xã {mapArea}</p>}
+        {mapArea && <p className="tb-map-area"><MapPin size={13} aria-hidden="true" />{" "}{t("Xã {mapArea}", { mapArea })}</p>}
         <div id="map-extra-filters" className={"tb-map-extra-filters" + (mobileFilters ? " is-open" : "")}>
           {officeMode && (
             <label className="select-area">
               <select
-                aria-label="Loại cơ quan"
+                aria-label={t("Loại cơ quan")}
                 value={service}
                 onChange={(e) => updateDiscovery({ service: e.target.value })}
               >
-                <option value="">Tất cả cơ quan</option>
+                <option value="">{t("Tất cả cơ quan")}</option>
                 {services.map((s) => (
                   <option key={s.code} value={s.code}>
-                    {s.title}
+                    {t(s.title)}
                   </option>
                 ))}
               </select>
@@ -233,13 +243,13 @@ export default function ExplorerClient({
           <label className="select-area">
             <MapPin size={16} />
             <select
-              aria-label="Lọc theo xã"
+              aria-label={t("Lọc theo xã")}
               value={area}
               onChange={(e) => updateDiscovery({ xa: e.target.value })}
             >
-              <option value="">Tất cả các xã</option>
+              <option value="">{t("Tất cả các xã")}</option>
               {Array.from(
-                new Set([...communeNames, ...all.map((p) => findCommune(p.commune_new)?.name || p.commune_new), ...(area ? [area] : [])]),
+                new Set([...communeNames, ...all.map((p) => findCommune(site.communes, p.commune_new)?.name || p.commune_new), ...(area ? [area] : [])]),
               ).map((name) => (
                 <option key={name}>{name}</option>
               ))}
@@ -253,12 +263,12 @@ export default function ExplorerClient({
   return (
     <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}`}>
       <aside className="side">
-        <h1 className="sr">{savedView ? "Địa điểm đã lưu" : "Bản đồ Thăng Bình"}</h1>
+        <h1 className="sr">{savedView ? t("Địa điểm đã lưu") : t("Bản đồ Thăng Bình")}</h1>
         <section className="filters">
           {filters}
           <button
             className="mobile-filters"
-            aria-label="Bộ lọc"
+            aria-label={t("Bộ lọc")}
             aria-controls="map-extra-filters"
             aria-expanded={mobileFilters}
             onClick={() => showFilters(!mobileFilters)}
@@ -266,10 +276,10 @@ export default function ExplorerClient({
             <SlidersHorizontal size={18} />
           </button>
         </section>
-        <section ref={results} className="results" aria-label="Kết quả trên bản đồ">
+        <section ref={results} className="results" aria-label={t("Kết quả trên bản đồ")}>
           <button
             className="sheet-handle"
-            aria-label="Đổi chiều cao bảng kết quả"
+            aria-label={t("Đổi chiều cao bảng kết quả")}
             aria-expanded={sheet > 0}
             aria-controls={hasSelection ? "map-place-panel" : "map-results-list"}
             onPointerDown={(e) => {
@@ -310,18 +320,18 @@ export default function ExplorerClient({
             <span />
           </button>
           <div className="results-heading">
-            <h2>{savedView ? "Đã lưu" : officeMode ? "Cơ quan" : "Kết quả"}</h2>
+            <h2>{savedView ? t("Đã lưu") : officeMode ? t("Cơ quan") : t("Kết quả")}</h2>
             <span>{resultCount}</span>
           </div>
           <div className="tb-map-sheet-heading">
             <div>
               <h2>{active?.name ?? (activeOffices.length ? officeTitle : resultTitle)}</h2>
-              <p>{active ? `Xã ${active.commune_new}` : activeOffices.length ? officeArea : resultCount}</p>
+              <p>{active ? t("Xã {commune_new}", { commune_new: active.commune_new }) : activeOffices.length ? officeArea : resultCount}</p>
             </div>
-            {hasSelection && <button type="button" className="tb-map-dismiss" aria-label="Đóng thông tin" onClick={closePlace}><X size={18} /></button>}
+            {hasSelection && <button type="button" className="tb-map-dismiss" aria-label={t("Đóng thông tin")} onClick={closePlace}><X size={18} /></button>}
             <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!hasSelection && sheet > 0}>
               {sheet === 0 || hasSelection ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-              {sheet === 0 || hasSelection ? "Danh sách" : "Thu gọn"}
+              {sheet === 0 || hasSelection ? t("Danh sách") : t("Thu gọn")}
             </button>
           </div>
           {active && location && <div className="tb-map-place" id="map-place-panel">
@@ -330,9 +340,9 @@ export default function ExplorerClient({
               <div><Badge place={active} /><p>{active.short_description}</p></div>
             </div>
             <div className="tb-map-place-actions">
-              <a className="btn" href={location.href} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" /> Chỉ đường</a>
-              <Link className="outline" href={`/dia-diem/${active.slug}`}>Chi tiết <ArrowUpRight size={15} aria-hidden="true" /></Link>
-              <button className="outline tb-map-save" aria-label={(saved.includes(active.id) ? "Bỏ lưu " : "Lưu ") + active.name} aria-pressed={saved.includes(active.id)} onClick={() => toggle(active.id)}>
+              <a className="btn" href={location.href} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" />{" "}{t("Chỉ đường")}</a>
+              <Link className="outline" href={`/dia-diem/${active.slug}`}>{t("Chi tiết")}{" "}<ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <button className="outline tb-map-save" aria-label={(saved.includes(active.id) ? t("Bỏ lưu ") : t("Lưu ")) + active.name} aria-pressed={saved.includes(active.id)} onClick={() => toggle(active.id)}>
                 <Bookmark size={18} fill={saved.includes(active.id) ? "currentColor" : "none"} />
               </button>
             </div>
@@ -340,7 +350,7 @@ export default function ExplorerClient({
           {activeOffices.length > 0 && <div className="tb-map-place tb-map-office-panel" id="map-place-panel"><OfficeDetails offices={activeOffices} /></div>}
           <div className="list" id="map-results-list">
             <Link className="text-link tb-mobile-directory" href={directoryHref}>
-              {officeMode ? "Mở danh bạ cơ quan" : "Xem địa điểm và cẩm nang"} <ArrowUpRight size={14} />
+              {officeMode ? t("Mở danh bạ cơ quan") : t("Xem địa điểm và cẩm nang")} <ArrowUpRight size={14} />
             </Link>
             {matches.map((p) => (
               <article
@@ -358,14 +368,14 @@ export default function ExplorerClient({
                     <Badge place={p} />
                     <h3>{p.name}</h3>
                     <div className="address">
-                      <MapPin size={13} /> Xã {p.commune_new}
+                      <MapPin size={13} />{" "}{t("Xã {commune_new}", { commune_new: p.commune_new })}
                     </div>
                     <p>{p.short_description}</p>
                   </div>
                 </button>
                 <button
                   className={"save " + (saved.includes(p.id) ? "saved" : "")}
-                  aria-label={"Lưu " + p.name}
+                  aria-label={t("Lưu ") + p.name}
                   aria-pressed={saved.includes(p.id)}
                   onClick={() => toggle(p.id)}
                 >
@@ -379,17 +389,15 @@ export default function ExplorerClient({
             {visibleOffices.length > 0 && (
               <p className="of-count">
                 <MapPin size={14} aria-hidden="true" />
-                <b>{visibleOffices.filter((o) => typeof o.lat === "number").length}</b>/{visibleOffices.length} cơ quan đã ghim vị trí trên bản đồ
-              </p>
+                <b>{visibleOffices.filter((o) => typeof o.lat === "number").length}</b>{t("/{n} cơ quan đã ghim vị trí trên bản đồ", { n: visibleOffices.length })}</p>
             )}
             {communeNames.map((cn) => {
               const rows = visibleOffices.filter((o) => o.name === cn);
               if (!rows.length) return null;
               return (
                 <section className="of-group" key={cn}>
-                  <h3 className="of-gh">
-                    Xã {cn}
-                    <small>{rows.filter((o) => typeof o.lat === "number").length}/{rows.length} đã ghim</small>
+                  <h3 className="of-gh">{t("Xã {cn}", { cn })}
+                    <small>{t("{n}/{n2} đã ghim", { n: rows.filter((o) => typeof o.lat === "number").length, n2: rows.length })}</small>
                   </h3>
                   {rows.map((o) => {
                     const phone = o.phone || (o as { via?: string }).via || "";
@@ -401,7 +409,7 @@ export default function ExplorerClient({
                         className="of-main"
                         onClick={() => chooseOffices([o])}
                       >
-                        <span className="of-ico" title={pinned ? "Đã ghim trên bản đồ" : "Chưa ghim trên bản đồ"}>
+                        <span className="of-ico" title={pinned ? t("Đã ghim trên bản đồ") : t("Chưa ghim trên bản đồ")}>
                           {pinned ? <MapPin size={17} aria-hidden="true" /> : <MapPinOff size={17} aria-hidden="true" />}
                         </span>
                         <span className="of-text">
@@ -411,13 +419,13 @@ export default function ExplorerClient({
                       </button>
                       <div className="of-act">
                         {phone && (
-                          <a className="of-tel" href={"tel:" + phone} aria-label={"Gọi " + o.title + " xã " + o.name + " " + phone}>
+                          <a className="of-tel" href={"tel:" + phone} aria-label={t("Gọi ") + o.title + t(" xã ") + o.name + " " + phone}>
                             <Phone size={14} aria-hidden="true" />
                             <span>{pretty}</span>
                           </a>
                         )}
                         {o.address && (
-                          <a className="of-go" href={officeSearch(o)} target="_blank" rel="noreferrer" aria-label="Mở trên Google Maps" title="Mở trên Google Maps">
+                          <a className="of-go" href={officeSearch(o)} target="_blank" rel="noreferrer" aria-label={t("Mở trên Google Maps")} title={t("Mở trên Google Maps")}>
                             <ArrowUpRight size={15} aria-hidden="true" />
                           </a>
                         )}
@@ -433,18 +441,16 @@ export default function ExplorerClient({
                 <Compass />
                 <h3>
                   {savedView
-                    ? "Chưa có địa điểm phù hợp"
-                    : "Chưa tìm thấy địa điểm"}
+                    ? t("Chưa có địa điểm phù hợp")
+                    : t("Chưa tìm thấy địa điểm")}
                 </h3>
                 <p>
                   {savedView
-                    ? "Chạm biểu tượng lưu trên thẻ địa điểm."
-                    : "Thử tên xã cũ hoặc một từ khóa khác."}
+                    ? t("Chạm biểu tượng lưu trên thẻ địa điểm.")
+                    : t("Thử tên xã cũ hoặc một từ khóa khác.")}
                 </p>
-                <button className="outline" onClick={reset}>
-                  Xóa bộ lọc
-                </button>
-                <Link href="/dong-gop">Đóng góp địa điểm này</Link>
+                <button className="outline" onClick={reset}>{t("Xóa bộ lọc")}</button>
+                <Link href="/dong-gop">{t("Đóng góp địa điểm này")}</Link>
               </div>
             )}
           </div>
@@ -452,15 +458,15 @@ export default function ExplorerClient({
         <div className="side-foot">
           <Layers size={13} />
           {layers.current && layers.old
-            ? "Đang so sánh ranh giới hiện tại và ranh giới cũ minh họa"
+            ? t("Đang so sánh ranh giới hiện tại và ranh giới cũ minh họa")
             : layers.current
-              ? "Đang xem ranh giới xã hiện tại"
+              ? t("Đang xem ranh giới xã hiện tại")
               : layers.old
-              ? "Đang xem ranh giới xã cũ minh họa"
-                : "Đã ẩn ranh giới xã"}
+              ? t("Đang xem ranh giới xã cũ minh họa")
+                : t("Đã ẩn ranh giới xã")}
         </div>
       </aside>
-      <section className="map-pane" aria-label="Bản đồ Thăng Bình">
+      <section className="map-pane" aria-label={t("Bản đồ Thăng Bình")}>
         <ThangBinhMap
           area={mapArea}
           places={matches}
@@ -476,7 +482,7 @@ export default function ExplorerClient({
           setLayers={setLayers}
         />
         {activeOffices.length > 0 && <div className="selection panel tb-map-office-selection">
-          <button className="close" onClick={closePlace} aria-label="Đóng thông tin cơ quan"><X size={16} /></button>
+          <button className="close" onClick={closePlace} aria-label={t("Đóng thông tin cơ quan")}><X size={16} /></button>
           <div><h3>{officeTitle}</h3><p>{officeArea}</p><OfficeDetails offices={activeOffices} /></div>
         </div>}
         {active && location && (
@@ -484,7 +490,7 @@ export default function ExplorerClient({
             <button
               className="close"
               onClick={closePlace}
-              aria-label="Đóng"
+              aria-label={t("Đóng")}
             >
               <X size={16} />
             </button>
@@ -494,22 +500,20 @@ export default function ExplorerClient({
             <div>
               <Badge place={active} />
               <h3>{active.name}</h3>
-              <p>
-                Xã mới · {active.commune_new}
-                {active.commune_old && "　|　Xã cũ · " + active.commune_old}
+              <p>{t("Xã mới · {commune_new}", { commune_new: active.commune_new })}
+                {active.commune_old && t("　|　Xã cũ · ") + active.commune_old}
               </p>
               <small>
                 <Ticket size={13} />
-                {active.price_range || "Liên hệ"} <Clock3 size={13} />
-                {active.opening_hours || "Liên hệ"}
+                {active.price_range || t("Liên hệ")} <Clock3 size={13} />
+                {active.opening_hours || t("Liên hệ")}
               </small>
               <div className="actions">
-                <Link href={"/dia-diem/" + active.slug}>
-                  Xem chi tiết <ArrowUpRight size={14} />
+                <Link href={"/dia-diem/" + active.slug}>{t("Xem chi tiết")}{" "}<ArrowUpRight size={14} />
                 </Link>
                 <a href={location.href} target="_blank" rel="noreferrer">
                   <Navigation size={13} />
-                  {location.label}
+                  {t(location.label)}
                 </a>
               </div>
             </div>

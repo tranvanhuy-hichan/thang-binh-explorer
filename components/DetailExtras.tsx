@@ -1,12 +1,16 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { useState } from "react";
 import { Copy } from "lucide-react";
 import type { Place } from "@/types/database";
 import PlacePhoto, { satelliteURL } from "./PlacePhoto";
-import { getPhotoCredit } from "@/lib/photo-credits";
+import { useSite } from "@/lib/site-context";
 export function Gallery({ p }: { p: Place }) {
+  const t = useT();
+  const { images } = useSite();
+  
   const [index, setIndex] = useState(0);
-  const credit = getPhotoCredit(p.images[index]);
+  const credit = images[p.images[index]];
   return (
     <>
       <div className="hero-photo">
@@ -21,18 +25,14 @@ export function Gallery({ p }: { p: Place }) {
         </small>
       )}
       {p.images.length === 0 && satelliteURL(p) && (
-        <small className="photo-credit">
-          Ảnh vệ tinh khu vực này
-          {" "}· ©
-          Mapbox © OpenStreetMap © Maxar
-        </small>
+        <small className="photo-credit">{t("Ảnh vệ tinh khu vực này · © Mapbox © OpenStreetMap © Maxar")}</small>
       )}
       {p.images.length > 1 && (
         <div className="thumbs">
           {p.images.map((src, i) => (
             <button
               key={i}
-              aria-label={"Xem ảnh " + (i + 1)}
+              aria-label={t("Xem ảnh ") + (i + 1)}
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
             >
@@ -45,6 +45,9 @@ export function Gallery({ p }: { p: Place }) {
   );
 }
 export function CopyCoords({ value }: { value: string }) {
+  const t = useT();
+  const { images } = useSite();
+  
   const [msg, setMsg] = useState("");
   return (
     <button
@@ -52,9 +55,9 @@ export function CopyCoords({ value }: { value: string }) {
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);
-          setMsg("Đã sao chép");
+          setMsg(t("Đã sao chép"));
         } catch {
-          setMsg("Hãy chọn tọa độ để sao chép");
+          setMsg(t("Hãy chọn tọa độ để sao chép"));
         }
       }}
     >

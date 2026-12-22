@@ -1,46 +1,8 @@
-export const helpSource =
-  "https://dongduong.danang.gov.vn/chi-tiet-tin/group/113/nid/4414/huong-dan-quan-tam-oa-zalo-tong-dai-1-22-da-nang";
-export const services = [
-  {
-    code: "UBND",
-    title: "Ủy ban nhân dân",
-    about:
-      "Điều hành công việc của xã, tiếp nhận phản ánh và hướng dẫn liên hệ bộ phận chuyên môn.",
-  },
-  {
-    code: "HCC",
-    title: "Trung tâm Phục vụ hành chính công",
-    about:
-      "Hỏi về thủ tục, giấy tờ hộ tịch, chứng thực, nộp hồ sơ và nhận kết quả tại bộ phận một cửa.",
-  },
-  {
-    code: "ĐU",
-    title: "Đảng ủy",
-    about:
-      "Liên hệ văn phòng cấp ủy, hỏi về tổ chức đảng, đảng viên và sinh hoạt chi bộ.",
-  },
-  {
-    code: "HĐND",
-    title: "Hội đồng nhân dân",
-    about:
-      "Tìm lịch tiếp xúc cử tri, gửi kiến nghị đến đại biểu và hỏi về các kỳ họp, nghị quyết.",
-  },
-  {
-    code: "CA",
-    title: "Công an",
-    about:
-      "Hỏi về đăng ký cư trú, tạm trú, định danh điện tử và an ninh trật tự tại địa phương.",
-  },
-  {
-    code: "BCHQS",
-    title: "Ban Chỉ huy quân sự",
-    about:
-      "Hỏi về đăng ký nghĩa vụ quân sự, lịch sơ tuyển và chính sách hậu phương quân đội.",
-  },
-];
-
 import type { Office } from "./guides";
 import { normalize } from "./geo";
+/** Loại cơ quan, lấy từ DB (content, type = service). */
+export type Service = { code: string; title: string; about: string };
+
 export function officeSearch(o: Office) {
   return (
     "https://www.google.com/maps/search/?api=1&query=" +

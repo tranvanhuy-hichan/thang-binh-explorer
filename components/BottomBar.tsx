@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import {
   Home,
   Info,
   LayoutGrid,
+  LocateFixed,
   Map as MapIcon,
   PartyPopper,
   PlusCircle,
@@ -28,6 +30,7 @@ const main = [
 const more = [
   { href: "/lich-trinh", label: "Lịch trình", Icon: Route },
   { href: "/le-hoi", label: "Lễ hội", Icon: PartyPopper },
+  { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed },
   { href: "/cong-dong", label: "Cộng đồng", Icon: Users },
   { href: "/cam-nang", label: "Cẩm nang", Icon: BookOpen },
   { href: "/co-quan", label: "Cơ quan", Icon: Building2 },
@@ -35,16 +38,19 @@ const more = [
 ] as const;
 
 function Tab({ item, path }: { item: (typeof main)[number]; path: string }) {
+  const t = useT();
   const on = item.match(path);
   return (
     <Link href={item.href} className={on ? "on" : ""} aria-current={on ? "page" : undefined}>
       <item.Icon size={21} aria-hidden="true" />
-      <span>{item.label}</span>
+      <span>{t(item.label)}</span>
     </Link>
   );
 }
 
 export default function BottomBar() {
+  const t = useT();
+  
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const hidden = ["/admin", "/login", "/dong-gop"].some((p) => path.startsWith(p));
@@ -65,27 +71,27 @@ export default function BottomBar() {
   const inMore = more.some((m) => path.startsWith(m.href));
   return (
     <>
-      {open && <button className="bsheet-scrim" aria-label="Đóng menu" onClick={() => setOpen(false)} />}
+      {open && <button className="bsheet-scrim" aria-label={t("Đóng menu")} onClick={() => setOpen(false)} />}
       {open && (
-        <div className="bsheet" id="bottom-more" role="dialog" aria-label="Menu">
+        <div className="bsheet" id="bottom-more" role="dialog" aria-label={t("Menu")}>
           <Link href="/dong-gop" className="bsheet-cta">
             <PlusCircle size={22} aria-hidden="true" />
             <span>
-              <b>Đóng góp địa điểm</b>
-              <small>Chia sẻ một nơi bạn biết ở Thăng Bình</small>
+              <b>{t("Đóng góp địa điểm")}</b>
+              <small>{t("Chia sẻ một nơi bạn biết ở Thăng Bình")}</small>
             </span>
           </Link>
           <div className="bsheet-grid">
             {more.map(({ href, label, Icon }) => (
               <Link key={href} href={href} className={path.startsWith(href) ? "on" : ""}>
                 <span><Icon size={22} aria-hidden="true" /></span>
-                {label}
+                {t(label)}
               </Link>
             ))}
           </div>
         </div>
       )}
-      <nav className="bbar" aria-label="Điều hướng nhanh">
+      <nav className="bbar" aria-label={t("Điều hướng nhanh")}>
         <Tab item={main[0]} path={path} />
         <Tab item={main[1]} path={path} />
         <button
@@ -96,7 +102,7 @@ export default function BottomBar() {
           onClick={() => setOpen(!open)}
         >
           <span className="bmore-dot">{open ? <X size={24} aria-hidden="true" /> : <LayoutGrid size={22} aria-hidden="true" />}</span>
-          <span>Menu</span>
+          <span>{t("Menu")}</span>
         </button>
         <Tab item={main[2]} path={path} />
         <Tab item={main[3]} path={path} />

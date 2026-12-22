@@ -1,11 +1,15 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import ShareLink from "@/components/share-link";
 import SaveTripButton from "@/components/SaveTripButton";
+import OfflineSave from "@/components/OfflineSave";
+import { TripMap } from "@/components/map/MapWrapper";
 import PlacePhoto from "@/components/PlacePhoto";
 import { listPlaces } from "@/lib/places";
 import { availableTrips } from "@/lib/itineraries";
+import { listItineraries } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -14,22 +18,25 @@ export default async function Trip({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const t = await getT();
+  
   const { slug } = await params;
-  const trip = availableTrips(await listPlaces()).find((t) => t.slug === slug);
+  const trip = availableTrips(await listItineraries(), await listPlaces()).find((t) => t.slug === slug);
   if (!trip) notFound();
 
   return (
     <main className="document">
       <div className="kicker">
         <span />
-        {trip.duration} · {trip.stops.length} điểm dừng
-      </div>
-      <h1>{trip.name}</h1>
-      <p className="lead">{trip.intro}</p>
+        {t("{duration} · {stops} điểm dừng", { duration: t(trip.duration), stops: trip.stops.length })}</div>
+      <h1>{t(trip.name)}</h1>
+      <p className="lead">{t(trip.intro)}</p>
       <div className="button-row" style={{ marginBottom: 22 }}>
         <SaveTripButton ids={trip.stops.map((s) => s.place.id)} />
-        <ShareLink title={trip.name} />
+        <OfflineSave paths={[`/lich-trinh/${trip.slug}`, ...trip.stops.map((s) => `/dia-diem/${s.place.slug}`)]} />
+        <ShareLink title={t(trip.name)} />
       </div>
+      <div className="trip-map"><TripMap stops={trip.stops.map((s) => ({ name: s.place.name, lat: s.place.lat, lng: s.place.lng }))} /></div>
       <ol className="stop-list">
         {trip.stops.map(({ place, time, note }) => (
           <li key={place.id}>
@@ -39,10 +46,10 @@ export default async function Trip({
               </div>
               <div>
                 <small>
-                  {time} · {place.commune_new}
+                  {t(time)} · {place.commune_new}
                 </small>
                 <h2>{place.name}</h2>
-                <p>{note}</p>
+                <p>{t(note)}</p>
               </div>
               <ArrowRight size={18} />
             </Link>

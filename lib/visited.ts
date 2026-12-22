@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { track } from "./track";
 
 const VISITED_KEY = "tb-visited-v1";
 const REACTION_KEY = "tb-reactions-v1";
@@ -34,6 +35,7 @@ export function useVisitedPlaces() {
     const next = current.includes(id)
       ? current.filter((x) => x !== id)
       : [...current, id];
+    if (!current.includes(id)) track("checkin", id);
     setVisited(next);
     try {
       localStorage.setItem(VISITED_KEY, JSON.stringify(next));
@@ -68,6 +70,7 @@ export function usePlaceReactions(placeId: string) {
         ? current.filter((k) => k !== key)
         : [...current, key];
       raw[placeId] = next;
+      if (!current.includes(key)) track(key, placeId);
       localStorage.setItem(REACTION_KEY, JSON.stringify(raw));
     } catch {
       next = picked.includes(key) ? picked.filter((k) => k !== key) : [...picked, key];

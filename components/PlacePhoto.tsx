@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { useEffect, useRef, useState } from "react";
 import { categories } from "@/lib/categories";
 import type { Place } from "@/types/database";
@@ -26,6 +27,8 @@ export default function PlacePhoto({
   src?: string;
   size?: [number, number];
 }) {
+  const t = useT();
+  
   const [failed, setFailed] = useState("");
   const [loaded, setLoaded] = useState("");
   const imgRef = useRef<HTMLImageElement>(null);
@@ -65,7 +68,7 @@ export default function PlacePhoto({
       <img
         ref={imgRef}
         className="place-photo"
-        alt={photo ? place.name : "Ảnh vệ tinh khu vực " + place.name}
+        alt={photo ? place.name : t("Ảnh vệ tinh khu vực ") + place.name}
         src={url}
         loading="lazy"
         decoding="async"

@@ -1,9 +1,12 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import { useState } from "react";
 import Link from "next/link";
 import { BookmarkPlus, Check } from "lucide-react";
 
 export default function SaveTripButton({ ids }: { ids: string[] }) {
+  const t = useT();
+  
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
 
@@ -20,11 +23,11 @@ export default function SaveTripButton({ ids }: { ids: string[] }) {
       setDone(true);
       setMsg(
         added.length
-          ? `Đã thêm ${added.length} điểm dừng vào danh sách của bạn.`
-          : "Tất cả điểm dừng đã có sẵn trong danh sách của bạn.",
+          ? t("Đã thêm {n} điểm dừng vào danh sách của bạn.", { n: added.length })
+          : t("Tất cả điểm dừng đã có sẵn trong danh sách của bạn."),
       );
     } catch {
-      setMsg("Trình duyệt chưa cho phép lưu danh sách.");
+      setMsg(t("Trình duyệt chưa cho phép lưu danh sách."));
     }
   }
 
@@ -32,11 +35,11 @@ export default function SaveTripButton({ ids }: { ids: string[] }) {
     <div className="tb-save-trip">
       <button type="button" className="btn" onClick={saveAll}>
         {done ? <Check size={16} /> : <BookmarkPlus size={16} />}
-        {done ? "Đã lưu tuyến" : "Lưu cả tuyến vào danh sách"}
+        {done ? t("Đã lưu tuyến") : t("Lưu cả tuyến vào danh sách")}
       </button>
       {msg && (
         <small role="status">
-          {msg} <Link href="/cua-toi" className="text-link">Xem danh sách →</Link>
+          {msg} <Link href="/cua-toi" className="text-link">{t("Xem danh sách →")}</Link>
         </small>
       )}
     </div>

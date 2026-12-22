@@ -14,24 +14,29 @@ type ImageDraft = {
 
 const formats = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
-export default function PlaceImageEditor({ images, onBlockedChange }: {
+export default function ImageEditor({ images, onBlockedChange, onChange, max = 3, title = "Ảnh" }: {
   images: string[];
   onBlockedChange: (blocked: boolean) => void;
+  onChange: (images: string[]) => void;
+  max?: number;
+  title?: string;
 }) {
   const [drafts, setDrafts] = useState<ImageDraft[]>(() => images.map((url, i) => ({ id: `existing-${i}`, url, progress: 100 })));
   const [message, setMessage] = useState("");
 
   const uploaded = drafts.flatMap((image) => image.url ? [image.url] : []);
-  const changed = uploaded.length !== images.length || uploaded.some((url, i) => url !== images[i]);
   const blocked = drafts.some((image) => image.uploading || image.error);
 
   useEffect(() => onBlockedChange(blocked), [blocked, onBlockedChange]);
+  const joined = uploaded.join("\n");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => onChange(joined ? joined.split("\n") : []), [joined]);
 
   async function addFiles(files: File[], replace?: ImageDraft) {
     if (!files.length) return;
     setMessage("");
-    if (drafts.length + files.length - (replace ? 1 : 0) > 3) {
-      setMessage("Mỗi địa điểm được lưu tối đa 3 ảnh.");
+    if (drafts.length + files.length - (replace ? 1 : 0) > max) {
+      setMessage(`Lưu tối đa ${max} ảnh.`);
       return;
     }
     if (files.some((file) => file.size > maxBytes || !formats.includes(file.type))) {
@@ -54,7 +59,7 @@ export default function PlaceImageEditor({ images, onBlockedChange }: {
   }
 
   return <section className="ad-image-section">
-    <h3>Ảnh địa điểm <small>{drafts.length}/3 ảnh</small></h3>
+    <h4>{title} <small>{drafts.length}/{max} ảnh</small></h4>
     <div className="ad-image-grid">
       {drafts.map((image, i) => <article className="ad-image-card" key={image.id}>
         <div className="ad-image-preview">
@@ -77,22 +82,16 @@ export default function PlaceImageEditor({ images, onBlockedChange }: {
           {image.url && <button type="button" onClick={() => setDrafts((current) => current.map((item) => item.id === image.id ? { ...item, error: undefined } : item))}>Giữ ảnh cũ</button>}
         </div>}
       </article>)}
-      {drafts.length < 3 && <label className="ad-image-add ad-image-file">
+      {drafts.length < max && <label className="ad-image-add ad-image-file">
         <ImagePlus size={24} />
         Thêm ảnh
-        <input type="file" accept={formats.join(",")} multiple aria-label="Thêm ảnh địa điểm" onChange={(e) => {
+        <input type="file" accept={formats.join(",")} multiple aria-label="Thêm ảnh" onChange={(e) => {
           void addFiles(Array.from(e.target.files || []));
           e.target.value = "";
         }} />
       </label>}
     </div>
     {message && <p className="ad-image-error" role="alert">{message}</p>}
-    <p className="ad-meta">Tối đa 3 ảnh, mỗi ảnh 3 MB.</p>
-    {blocked && <input type="hidden" name="image_upload_blocked" value="1" />}
-    {changed && <>
-      <input type="hidden" name="images_updated" value="1" />
-      {images.map((url, i) => <input type="hidden" key={`original-${i}`} name="original_image" value={url} />)}
-      {uploaded.map((url, i) => <input type="hidden" key={`uploaded-${i}`} name="image" value={url} />)}
-    </>}
+    <p className="ad-meta">Tối đa {max} ảnh, mỗi ảnh 3 MB.</p>
   </section>;
 }

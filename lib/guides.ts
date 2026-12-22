@@ -2,9 +2,11 @@ import "server-only";
 import { cache } from "react";
 import { sql } from "./db";
 import { connected } from "./config";
+import { getLocale } from "./i18n/server";
+import { localize, GUIDE_I18N, OFFICE_I18N } from "./localize";
 
 export type Guide = {
-  slug: string; name: string; area: string; old: string; cat: string; photo?: boolean;
+  slug: string; name: string; area: string; old: string; cat: string; image?: string;
   intro: string; body: string; links: { url: string; label: string }[];
 };
 type OfficeRow = {
@@ -17,23 +19,31 @@ export type Office = OfficeRow & { lat?: number; lng?: number };
 
 export const listSummaries = cache(async (): Promise<Summary[]> => {
   if (!connected) return [];
-  const result = await sql<{ summary: Summary }>(
-    "select data - 'body' - 'links' as summary from thangbinh.guides order by position,key",
+  const result = await sql<{ summary: Summary; i18n: unknown }>(
+    "select data - 'body' - 'links' as summary, i18n from thangbinh.guides order by position,key",
   );
-  return result.rows.map((r) => r.summary);
+  const locale = await getLocale();
+  return result.rows.map((r) => {
+    const out = localize<Summary>({ ...r.summary, i18n: r.i18n }, locale, GUIDE_I18N) as Partial<Guide>;
+    delete out.body;
+    delete out.links;
+    return out as Summary;
+  });
 });
 export const getGuide = cache(async (slug: string) => {
   if (!connected) return undefined;
-  const result = await sql<{ data: Guide }>(
-    "select data from thangbinh.guides where key=$1",
+  const result = await sql<{ data: Guide; i18n: unknown }>(
+    "select data, i18n from thangbinh.guides where key=$1",
     [slug],
   );
-  return result.rows[0]?.data;
+  const row = result.rows[0];
+  return row && localize<Guide>({ ...row.data, i18n: row.i18n }, await getLocale(), GUIDE_I18N);
 });
 export async function listOffices() {
   if (!connected) return [];
-  const result = await sql<{ data: Office }>(
-    "select data from thangbinh.offices order by position,key",
+  const result = await sql<{ data: Office; i18n: unknown }>(
+    "select data, i18n from thangbinh.offices order by position,key",
   );
-  return result.rows.map((r) => r.data);
+  const locale = await getLocale();
+  return result.rows.map((r) => localize<Office>({ ...r.data, i18n: r.i18n }, locale, OFFICE_I18N));
 }

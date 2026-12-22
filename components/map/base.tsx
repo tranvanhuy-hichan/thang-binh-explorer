@@ -1,5 +1,5 @@
 "use client";
-import { mediaUrl } from "@/lib/media";
+import { useSite } from "@/lib/site-context";
 import { useEffect, useState } from "react";
 import { ImageOverlay, TileLayer, useMapEvents } from "react-leaflet";
 import L from "leaflet";
@@ -68,6 +68,7 @@ function stages(style: BaseKey): Stage[] {
   ];
 }
 export function Base({ style = "satellite" }: { style?: BaseKey }) {
+  const regionImage = useSite().images.region?.image;
   const [fail, setFail] = useState(0),
     [, update] = useState(0);
   useEffect(() => setFail(0), [style]);
@@ -85,14 +86,14 @@ export function Base({ style = "satellite" }: { style?: BaseKey }) {
     stage = list[fail];
   return (
     <>
-      <ImageOverlay
-        url={mediaUrl("/images/region.webp")}
+      {regionImage && <ImageOverlay
+        url={regionImage ?? ""}
         bounds={region}
         pane="tilePane"
         zIndex={0}
         opacity={style === "streets" ? 1 : 0}
         attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://openfreemap.org">OpenFreeMap</a>'
-      />
+      />}
       {!local && stage && (
         <TileLayer
           key={style + fail}

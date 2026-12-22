@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 
 import { useEffect, useRef, useState } from "react";
 import { LocateFixed } from "lucide-react";
@@ -9,6 +10,8 @@ type UserPosition = { point: LatLngTuple; accuracy: number };
 type Status = "idle" | "locating" | "ready" | "denied" | "unavailable" | "unsupported";
 
 export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTuple) => void }) {
+  const t = useT();
+  
   const [position, setPosition] = useState<UserPosition | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const start = useRef<() => void>(() => {});
@@ -90,19 +93,19 @@ export default function UserLocation({ onLocate }: { onLocate: (point: LatLngTup
   }, []);
 
   const label = {
-    idle: "Vị trí của tôi",
-    locating: "Đang lấy vị trí…",
-    denied: "Hãy cấp quyền vị trí trong trình duyệt",
-    unavailable: "Thử lấy lại vị trí",
-    unsupported: "Thiết bị chưa hỗ trợ vị trí",
-    ready: "Tới vị trí của tôi",
+    idle: t("Vị trí của tôi"),
+    locating: t("Đang lấy vị trí…"),
+    denied: t("Hãy cấp quyền vị trí trong trình duyệt"),
+    unavailable: t("Thử lấy lại vị trí"),
+    unsupported: t("Thiết bị chưa hỗ trợ vị trí"),
+    ready: t("Tới vị trí của tôi"),
   }[status];
 
   return <>
     <button
       className="tb-map-locate"
       type="button"
-      aria-label="Vị trí của tôi"
+      aria-label={t("Vị trí của tôi")}
       title={label}
       data-located={position ? "true" : undefined}
       data-locating={status === "locating" ? "true" : undefined}

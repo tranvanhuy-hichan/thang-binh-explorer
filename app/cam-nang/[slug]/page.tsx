@@ -1,4 +1,4 @@
-import { mediaUrl } from "@/lib/media";
+import { getT } from "@/lib/i18n/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,18 +14,19 @@ export async function generateMetadata(p: Props) {
   return { title: g.name, description: g.intro };
 }
 export default async function Article(p: Props) {
+  const t = await getT();
+  
   const g = await get(p);
   return (
     <main className="travel-shell subpage reading">
       <article>
         <p>
-          {g.area} · {g.old} cũ
-        </p>
+          {t("{area} · {old} cũ", { area: g.area, old: g.old })}</p>
         <h1>{g.name}</h1>
         <p>
           <b>{g.intro}</b>
         </p>
-        {g.photo && (
+        {g.image && (
           <figure>
             <Image
               unoptimized
@@ -33,14 +34,13 @@ export default async function Article(p: Props) {
               sizes="100vw"
               width={960}
               height={600}
-              src={mediaUrl("/images/" + g.slug + ".webp")}
+              src={g.image}
               alt={g.name}
             />
-            <figcaption>
-              Ảnh từ{" "}
+            <figcaption>{t("Ảnh từ")}{" "}
               {g.slug === "nam-hoi-an"
                 ? "VinWonders"
-                : "Báo Quảng Nam, đăng trên trang Cục Du lịch Quốc gia Việt Nam"}
+                : t("Báo Quảng Nam, đăng trên trang Cục Du lịch Quốc gia Việt Nam")}
             </figcaption>
           </figure>
         )}
@@ -56,7 +56,7 @@ export default async function Article(p: Props) {
             ),
           )}
       </article>
-      <h3>Nguồn tham khảo</h3>
+      <h3>{t("Nguồn tham khảo")}</h3>
       <ul>
         {g.links.map((l) => (
           <li key={l.url}>
@@ -67,9 +67,9 @@ export default async function Article(p: Props) {
         ))}
       </ul>
       <div className="reading-links">
-        <Link href={"/kham-pha?xa=" + g.area}>Khám phá {g.area} →</Link>
-        <Link href="/co-quan">Liên hệ cơ quan xã →</Link>
-        <Link href="/dong-gop">Góp chuyện địa phương →</Link>
+        <Link href={"/kham-pha?xa=" + g.area}>{t("Khám phá {area} →", { area: g.area })}</Link>
+        <Link href="/co-quan">{t("Liên hệ cơ quan xã →")}</Link>
+        <Link href="/dong-gop">{t("Góp chuyện địa phương →")}</Link>
       </div>
     </main>
   );

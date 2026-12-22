@@ -1,20 +1,26 @@
 "use client";
-import { mediaUrl } from "@/lib/media";
+import { useT } from "@/lib/i18n/client";
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Bookmark, CheckCircle2, Copy, Navigation, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Bookmark, CheckCircle2, Copy, Navigation, Stamp, Trash2 } from "lucide-react";
 import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
-import { communes } from "@/lib/communes";
 import PageHero from "@/components/PageHero";
 import { visitLocation } from "@/lib/geo";
 import { routeURL } from "@/lib/near";
 import { useSavedPlaces } from "@/components/place-grid";
 import { useVisitedPlaces } from "@/lib/visited";
 import PlacePhoto from "@/components/PlacePhoto";
+import OfflineSave from "@/components/OfflineSave";
+import PassportShare from "@/components/PassportShare";
+import { useSite } from "@/lib/site-context";
 
 export default function MyList({ all }: { all: Place[] }) {
+  const t = useT();
+  const site = useSite();
+  const { communes } = site;
+  
   const { saved, toggle, move, clear } = useSavedPlaces();
   const { visited } = useVisitedPlaces();
   const [status, setStatus] = useState("");
@@ -24,38 +30,36 @@ export default function MyList({ all }: { all: Place[] }) {
   const list = saved.flatMap((id) => all.find((place) => place.id === id) || []);
   const exactStops = list.filter((place) => place.location_precision === "exact");
   const route = routeURL(exactStops);
-  const text = () => `Lịch trình của tôi ở Thăng Bình:\n${list.map((p, index) => `${index + 1}. ${p.name} – ${p.address_new}`).join("\n")}\n${location.origin}`;
+  const text = () => t("Lịch trình của tôi ở Thăng Bình:\n{v}\n{origin}", { v: list.map((p, index) => `${index + 1}. ${p.name} – ${p.address_new}`).join("\n"), origin: location.origin });
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(text());
-      setStatus("Đã sao chép danh sách.");
+      setStatus(t("Đã sao chép danh sách."));
     } catch {
-      setStatus("Trình duyệt chưa cho phép sao chép.");
+      setStatus(t("Trình duyệt chưa cho phép sao chép."));
     }
   }
 
   async function share() {
     if (!navigator.share) return copy();
     try {
-      await navigator.share({ title: "Lịch trình của tôi ở Thăng Bình", text: text() });
+      await navigator.share({ title: t("Lịch trình của tôi ở Thăng Bình"), text: text() });
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setStatus("Không chia sẻ được danh sách.");
+      setStatus(t("Không chia sẻ được danh sách."));
     }
   }
 
   return (
     <main className="travel-shell subpage">
-      <PageHero kicker="Của bạn" title="Danh sách của tôi" lead="Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này." image={mediaUrl("/images/cua-khe.webp")} position="center 55%" />
-      <section className="tb-passport" aria-label="Hộ chiếu khám phá Thăng Bình">
+      <PageHero kicker={t("Của bạn")} title={t("Danh sách của tôi")} lead={t("Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này.")} image={site.banners["saved"]?.image ?? ""} position={site.banners["saved"]?.crop} />
+      <section className="tb-passport" aria-label={t("Hộ chiếu khám phá Thăng Bình")}>
         <div className="tb-passport-head">
           <div>
-            <h2>Hộ chiếu khám phá 6 xã</h2>
-            <p>
-              Đã check-in <b>{visitedPlaces.length}/{all.length}</b> địa điểm ·{" "}
-              <b>{visitedCommunes.size}/6</b> xã
-            </p>
+            <h2>{t("Hộ chiếu khám phá 6 xã")}</h2>
+            <p>{t("Đã check-in")}{" "}<b>{visitedPlaces.length}/{all.length}</b>{" "}{t("địa điểm ·")}{" "}
+              <b>{visitedCommunes.size}/6</b>{" "}{t("xã")}</p>
           </div>
           <span className="tb-passport-pct">{pct}%</span>
         </div>
@@ -71,23 +75,25 @@ export default function MyList({ all }: { all: Place[] }) {
                 href={`/kham-pha?xa=${encodeURIComponent(c.name)}`}
                 className={`tb-badge-chip${done ? " on" : ""}`}
               >
-                <CheckCircle2 size={14} />
+                {done ? <Stamp size={15} /> : <CheckCircle2 size={14} />}
                 {c.name}
               </Link>
             );
           })}
         </div>
+        <PassportShare done={visitedCommunes} visited={visitedPlaces.length} total={all.length} />
       </section>
       {list.length > 0 ? <>
         <div className="my-actions">
-          {route && <a className="btn" href={route} target="_blank" rel="noreferrer"><Navigation size={16} /> Mở lộ trình trong Google Maps</a>}
-          <button className="outline" onClick={copy}><Copy size={15} /> Sao chép danh sách</button>
-          <button className="outline" onClick={share}>Chia sẻ</button>
-          <button className="text-link my-clear" onClick={() => confirm("Xóa toàn bộ danh sách?") && clear()}>Xóa tất cả</button>
+          {route && <a className="btn" href={route} target="_blank" rel="noreferrer"><Navigation size={16} />{" "}{t("Mở lộ trình trong Google Maps")}</a>}
+          <OfflineSave paths={["/cua-toi", ...list.map((p) => `/dia-diem/${p.slug}`)]} />
+          <button className="outline" onClick={copy}><Copy size={15} />{" "}{t("Sao chép danh sách")}</button>
+          <button className="outline" onClick={share}>{t("Chia sẻ")}</button>
+          <button className="text-link my-clear" onClick={() => confirm(t("Xóa toàn bộ danh sách?")) && clear()}>{t("Xóa tất cả")}</button>
           <small role="status">{status}</small>
         </div>
-        {exactStops.length !== list.length && <p className="my-note">Lộ trình dùng các điểm đã xác định tọa độ. Với điểm gần đúng, dùng nút Xem khu vực ở từng mục.</p>}
-        {exactStops.length > 10 && <p className="my-note">Lộ trình Google Maps gồm 9 điểm đầu và điểm cuối trong số các điểm có tọa độ chính xác.</p>}
+        {exactStops.length !== list.length && <p className="my-note">{t("Lộ trình dùng các điểm đã xác định tọa độ. Với điểm gần đúng, dùng nút Xem khu vực ở từng mục.")}</p>}
+        {exactStops.length > 10 && <p className="my-note">{t("Lộ trình Google Maps gồm 9 điểm đầu và điểm cuối trong số các điểm có tọa độ chính xác.")}</p>}
         <ol className="my-list">
           {list.map((place, index) => {
             const position = visitLocation(place);
@@ -95,23 +101,23 @@ export default function MyList({ all }: { all: Place[] }) {
               <span className="my-no">{index + 1}</span>
               <Link href={`/dia-diem/${place.slug}`} className="my-thumb" aria-label={place.name}><PlacePhoto place={place} /></Link>
               <div className="my-info">
-                <small>{categories[place.category].label} · {place.commune_new}</small>
+                <small>{t(categories[place.category].label)} · {place.commune_new}</small>
                 <Link href={`/dia-diem/${place.slug}`}><h2>{place.name}</h2></Link>
                 <p>{place.address_new}</p>
-                <a href={position.href} className="text-link" target="_blank" rel="noreferrer">{position.label}</a>
+                <a href={position.href} className="text-link" target="_blank" rel="noreferrer">{t(position.label)}</a>
               </div>
               <div className="my-ctl">
-                <button aria-label={`Đưa ${place.name} lên`} disabled={index === 0} onClick={() => move(place.id, -1)}><ArrowUp size={16} /></button>
-                <button aria-label={`Đưa ${place.name} xuống`} disabled={index === list.length - 1} onClick={() => move(place.id, 1)}><ArrowDown size={16} /></button>
-                <button aria-label={`Bỏ ${place.name}`} onClick={() => toggle(place.id)}><Trash2 size={16} /></button>
+                <button aria-label={t("Đưa {name} lên", { name: place.name })} disabled={index === 0} onClick={() => move(place.id, -1)}><ArrowUp size={16} /></button>
+                <button aria-label={t("Đưa {name} xuống", { name: place.name })} disabled={index === list.length - 1} onClick={() => move(place.id, 1)}><ArrowDown size={16} /></button>
+                <button aria-label={t("Bỏ {name}", { name: place.name })} onClick={() => toggle(place.id)}><Trash2 size={16} /></button>
               </div>
             </li>;
           })}
         </ol>
       </> : <div className="empty">
-        <Bookmark size={34} /><h2>Danh sách còn trống</h2>
-        <p>Bấm biểu tượng dấu trang trên một địa điểm để thêm vào đây.</p>
-        <Link className="btn" href="/kham-pha">Khám phá địa điểm</Link>
+        <Bookmark size={34} /><h2>{t("Danh sách còn trống")}</h2>
+        <p>{t("Bấm biểu tượng dấu trang trên một địa điểm để thêm vào đây.")}</p>
+        <Link className="btn" href="/kham-pha">{t("Khám phá địa điểm")}</Link>
       </div>}
     </main>
   );

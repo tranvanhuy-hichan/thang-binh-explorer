@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "@/lib/i18n/client";
 import L from "leaflet";
 import {
   MapContainer,
@@ -57,7 +58,7 @@ function useBoundaries(kind: "new" | "old", enabled = true) {
     const ctrl = new AbortController();
     fetch("/data/thang_binh_" + kind + ".geojson", { signal: ctrl.signal })
       .then((r) => {
-        if (!r.ok) throw new Error("Không tải được ranh giới xã");
+        if (!r.ok) throw new Error("boundaries");
         return r.json();
       })
       .then(setData)
@@ -121,6 +122,8 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
   area: string;
   boundaries: FeatureCollection | null;
 }) {
+  const t = useT();
+  
   const map = useMap();
   const [zoomLimits, setZoomLimits] = useState({ atMin: false, atMax: false });
   const officePoints = selectedOffices.flatMap((office) => typeof office.lat === "number" && typeof office.lng === "number" ? [[office.lat, office.lng] as L.LatLngTuple] : []);
@@ -202,8 +205,8 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
     <div className="map-tools">
       <UserLocation onLocate={locate} />
       <button
-        aria-label="Về trung tâm Thăng Bình"
-        title="Về trung tâm Thăng Bình"
+        aria-label={t("Về trung tâm Thăng Bình")}
+        title={t("Về trung tâm Thăng Bình")}
         onClick={() => {
           onClearSelection();
           map.stop();
@@ -214,10 +217,10 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
         <Compass />
       </button>
       <div>
-        <button aria-label="Phóng to" disabled={zoomLimits.atMax} onClick={() => map.zoomIn()}>
+        <button aria-label={t("Phóng to")} disabled={zoomLimits.atMax} onClick={() => map.zoomIn()}>
           <Plus />
         </button>
-        <button aria-label="Thu nhỏ" disabled={zoomLimits.atMin} onClick={() => map.zoomOut()}>
+        <button aria-label={t("Thu nhỏ")} disabled={zoomLimits.atMin} onClick={() => map.zoomOut()}>
           <Minus />
         </button>
       </div>
@@ -238,6 +241,8 @@ export default function ThangBinhMap({
   offices,
   officeMode,
 }: Props) {
+  const t = useT();
+  
   const [base, setBase] = useState<BaseKey>("satellite");
   const currentBoundaries = useBoundaries("new");
   const oldBoundaries = useBoundaries("old", layers.old);
@@ -275,7 +280,7 @@ export default function ThangBinhMap({
           keyboard={false}
           icon={L.divIcon({
             className: "sea-label",
-            html: "Biển Đông",
+            html: t("Biển Đông"),
             iconSize: [110, 25],
           })}
         />
@@ -287,7 +292,7 @@ export default function ThangBinhMap({
         <PlaceCluster places={places} selectedId={selected?.id} onSelect={onSelect} />
       </MapContainer>
       <div className="map-title panel">
-        <span className="map-dot" /> {area ? `Xã ${area}` : "Bản đồ Thăng Bình"}
+        <span className="map-dot" /> {area ? t("Xã {area}", { area }) : t("Bản đồ Thăng Bình")}
       </div>
       <BoundaryControl
         layers={layers}
@@ -301,13 +306,11 @@ export default function ThangBinhMap({
       </div>
       <div className="legend panel">
         <span>
-          <Layers size={14} />
-          Chú giải
-        </span>
+          <Layers size={14} />{t("Chú giải")}</span>
         {Object.values(categories).map((c) => (
           <span key={c.label}>
             <i style={{ background: c.color }} />
-            {c.label}
+            {t(c.label)}
           </span>
         ))}
       </div>
