@@ -586,10 +586,15 @@ html:not(.scrolled) .float-cta.on-home{opacity:0;pointer-events:none;transform:t
 .adm-content .document.narrow>*:not(h1){max-width:none}
 @media(max-width:860px){
  .adm-shell{display:block}
- .adm-side{position:sticky;top:0;z-index:700;height:auto;max-height:100vh;overflow-y:auto;gap:0;padding:8px}
+ .adm-side{z-index:700;height:auto;overflow:visible;gap:0;padding:8px}
  .adm-side .adm-brand{display:none}
  .adm-side nav,.adm-side-foot{display:none}
- .adm-side .adm-toggle{display:flex}
+ .adm-side .adm-toggle{display:flex;flex:none;height:40px}
+ /* Mở menu: phủ vừa phần màn hình đang thấy và tự cuộn bên trong; trang phía sau đứng yên, nút đóng luôn ở trên cùng. */
+ html:has(.adm-side.open){overflow:hidden}
+ .adm-side.open{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:0 8px calc(16px + env(safe-area-inset-bottom))}
+ .adm-side.open+.adm-content{padding-top:56px}
+ .adm-side.open .adm-toggle{position:sticky;top:0;z-index:1;height:56px;border-radius:0;background:#203d35}
  .adm-side.open nav{display:grid;gap:12px;padding-top:10px}
  .adm-side.open nav div{grid-template-columns:1fr 1fr;gap:4px}
  .adm-side.open nav p{grid-column:1/-1;margin:0}

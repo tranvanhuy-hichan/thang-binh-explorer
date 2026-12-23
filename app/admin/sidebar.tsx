@@ -32,7 +32,7 @@ export default function Sidebar({ counts }: { counts: Counts }) {
               const Icon = ICONS[icon];
               const n = count ? counts[count] : 0;
               return (
-                <Link key={slug} href={href} aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}>
+                <Link key={slug} href={href} onClick={() => setOpen(false)} aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}>
                   <Icon size={17} aria-hidden="true" />
                   <span>{label}</span>
                   {n > 0 && <i>{n}</i>}
