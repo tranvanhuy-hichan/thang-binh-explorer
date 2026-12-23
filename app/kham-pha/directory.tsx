@@ -49,10 +49,12 @@ export default function Directory({
         image={site.banners["explore"]?.image ?? ""}
         position={site.banners["explore"]?.crop}
       >
-        <Link className="pg-hero-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
-          <Map size={16} />{t("Xem bản đồ")}</Link>
-        <Link className="pg-hero-link" href="/gan-toi">
-          <LocateFixed size={16} />{t("Gần tôi")}</Link>
+        <div className="pg-hero-actions">
+          <Link className="pg-hero-link" href={discoveryHref("/ban-do", params, { xa: area, cat, service: "" })}>
+            <Map size={16} />{t("Xem bản đồ")}</Link>
+          <Link className="pg-hero-link" href="/gan-toi">
+            <LocateFixed size={16} />{t("Gần tôi")}</Link>
+        </div>
       </PageHero>
       {selectedCommune && (
         <section className="tb-commune-banner" aria-label={t("Giới thiệu xã {name}", { name: selectedCommune.name })}>
