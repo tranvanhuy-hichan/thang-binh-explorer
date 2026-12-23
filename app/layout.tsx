@@ -9,6 +9,7 @@ import BottomBar from "@/components/BottomBar";
 import SplashGate from "@/components/SplashGate";
 import TrackView from "@/components/TrackView";
 import NavPending from "@/components/NavPending";
+import PageMotion from "@/components/PageMotion";
 import AutoGrow from "@/components/AutoGrow";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -126,6 +127,7 @@ export default async function RootLayout({
           <BottomBar />
         </Suspense>
         <TrackView />
+        <PageMotion />
         <AutoGrow />
         </SiteProvider>
         </LocaleProvider>

@@ -810,3 +810,15 @@ html.has-bbar .explorer{height:calc(100dvh - var(--mast-h) - var(--crumb-h) - va
 main:not(.explorer){animation:none}
 .fx [data-stagger].shown>*{animation:none}
 .fx [data-reveal].shown:not([data-stagger]){transition:none}
+
+/* ---- Hiệu ứng trên điện thoại (xem lib/motion.ts) ---- */
+.fly{position:fixed;left:0;z-index:870;overflow:hidden;pointer-events:none;will-change:transform,clip-path}
+.fly img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:768px) and (prefers-reduced-motion:no-preference){
+  :is(.destination,.fv-card,.fv-feature,.vt-trip,.hm-card,.tb-commune-card,.person-card,.reading-grid>a,.stop-list>li){transition:transform .22s var(--ease)}
+  :is(.destination,.fv-card,.fv-feature,.vt-trip,.hm-card,.tb-commune-card,.person-card,.reading-grid>a,.stop-list>li):active{transform:scale(.97)}
+  .mark-place svg{transition:transform .3s cubic-bezier(.3,1.9,.5,1)}
+  .mark-place.marked svg{transform:scale(1.2)}
+  .bbar a svg{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+  .bbar a.on svg{transform:translateY(-1px) scale(1.1)}
+}

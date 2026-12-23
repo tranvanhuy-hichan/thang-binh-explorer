@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { nav } from "@/lib/nav";
+import { nav, onPop, readPageLink } from "@/lib/nav";
 import Skeleton from "./Skeleton";
 
 /** Chờ chừng này rồi mới hiện khung chờ: trang có sẵn trong bộ nhớ sẽ mở thẳng, không nháy. */
@@ -42,11 +42,11 @@ export default function NavPending() {
       setTarget("");
     };
     const click = (e: MouseEvent) => {
-      const a = (e.target as Element).closest?.("a");
-      if (!a?.href || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if ((a.target && a.target !== "_self") || a.hasAttribute("download") || a.classList.contains("crumbs-back") && nav.depth > 0) return;
-      const url = new URL(a.href);
-      if (url.origin !== location.origin || /^\/api\/|\/ics$/.test(url.pathname)) return;
+      const link = readPageLink(e);
+      if (!link) return;
+      const goesBack = link.anchor.classList.contains("crumbs-back") && nav.depth > 0;
+      if (goesBack) return;
+      const { url } = link;
       nav.popped = false;
       if (url.pathname + url.search === location.pathname + location.search) return;
       scrolls.current.set(shown.current, scrollY);
@@ -58,19 +58,18 @@ export default function NavPending() {
       }, DELAY);
     };
     const pop = () => {
-      nav.popped = true;
       scrolls.current.delete(shown.current);
       stop();
       // Trang cũ hiện nguyên trạng, không chạy lại hiệu ứng xuất hiện.
       document.querySelectorAll("[data-reveal]:not(.shown)").forEach((el) => el.classList.add("in", "shown"));
     };
     document.addEventListener("click", click, true);
-    addEventListener("popstate", pop);
+    const offPop = onPop(pop);
     addEventListener("pageshow", stop);
     return () => {
       stop();
       document.removeEventListener("click", click, true);
-      removeEventListener("popstate", pop);
+      offPop();
       removeEventListener("pageshow", stop);
     };
   }, []);
