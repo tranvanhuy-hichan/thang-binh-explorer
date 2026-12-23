@@ -1,6 +1,5 @@
-import Link from "next/link";
+import Crumbs from "@/components/Crumbs";
 import { notFound } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
 import { findResource } from "@/lib/admin/resources";
 import { load } from "@/lib/admin/store";
 import { requireAdmin } from "../../require";
@@ -19,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ resource: str
   };
   return (
     <main className="document ad">
-      <Link className="back" href={`/admin/${r.slug}`}><ChevronLeft size={15} /> {r.label}</Link>
+      <Crumbs home={null} items={[{ label: r.label, href: `/admin/${r.slug}` }, { label: `Thêm ${r.singular}` }]} />
       <h1>Thêm {r.singular}</h1>
       <ResourceForm slug={r.slug} id="" sections={r.sections} data={data} en={{}} singular={r.singular} />
     </main>

@@ -1,4 +1,7 @@
+import Crumbs from "@/components/Crumbs";
 import { getT, getLocale } from "@/lib/i18n/server";
+import HeroImg from "@/components/HeroImg";
+import { photo } from "@/lib/img";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CountUp from "@/components/CountUp";
@@ -18,9 +21,11 @@ export default async function About() {
   const [site, people, quiz, facts, timeline, culture] = await Promise.all([getSite(), listPeople(), listQuiz(), listFacts(), listTimeline(), listCulture()]);
   const communes = site.communes;
   return (
+    <>
+    <Crumbs path="/gioi-thieu" />
     <main className="ab">
       <section className="ab-hero">
-        <img src={site.banners.about?.image} style={{ objectPosition: site.banners.about?.crop }} alt={t("Sông Trường Giang, Thăng Bình")} />
+        <HeroImg src={site.banners.about?.image} position={site.banners.about?.crop} alt={t("Sông Trường Giang, Thăng Bình")} />
         <div className="ab-hero-copy">
           <p className="sb-eyebrow">{t("Giới thiệu")}</p>
           <h1>{t("Thăng Bình, vùng đất ven biển xứ Quảng")}</h1>
@@ -60,7 +65,7 @@ export default async function About() {
         <div className="ab-cards" data-stagger data-reveal>
           {culture.map(({ title, text: d, image: img }, i) => (
             <article key={title} style={{ "--i": i } as React.CSSProperties}>
-              <img src={img} alt="" />
+              <img src={photo(img, 640)} alt="" loading="lazy" />
               <h3>{t(title)}</h3>
               <p>{t(d)}</p>
             </article>
@@ -104,5 +109,6 @@ export default async function About() {
         </p>
       </section>
     </main>
+    </>
   );
 }

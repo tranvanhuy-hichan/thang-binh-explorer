@@ -1,5 +1,7 @@
+import Crumbs from "@/components/Crumbs";
 import { getT } from "@/lib/i18n/server";
 import Image from "next/image";
+import { photo } from "@/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGuide } from "@/lib/guides";
@@ -18,6 +20,8 @@ export default async function Article(p: Props) {
   
   const g = await get(p);
   return (
+    <>
+    <Crumbs path="/cam-nang" label={g.name} />
     <main className="travel-shell subpage reading">
       <article>
         <p>
@@ -34,7 +38,7 @@ export default async function Article(p: Props) {
               sizes="100vw"
               width={960}
               height={600}
-              src={g.image}
+              src={photo(g.image, 1200)}
               alt={g.name}
             />
             <figcaption>{t("Ảnh từ")}{" "}
@@ -72,5 +76,6 @@ export default async function Article(p: Props) {
         <Link href="/dong-gop">{t("Góp chuyện địa phương →")}</Link>
       </div>
     </main>
+    </>
   );
 }

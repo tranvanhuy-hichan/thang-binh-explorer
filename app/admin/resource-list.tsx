@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { photo } from "@/lib/img";
 import { Check, ExternalLink, Pencil, Search, X } from "lucide-react";
 import { normalize } from "@/lib/geo";
 import { moderate } from "./actions";
@@ -57,7 +58,7 @@ export default function ResourceList({ slug, items, filterStatus, groupAll }: { 
           const href = `/admin/${slug}/${encodeURIComponent(x.id)}`;
           return (
             <li key={x.id}>
-              {items.some((i) => i.image) && <div className="al-thumb">{x.image ? <img src={x.image} alt="" loading="lazy" /> : null}</div>}
+              {items.some((i) => i.image) && <div className="al-thumb">{x.image ? <img src={photo(x.image, 160)} alt="" loading="lazy" /> : null}</div>}
               <Link className="al-main" href={href}>
                 <b>{x.title}</b>
                 <span>{x.sub}</span>

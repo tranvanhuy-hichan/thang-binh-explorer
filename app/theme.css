@@ -221,8 +221,6 @@ html:not(.scrolled) .float-cta.on-home{opacity:0;pointer-events:none;transform:t
 .lg-form input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px #0f6a4326}
 .lg-form .btn{height:52px;margin-top:6px;font-size:16px;font-weight:800}
 .lg-card .error{margin:8px 0 0}
-.lg-back{display:inline-flex;align-items:center;gap:6px;justify-content:center;margin-top:16px;font-size:14px;font-weight:700;color:var(--muted)}
-.lg-back:hover{color:var(--accent)}
 
 /* --- Bản đồ định vị (ghim vị trí) --- */
 .ct-locate{width:100%;height:50px;font-size:16px;font-weight:800;gap:9px}
@@ -759,3 +757,56 @@ html:not(.scrolled) .float-cta.on-home{opacity:0;pointer-events:none;transform:t
   .af section+section{border-top:1px solid #dbe6e0;padding-top:16px;margin-top:4px}
   .af-list fieldset{background:#fff}
 }
+
+/* ---- Thanh đường dẫn: sát dưới đầu trang, mỏng ---- */
+:root{--crumb-h:34px}
+.crumbs{display:flex;align-items:center;height:var(--crumb-h);padding:0 var(--pad);background:var(--paper);font-size:13px;line-height:1;white-space:nowrap}
+.crumbs-back{display:grid;place-items:center;flex:none;width:32px;height:100%;margin-left:-10px;color:var(--ink)}
+.crumbs-back:hover{color:var(--accent)}
+.crumbs ol{display:flex;align-items:center;min-width:0;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;flex:none;color:var(--muted)}
+.crumbs li:last-child{flex:0 1 auto;min-width:0}
+.crumbs li+li::before{content:"/";margin:0 8px;color:#a9b8ae}
+.crumbs li a{display:block;padding:9px 0;color:var(--muted)}
+.crumbs li a:hover{color:var(--accent);text-decoration:underline}
+.crumbs li [aria-current]{overflow:hidden;text-overflow:ellipsis;padding:3px 0;color:var(--ink);font-weight:650}
+.crumbs .sk-box{display:block;width:120px;height:13px;border-radius:6px}
+.ad>.crumbs{padding:0;margin:-14px 0 4px;background:none}
+.explorer{height:calc(100dvh - var(--mast-h) - var(--crumb-h))}
+html.has-bbar .explorer{height:calc(100dvh - var(--mast-h) - var(--crumb-h) - var(--bar-h,0px) - env(safe-area-inset-bottom))}
+.lg{min-height:calc(100svh - var(--mast-h) - var(--crumb-h))}
+/* Ảnh đầu trang bắt đầu ngay dưới thanh đường dẫn, bù đúng phần đệm của khung trang. */
+.travel-shell.subpage>.pg-hero:first-child{margin-top:-22px}
+.document>.pg-hero:first-child{margin-top:-18px}
+
+/* Trang có ảnh đầu trang (cả khung chờ): thanh đường dẫn nằm đè lên ảnh, không chiếm chỗ. */
+.crumbs:has(+main>:is(.pg-hero,.fv-hero,.ab-hero):first-child),.crumbs:has(+main.lg){position:absolute;left:0;right:0;z-index:2;background:linear-gradient(rgba(4,18,13,.6),rgba(4,18,13,0));text-shadow:0 1px 3px #000a}
+.crumbs:has(+main>:is(.pg-hero,.fv-hero,.ab-hero):first-child) :is(a,li,[aria-current]),.crumbs:has(+main.lg) :is(a,li,[aria-current]){color:#fff}
+.crumbs:has(+main>:is(.pg-hero,.fv-hero,.ab-hero):first-child) li+li::before,.crumbs:has(+main.lg) li+li::before{color:#ffffff99}
+.crumbs:has(+main>:is(.pg-hero,.fv-hero,.ab-hero):first-child) .sk-box{background:#ffffff40}
+.crumbs+main>.pg-hero:first-child{padding-top:max(calc(var(--crumb-h) + 14px),clamp(40px,6vw,84px))}
+.crumbs+main.lg{min-height:calc(100svh - var(--mast-h))}
+
+/* ---- Khung chờ ---- */
+.sk-title{width:min(520px,86%);height:clamp(34px,4.6vw,60px)}
+.sk-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}
+.sk-gap{margin-top:28px}
+.sk-grow{flex:1}
+.sk-home{display:flex;flex-direction:column;justify-content:flex-end;gap:20px;min-height:100svh;padding:110px var(--pad) 36px;background:#0b1a14}
+.sk-map-shell{width:100%;height:100%;grid-template-rows:100%}
+.sk-map-side{display:grid;gap:14px;align-content:start;padding:20px}
+.sk-map{width:100%;height:100%;border-radius:0}
+@media(max-width:1023px){.sk-map-shell{grid-template-columns:1fr;height:100%}.sk-map-side{display:none}}
+:is(.pg-hero,.sk-home,.fv-hero,.ab-hero) .sk-box{background:#ffffff24}
+:is(.pg-hero,.sk-home,.fv-hero,.ab-hero) .sk-box::after{opacity:.25}
+.ad .sk-box{background:#e2eae6}
+/* Lớp phủ khung chờ: dưới đầu trang và thanh dưới, trên nội dung cũ. */
+.nav-pending{position:fixed;inset:0;z-index:855;overflow:hidden;padding-top:var(--mast-h);background:linear-gradient(#0a2a1f var(--mast-h),var(--paper) 0)}
+.nav-pending.is-home{padding-top:0}
+.nav-pending.adm-content{z-index:690;left:232px;padding-top:0;background:#f4f7f5}
+@media(max-width:860px){.nav-pending.adm-content{left:0;top:54px}}
+
+/* Hiệu ứng xuất hiện chỉ chạy một lần; quay lại trang thì hiện nguyên trạng. */
+main:not(.explorer){animation:none}
+.fx [data-stagger].shown>*{animation:none}
+.fx [data-reveal].shown:not([data-stagger]){transition:none}

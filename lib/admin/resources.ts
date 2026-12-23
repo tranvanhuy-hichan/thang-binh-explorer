@@ -20,10 +20,12 @@ const main = (fields: Field[]): Section => ({ title: "Thông tin", fields });
 
 /** Khai báo mọi loại nội dung quản trị được. Thêm trường mới chỉ cần sửa ở đây. */
 export async function resources(): Promise<Resource[]> {
-  const { rows } = await sql<{ type: string; key: string; title: string }>(
-    `select type, key, data->>'title' as title from thangbinh.content where type in ('commune','service') order by type, position, key`,
-  );
-  const places = await sql<{ slug: string; name: string }>("select slug, name from thangbinh.places where status='approved' order by name");
+  const [{ rows }, places] = await Promise.all([
+    sql<{ type: string; key: string; title: string }>(
+      `select type, key, data->>'title' as title from thangbinh.content where type in ('commune','service') order by type, position, key`,
+    ),
+    sql<{ slug: string; name: string }>("select slug, name from thangbinh.places where status='approved' order by name"),
+  ]);
   const communes: [string, string][] = rows.filter((r) => r.type === "commune").map((r) => [r.key, r.key]);
   const services: [string, string][] = rows.filter((r) => r.type === "service").map((r) => [r.key, `${r.title} (${r.key})`]);
   const cats: [string, string][] = Object.entries(categories).map(([k, c]) => [k, c.label]);

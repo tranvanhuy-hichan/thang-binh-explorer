@@ -1,8 +1,8 @@
 "use server";
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isAdmin } from "@/lib/admin";
-import { sql } from "@/lib/db";
+import { sql, PUBLIC_TAG } from "@/lib/db";
 import { slugify } from "@/lib/geo";
 import { clean, Invalid } from "@/lib/admin/clean";
 import { fieldsOf, findResource } from "@/lib/admin/resources";
@@ -107,6 +107,7 @@ export async function saveResource(slug: string, id: string, values: { vi: Value
     console.error("saveResource", slug, e instanceof Error ? e.message : e);
     return { error: "Không lưu được. Kiểm tra dữ liệu và kết nối." };
   }
+  revalidateTag(PUBLIC_TAG);
   revalidatePath("/", "layout");
   return { ok: "Đã lưu.", id: created || undefined };
 }
@@ -119,5 +120,6 @@ export async function deleteResource(slug: string, id: string): Promise<void> {
   if (kind === "places" || kind === "festivals") await sql(`delete from thangbinh.${kind} where id::text=$1`, [id]);
   else if (r.store.kind === "content") await sql("delete from thangbinh.content where type=$1 and key=$2", [r.store.type, id]);
   else await sql(`delete from thangbinh.${kind} where key=$1`, [id]);
+  revalidateTag(PUBLIC_TAG);
   revalidatePath("/", "layout");
 }

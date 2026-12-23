@@ -1,3 +1,5 @@
+import HeroImg from "@/components/HeroImg";
+
 export default function PageHero({
   kicker,
   title,
@@ -15,7 +17,7 @@ export default function PageHero({
 }) {
   return (
     <header className="pg-hero">
-      <img src={image} alt="" style={{ objectPosition: position }} />
+      <HeroImg src={image} position={position} />
       <div className="pg-hero-in">
         {kicker && <p className="pg-kicker">{kicker}</p>}
         <h1>{title}</h1>

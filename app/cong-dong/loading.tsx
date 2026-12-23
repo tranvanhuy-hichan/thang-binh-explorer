@@ -1,4 +1,4 @@
-import { ListSkeleton } from "@/components/Skeleton";
+import Skeleton from "@/components/Skeleton";
 export default function Loading() {
-  return <ListSkeleton rows={5} />;
+  return <Skeleton path="/cong-dong" />;
 }

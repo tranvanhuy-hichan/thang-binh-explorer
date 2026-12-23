@@ -1,3 +1,4 @@
+import Crumbs from "@/components/Crumbs";
 import { getT, getLocale } from "@/lib/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -59,6 +60,8 @@ export default async function Detail({ params }: Props) {
   ];
 
   return (
+    <>
+    <Crumbs path="/dia-diem" label={place.name} />
     <main className="document">
       <PageHero title={place.name} lead={place.short_description} image={place.images[0] || ((await getSite()).banners["place-default"]?.image ?? "")}>
         <div className="detail-tags">
@@ -129,5 +132,6 @@ export default async function Detail({ params }: Props) {
         </aside>
       </div>
     </main>
+    </>
   );
 }

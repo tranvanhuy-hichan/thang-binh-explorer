@@ -1,7 +1,9 @@
+import Crumbs from "@/components/Crumbs";
 import { getT } from "@/lib/i18n/server";
+import { photo } from "@/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ExternalLink, Info } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 import { initials } from "@/lib/people";
 import { getPerson } from "@/lib/content";
 
@@ -25,12 +27,12 @@ export default async function PersonPage({ params }: Props) {
   if (!person) notFound();
 
   return (
+    <>
+    <Crumbs path="/gioi-thieu" label={person.name} />
     <main className="document person-page">
-      <Link className="back" href="/gioi-thieu">
-        <ChevronLeft size={15} />{" "}{t("Giới thiệu")}</Link>
       <div className="person-page-head">
         {person.photo ? (
-          <img className="person-page-photo" src={person.photo} alt={person.name} />
+          <img className="person-page-photo" src={photo(person.photo, 800)} alt={person.name} />
         ) : (
           <span className="person-avatar lg">{initials(person.name)}</span>
         )}
@@ -52,7 +54,7 @@ export default async function PersonPage({ params }: Props) {
       </div>
       {person.gallery?.map((g) => (
         <figure className="person-fig" key={g.src}>
-          <img src={g.src} alt={g.caption} loading="lazy" />
+          <img src={photo(g.src, 1200)} alt={g.caption} loading="lazy" />
           <figcaption>{g.caption}</figcaption>
         </figure>
       ))}
@@ -85,5 +87,6 @@ export default async function PersonPage({ params }: Props) {
         .
       </p>
     </main>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { MapSkeleton } from "@/components/Skeleton";
+import Skeleton from "@/components/Skeleton";
 export default function Loading() {
-  return <MapSkeleton />;
+  return <Skeleton path="/ban-do" />;
 }

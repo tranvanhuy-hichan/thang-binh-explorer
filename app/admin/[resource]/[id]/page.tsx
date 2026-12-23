@@ -1,10 +1,13 @@
-import Link from "next/link";
+import { createHash } from "node:crypto";
+import Crumbs from "@/components/Crumbs";
 import { notFound } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
 import { findResource } from "@/lib/admin/resources";
 import { load } from "@/lib/admin/store";
 import { requireAdmin } from "../../require";
 import ResourceForm from "../../resource-form";
+
+/** Dữ liệu đổi (duyệt nhanh, máy khác sửa) thì dựng lại biểu mẫu, tránh lưu đè bằng bản cũ đang được giữ trong bộ nhớ. */
+const version = (v: unknown) => createHash("sha1").update(JSON.stringify(v)).digest("base64url");
 
 export const dynamic = "force-dynamic";
 const decode = (v: string) => {
@@ -27,9 +30,9 @@ export default async function Page({ params }: { params: Promise<{ resource: str
   const sections = r.sections.map((x) => ({ ...x, fields: x.fields.filter((f) => !hidden.includes(f.name)) }));
   return (
     <main className="document ad">
-      <Link className="back" href={`/admin/${r.slug}`}><ChevronLeft size={15} /> {r.label}</Link>
+      <Crumbs home={null} items={[{ label: r.label, href: `/admin/${r.slug}` }, { label: name }]} />
       <h1>{name}</h1>
-      <ResourceForm key={record.id} slug={r.slug} id={record.id} sections={sections} data={record.data} en={record.en}
+      <ResourceForm key={record.id + version([record.data, record.en])} slug={r.slug} id={record.id} sections={sections} data={record.data} en={record.en}
         singular={r.singular} name={name} canDelete={!r.noDelete} />
     </main>
   );

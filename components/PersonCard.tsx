@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { photo } from "@/lib/img";
 import { initials, type Person } from "@/lib/people";
 
 function Avatar({ p, size }: { p: Person; size?: "lg" }) {
   if (p.photo) {
     return (
       <span className={"person-avatar photo" + (size ? " " + size : "")}>
-        <img src={p.photo} alt="" />
+        <img src={photo(p.photo, 480)} alt="" loading="lazy" />
       </span>
     );
   }

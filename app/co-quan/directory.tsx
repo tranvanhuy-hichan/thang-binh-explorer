@@ -1,6 +1,6 @@
 "use client";
 import { useT } from "@/lib/i18n/client";
-import { useSearchParams } from "next/navigation";
+import { usePageParams } from "@/lib/nav";
 import {
   Search,
   Phone,
@@ -26,7 +26,7 @@ export default function Directory({ offices }: { offices: Office[] }) {
   const { services } = site;
   const communeNames = site.communes.map((c) => c.name);
   
-  const { query: q, area, service } = discoveryFilters(useSearchParams(), site);
+  const { query: q, area, service } = discoveryFilters(usePageParams(), site);
   const type = services.some(({ code }) => code === service) ? service : "";
   const matches = filterOffices(offices, q, area, type);
   const mapQuery = new URLSearchParams({

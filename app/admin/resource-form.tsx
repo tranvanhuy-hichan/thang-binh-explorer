@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Plus, Trash2 } from "lucide-react";
 import type { Field, Section, Values } from "@/lib/admin/types";
 import { parseMapsURL } from "@/lib/geo";
+import { photo } from "@/lib/img";
 import { maxBytes, uploadPhoto } from "@/lib/cloudinary";
 import LocationFields from "@/components/LocationFields";
 import ImageEditor from "./place-image-editor";
@@ -69,7 +70,7 @@ function ImageField({ value, onChange, onBusy, label, crop }: { crop?: string; v
   }
   return (
     <div className="af-image">
-      <div className="af-image-preview">{value ? <a href={value} target="_blank" rel="noreferrer"><img src={value} alt="" style={{ objectPosition: crop || "center" }} /></a> : <ImagePlus size={24} />}</div>
+      <div className="af-image-preview">{value ? <a href={value} target="_blank" rel="noreferrer"><img src={photo(value, 800)} alt="" style={{ objectPosition: crop || "center" }} /></a> : <ImagePlus size={24} />}</div>
       <div className="af-image-tools">
         <label className="outline af-file">
           {progress === null ? (value ? "Đổi ảnh" : "Tải ảnh lên") : `Đang tải ${progress}%`}

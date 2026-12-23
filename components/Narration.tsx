@@ -14,7 +14,10 @@ export default function Narration({ text }: { text: string }) {
     if (!("speechSynthesis" in window)) return;
     setSupported(true);
     speechSynthesis.getVoices();
-    return () => speechSynthesis.cancel();
+    return () => {
+      speechSynthesis.cancel();
+      setPlaying(false);
+    };
   }, []);
 
   async function loadVoices() {

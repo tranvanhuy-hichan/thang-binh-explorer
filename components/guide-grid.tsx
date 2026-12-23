@@ -2,6 +2,7 @@
 import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import Image from "next/image";
+import { photo } from "@/lib/img";
 import type { Summary } from "@/lib/guides";
 import Paged from "@/components/Paged";
 export default function GuideGrid({ items }: { items: Summary[] }) {
@@ -16,7 +17,7 @@ export default function GuideGrid({ items }: { items: Summary[] }) {
               unoptimized
               width={600}
               height={360}
-              src={g.image}
+              src={photo(g.image, 640)}
               alt={g.name}
             />
           )}

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Plus } from "lucide-react";
 import { fieldsOf, findResource } from "@/lib/admin/resources";
 import { load } from "@/lib/admin/store";
-import { requireAdmin } from "../require";
-import ResourceList, { type Item } from "../resource-list";
+import { requireAdmin } from "../../require";
+import ResourceList, { type Item } from "../../resource-list";
 
 export const dynamic = "force-dynamic";
 const PUBLIC: Record<string, string> = { "dia-diem": "/dia-diem/", "le-hoi": "/le-hoi/", "cam-nang": "/cam-nang/", "lich-trinh": "/lich-trinh/", "danh-nhan": "/gioi-thieu/" };

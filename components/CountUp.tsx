@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { nav } from "@/lib/nav";
 /** Đếm số từ 0 đến giá trị khi phần tử xuất hiện trên màn hình. */
 export default function CountUp({
   to,
@@ -13,16 +14,18 @@ export default function CountUp({
   duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null),
+    ran = useRef(false),
     [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || ran.current || nav.popped || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setV(0);
     let raf = 0;
     const io = new IntersectionObserver(
       ([en]) => {
         if (!en.isIntersecting) return;
         io.disconnect();
+        ran.current = true;
         const t0 = performance.now();
         const step = (t: number) => {
           const k = Math.min(1, (t - t0) / duration);
@@ -37,6 +40,7 @@ export default function CountUp({
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
+      setV(to);
     };
   }, [to, duration]);
   return (

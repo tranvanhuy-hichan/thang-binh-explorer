@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ImagePlus, Pencil, X } from "lucide-react";
+import { photo } from "@/lib/img";
 import { maxBytes, uploadPhoto } from "@/lib/cloudinary";
 
 type ImageDraft = {
@@ -63,7 +64,7 @@ export default function ImageEditor({ images, onBlockedChange, onChange, max = 3
     <div className="ad-image-grid">
       {drafts.map((image, i) => <article className="ad-image-card" key={image.id}>
         <div className="ad-image-preview">
-          {image.url ? <a href={image.url} target="_blank" rel="noreferrer"><img src={image.url} alt={`Ảnh địa điểm ${i + 1}`} /></a> : <ImagePlus size={25} />}
+          {image.url ? <a href={image.url} target="_blank" rel="noreferrer"><img src={photo(image.url, 480)} alt={`Ảnh địa điểm ${i + 1}`} /></a> : <ImagePlus size={25} />}
           {image.uploading && <span className="ad-image-progress" role="status">{image.progress}%</span>}
           {i === 0 && image.url && <span className="ad-image-cover">Ảnh bìa</span>}
         </div>

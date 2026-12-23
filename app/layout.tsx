@@ -8,6 +8,7 @@ import FloatingCta from "@/components/FloatingCta";
 import BottomBar from "@/components/BottomBar";
 import SplashGate from "@/components/SplashGate";
 import TrackView from "@/components/TrackView";
+import NavPending from "@/components/NavPending";
 import AutoGrow from "@/components/AutoGrow";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -112,6 +113,9 @@ export default async function RootLayout({
           <Navbar />
         </Suspense>
         {children}
+        <Suspense>
+          <NavPending />
+        </Suspense>
         <Suspense>
           <Footer />
         </Suspense>

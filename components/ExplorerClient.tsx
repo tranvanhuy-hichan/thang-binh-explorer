@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n/client";
 import { filterOffices, officeSearch } from "@/lib/offices";
 import type { Office } from "@/lib/guides";
 import { useState, useRef } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePageParams } from "@/lib/nav";
 import Link from "next/link";
 import {
   Search,
@@ -81,7 +81,7 @@ export default function ExplorerClient({
   const site = useSite();
   const { services } = site;
   const communeNames = site.communes.map((c) => c.name);
-  const params = useSearchParams();
+  const params = usePageParams();
   const discovery = discoveryFilters(params, site);
   const { query: q, area, cat, onlySaved: savedView, officeMode, suggestedCommune, sort } = discovery;
   const service = officeMode ? discovery.service : "";

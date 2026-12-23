@@ -1,4 +1,4 @@
-import { GridSkeleton } from "@/components/Skeleton";
+import Skeleton from "@/components/Skeleton";
 export default function Loading() {
-  return <GridSkeleton cards={8} />;
+  return <Skeleton path="/kham-pha" />;
 }

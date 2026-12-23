@@ -1,4 +1,7 @@
+import Crumbs from "@/components/Crumbs";
 import { getT } from "@/lib/i18n/server";
+import HeroImg from "@/components/HeroImg";
+import { photo } from "@/lib/img";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { listFestivals } from "@/lib/festivals";
@@ -27,9 +30,11 @@ export default async function Page() {
   const [first, ...rest] = list;
   const lead = first && festivalView(first, fallback);
   return (
+    <>
+    <Crumbs path="/le-hoi" />
     <main className="fv">
       <section className="fv-hero">
-        <img src={site.banners.festivals?.image} alt="" style={{ objectPosition: site.banners.festivals?.crop }} />
+        <HeroImg src={site.banners.festivals?.image} position={site.banners.festivals?.crop} />
         <div className="fv-hero-copy">
           <p className="sb-eyebrow">{t("Văn hóa")}</p>
           <h1>{t("Lễ hội Thăng Bình")}</h1>
@@ -41,7 +46,7 @@ export default async function Page() {
       {first && lead && (
         <Link href={"/le-hoi/" + first.slug} className="fv-feature" data-reveal>
           <div className="fv-feature-img">
-            <img src={lead.image} alt="" style={{ objectPosition: lead.position }} />
+            <img src={photo(lead.image, 1200)} alt="" style={{ objectPosition: lead.position }} />
           </div>
           <div className="fv-feature-body">
             <p className="fv-tag">{t("Nổi bật")}</p>
@@ -63,7 +68,7 @@ export default async function Page() {
           return (
             <Link key={f.id} href={"/le-hoi/" + f.slug} className="fv-card" style={{ "--i": i } as React.CSSProperties}>
               <div className="fv-card-img">
-                <img src={v.image} alt="" style={{ objectPosition: v.position }} />
+                <img src={photo(v.image, 640)} alt="" loading="lazy" style={{ objectPosition: v.position }} />
                 {v.cal && <span className="fv-chip">{t(v.cal)}</span>}
               </div>
               <div className="fv-card-body">
@@ -84,5 +89,6 @@ export default async function Page() {
       <p className="fv-note">{t(site.texts["festival-note"] ?? "")}{" "}<Link className="text-link" href="/cong-dong">{t("chia sẻ ở góc cộng đồng")}</Link>.
       </p>
     </main>
+    </>
   );
 }

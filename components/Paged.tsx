@@ -20,7 +20,9 @@ export default function Paged({ children, size, as: Tag = "div", className, rese
 }) {
   const t = useT();
   const items = Children.toArray(children);
-  const store = "tb-trang:" + usePathname();
+  const path = usePathname();
+  // Trang được giữ ẩn vẫn vẽ lại khi đường dẫn đổi, nên nhớ đường dẫn lúc mở.
+  const [store] = useState("tb-trang:" + path);
   const top = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ page: 1, key: resetKey });
   if (state.key !== resetKey) setState({ page: 1, key: resetKey });

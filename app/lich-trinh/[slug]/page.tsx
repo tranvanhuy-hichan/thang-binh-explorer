@@ -1,3 +1,4 @@
+import Crumbs from "@/components/Crumbs";
 import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,6 +26,8 @@ export default async function Trip({
   if (!trip) notFound();
 
   return (
+    <>
+    <Crumbs path="/lich-trinh" label={trip.name} />
     <main className="document">
       <div className="kicker">
         <span />
@@ -57,5 +60,6 @@ export default async function Trip({
         ))}
       </ol>
     </main>
+    </>
   );
 }

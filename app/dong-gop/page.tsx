@@ -1,6 +1,7 @@
 "use client";
+import Crumbs from "@/components/Crumbs";
 import { useT } from "@/lib/i18n/client";
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { CheckCircle2, X, Send, ImagePlus, Check, MapPin } from "lucide-react";
 import { contribute } from "../actions";
@@ -91,6 +92,25 @@ export default function Contribute() {
       }),
     );
   }
+  // Trang được giữ lại khi rời đi: gửi xong rồi thì lần sau mở ra là biểu mẫu mới.
+  useEffect(() => () => {
+    if (done) resetForm();
+  }, [done]);
+  function resetForm() {
+    setDone(false);
+    setShort("");
+    setName("");
+    setCategory("");
+    setAddress("");
+    setStory("");
+    setWho("");
+    setCommune("");
+    setHoursMode("");
+    setPhotos([]);
+    setLat("");
+    setLng("");
+    setHint("");
+  }
   if (done)
     return (
       <main className="document narrow success">
@@ -101,21 +121,7 @@ export default function Contribute() {
           <Link className="outline" href="/">{t("Quay lại khám phá")}</Link>
           <button
             className="btn"
-            onClick={() => {
-              setDone(false);
-              setShort("");
-              setName("");
-              setCategory("");
-              setAddress("");
-              setStory("");
-              setWho("");
-              setCommune("");
-              setHoursMode("");
-              setPhotos([]);
-              setLat("");
-              setLng("");
-              setHint("");
-            }}
+            onClick={resetForm}
           >{t("Gửi địa điểm khác")}</button>
         </div>
       </main>
@@ -131,6 +137,8 @@ export default function Contribute() {
     ready = checks.every(([, ok]) => ok),
     uploading = photos.some((x) => !x.url && !x.error);
   return (
+    <>
+    <Crumbs path="/dong-gop" />
     <main className="document ct">
       <PageHero
         kicker={t("Đóng góp")}
@@ -426,5 +434,6 @@ export default function Contribute() {
         </aside>
       </div>
     </main>
+    </>
   );
 }

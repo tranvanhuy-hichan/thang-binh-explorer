@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Crumbs from "@/components/Crumbs";
+import HeroImg from "@/components/HeroImg";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { isAdmin } from "@/lib/admin";
 import { adminConfigured } from "@/lib/admin-session";
 import LoginForm from "./sign-in";
@@ -10,8 +11,10 @@ export default async function Page() {
   const site = await getSite();
   if (await isAdmin()) redirect("/admin");
   return (
+    <>
+    <Crumbs path="/login" />
     <main className="lg">
-      <img className="lg-bg" src={site.banners.login?.image} style={{ objectPosition: site.banners.login?.crop }} alt="" />
+      <HeroImg className="lg-bg" src={site.banners.login?.image} position={site.banners.login?.crop} />
       <div className="lg-shade" />
       <section className="lg-card">
         <span className="lg-icon"><ShieldCheck size={26} aria-hidden="true" /></span>
@@ -24,8 +27,8 @@ export default async function Page() {
           </p>
         )}
         <LoginForm />
-        <Link className="lg-back" href="/"><ArrowLeft size={15} aria-hidden="true" /> Về trang chủ</Link>
       </section>
     </main>
+    </>
   );
 }

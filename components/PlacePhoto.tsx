@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { categories } from "@/lib/categories";
 import type { Place } from "@/types/database";
 
+import { photo as sized } from "@/lib/img";
+
+/** Ảnh đã tải trong phiên này: hiện thẳng, không mờ dần lại khi quay về. */
+const seen = new Set<string>();
 const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
 /** Ảnh vệ tinh đúng vị trí (Mapbox Static Images), dùng khi địa điểm chưa có ảnh chụp. */
@@ -30,11 +34,16 @@ export default function PlacePhoto({
   const t = useT();
   
   const [failed, setFailed] = useState("");
-  const [loaded, setLoaded] = useState("");
   const imgRef = useRef<HTMLImageElement>(null);
 
   const photo = src ?? place.images[0];
-  const url = photo || satelliteURL(place, ...(size ?? [640, 420]));
+  const url = photo ? sized(photo, size ? 1200 : 640) : satelliteURL(place, ...(size ?? [640, 420]));
+  const [loaded, setLoaded] = useState(() => (seen.has(url) ? url : ""));
+  const known = seen.has(url);
+  const done = () => {
+    seen.add(url);
+    setLoaded(url);
+  };
   const c = categories[place.category];
   const Icon = c.icon;
 
@@ -43,6 +52,7 @@ export default function PlacePhoto({
     if (!img || !url) return;
     if (img.complete) {
       if (img.naturalWidth > 0) {
+        seen.add(url);
         setLoaded(url);
       } else {
         setFailed(url);
@@ -70,9 +80,9 @@ export default function PlacePhoto({
         className="place-photo"
         alt={photo ? place.name : t("Ảnh vệ tinh khu vực ") + place.name}
         src={url}
-        loading="lazy"
-        decoding="async"
-        onLoad={() => setLoaded(url)}
+        loading={known ? "eager" : "lazy"}
+        decoding={known ? "sync" : "async"}
+        onLoad={done}
         onError={() => setFailed(url)}
       />
     </div>

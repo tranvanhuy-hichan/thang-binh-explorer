@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "thang-binh-v";
-const CACHE_VERSION = `${CACHE_PREFIX}7`;
+const CACHE_VERSION = `${CACHE_PREFIX}8`;
 // Trang người dùng chủ động lưu; giữ nguyên qua các phiên bản.
 const OFFLINE_CACHE = "thang-binh-offline";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
@@ -54,11 +54,16 @@ self.addEventListener("fetch", (event) => {
       const cached = await cache.match(request);
       if (cached) return cached;
       try {
-        const result = await fetch(request.url, { mode: "cors", credentials: "omit" });
+        const result = await fetch(request.url, {
+          mode: "cors",
+          credentials: "omit",
+          // Cloudinary dựa vào Accept để chọn WebP/AVIF.
+          headers: { Accept: request.headers.get("Accept") || "image/*" },
+        });
         if (result.ok) await cache.put(request, result.clone()).catch(() => {});
         return result;
       } catch {
-        return Response.error();
+        return (await caches.match(request.url, { cacheName: OFFLINE_CACHE })) || Response.error();
       }
     })());
     return;
@@ -118,6 +123,8 @@ self.addEventListener("fetch", (event) => {
   if (isStatic) {
     event.respondWith(
       caches.match(request, { cacheName: STATIC_CACHE }).then((cached) => {
+        // Tệp dựng của Next có mã băm trong tên, đã lưu thì không cần hỏi lại mạng.
+        if (cached && nextAsset) return cached;
         const networkFetch = fetch(request)
           .then((res) => {
             if (res.ok && (!nextAsset || /\bimmutable\b/i.test(res.headers.get("Cache-Control") || ""))) {

@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { Fragment, useLayoutEffect, useState, type ComponentType } from "react";
 import { Map as MapIcon } from "lucide-react";
 const loading = () => (
   <div className="map-skeleton">
@@ -7,26 +8,34 @@ const loading = () => (
     Đang tải bản đồ…
   </div>
 );
-export const ThangBinhMap = dynamic(() => import("./ThangBinhMap"), {
+/** Leaflet tự hủy khi trang bị ẩn (trang cũ được giữ lại để quay về ngay), nên lúc ẩn thì bỏ bản đồ cũ, hiện lại sẽ dựng bản mới. */
+function fresh<P extends object>(Map: ComponentType<P>) {
+  return function FreshMap(props: P) {
+    const [run, setRun] = useState(0);
+    useLayoutEffect(() => () => setRun((n) => n + 1), []);
+    return <Fragment key={run}><Map {...props} /></Fragment>;
+  };
+}
+export const ThangBinhMap = fresh(dynamic(() => import("./ThangBinhMap"), {
   ssr: false,
   loading,
-});
-export const LocationPickerMap = dynamic(() => import("./LocationPickerMap"), {
+}));
+export const LocationPickerMap = fresh(dynamic(() => import("./LocationPickerMap"), {
   ssr: false,
   loading,
-});
-export const LocationPickerModal = dynamic(() => import("./LocationPickerModal"), {
+}));
+export const LocationPickerModal = fresh(dynamic(() => import("./LocationPickerModal"), {
   ssr: false,
-});
-export const PlaceMiniMap = dynamic(() => import("./PlaceMiniMap"), {
-  ssr: false,
-  loading,
-});
-export const OfficeMap = dynamic(() => import("./OfficeLayer"), {
+}));
+export const PlaceMiniMap = fresh(dynamic(() => import("./PlaceMiniMap"), {
   ssr: false,
   loading,
-});
-export const TripMap = dynamic(() => import("./TripMap"), {
+}));
+export const OfficeMap = fresh(dynamic(() => import("./OfficeLayer"), {
   ssr: false,
   loading,
-});
+}));
+export const TripMap = fresh(dynamic(() => import("./TripMap"), {
+  ssr: false,
+  loading,
+}));

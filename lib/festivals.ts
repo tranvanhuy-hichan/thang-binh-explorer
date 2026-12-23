@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { connected } from "./config";
-import { sql, iso } from "./db";
+import { publicRows, iso } from "./db";
 import type { Festival } from "@/types/database";
 import type { Locale } from "./i18n";
 import { getLocale } from "./i18n/server";
@@ -11,12 +11,12 @@ const map = (r: Festival & { created_at: Date | string }, locale: Locale): Festi
   localize<Festival>({ ...r, created_at: iso(r.created_at)! }, locale, FESTIVAL_I18N);
 export const listFestivals = cache(async (): Promise<Festival[]> => {
   if (!connected) return [];
-  const r = await sql(`select ${cols} from thangbinh.festivals where status='approved' order by created_at, name`);
+  const rows = await publicRows(`select ${cols} from thangbinh.festivals where status='approved' order by created_at, name`);
   const locale = await getLocale();
-  return r.rows.map((row) => map(row, locale));
+  return rows.map((row) => map(row, locale));
 });
 export const getFestival = cache(async (slug: string) => {
   if (!connected) return null;
-  const r = await sql(`select ${cols} from thangbinh.festivals where slug=$1 and status='approved'`, [slug]);
-  return r.rows[0] ? map(r.rows[0], await getLocale()) : null;
+  const [row] = await publicRows(`select ${cols} from thangbinh.festivals where slug=$1 and status='approved'`, [slug]);
+  return row ? map(row, await getLocale()) : null;
 });

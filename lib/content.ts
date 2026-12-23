@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { sql } from "./db";
+import { publicRows } from "./db";
 import { connected } from "./config";
 import { getLocale } from "./i18n/server";
 import { merge } from "./merge";
@@ -19,9 +19,9 @@ type Row = { type: string; key: string; data: Record<string, unknown>; i18n: { e
 /** Toàn bộ nội dung trong bảng content, đã đổi sang ngôn ngữ đang xem. */
 const rows = cache(async () => {
   if (!connected) return [] as { type: string; key: string; data: Record<string, unknown> }[];
-  const r = await sql<Row>("select type,key,data,i18n from thangbinh.content order by type,position,key");
+  const r = await publicRows<Row>("select type,key,data,i18n from thangbinh.content order by type,position,key");
   const locale = await getLocale();
-  return r.rows.map((row) => ({
+  return r.map((row) => ({
     type: row.type,
     key: row.key,
     data: (locale === "en" ? merge(row.data, row.i18n?.en) : row.data) as Record<string, unknown>,

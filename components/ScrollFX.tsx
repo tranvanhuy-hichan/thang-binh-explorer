@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { nav } from "@/lib/nav";
 
 /** Hiệu ứng cuộn nhẹ nhàng: thanh tiến độ GPU-composited, hiện dần nội dung, đổ bóng thanh đầu trang. */
 export default function ScrollFX() {
@@ -44,7 +45,12 @@ export default function ScrollFX() {
   }, [path]);
 
   useEffect(() => {
-    const show = (e: Element) => e.classList.add("in");
+    // "shown" khóa hiệu ứng sau khi chạy xong, để trang được giữ lại không chạy lại lúc hiện ra.
+    const show = (e: Element) => {
+      if (nav.popped) return e.classList.add("in", "shown");
+      e.classList.add("in");
+      setTimeout(() => e.classList.add("shown"), 2500);
+    };
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)

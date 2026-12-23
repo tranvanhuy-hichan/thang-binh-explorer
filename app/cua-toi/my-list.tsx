@@ -1,4 +1,5 @@
 "use client";
+import Crumbs from "@/components/Crumbs";
 import { useT } from "@/lib/i18n/client";
 
 import Link from "next/link";
@@ -52,6 +53,8 @@ export default function MyList({ all }: { all: Place[] }) {
   }
 
   return (
+    <>
+    <Crumbs path="/cua-toi" />
     <main className="travel-shell subpage">
       <PageHero kicker={t("Của bạn")} title={t("Danh sách của tôi")} lead={t("Lưu và sắp xếp các nơi bạn muốn ghé. Danh sách được lưu trên trình duyệt này.")} image={site.banners["saved"]?.image ?? ""} position={site.banners["saved"]?.crop} />
       <section className="tb-passport" aria-label={t("Hộ chiếu khám phá Thăng Bình")}>
@@ -120,5 +123,6 @@ export default function MyList({ all }: { all: Place[] }) {
         <Link className="btn" href="/kham-pha">{t("Khám phá địa điểm")}</Link>
       </div>}
     </main>
+    </>
   );
 }

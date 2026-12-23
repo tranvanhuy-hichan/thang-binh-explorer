@@ -4,8 +4,10 @@ import GuideGrid from "@/components/guide-grid";
 import PageHero from "@/components/PageHero";
 import type { Summary } from "@/lib/guides";
 
+import Crumbs from "@/components/Crumbs";
+import { photo } from "@/lib/img";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePageParams } from "@/lib/nav";
 import { Map, Search, Bookmark, MapPin, Building2, ArrowRight, LocateFixed } from "lucide-react";
 import { categories } from "@/lib/categories";
 import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
@@ -24,19 +26,21 @@ export default function Directory({
   const site = useSite();
   const communeNames = site.communes.map((c) => c.name);
   
-  const params = useSearchParams(),
+  const params = usePageParams(),
     { saved, toggle } = useSavedPlaces();
   const filters = discoveryFilters(params, site);
   const { query, area, onlySaved, sort, suggestedCommune } = filters;
   const cat = filters.officeMode ? "" : filters.cat;
   const selectedCommune = findCommune(site.communes, area);
-  const photo = selectedCommune?.image ? site.images[selectedCommune.image] : null;
+  const credit = selectedCommune?.image ? site.images[selectedCommune.image] : null;
   const { places: scopedPlaces, stories: scopedStories } = filterDiscovery(all, summaries, saved, filters, site);
   const places = scopedPlaces.filter((p) => !cat || cat === p.category);
   if (sort === "az") places.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   const stories = scopedStories.filter((g) => !cat || cat === g.cat);
   if (sort === "az") stories.sort((a, b) => a.name.localeCompare(b.name, "vi"));
   return (
+    <>
+    <Crumbs path="/kham-pha" label={selectedCommune && t("Xã {name}", { name: selectedCommune.name })} />
     <main className="travel-shell subpage">
       <PageHero
         kicker={selectedCommune ? t("Giới thiệu xã") : t("Thăng Bình quê tôi")}
@@ -65,8 +69,8 @@ export default function Directory({
             </div>
           </div>
           {selectedCommune.image && <figure className="tb-commune-banner-photo">
-            <img src={selectedCommune.image} alt={photo?.description ?? ""} />
-            {photo && <figcaption><a href={photo.url} target="_blank" rel="noreferrer">{t("Ảnh · {by}", { by: photo.by })}</a></figcaption>}
+            <img src={photo(selectedCommune.image, 1200)} alt={credit?.description ?? ""} />
+            {credit && <figcaption><a href={credit.url} target="_blank" rel="noreferrer">{t("Ảnh · {by}", { by: credit.by })}</a></figcaption>}
           </figure>}
         </section>
       )}
@@ -159,5 +163,6 @@ export default function Directory({
         </div>
       )}
     </main>
+    </>
   );
 }

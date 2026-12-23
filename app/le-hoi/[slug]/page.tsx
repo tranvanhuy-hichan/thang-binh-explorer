@@ -1,4 +1,7 @@
+import Crumbs from "@/components/Crumbs";
 import { getT } from "@/lib/i18n/server";
+import HeroImg from "@/components/HeroImg";
+import { photo } from "@/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, CalendarPlus, MapPin, Award, ExternalLink } from "lucide-react";
@@ -26,9 +29,11 @@ export default async function Festival({ params }: Props) {
   const v = festivalView(f, fallback);
   const others = (await listFestivals()).filter((x) => x.slug !== f.slug);
   return (
+    <>
+    <Crumbs path="/le-hoi" label={f.name} />
     <main className="document fv-detail">
       <section className="fv-hero fv-hero-sm">
-        <img src={v.image} alt="" style={{ objectPosition: v.position }} />
+        <HeroImg src={v.image} position={v.position} />
         <div className="fv-hero-copy">
           <p className="sb-eyebrow">{t("Lễ hội")}{v.cal ? " · " + t(v.cal) : ""}</p>
           <h1>{f.name}</h1>
@@ -87,7 +92,7 @@ export default async function Festival({ params }: Props) {
               const ov = festivalView(o, fallback);
               return (
                 <Link key={o.id} href={"/le-hoi/" + o.slug} className="fv-card">
-                  <div className="fv-card-img"><img src={ov.image} alt="" style={{ objectPosition: ov.position }} /></div>
+                  <div className="fv-card-img"><img src={photo(ov.image, 640)} alt="" loading="lazy" style={{ objectPosition: ov.position }} /></div>
                   <div className="fv-card-body"><h3>{o.name}</h3><ul className="fv-meta"><li><CalendarDays size={15} />{t(ov.short)}</li></ul></div>
                 </Link>
               );
@@ -96,5 +101,6 @@ export default async function Festival({ params }: Props) {
         </section>
       )}
     </main>
+    </>
   );
 }

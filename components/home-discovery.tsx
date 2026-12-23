@@ -3,6 +3,9 @@ import type { Itinerary } from "@/lib/itineraries";
 import { useT } from "@/lib/i18n/client";
 
 import Link from "next/link";
+import Form from "next/form";
+import HeroImg from "@/components/HeroImg";
+import { photo } from "@/lib/img";
 import { ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
 import type { Festival, Place } from "@/types/database";
 import type { Summary } from "@/lib/guides";
@@ -39,14 +42,14 @@ export default function HomeDiscovery({
   return (
     <main className="vt tb-home">
       <section className="hm-hero" aria-labelledby="home-title">
-        <img className="hm-bg" src={cover} style={{ objectPosition: site.banners.home?.crop }} alt={t("Thuyền thúng trên biển Bình Minh lúc mặt trời lên")} fetchPriority="high" />
+        <HeroImg className="hm-bg" src={cover} position={site.banners.home?.crop} alt={t("Thuyền thúng trên biển Bình Minh lúc mặt trời lên")} />
         <div className="hm-shade" />
         <div className="hm-inner">
           <h1 id="home-title">{t("Thăng Bình –")}<br />{t("biển xanh, làng quê,")}{" "}<em>{t("di sản.")}</em>
           </h1>
           <p className="hm-sub">{t(site.texts["home-hero"] ?? "")}</p>
 
-          <form className="hm-search" action="/kham-pha" role="search" aria-label={t("Tìm địa điểm ở Thăng Bình")}>
+          <Form className="hm-search" action="/kham-pha" role="search" aria-label={t("Tìm địa điểm ở Thăng Bình")}>
             <div className="hm-search-top">
               <div className="hm-tabs">
                 <span className="hm-tab on"><MapPin size={15} aria-hidden="true" />{" "}{t("Tìm địa điểm")}</span>
@@ -82,7 +85,7 @@ export default function HomeDiscovery({
               </label>
               <button className="hm-go">{t("Tìm kiếm")}</button>
             </div>
-          </form>
+          </Form>
 
           {featured.length > 0 && (
             <div className="hm-strip">
@@ -93,7 +96,7 @@ export default function HomeDiscovery({
               <div className="hm-strip-row">
                 {featured.slice(0, 4).map((place) => (
                   <Link key={place.id} className="hm-card" href={`/dia-diem/${place.slug}`}>
-                    {place.images[0] && <img src={place.images[0]} alt="" loading="lazy" decoding="async" />}
+                    {place.images[0] && <img src={photo(place.images[0], 640)} alt="" loading="lazy" decoding="async" />}
                     <span className="hm-card-copy">
                       <b>{place.name}</b>
                       <small>{t(categories[place.category].label)}<i>{t("Xã {commune_new}", { commune_new: place.commune_new })}</i></small>
@@ -128,7 +131,7 @@ export default function HomeDiscovery({
                 <Link className="tb-commune-link" href={`/kham-pha?${new URLSearchParams({ xa: commune.name })}`}>
                   <div className="tb-commune-image">
                     {commune.image
-                      ? <img src={commune.image} alt={credit ? t(credit.description) : ""} loading="lazy" decoding="async" />
+                      ? <img src={photo(commune.image, 640)} alt={credit ? t(credit.description) : ""} loading="lazy" decoding="async" />
                       : <MapPin size={28} aria-hidden="true" />}
                   </div>
                   <div className="tb-commune-copy">
@@ -174,7 +177,7 @@ export default function HomeDiscovery({
             return (
               <Link key={festival.id} className="fv-card" href={`/le-hoi/${festival.slug}`}>
                 <div className="fv-card-img">
-                  <img src={v.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: v.position }} />
+                  <img src={photo(v.image, 640)} alt="" loading="lazy" decoding="async" style={{ objectPosition: v.position }} />
                   {v.cal && <span className="fv-chip">{t(v.cal)}</span>}
                 </div>
                 <div className="fv-card-body">

@@ -1,7 +1,7 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isAdmin } from "@/lib/admin";
-import { sql, isUUID } from "@/lib/db";
+import { sql, isUUID, PUBLIC_TAG } from "@/lib/db";
 
 const ACTIONS: Record<string, string> = {
   approve: "update thangbinh.places set status='approved', approved_at=now() where id=$1 and status='pending'",
@@ -23,6 +23,7 @@ export async function moderate(action: string, id: string) {
   } catch {
     return "Không thể lưu thay đổi. Kiểm tra kết nối.";
   }
+  revalidateTag(PUBLIC_TAG);
   revalidatePath("/", "layout");
   return "";
 }

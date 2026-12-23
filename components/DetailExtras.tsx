@@ -1,6 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n/client";
 import { useState } from "react";
+import { photo } from "@/lib/img";
 import { Copy } from "lucide-react";
 import type { Place } from "@/types/database";
 import PlacePhoto, { satelliteURL } from "./PlacePhoto";
@@ -36,7 +37,7 @@ export function Gallery({ p }: { p: Place }) {
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
             >
-              <img src={src} alt="" />
+              <img src={photo(src, 240)} alt="" />
             </button>
           ))}
         </div>

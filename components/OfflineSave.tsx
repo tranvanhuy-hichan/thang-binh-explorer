@@ -20,6 +20,11 @@ export default function OfflineSave({ paths }: { paths: string[] }) {
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
         doc.querySelectorAll("img[src],script[src],link[rel=stylesheet][href]").forEach((el) =>
           assets.add(el.getAttribute("src") || el.getAttribute("href")!));
+        // Ảnh đầu trang có nhiều cỡ: lưu cỡ trình duyệt này sẽ chọn.
+        doc.querySelectorAll("img[srcset]").forEach((el) => {
+          const sizes = el.getAttribute("srcset")!.split(", ").map((x) => x.split(" ")).map(([src, w]) => ({ src, w: parseInt(w) }));
+          assets.add((sizes.find((x) => x.w >= innerWidth * devicePixelRatio) ?? sizes[sizes.length - 1]).src);
+        });
       }
       await Promise.all([...assets].map(async (src) => {
         try {

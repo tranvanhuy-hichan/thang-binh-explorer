@@ -1,4 +1,4 @@
-import { DetailSkeleton } from "@/components/Skeleton";
+import Skeleton from "@/components/Skeleton";
 export default function Loading() {
-  return <DetailSkeleton />;
+  return <Skeleton path="/lich-trinh/_" />;
 }
