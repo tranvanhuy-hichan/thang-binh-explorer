@@ -67,6 +67,8 @@ export const en: Record<string, string> = {
   "Ảnh từ": "Photo from",
   "Báo Quảng Nam, đăng trên trang Cục Du lịch Quốc gia Việt Nam": "Quảng Nam Newspaper, published on the website of the Vietnam National Authority of Tourism",
   "Nguồn tham khảo": "References",
+  "Tưởng nhớ tiền nhân": "Remembering those before us",
+  "Gương mặt đương thời": "Living today",
   "Khám phá {area} →": "Explore {area} →",
   "Liên hệ cơ quan xã →": "Contact commune offices →",
   "Góp chuyện địa phương →": "Share a local story →",

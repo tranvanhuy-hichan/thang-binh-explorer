@@ -1,7 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n/client";
 import { usePageParams } from "@/lib/nav";
-import type { Person } from "@/lib/people";
+import { firstYear, isLiving, type Person } from "@/lib/people";
 import PersonCard from "./PersonCard";
 import PersonDialog from "./PersonDialog";
 
@@ -12,6 +12,13 @@ export default function PeopleGrid({ people }: { people: Person[] }) {
   const t = useT();
   const slug = usePageParams().get(PARAM);
   const selected = people.find((p) => p.slug === slug);
+
+  // Tách người đã khuất và người đang sống để người xem không nhầm, mỗi nhóm xếp theo thời gian.
+  const sorted = [...people].sort((a, b) => firstYear(a) - firstYear(b));
+  const groups = [
+    { title: "Tưởng nhớ tiền nhân", list: sorted.filter((p) => !isLiving(p)) },
+    { title: "Gương mặt đương thời", list: sorted.filter((p) => isLiving(p)) },
+  ];
 
   function open(next: string) {
     history.pushState({ personDialog: true }, "", `?${PARAM}=${encodeURIComponent(next)}`);
@@ -28,11 +35,19 @@ export default function PeopleGrid({ people }: { people: Person[] }) {
 
   return (
     <>
-      <div className="person-grid" data-stagger data-reveal>
-        {people.map((p, i) => (
-          <PersonCard key={p.slug} p={p} i={i} onOpen={() => open(p.slug)} />
-        ))}
-      </div>
+      {groups.map((group) => {
+        if (group.list.length === 0) return null;
+        return (
+          <div className="person-group" key={group.title}>
+            <h3>{t(group.title)}</h3>
+            <div className="person-grid" data-stagger data-reveal>
+              {group.list.map((p, i) => (
+                <PersonCard key={p.slug} p={p} i={i} onOpen={() => open(p.slug)} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
       {selected && <PersonDialog key={selected.slug} person={selected} closeLabel={t("Đóng")} onClose={close} />}
     </>
   );
