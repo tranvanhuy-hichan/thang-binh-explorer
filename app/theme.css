@@ -1239,3 +1239,10 @@ html main>.vt-sec:last-child{padding-bottom:32px;margin-bottom:0}
 
 /* Điện thoại: không chụm hai ngón để phóng to trang (bản đồ có cách xử lý riêng nên vẫn phóng được). */
 @media(pointer:coarse){html,body{touch-action:pan-x pan-y}}
+
+/* Trang chủ trên điện thoại: thẻ lễ hội để phẳng như địa điểm và lịch trình, không viền, không nền. */
+@media(max-width:620px){
+  .tb-home .fv-home .fv-card{border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;box-shadow:none;overflow:visible}
+  .tb-home .fv-home .fv-card-img{border-radius:10px}
+  .tb-home .fv-home .fv-card-body{padding:10px 0 13px}
+}
