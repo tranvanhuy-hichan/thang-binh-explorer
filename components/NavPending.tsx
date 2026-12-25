@@ -53,6 +53,8 @@ export default function NavPending() {
       if (url.pathname + url.search === location.pathname + location.search) return;
       scrolls.current.set(shown.current, scrollY);
       clearTimeout(timer.current);
+      // Đổi tab, bộ lọc hay số trang trong cùng một trang: giữ nguyên nội dung, phủ khung chờ lên sẽ thành nháy.
+      if (url.pathname === location.pathname) return;
       timer.current = setTimeout(() => {
         setTarget(url.pathname);
         // Mạng hỏng thì trả lại trang cũ thay vì treo khung chờ.
