@@ -3,7 +3,7 @@ import { connected } from "@/lib/config";
 import { clientIp, limited } from "@/lib/rate";
 
 const actions = new Set(["save", "checkin", "want", "worth", "tasty", "directions"]);
-const PUBLIC_PATH = /^\/(?:(?:kham-pha|ban-do|gan-toi|cong-dong|co-quan|cua-toi|dong-gop)|(?:dia-diem|le-hoi|lich-trinh|cam-nang|gioi-thieu)(?:\/[a-z0-9-]{1,120})?)?$/;
+const PUBLIC_PATH = /^\/(?:(?:kham-pha|ban-do|gan-toi|cong-dong|tien-ich|co-quan|cua-toi|dong-gop)|(?:dia-diem|le-hoi|lich-trinh|cam-nang|gioi-thieu)(?:\/[a-z0-9-]{1,120})?)?$/;
 const done = () => new Response(null, { status: 204 });
 
 export async function POST(req: Request) {

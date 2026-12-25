@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n/client";
 import { Layers, ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { availableBases, type BaseKey } from "./base";
-export type LayersState = { current: boolean; old: boolean };
+export type LayersState = { current: boolean; old: boolean; fill: boolean };
 export default function BoundaryControl({
   layers,
   change,
@@ -62,6 +62,15 @@ export default function BoundaryControl({
               />
             </label>
           ))}
+          <label>
+            <span className="swatch" />
+            {t("Tô màu xã")}
+            <input
+              type="checkbox"
+              checked={layers.fill}
+              onChange={(e) => change({ ...layers, fill: e.target.checked })}
+            />
+          </label>
           <small>{t("Ranh giới 20 xã/thị trấn trước 07/2025")}</small>
         </div>
       )}

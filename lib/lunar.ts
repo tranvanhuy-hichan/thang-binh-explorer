@@ -65,3 +65,20 @@ export function jdFromLunar(day: number, month: number, year: number) {
   }
   return newMoonDay(k + off) + day - 1;
 }
+
+/** Ngày âm lịch của một ngày Julius: ngày, tháng, có phải tháng nhuận không. */
+export function lunarFromJd(jd: number, solarYear: number) {
+  let k = INT((jd - 2415021.076998695) / 29.530588853) + 1;
+  while (newMoonDay(k) > jd) k--;
+  const start = newMoonDay(k);
+  const day = jd - start + 1;
+  // Tìm tháng âm có mùng 1 trùng ngày trăng non này. Không có tháng nào trùng thì đây là tháng nhuận.
+  for (const year of [solarYear, solarYear - 1]) {
+    for (let month = 12; month >= 1; month--) {
+      const first = jdFromLunar(1, month, year);
+      if (first === start) return { day, month, isLeap: false };
+      if (first < start) return { day, month, isLeap: true };
+    }
+  }
+  return { day, month: 1, isLeap: false };
+}

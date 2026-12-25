@@ -1,18 +1,19 @@
 "use client";
 import L from "leaflet";
-import { MarkerClusterGroup } from "leaflet.markercluster";
 import { useEffect, useRef } from "react";
 import { useMap } from "react-leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
 import { categories } from "@/lib/categories";
+import { isPinZoom } from "./pin-zoom";
+import { createPinCard } from "./pin-card";
+import { photo } from "@/lib/img";
+import { useT } from "@/lib/i18n/client";
 import type { Place } from "@/types/database";
 
-/** Zoom từ mức này trở lên thì hiện từng ghim, không gom nhóm nữa. */
-export const CLUSTER_OFF_ZOOM = 15;
 /** Tên địa điểm chỉ hiện khi phóng đủ gần, để bản đồ không bị rối. */
-export const LABEL_ZOOM = 14;
+const LABEL_ZOOM = 14;
 
-export default function PlaceCluster({
+export default function PlacePins({
   places,
   selectedId,
   onSelect,
@@ -22,6 +23,7 @@ export default function PlaceCluster({
   onSelect: (p: Place) => void;
 }) {
   const map = useMap();
+  const t = useT();
   const pick = useRef(onSelect);
   pick.current = onSelect;
   const currentPlaces = useRef(places);
@@ -31,30 +33,13 @@ export default function PlaceCluster({
   const markers = useRef(new Map<string, L.Marker>());
   const signature = JSON.stringify(places.map((p) => [p.id, p.lat, p.lng, p.category, p.name, p.location_precision]));
   useEffect(() => {
-    const group = new MarkerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 58,
-      disableClusteringAtZoom: CLUSTER_OFF_ZOOM,
-      spiderfyOnMaxZoom: true,
-      zoomToBoundsOnClick: true,
-      animate: true,
-      iconCreateFunction: (cluster) => {
-        const n = cluster.getChildCount(),
-          size = n >= 10 ? 52 : n >= 5 ? 46 : 40;
-        return L.divIcon({
-          className: "place-cluster",
-          html: "<span>" + n + "</span>",
-          iconSize: [size, size],
-        });
-      },
-    });
+    const group = L.layerGroup();
+    const card = createPinCard(map);
     for (const p of places) {
       const c = categories[p.category],
         Icon = c.icon;
       const label = p.name;
       const marker = L.marker([p.lat, p.lng], {
-        title: label,
-        alt: label,
         zIndexOffset: selection.current === p.id ? 1000 : 0,
         icon: L.divIcon({
           className: "map-marker",
@@ -70,22 +55,42 @@ export default function PlaceCluster({
       const tooltip = document.createElement("span");
       tooltip.textContent = label;
       marker.bindTooltip(tooltip, { direction: "bottom", permanent: true, className: "place-label" });
-      marker.on("add", () => marker.getElement()?.classList.toggle("active", selection.current === p.id));
+      marker.on("add", () => {
+        marker.getElement()?.classList.toggle("active", selection.current === p.id);
+        marker.getElement()?.setAttribute("aria-label", label);
+      });
+      marker.on("mouseover", () => card.show({
+        position: marker.getLatLng(),
+        kicker: t(c.label),
+        title: p.name,
+        area: t("Xã {commune_new}", { commune_new: p.commune_new }),
+        color: c.color,
+        image: p.images[0] && photo(p.images[0], 160),
+        iconSvg: renderToStaticMarkup(<Icon size={24} />),
+      }));
+      marker.on("mouseout", card.hide);
       marker.on("click", () => {
+        card.hide();
         const place = currentPlaces.current.find((item) => item.id === p.id);
         if (place) pick.current(place);
       });
       markers.current.set(p.id, marker);
       group.addLayer(marker);
     }
-    map.addLayer(group as unknown as L.Layer);
-    const el = map.getContainer(),
-      sync = () => el.classList.toggle("show-labels", map.getZoom() >= LABEL_ZOOM);
+    const el = map.getContainer();
+    function sync() {
+      el.classList.toggle("show-labels", map.getZoom() >= LABEL_ZOOM);
+      if (isPinZoom(map)) group.addTo(map);
+      else group.remove();
+    }
     sync();
     map.on("zoomend", sync);
+    map.on("zoomstart movestart", card.hide);
     return () => {
       map.off("zoomend", sync);
-      map.removeLayer(group as unknown as L.Layer);
+      map.off("zoomstart movestart", card.hide);
+      card.hide();
+      group.remove();
       markers.current.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

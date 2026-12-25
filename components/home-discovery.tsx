@@ -6,7 +6,7 @@ import Link from "next/link";
 import Form from "next/form";
 import HeroImg from "@/components/HeroImg";
 import { photo } from "@/lib/img";
-import { ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
+import { CloudSun, ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
 import type { Festival, Place } from "@/types/database";
 import type { Summary } from "@/lib/guides";
 import { categories } from "@/lib/categories";
@@ -51,11 +51,15 @@ export default function HomeDiscovery({
           </h1>
           <p className="hm-sub">{t(site.texts["home-hero"] ?? "")}</p>
 
+          {/* Điện thoại ẩn hàng tab trong khung tìm kiếm nên cần lối vào riêng. */}
+          <Link className="hm-util" href="/tien-ich"><CloudSun size={18} aria-hidden="true" />{t("Thời tiết, tiện ích")}<ArrowRight size={16} aria-hidden="true" /></Link>
+
           <Form className="hm-search" action="/kham-pha" role="search" aria-label={t("Tìm địa điểm ở Thăng Bình")}>
             <div className="hm-search-top">
               <div className="hm-tabs">
                 <span className="hm-tab on"><MapPin size={15} aria-hidden="true" />{" "}{t("Tìm địa điểm")}</span>
                 <Link className="hm-tab" href="/ban-do"><MapIcon size={15} aria-hidden="true" />{" "}{t("Xem bản đồ")}</Link>
+                <Link className="hm-tab" href="/tien-ich"><CloudSun size={15} aria-hidden="true" />{" "}{t("Thời tiết, tiện ích")}</Link>
               </div>
               <div className="hm-suggest">
                 <span>{t("Gợi ý:")}</span>

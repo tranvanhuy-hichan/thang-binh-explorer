@@ -17,12 +17,20 @@ import NoteList from "@/components/note-list";
 import ShareLink from "@/components/share-link";
 import Narration from "@/components/Narration";
 import ReportModal from "@/components/ReportModal";
-import PageHero from "@/components/PageHero";
 import { paragraphs } from "@/lib/text";
-import { Badge } from "@/components/ExplorerClient";
 import { PlaceMiniMap } from "@/components/map/MapWrapper";
-import { Gallery, CopyCoords } from "@/components/DetailExtras";
+import { CopyCoords } from "@/components/DetailExtras";
 import { getSite } from "@/lib/content";
+import PlacePhotos from "@/components/PlacePhotos";
+import { photo } from "@/lib/img";
+import type { Place } from "@/types/database";
+
+/** Đặt ảnh phụ trước các tiểu mục cho bài đỡ dày chữ; ảnh còn dư thì xếp cuối bài. */
+/** Ô thay ảnh cho gợi ý chưa có ảnh chụp: biểu tượng và màu theo loại địa điểm. */
+function NearIcon({ category }: { category: Place["category"] }) {
+  const { icon: Icon, color, soft } = categories[category];
+  return <i className="pl-thumb" style={{ color, background: soft }}><Icon size={34} aria-hidden="true" /></i>;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
@@ -48,89 +56,96 @@ export default async function Detail({ params }: Props) {
   
   const place = await getPlace((await params).slug);
   if (!place) notFound();
-  const [notes, places] = await Promise.all([publicNotes(place.id), listPlaces()]);
+  const [notes, places, site] = await Promise.all([publicNotes(place.id), listPlaces(), getSite()]);
   const near = nearby(place, places);
   const minutes = Math.ceil(place.description.trim().split(/\s+/).length / 210);
   const location = visitLocation(place);
   const updated = dateVN(place.approved_at || place.created_at, await getLocale());
   const facts = [
     ["Địa chỉ", place.address_new],
-    ["Giờ mở cửa", place.opening_hours || t("Chưa có thông tin")],
-    ["Khoảng giá", place.price_range || t("Chưa có thông tin")],
-  ];
+    ["Giờ mở cửa", place.opening_hours],
+    ["Khoảng giá", place.price_range],
+  ].filter((fact): fact is [string, string] => Boolean(fact[1]));
+
+  const category = categories[place.category];
+  const shots = place.images.map((src) => ({ src, ...site.images[src] }));
 
   return (
     <>
-    <Crumbs path="/dia-diem" label={place.name} />
-    <main className="document">
-      <PageHero title={place.name} lead={place.short_description} image={place.images[0] || ((await getSite()).banners["place-default"]?.image ?? "")}>
-        <div className="detail-tags">
-          <Badge place={place} />
-          <Link href={`/kham-pha?${new URLSearchParams({ xa: place.commune_new })}`}>{t("Xã {commune_new}", { commune_new: place.commune_new })}</Link>
-          {place.commune_old && <span>{t("Tên cũ · {commune_old}", { commune_old: place.commune_old })}</span>}
-        </div>
-      </PageHero>
-      <section className="form-panel tb-visit" aria-labelledby="visit-title">
-        <div className="tb-visit-heading">
-          <h2 id="visit-title">{t("Thông tin ghé thăm")}</h2>
-          <small>{t("Cập nhật {updated}", { updated })}</small>
-        </div>
-        <dl className="info-grid">
-          {facts.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}
-        </dl>
-        <div className="button-row">
-          <a href={location.href} className="btn" target="_blank" rel="noreferrer" data-track={place.id}><Navigation size={16} aria-hidden="true" />{" "}{t("Chỉ đường")}</a>
-          <SaveButton id={place.id} name={place.name} />
-          <CheckinButton id={place.id} name={place.name} />
-          <ShareLink title={place.name} />
-          <Narration text={`${place.name}.\n${place.short_description}\n${place.description}`} />
-        </div>
-        <PlaceReaction placeId={place.id} />
-      </section>
-      <div className="detail-grid">
-        <div className="detail-main">
-          <Gallery p={place} />
-          <section className="form-panel">
-            <h2>{t("Câu chuyện địa phương")}</h2>
-            <p className="credit"><span className="avatar">{Array.from(place.contributor_name)[0]?.toUpperCase()}</span> <span>{t("Ghi bởi")}{" "}<b>{place.contributor_name}</b>{minutes > 1 && t(" · {minutes} phút đọc", { minutes })}</span></p>
+    <main className="document pl">
+      <PlacePhotos key={place.id} name={place.name} shots={shots} color={category.color}>
+        <Crumbs path="/dia-diem" label={place.name} />
+        <header className="pl-head">
+          <p className="pl-tags">
+            <span>{t(category.label)}</span>
+            <Link href={`/kham-pha?${new URLSearchParams({ xa: place.commune_new })}`}>{t("Xã {commune_new}", { commune_new: place.commune_new })}</Link>
+            {place.commune_old && <span>{t("Tên cũ · {commune_old}", { commune_old: place.commune_old })}</span>}
+          </p>
+          <h1>{place.name}</h1>
+          <p className="pl-lead">{place.short_description}</p>
+        </header>
+      </PlacePhotos>
+      <p className="pl-lead pl-lead-below">{place.short_description}</p>
+
+      <div className="pl-body">
+        <div className="pl-main">
+          <article>
             {paragraphs(place.description).map((text, index) => {
               if (!text.startsWith("## ")) return <p className="prose" key={index}>{text}</p>;
               const [heading, ...rest] = text.slice(3).split("\n");
-              return <div key={index}><h3 className="prose-h">{heading}</h3>{rest.length > 0 && <p className="prose">{rest.join("\n")}</p>}</div>;
+              return <div key={index}><h2 className="pl-h">{heading}</h2>{rest.length > 0 && <p className="prose">{rest.join("\n")}</p>}</div>;
             })}
             {place.contributor_note && <blockquote><strong>{t("Ghi chú địa phương")}</strong><p>{place.contributor_note}</p></blockquote>}
-          </section>
-          <section className="form-panel">
+          </article>
+          <p className="credit"><span className="avatar">{Array.from(place.contributor_name)[0]?.toUpperCase()}</span> <span>{t("Ghi bởi")}{" "}<b>{place.contributor_name}</b>{minutes > 1 && t(" · {minutes} phút đọc", { minutes })} · {t("Cập nhật {updated}", { updated })}</span></p>
+          <PlaceReaction placeId={place.id} />
+
+          <section className="pl-section">
             <h2>{t("Tiếng nói cộng đồng")}</h2>
-            {notes.length > 0 ? <NoteList notes={notes} places={[]} /> : <p>{t("Chưa có chia sẻ nào về địa điểm này.")}</p>}
+            {notes.length > 0 ? <NoteList notes={notes} places={[]} /> : <p className="pl-muted">{t("Chưa có chia sẻ nào về địa điểm này.")}</p>}
+            <details className="pl-tip">
+              <summary>{t("Bạn biết thêm về nơi này?")}</summary>
+              <NoteForm places={[{ id: place.id, name: place.name }]} initial={place.id} />
+            </details>
           </section>
-          <section className="form-panel add-tip">
-            <p className="sb-hand">{t("Bạn biết thêm về nơi này?")}</p>
-            <NoteForm places={[{ id: place.id, name: place.name }]} initial={place.id} />
-          </section>
-        </div>
-        <aside className="detail-side">
-          <section className="form-panel">
-            <h2>{location.approximate ? t("Khu vực trên bản đồ") : t("Vị trí trên bản đồ")}</h2>
-            <div className="mini"><PlaceMiniMap lat={place.lat} lng={place.lng} approximate={location.approximate} /></div>
-            {location.approximate ? null : <CopyCoords value={`${place.lat}, ${place.lng}`} />}
-          </section>
-          {place.sources && place.sources.length > 0 && <section className="form-panel sources">
+
+          {place.sources && place.sources.length > 0 && <section className="pl-section sources">
             <h2>{t("Nguồn tham khảo")}</h2>
             <ul>{place.sources.map((source) => <li key={source.url ?? source.title}>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title} <ExternalLink size={12} /></a> : source.title}</li>)}</ul>
           </section>}
-          {near.length > 0 && <section className="form-panel">
-            <h2>{t("Gợi ý quanh đây")}</h2>
-            <div className="near-list">{near.map(({ place: suggestion, km }) => <Link key={suggestion.id} href={`/dia-diem/${suggestion.slug}`}>
-              <b>{suggestion.name}</b>
-              <span>{t(categories[suggestion.category].label)} · {!location.approximate && suggestion.location_precision === "exact"
-                ? t("cách {v}", { v: km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km` })
-                : suggestion.commune_new}</span>
-            </Link>)}</div>
-          </section>}
-          <div className="button-row"><ReportModal id={place.id} /></div>
+          <div className="button-row pl-report"><ReportModal id={place.id} /></div>
+        </div>
+
+        <aside className="pl-card">
+          <div className="pl-actions">
+            <a href={location.href} className="btn pl-go" target="_blank" rel="noreferrer" data-track={place.id}><Navigation size={16} aria-hidden="true" />{t("Chỉ đường")}</a>
+            <SaveButton id={place.id} name={place.name} />
+            <CheckinButton id={place.id} name={place.name} />
+            <ShareLink title={place.name} />
+            <Narration text={`${place.name}.\n${place.short_description}\n${place.description}`} />
+          </div>
+          <dl>
+            {facts.map(([label, value]) => <div key={label}><dt>{t(label)}</dt><dd>{value}</dd></div>)}
+            {location.approximate ? null : <div><dt>{t("Tọa độ")}</dt><dd><CopyCoords value={`${place.lat}, ${place.lng}`} /></dd></div>}
+          </dl>
+          <div className="pl-map">
+            <PlaceMiniMap lat={place.lat} lng={place.lng} name={place.name} category={place.category} directions={location.href} approximate={location.approximate} />
+          </div>
         </aside>
       </div>
+
+      {near.length > 0 && <section className="pl-section">
+        <h2>{t("Gợi ý quanh đây")}</h2>
+        <div className="pl-near">{near.map(({ place: suggestion, km }) => <Link key={suggestion.id} href={`/dia-diem/${suggestion.slug}`}>
+          {suggestion.images[0]
+            ? <img className="pl-thumb" src={photo(suggestion.images[0], 640)} alt="" loading="lazy" />
+            : <NearIcon category={suggestion.category} />}
+          <b>{suggestion.name}</b>
+          <span>{t(categories[suggestion.category].label)} · {!location.approximate && suggestion.location_precision === "exact"
+            ? t("cách {v}", { v: km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km` })
+            : suggestion.commune_new}</span>
+        </Link>)}</div>
+      </section>}
     </main>
     </>
   );

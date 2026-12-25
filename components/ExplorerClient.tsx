@@ -1,4 +1,5 @@
 "use client";
+import Crumbs from "@/components/Crumbs";
 import { useT } from "@/lib/i18n/client";
 import { filterOffices, officeSearch } from "@/lib/offices";
 import type { Office } from "@/lib/guides";
@@ -10,6 +11,8 @@ import {
   MapPin,
   Bookmark,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   ArrowUpRight,
   Clock3,
@@ -88,8 +91,9 @@ export default function ExplorerClient({
   const { saved, toggle } = useSavedPlaces();
   const [selected, select] = useState<Place | null>(null),
     [selectedOffices, selectOffices] = useState<Office[]>([]),
-    [layers, setLayers] = useState({ current: true, old: false }),
+    [layers, setLayers] = useState({ current: true, old: false, fill: true }),
     [sheet, setSheet] = useState(0),
+    [isListHidden, setListHidden] = useState(false),
     [selectionRevision, setSelectionRevision] = useState(0),
     [mobileFilters, showFilters] = useState(false);
   const explorer = useRef<HTMLElement>(null);
@@ -261,7 +265,7 @@ export default function ExplorerClient({
     </>
   );
   return (
-    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}`}>
+    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}${isListHidden ? " is-list-hidden" : ""}`}>
       <aside className="side">
         <h1 className="sr">{savedView ? t("Địa điểm đã lưu") : t("Bản đồ Thăng Bình")}</h1>
         <section className="filters">
@@ -467,6 +471,17 @@ export default function ExplorerClient({
         </div>
       </aside>
       <section className="map-pane" aria-label={t("Bản đồ Thăng Bình")}>
+        <Crumbs path="/ban-do" />
+        <button
+          type="button"
+          className="side-toggle"
+          onClick={() => setListHidden(!isListHidden)}
+          aria-expanded={!isListHidden}
+          aria-label={isListHidden ? t("Hiện danh sách") : t("Ẩn danh sách")}
+          title={isListHidden ? t("Hiện danh sách") : t("Ẩn danh sách")}
+        >
+          {isListHidden ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        </button>
         <ThangBinhMap
           area={mapArea}
           places={matches}

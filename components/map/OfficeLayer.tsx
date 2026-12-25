@@ -7,6 +7,8 @@ import type { FeatureCollection } from "geojson";
 import type { Office } from "@/lib/guides";
 import { center } from "@/lib/geo";
 import { Base } from "./base";
+import { isPinZoom } from "./pin-zoom";
+import { createPinCard } from "./pin-card";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Landmark, FileText, Flag, Users, ShieldCheck, Star, MapPin } from "lucide-react";
 
@@ -22,7 +24,7 @@ const KIND: Record<string, { Icon: typeof Landmark; color: string }> = {
 const pinHTML = (code: string, extra: number) => {
   const { Icon, color } = KIND[code] ?? { Icon: MapPin, color: "#334155" };
   return (
-    '<span style="--c:' + color + '">' + renderToStaticMarkup(<Icon size={18} strokeWidth={2.2} />) +
+    '<span style="--c:' + color + '">' + renderToStaticMarkup(<Icon size={17} strokeWidth={2.4} />) +
     (extra ? "<b>+" + extra + "</b>" : "") + "</span>"
   );
 };
@@ -30,7 +32,8 @@ const pinHTML = (code: string, extra: number) => {
 const isPinned = (o: Office): o is Office & { lat: number; lng: number } =>
   typeof o.lat === "number" && typeof o.lng === "number";
 
-function OfficeMarker({ group, communeGroup, active, onSelect }: {
+function OfficeMarker({ group, communeGroup, active, onSelect, card }: {
+  card: ReturnType<typeof createPinCard>;
   group: (Office & { lat: number; lng: number })[];
   communeGroup: boolean;
   active: boolean;
@@ -47,17 +50,36 @@ function OfficeMarker({ group, communeGroup, active, onSelect }: {
   const position = useMemo(() => L.latLng(point.lat, point.lng), [point.lat, point.lng]);
   const icon = useMemo(() => L.divIcon({
     className: "office-pin" + (active ? " active" : ""),
-    iconSize: [36, 46],
-    iconAnchor: [18, 46],
+    iconSize: [34, 42],
+    iconAnchor: [17, 40],
     popupAnchor: [0, -42],
     html: pinHTML(code, extra),
   }), [code, extra, active]);
+  const label = communeGroup ? t("{n} cơ quan · Xã {name}", { n: group.length, name: first.name }) : group.map((o) => o.title).join(", ");
+  function showCard() {
+    const { Icon, color } = KIND[code] ?? { Icon: MapPin, color: "#334155" };
+    card.show({
+      position,
+      kicker: t("Cơ quan"),
+      title: label,
+      area: t("Xã {name}", { name: first.name }),
+      color,
+      iconSvg: renderToStaticMarkup(<Icon size={24} />),
+    });
+  }
   return <Marker
-    title={communeGroup ? t("{n} cơ quan · Xã {name}", { n: group.length, name: first.name }) : group.map((o) => o.title).join(", ")}
     position={position}
     icon={icon}
     zIndexOffset={active ? 1000 : 0}
-    eventHandlers={onSelect ? { click: () => onSelect(group) } : undefined}
+    eventHandlers={{
+      add: (event) => event.target.getElement()?.setAttribute("aria-label", label),
+      mouseover: showCard,
+      mouseout: card.hide,
+      click: () => {
+        card.hide();
+        onSelect?.(group);
+      },
+    }}
   >
     {!onSelect && <Popup maxHeight={220} minWidth={200} maxWidth={260}>
       <strong>{t("Xã {name}", { name: first.name })}</strong>
@@ -92,11 +114,23 @@ export function OfficeLayer({
   const t = useT();
   
   const map = useMap();
+  const card = useMemo(() => createPinCard(map), [map]);
+  useEffect(() => {
+    map.on("zoomstart movestart", card.hide);
+    return () => {
+      map.off("zoomstart movestart", card.hide);
+      card.hide();
+    };
+  }, [map, card]);
   const [groupByCommune, setGroupByCommune] = useState(() => map.getZoom() <= 10);
+  const [isZoomedEnough, setZoomedEnough] = useState(() => isPinZoom(map));
   const [data, setData] = useState<FeatureCollection>();
   const [failed, fail] = useState(false);
   useEffect(() => {
-    const updateGroups = () => setGroupByCommune(map.getZoom() <= 10);
+    const updateGroups = () => {
+      setGroupByCommune(map.getZoom() <= 10);
+      setZoomedEnough(isPinZoom(map));
+    };
     map.on("zoomend", updateGroups);
     return () => { map.off("zoomend", updateGroups); };
   }, [map]);
@@ -145,12 +179,13 @@ export function OfficeLayer({
               style={{ color: "#c8202f", weight: 2, fillOpacity: 0.06 }}
             />
           ))}
-      {Array.from(groups.entries()).map(([k, group]) => <OfficeMarker
+      {(focus || isZoomedEnough) && Array.from(groups.entries()).map(([k, group]) => <OfficeMarker
         key={k}
         group={group}
         communeGroup={groupByCommune && group.length > 1}
         active={group.some((office) => selected.some((item) => item.name === office.name && item.code === office.code))}
         onSelect={onSelect}
+        card={card}
       />)}
     </>
   );
@@ -163,7 +198,7 @@ export default function OfficeMap({ rows }: { rows: Office[] }) {
       scrollWheelZoom={false}
       className="office-map"
     >
-      <Base style="satellite" />
+      <Base />
       <OfficeLayer rows={rows} focus outline />
     </MapContainer>
   );

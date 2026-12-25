@@ -10,7 +10,7 @@ export type FloodPin = { id: string; lat: number; lng: number; body: string; whe
 
 export default function FloodMap({ pins }: { pins: FloodPin[] }) {
   const t = useT();
-  const [style, setStyle] = useState<"satellite" | "streets">("satellite");
+  const [style, setStyle] = useState<"satellite" | "streets">("streets");
   return (
     <>
     <button type="button" className="bt-layer" onClick={() => setStyle(style === "satellite" ? "streets" : "satellite")}>

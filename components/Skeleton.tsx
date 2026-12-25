@@ -59,7 +59,7 @@ function Body({ path }: { path: string }) {
     case "ban-do":
       return <main className="explorer" aria-busy="true"><div className="sk-map-shell"><div className="sk-map-side"><Bar w="100%" h={42} r={10} /><Pills /><Rows n={4} h={92} /></div><div className="sk-box sk-map" /></div></main>;
     case "dia-diem":
-      return <main className="document" aria-busy="true"><Hero tags={2} /><div className="sk-rows"><Bar w="100%" h={210} r={16} /><div className="sk-detail"><div className="sk-rows"><Bar w="100%" h={300} r={16} /><Text /></div><Bar w="100%" h={280} r={16} /></div></div></main>;
+      return <main className="document pl" aria-busy="true"><div className="sk-rows"><Bar w="100%" h={480} r={18} /><div className="pl-body"><Text n={9} /><Bar w="100%" h={420} r={14} /></div></div></main>;
     case "le-hoi":
       return second
         ? <main className="document fv-detail" aria-busy="true"><section className="fv-hero fv-hero-sm"><div className="fv-hero-copy sk-rows"><Bar w={110} h={14} /><div className="sk-box sk-title" /><Bar w={420} h={18} /></div></section><div className="sk-rows sk-gap"><Bar w="100%" h={42} r={99} /><Text /></div></main>
@@ -96,7 +96,7 @@ export default function Skeleton({ path }: { path: string }) {
   return (
     <>
       <span className="sr" role="status">{t("Đang tải nội dung")}</span>
-      {parts.length > 0 && <Crumbs path={parts[1] === "tao" ? "/lich-trinh" : path} label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined} />}
+      {parts.length > 0 && parts[0] !== "ban-do" && <Crumbs path={parts[1] === "tao" ? "/lich-trinh" : path} label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined} />}
       <Body path={path} />
     </>
   );

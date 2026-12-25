@@ -2057,13 +2057,8 @@ main:not(.explorer){animation:pageIn .24s var(--ease) backwards}
 .office-links{display:flex;gap:18px;align-items:center}
 .office-grid article a.office-view{width:100%;justify-content:center;gap:8px;border:1.5px solid #21604a;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;color:#21604a;background:transparent;transition:background .2s,color .2s,transform .2s var(--ease)}
 .office-grid article a.office-view:hover{background:#21604a;color:#fff;text-decoration:none;transform:translateY(-2px)}
-/* Gom nhóm ghim khi thu nhỏ */
-.place-cluster{background:none;border:0}
-.place-cluster span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);color:#fff;font:800 15px/1 "Be Vietnam Pro",sans-serif;border:3px solid #fff;box-shadow:0 0 0 4px #17181a33,0 6px 16px #0006;transition:transform .2s var(--ease)}
-.place-cluster:hover span{transform:scale(1.1);background:var(--accent)}
+/* Tên địa điểm trên ghim */
 .leaflet-container:not(.show-labels) .place-label{display:none}
-.leaflet-cluster-anim .leaflet-marker-icon,.leaflet-cluster-anim .leaflet-marker-shadow{transition:transform .3s ease-out,opacity .3s ease-in}
-.leaflet-cluster-spider-leg{transition:stroke-dashoffset .3s ease-out,stroke-opacity .3s ease-in}
 
 .office-pin span{width:36px;height:36px;border-radius:50%;background:var(--c,#334155);color:#fff;border:3px solid #fff;box-shadow:0 4px 12px #0006;display:grid;place-items:center;position:relative;letter-spacing:0}
 .office-pin span::after{border-top-color:var(--c,#334155);bottom:-10px;border-width:7px 6px 0}

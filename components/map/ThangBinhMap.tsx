@@ -18,7 +18,8 @@ import BoundaryControl from "./BoundaryControl";
 import type { LayersState } from "./BoundaryControl";
 import { Base, availableBases, type BaseKey } from "./base";
 import { OfficeLayer } from "./OfficeLayer";
-import PlaceCluster from "./PlaceCluster";
+import PlacePins from "./PlacePins";
+import SmoothWheelZoom from "./SmoothWheelZoom";
 import type { Office } from "@/lib/guides";
 import UserLocation from "./UserLocation";
 type Props = {
@@ -68,7 +69,10 @@ function useBoundaries(kind: "new" | "old", enabled = true) {
   return data;
 }
 
-function Boundaries({ kind, data }: { kind: "new" | "old"; data: FeatureCollection | null }) {
+/** Độ đậm màu bên trong ranh giới, để nhạt cho nền bản đồ vẫn đọc rõ. Tắt được bằng "Tô màu xã". */
+const FILL_OPACITY = { new: 0.07, old: 0.03 };
+
+function Boundaries({ kind, data, isFilled }: { kind: "new" | "old"; data: FeatureCollection | null; isFilled: boolean }) {
   const map = useMap();
   if (!data) return null;
   return (
@@ -79,7 +83,7 @@ function Boundaries({ kind, data }: { kind: "new" | "old"; data: FeatureCollecti
         color: kind === "new" ? areaColor(f?.properties?.name) : "#d97706",
         weight: kind === "new" ? 2.5 : 2,
         dashArray: kind === "old" ? "6, 6" : undefined,
-        fillOpacity: kind === "new" ? 0.14 : 0.06,
+        fillOpacity: isFilled ? FILL_OPACITY[kind] : 0,
       })}
       onEachFeature={(f, l) => {
         const name = String(f.properties.name);
@@ -243,19 +247,19 @@ export default function ThangBinhMap({
 }: Props) {
   const t = useT();
   
-  const [base, setBase] = useState<BaseKey>("satellite");
+  const [base, setBase] = useState<BaseKey>("streets");
   const currentBoundaries = useBoundaries("new");
   const oldBoundaries = useBoundaries("old", layers.old);
   useEffect(() => {
     try {
-      const v = localStorage.getItem("tb-base-v2");
+      const v = localStorage.getItem("tb-base-v3");
       if (availableBases().some((b) => b.key === v)) setBase(v as BaseKey);
     } catch {}
   }, []);
   function pickBase(v: BaseKey) {
     setBase(v);
     try {
-      localStorage.setItem("tb-base-v2", v);
+      localStorage.setItem("tb-base-v3", v);
     } catch {}
   }
   return (
@@ -268,12 +272,13 @@ export default function ThangBinhMap({
         maxZoom={19}
         maxBounds={REGION_BOUNDS}
         maxBoundsViscosity={0.9}
-        wheelPxPerZoomLevel={110}
-        wheelDebounceTime={30}
+        scrollWheelZoom={false}
+        zoomSnap={0}
         zoomAnimationThreshold={6}
         bounceAtZoomLimits={false}
       >
         <Base style={base} />
+        <SmoothWheelZoom />
         <Marker
           position={[15.752, 108.503]}
           interactive={false}
@@ -287,9 +292,9 @@ export default function ThangBinhMap({
         <Camera selected={selected} selectedOffices={selectedOffices} selectionRevision={selectionRevision} onClearSelection={onClearSelection} area={area} boundaries={currentBoundaries} />
         <OfficeLayer rows={offices} focus={officeMode && !area} onSelect={onSelectOffices} selected={selectedOffices} />
         <ScaleControl position="bottomleft" imperial={false} />
-        {layers.current && <Boundaries kind="new" data={currentBoundaries} />}
-        {layers.old && <Boundaries kind="old" data={oldBoundaries} />}
-        <PlaceCluster places={places} selectedId={selected?.id} onSelect={onSelect} />
+        {layers.current && <Boundaries kind="new" data={currentBoundaries} isFilled={layers.fill} />}
+        {layers.old && <Boundaries kind="old" data={oldBoundaries} isFilled={layers.fill} />}
+        <PlacePins places={places} selectedId={selected?.id} onSelect={onSelect} />
       </MapContainer>
       <div className="map-title panel">
         <span className="map-dot" /> {area ? t("Xã {area}", { area }) : t("Bản đồ Thăng Bình")}

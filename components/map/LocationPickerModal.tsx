@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { Check, Layers, LocateFixed, X } from "lucide-react";
+import SmoothWheelZoom from "./SmoothWheelZoom";
 import { Base, type BaseKey } from "./base";
 import { center } from "@/lib/geo";
 
@@ -77,7 +78,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm, t
   
   const [mobile, setMobile] = useState(false),
     [sel, setSel] = useState<P | null>(point),
-    [style, setStyle] = useState<BaseKey>("satellite"),
+    [style, setStyle] = useState<BaseKey>("streets"),
     [target, setTarget] = useState<P | null>(null),
     [msg, setMsg] = useState(""),
     [locating, setLocating] = useState(false);
@@ -156,10 +157,12 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm, t
             zoom={point ? 17 : 15}
             maxZoom={19}
             zoomControl={!mobile}
-            scrollWheelZoom
+            scrollWheelZoom={false}
+            zoomSnap={0}
             className="pk-map"
           >
             <Base style={style} />
+            <SmoothWheelZoom />
             <Inner mobile={mobile} sel={sel} setSel={setSel} target={target} />
           </MapContainer>
           {mobile && <div className="pk-center" dangerouslySetInnerHTML={{ __html: PIN }} />}

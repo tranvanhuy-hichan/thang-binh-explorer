@@ -693,7 +693,7 @@ main.reading{padding-bottom:80px}
 .tb-map-explorer :is(.map-marker .pin, .office-pin > span, .area-label > span) {
   scale: var(--map-pin-scale, 1);
 }
-.tb-map-explorer :is(.map-marker .pin, .office-pin > span, .place-cluster > span) {
+.tb-map-explorer :is(.map-marker .pin, .office-pin > span) {
   transition: scale .22s cubic-bezier(.2, .7, .2, 1);
 }
 .tb-map-explorer .map-marker .pin {
@@ -702,17 +702,11 @@ main.reading{padding-bottom:80px}
 .tb-map-explorer .office-pin > span {
   transform-origin: center bottom;
 }
-.tb-map-explorer .place-cluster > span {
-  transition: scale .22s cubic-bezier(.2, .7, .2, 1), transform .2s var(--ease);
-}
 @media (prefers-reduced-motion: reduce) {
-  .tb-map-explorer :is(.map-marker .pin, .office-pin > span, .place-cluster > span) { transition: none; }
+  .tb-map-explorer :is(.map-marker .pin, .office-pin > span) { transition: none; }
 }
 .tb-map-explorer .area-label > span {
   display: inline-block;
-}
-.tb-map-explorer .place-cluster > span {
-  scale: max(.74, var(--map-pin-scale, 1));
 }
 .tb-map-explorer .tb-map-wide-view .area-label {
   visibility: hidden;
