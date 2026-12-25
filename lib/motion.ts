@@ -12,16 +12,20 @@ const FLY_LIMIT_MS = 5000;
 const MAX_STEPS = 8;
 const MIN_IMAGE_WIDTH = 80;
 
-const HERO = ".pg-hero, .fv-hero, .ab-hero, .hm-hero";
-const HERO_TEXT = ".pg-hero-in > *, .fv-hero-copy > *, .ab-hero-copy > *, .hm-inner > *";
+const HERO = ".pg-hero, .fv-hero, .ab-hero, .hm-hero, .pl-stage";
+const HERO_TEXT = ".pg-hero-in > *, .fv-hero-copy > *, .ab-hero-copy > *, .hm-inner > *, .pl-head > *";
 const PICTURE = "article figure, .person-page-photo, .trip-map";
 const BLOCKS = "main > *, article > *, .person-page-head > div, .person-page-body > *, .detail-main > *, .detail-side > *, .stop-list > li, .destination, .reading-grid > a, .my-list > li, .og";
 
 /** Thẻ hiện nguyên khối, không tách ảnh và nút bên trong. */
 const CARD = ".destination";
 
-/** Chiều cao ảnh đầu trang theo mục, cập nhật theo lần mở gần nhất để ảnh bay tới đúng cỡ. */
-const heroHeights: Record<string, number> = { "dia-diem": 230, "le-hoi": 360 };
+/** Khung ảnh đầu trang theo mục (cao, lề hai bên, khoảng hở dưới thanh đầu trang, bo góc) để ảnh bay tới đúng chỗ.
+    Chiều cao được cập nhật theo lần mở gần nhất. */
+const heroBoxes: Record<string, { height: number; side: number; gap: number; radius: number }> = {
+  "dia-diem": { height: 380, side: 16, gap: 12, radius: 14 },
+  "le-hoi": { height: 360, side: 0, gap: 0, radius: 0 },
+};
 
 type Flight = { node: HTMLElement; section: string; done: Promise<unknown>; endsAt: number };
 let flight: Flight | null = null;
@@ -67,9 +71,9 @@ export function cancelFlight() {
 export function startFlight(link: HTMLAnchorElement, path: string) {
   cancelFlight();
   const [section, slug] = path.split("/").filter(Boolean);
-  const height = heroHeights[section];
+  const box = heroBoxes[section];
   const image = link.querySelector("img");
-  if (!height || !slug || !image?.naturalWidth) {
+  if (!box || !slug || !image?.naturalWidth) {
     return;
   }
   const card = image.getBoundingClientRect();
@@ -78,11 +82,12 @@ export function startFlight(link: HTMLAnchorElement, path: string) {
   }
 
   const top = document.querySelector(".mast")?.getBoundingClientRect().bottom ?? 0;
-  const width = document.documentElement.clientWidth;
+  const { height, side, gap, radius } = box;
+  const width = document.documentElement.clientWidth - side * 2;
   const node = document.createElement("div");
   node.className = "fly";
   node.setAttribute("aria-hidden", "true");
-  node.style.cssText = `top:${top}px;width:${width}px;height:${height}px`;
+  node.style.cssText = `top:${top + gap}px;left:${side}px;width:${width}px;height:${height}px`;
   const copy = document.createElement("img");
   copy.src = image.currentSrc || image.src;
   copy.alt = "";
@@ -92,14 +97,14 @@ export function startFlight(link: HTMLAnchorElement, path: string) {
 
   // Thu đều hai chiều rồi cắt bằng clip-path, để ảnh không bị méo khi khác tỉ lệ với thẻ.
   const scale = Math.max(card.width / width, card.height / height);
-  const moveX = card.left + card.width / 2 - width / 2;
-  const moveY = card.top + card.height / 2 - (top + height / 2);
+  const moveX = card.left + card.width / 2 - (side + width / 2);
+  const moveY = card.top + card.height / 2 - (top + gap + height / 2);
   const cutX = (width - card.width / scale) / 2;
   const cutY = (height - card.height / scale) / 2;
   const motion = node.animate(
     [
       { transform: `translate(${moveX}px, ${moveY}px) scale(${scale})`, clipPath: `inset(${cutY}px ${cutX}px round ${16 / scale}px)` },
-      { transform: "none", clipPath: "inset(0px 0px round 0px)" },
+      { transform: "none", clipPath: `inset(0px 0px round ${radius}px)` },
     ],
     { duration: FLY_MS, easing: EASE, fill: "both" },
   );
@@ -132,7 +137,7 @@ function animatePicture(main: HTMLElement) {
   flight = null;
   const heroImage = hero?.querySelector("img");
   if (hero && heroImage && landing) {
-    heroHeights[landing.section] = hero.offsetHeight;
+    heroBoxes[landing.section].height = hero.offsetHeight;
     void landFlight(landing, heroImage);
     return Math.max(0, landing.endsAt - performance.now());
   }

@@ -59,7 +59,7 @@ function Body({ path }: { path: string }) {
     case "ban-do":
       return <main className="explorer" aria-busy="true"><div className="sk-map-shell"><div className="sk-map-side"><Bar w="100%" h={42} r={10} /><Pills /><Rows n={4} h={92} /></div><div className="sk-box sk-map" /></div></main>;
     case "dia-diem":
-      return <main className="document pl" aria-busy="true"><div className="sk-rows"><Bar w="100%" h={480} r={18} /><div className="pl-body"><Text n={9} /><Bar w="100%" h={420} r={14} /></div></div></main>;
+      return <main className="document pl" aria-busy="true"><div className="sk-rows"><div className="sk-box sk-cover" /><div className="pl-body"><Text n={9} /><Bar w="100%" h={420} r={14} /></div></div></main>;
     case "le-hoi":
       return second
         ? <main className="document fv-detail" aria-busy="true"><section className="fv-hero fv-hero-sm"><div className="fv-hero-copy sk-rows"><Bar w={110} h={14} /><div className="sk-box sk-title" /><Bar w={420} h={18} /></div></section><div className="sk-rows sk-gap"><Bar w="100%" h={42} r={99} /><Text /></div></main>
@@ -93,10 +93,12 @@ export default function Skeleton({ path }: { path: string }) {
   const t = useT();
   const parts = path.split("/").filter(Boolean);
   if (parts[0] === "admin") return <AdminSkeleton rest={parts.slice(1)} />;
+  // Trang địa điểm đặt đường dẫn đè lên ảnh bìa, khung chờ không chừa thêm một dòng phía trên.
+  const isPlacePage = parts[0] === "dia-diem" && parts.length > 1;
   return (
     <>
       <span className="sr" role="status">{t("Đang tải nội dung")}</span>
-      {parts.length > 0 && parts[0] !== "ban-do" && <Crumbs path={parts[1] === "tao" ? "/lich-trinh" : path} label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined} />}
+      {parts.length > 0 && parts[0] !== "ban-do" && !isPlacePage && <Crumbs path={parts[1] === "tao" ? "/lich-trinh" : path} label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined} />}
       <Body path={path} />
     </>
   );

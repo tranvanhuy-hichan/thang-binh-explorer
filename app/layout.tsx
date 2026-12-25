@@ -29,12 +29,15 @@ import "./theme.css";
 import "./tet.css";
 import { SITE_URL } from "@/lib/site-url";
 import TetDecor from "@/components/TetDecor";
+import NoZoom from "@/components/NoZoom";
 import { getSite } from "@/lib/content";
 import { SiteProvider } from "@/lib/site-context";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
   themeColor: "#7d1414",
 };
@@ -114,6 +117,7 @@ export default async function RootLayout({
         </div>
         <SplashGate />
         <TetDecor />
+        <NoZoom />
         <PwaManager />
         <ScrollFX />
         <Suspense>
