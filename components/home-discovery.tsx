@@ -44,7 +44,7 @@ export default function HomeDiscovery({
   return (
     <main className="vt tb-home">
       <section className="hm-hero" aria-labelledby="home-title">
-        <HeroImg className="hm-bg" src={cover} position={site.banners.home?.crop} alt={t("Thuyền thúng trên bãi biển dưới bầu trời ráng cam")} />
+        <HeroImg className="hm-bg" src={cover} position={site.banners.home?.crop} alt={t("Thuyền đánh cá và thuyền thúng trên biển dưới bầu trời ráng cam")} />
         <div className="hm-shade" />
         <div className="hm-inner">
           <p className="tet-greet">{t("Chúc mừng năm mới 2027")}</p>

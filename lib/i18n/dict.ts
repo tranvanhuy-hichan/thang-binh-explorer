@@ -82,7 +82,7 @@ export const en: Record<string, string> = {
   "Ví dụ: UBND Bình Sa, tạm trú, HĐND…": "E.g. Bình Sa People's Committee, temporary residence, People's Council…",
   "Xã hiện tại": "Current commune",
   "Tô màu xã": "Shade communes",
-  "Thuyền thúng trên bãi biển dưới bầu trời ráng cam": "Basket boats on the beach under an orange sky",
+  "Thuyền đánh cá và thuyền thúng trên biển dưới bầu trời ráng cam": "Fishing boats and a basket boat at sea under an orange sky",
   "Dự án phi lợi nhuận, phục vụ cộng đồng": "A non-profit project serving the community",
   "Thủ tục hành chính": "Public services help",
   "Chúc mừng năm mới 2027": "Happy New Year 2027",
