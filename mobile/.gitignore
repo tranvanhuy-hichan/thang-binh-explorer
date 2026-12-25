@@ -1,0 +1,7 @@
+node_modules/
+www/app-url.js
+*.jks
+*.keystore
+keystore.properties
+build-ios/
+*.zip

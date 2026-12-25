@@ -69,6 +69,7 @@ components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
 lib/            Truy cập DB, khai báo trang quản trị (lib/admin), thời gian, giới hạn tần suất
 db/             schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
 scripts/        apply-schema, migrate, import-english
+mobile/         Ứng dụng Android và iOS (Capacitor), xem mobile/README.md
 public/         GeoJSON ranh giới xã, biểu tượng ứng dụng
 docs/           Ảnh chụp màn hình
 ```

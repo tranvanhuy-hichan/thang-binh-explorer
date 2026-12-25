@@ -36,6 +36,7 @@
     ".next-test/types/**/*.ts"
   ],
   "exclude": [
+    "mobile",
     "app/api/notify",
     "lib/supabase",
     "node_modules",

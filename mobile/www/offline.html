@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Không có kết nối</title>
+<style>
+body{margin:0;min-height:100vh;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#082f21;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center}
+img{width:104px;height:104px}
+h1{margin:0;font-size:20px}
+p{margin:0;color:#bcd7c8;max-width:30ch}
+button{min-width:140px;height:44px;border:0;border-radius:22px;background:#f2b84b;color:#10231b;font:700 16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<img src="logo.png" alt="">
+<h1>Không có kết nối mạng</h1>
+<p>Hãy kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại.</p>
+<button type="button" id="retry">Thử lại</button>
+<script src="app-url.js"></script>
+<script>
+function openApp() { location.replace(window.APP_URL); }
+document.getElementById("retry").addEventListener("click", openApp);
+addEventListener("online", openApp);
+</script>
+</body>
+</html>

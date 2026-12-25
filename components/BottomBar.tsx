@@ -50,7 +50,6 @@ function Tab({ item, path }: { item: (typeof main)[number]; path: string }) {
 
 export default function BottomBar() {
   const t = useT();
-  
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const hidden = ["/admin", "/login", "/dong-gop"].some((p) => path.startsWith(p));
@@ -101,7 +100,7 @@ export default function BottomBar() {
           aria-controls="bottom-more"
           onClick={() => setOpen(!open)}
         >
-          <span className="bmore-dot">{open ? <X size={24} aria-hidden="true" /> : <LayoutGrid size={22} aria-hidden="true" />}</span>
+          <span className="bmore-dot">{open ? <X aria-hidden="true" /> : <LayoutGrid aria-hidden="true" />}</span>
           <span>{t("Menu")}</span>
         </button>
         <Tab item={main[2]} path={path} />
