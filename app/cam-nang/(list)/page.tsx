@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import GuideGrid from "@/components/guide-grid";
 import { listSummaries } from "@/lib/guides";
 import { getSite } from "@/lib/content";
+import { shuffle } from "@/lib/shuffle";
 export async function generateMetadata() {
   const t = await getT();
   return { title: t("Cẩm nang Thăng Bình") };
@@ -26,7 +27,7 @@ export default async function Page() {
           <Link href="/co-quan">{t("Tra cứu cơ quan →")}</Link>
         </div>
       </PageHero>
-      <GuideGrid items={summaries} />
+      <GuideGrid items={shuffle(summaries)} />
     </main>
     </>
   );

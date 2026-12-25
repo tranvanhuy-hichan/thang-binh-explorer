@@ -1,5 +1,6 @@
 import { listSummaries } from "@/lib/guides";
 import { redirect } from "next/navigation";
+import { shuffle } from "@/lib/shuffle";
 import { listPlaces } from "@/lib/places";
 import { listFestivals } from "@/lib/festivals";
 import { listItineraries } from "@/lib/content";
@@ -23,5 +24,5 @@ export default async function Page({
     listSummaries(),
     listItineraries(),
   ]);
-  return <HomeDiscovery summaries={summaries} itineraries={itineraries} all={all} festivals={festivals} />;
+  return <HomeDiscovery summaries={shuffle(summaries)} itineraries={itineraries} all={shuffle(all)} festivals={festivals} />;
 }

@@ -3,6 +3,7 @@ import { Children, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useT } from "@/lib/i18n/client";
+import { useColumns } from "@/lib/use-columns";
 
 /** Các số trang cần hiện: đầu, cuối và quanh trang hiện tại; 0 là chỗ rút gọn. */
 function numbers(page: number, total: number) {
@@ -14,9 +15,18 @@ function numbers(page: number, total: number) {
   return out;
 }
 
+/** Xem trước: chỉ hiện các hàng đầy, không phân trang. wide là số hàng trên máy tính, narrow là trên điện thoại (tối đa 2 cột). */
+export type Preview = { wide: number; narrow: number };
+
+function previewCount(total: number, columns: number, preview: Preview) {
+  const rows = columns <= 2 ? preview.narrow : preview.wide;
+  if (total < columns) return total;
+  return Math.min(rows, Math.floor(total / columns)) * columns;
+}
+
 /** Chia danh sách thành trang. Nhớ trang đang xem để quay lại đúng chỗ; đổi bộ lọc (resetKey) thì về trang 1. */
-export default function Paged({ children, size, as: Tag = "div", className, resetKey = "" }: {
-  children: React.ReactNode; size: number; as?: "div" | "ul" | "ol"; className?: string; resetKey?: string;
+export default function Paged({ children, size, as: Tag = "div", className, resetKey = "", preview }: {
+  children: React.ReactNode; size: number; as?: "div" | "ul" | "ol"; className?: string; resetKey?: string; preview?: Preview;
 }) {
   const t = useT();
   const items = Children.toArray(children);
@@ -26,7 +36,13 @@ export default function Paged({ children, size, as: Tag = "div", className, rese
   const top = useRef<HTMLDivElement>(null);
   const [state, setState] = useState({ page: 1, key: resetKey });
   if (state.key !== resetKey) setState({ page: 1, key: resetKey });
-  const total = Math.max(1, Math.ceil(items.length / size));
+  const [list, setList] = useState<HTMLElement | null>(null);
+  const columns = useColumns(list);
+  // Mỗi trang là bội số của số cột để hàng cuối không bị hụt.
+  let perPage = size;
+  if (columns > 0) perPage = Math.ceil(size / columns) * columns;
+  if (preview && columns > 0) perPage = previewCount(items.length, columns, preview);
+  const total = preview ? 1 : Math.max(1, Math.ceil(items.length / perPage));
   const page = Math.min(state.page, total);
 
   useEffect(() => {
@@ -47,12 +63,12 @@ export default function Paged({ children, size, as: Tag = "div", className, rese
     top.current?.scrollIntoView({ block: "start" });
   }
 
-  const start = (page - 1) * size;
+  const start = (page - 1) * perPage;
   return (
     <>
       <div ref={top} className="pager-top" />
-      <Tag className={className}>
-        {items.slice(start, start + size)}
+      <Tag className={className} ref={(node: HTMLElement | null) => setList(node)}>
+        {items.slice(start, start + perPage)}
       </Tag>
       {total > 1 && (
         <nav className="pager" aria-label={t("Phân trang")}>

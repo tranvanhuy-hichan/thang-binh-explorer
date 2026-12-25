@@ -37,7 +37,9 @@ export default function HomeDiscovery({
   const { saved, toggle } = useSavedPlaces();
   const coverCredit = site.images[cover];
   const bySlug = new Map(all.map((place) => [place.slug, place]));
-  const featured = all.filter((place) => place.featured).sort((a, b) => a.featured! - b.featured!);
+  // Thứ tự đã được máy chủ xáo trộn, nên mỗi lần tải trang là một lựa chọn khác.
+  const featured = all.filter((place) => place.featured);
+  const picks = all.filter((place) => place.images.length > 0).slice(0, 12);
 
   return (
     <main className="vt tb-home">
@@ -148,12 +150,12 @@ export default function HomeDiscovery({
         </div>
       </section>
 
-      {featured.length > 0 && <section className="vt-sec">
+      {picks.length > 0 && <section className="vt-sec">
         <header>
           <h2>{t("Địa điểm nên ghé")}</h2>
           <Link className="vt-link" href="/kham-pha">{t("Tất cả địa điểm")}{" "}<ArrowRight size={16} aria-hidden="true" /></Link>
         </header>
-        <PlaceGrid places={featured} saved={saved} toggle={toggle} />
+        <PlaceGrid places={picks} saved={saved} toggle={toggle} preview={{ wide: 2, narrow: 3 }} />
         <FoodPicker foods={all.filter((place) => place.category === "food")} />
       </section>}
 
@@ -201,7 +203,7 @@ export default function HomeDiscovery({
           <h2>{t("Cẩm nang địa phương")}</h2>
           <Link className="vt-link" href="/cam-nang">{t("Tất cả bài viết")}{" "}<ArrowRight size={16} aria-hidden="true" /></Link>
         </header>
-        <GuideGrid items={summaries.slice(0, 3)} />
+        <GuideGrid items={summaries.slice(0, 8)} preview={{ wide: 1, narrow: 2 }} />
       </section>
 
       <section className="home-cta">
