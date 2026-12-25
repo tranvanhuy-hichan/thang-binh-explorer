@@ -27,6 +27,7 @@ import "./globals.css";
 import "./travel.css";
 import "./theme.css";
 import "./tet.css";
+import { SITE_URL } from "@/lib/site-url";
 import TetDecor from "@/components/TetDecor";
 import { getSite } from "@/lib/content";
 import { SiteProvider } from "@/lib/site-context";
@@ -41,7 +42,9 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
+  // Xác minh quyền sở hữu trang với Google Search Console; gỡ đi là mất xác minh.
+  verification: { google: "l6RmeKIJuxIYnc2CvVVYRUi5uIv3Bjy5A0CzGzUjRCQ" },
   title: t("Thăng Bình Quê Tôi"),
   description: t("Bản đồ du lịch, ẩm thực và di sản Thăng Bình, Đà Nẵng."),
   applicationName: "Thăng Bình Quê Tôi",

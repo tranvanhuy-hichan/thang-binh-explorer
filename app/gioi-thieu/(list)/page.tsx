@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CountUp from "@/components/CountUp";
 import PeopleGrid from "@/components/PeopleGrid";
+import { SITE_URL } from "@/lib/site-url";
 import ThangBinhQuiz from "@/components/ThangBinhQuiz";
 import { getPerson, getSite, listCulture, listFacts, listPeople, listQuiz, listTimeline } from "@/lib/content";
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ nguoi?: string }> }) {
@@ -13,7 +14,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const slug = (await searchParams).nguoi;
   const person = slug ? await getPerson(slug) : undefined;
   if (person) {
-    return { title: t("{name} · Thăng Bình Quê Tôi", { name: person.name }), description: person.summary };
+    return { title: t("{name} · Thăng Bình Quê Tôi", { name: person.name }), description: person.summary, alternates: { canonical: `${SITE_URL}/gioi-thieu/${person.slug}` } };
   }
   return {
     title: t("Giới thiệu Thăng Bình · Thăng Bình Quê Tôi"),

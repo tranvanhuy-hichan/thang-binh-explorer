@@ -1,4 +1,5 @@
 "use client";
+import { usePathname, useRouter } from "next/navigation";
 import { useT } from "@/lib/i18n/client";
 import { usePageParams } from "@/lib/nav";
 import { firstYear, isLiving, type Person } from "@/lib/people";
@@ -10,7 +11,10 @@ const PARAM = "nguoi";
 /** Lưới danh nhân. Người đang xem nằm trên URL (?nguoi=…) để chia sẻ được và nút quay lại đóng được hộp thoại. */
 export default function PeopleGrid({ people }: { people: Person[] }) {
   const t = useT();
-  const slug = usePageParams().get(PARAM);
+  const router = useRouter();
+  const inPath = usePathname().match(/^\/gioi-thieu\/([^/]+)$/)?.[1];
+  // Bấm thẻ thì tên nằm ở ?nguoi=; vào thẳng địa chỉ riêng của một người thì nằm ngay trong đường dẫn.
+  const slug = usePageParams().get(PARAM) ?? inPath;
   const selected = people.find((p) => p.slug === slug);
 
   // Tách người đã khuất và người đang sống để người xem không nhầm, mỗi nhóm xếp theo thời gian.
@@ -21,13 +25,18 @@ export default function PeopleGrid({ people }: { people: Person[] }) {
   ];
 
   function open(next: string) {
-    history.pushState({ personDialog: true }, "", `?${PARAM}=${encodeURIComponent(next)}`);
+    history.pushState({ personDialog: true }, "", `/gioi-thieu?${PARAM}=${encodeURIComponent(next)}`);
   }
 
   function close() {
     // Mở bằng cách bấm thẻ thì lùi lại; vào thẳng bằng liên kết thì chỉ bỏ tham số, tránh rời trang.
     if (history.state?.personDialog) {
       history.back();
+      return;
+    }
+    // Đang ở địa chỉ riêng của một người thì phải chuyển hẳn về trang danh sách, chỉ đổi thanh địa chỉ thì các thẻ khác không mở được.
+    if (inPath) {
+      router.replace("/gioi-thieu", { scroll: false });
       return;
     }
     history.replaceState(null, "", location.pathname);

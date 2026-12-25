@@ -1220,3 +1220,13 @@ html main>.vt-sec:last-child{padding-bottom:32px;margin-bottom:0}
 .bt-alert:hover{background:#fdf1e4}
 .bt-alert+main .hm-inner{padding-top:calc(var(--mast-h) + 80px)}
 @media(max-width:620px){.bt-alert{right:var(--pad)}.bt-alert span{flex:1}}
+
+/* Máy tính: khung tìm kiếm và hàng thẻ chiếm nửa dưới, nên ảnh chỉ phủ phần trên rồi tan vào nền tối.
+   Nhờ vậy thuyền và đường chân trời nằm phía trên khung tìm kiếm. */
+@media(min-width:621px){
+  .hm-bg{bottom:auto;height:72%;object-position:center 68%!important;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .hm-shade{background:linear-gradient(90deg,rgba(4,18,13,.6) 0%,rgba(4,18,13,.28) 45%,rgba(4,18,13,0) 75%),linear-gradient(0deg,rgba(4,18,13,.9) 0%,rgba(4,18,13,.55) 28%,rgba(4,18,13,0) 48%)}
+}
+@media(min-width:621px) and (max-width:900px) and (orientation:portrait){
+  .hm-bg{height:52%}
+}
