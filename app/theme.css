@@ -136,6 +136,18 @@ a.hm-tab:hover{background:#dbe8dd}
 .vt-foot-owner a:hover{color:#fff}
 .vt-foot-admin{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #ffffff30;border-radius:50%;color:#cfe0d6}
 .vt-foot-admin:hover{color:#fff;background:#ffffff14}
+/* Chân trang gọn: ít khoảng trống, các mục sát nhau, thêm hàng số khẩn cấp. */
+html .vt-foot{padding:28px var(--pad) 16px}
+.vt-foot .vt-foot-in{gap:24px}
+.vt-foot .vt-foot-in h4{margin-bottom:8px}
+.vt-foot .vt-foot-in a{padding:2px 0;font-size:14px;line-height:1.5}
+.vt-foot-sos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff22;font-size:13px}
+.vt-foot-sos>span{margin-right:4px;color:var(--gold);font-weight:800}
+.vt-foot-sos a{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid #ffffff30;border-radius:4px}
+.vt-foot-sos a:hover{background:#ffffff14}
+.vt-foot .vt-foot-note{margin-top:14px;padding-top:12px}
+@media(min-width:621px){.vt-foot-credit{padding-right:76px}}
+@media(max-width:620px){.vt-foot .vt-foot-in a{padding:5.5px 0}.vt-foot-sos{display:grid;grid-template-columns:1fr 1fr}.vt-foot-sos>span{grid-column:1/-1}.vt-foot-sos a{padding:4px 10px;line-height:1.3}.vt-foot-sos a:last-child{grid-column:1/-1}}
 
 /* --- Chỉnh sửa sau lần xem thử --- */
 .mast nav{align-items:center}
@@ -872,7 +884,6 @@ dialog.pd{width:min(1040px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48
 .bt-map .leaflet-container,.bt-map .map-skeleton{width:100%;height:100%}
 .bt-pager{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:14px}
 .bt-pager a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border);border-radius:6px}
-.bt-alert{display:flex;gap:10px;align-items:center;justify-content:center;padding:11px 16px;background:#b3261e;color:#fff;font-weight:700;text-align:center}
 
 /* --- Trang cộng đồng --- */
 .cm>.pg-hero{padding-top:40px;padding-bottom:74px;margin-bottom:0}
@@ -1039,9 +1050,6 @@ dialog.pf .note-form .btn{display:inline-flex;justify-content:center;align-items
   .ti-hours{display:flex;overflow-x:auto;scrollbar-width:none}.ti-hours li{flex:0 0 58px}
   .ti-days li{grid-template-columns:80px 22px 32px 28px minmax(30px,1fr) 28px;gap:6px}
 }
-.hm-util{display:none}
-@media(max-width:620px){.hm-util{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#10231b;font-weight:800;font-size:14px}}
-
 /* Bản đồ mượt hơn: việc vẽ lại trên bản đồ không kéo theo cả trang, mục ngoài tầm nhìn trong danh sách không phải dựng. */
 .tb-map-explorer .map-frame{contain:layout paint style}
 .tb-map-explorer .results{contain:layout style}
@@ -1201,3 +1209,14 @@ html.has-bbar main.explorer.tb-map-explorer{height:calc(100dvh - var(--mast-h) -
 /* Ghim cơ quan cùng cỡ, cùng hình giọt nước với ghim địa điểm */
 .leaflet-marker-icon.office-pin span{width:32px;height:32px;border-width:2.5px;isolation:isolate;box-shadow:0 2px 6px #0000004d}
 .leaflet-marker-icon.office-pin span::after{content:"";position:absolute;left:50%;bottom:-7px;width:11px;height:11px;background:inherit;border:0;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;border-radius:0 0 3px 0;transform:translateX(-50%) rotate(45deg);z-index:-1}
+
+/* Trang chủ kết thúc bằng mục cẩm nang: không chừa khoảng lớn trước chân trang. */
+html main>.vt-sec:last-child{padding-bottom:32px;margin-bottom:0}
+
+/* Báo mùa bão lũ ở trang chủ: thẻ gọn ngay dưới thanh đầu trang (thanh này nổi trên ảnh), thẳng lề với nội dung. */
+.bt-alert{position:absolute;top:calc(var(--mast-h) + 14px);left:var(--pad);z-index:5;display:flex;align-items:center;gap:12px;max-width:calc(100% - var(--pad) * 2);min-height:48px;padding:6px 14px 6px 6px;border-radius:12px;background:#fff;color:#2a1712;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 10px 28px -12px #0009}
+.bt-alert i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:8px;background:#b3261e;color:#fff}
+.bt-alert>svg{flex:none;color:#b3261e}
+.bt-alert:hover{background:#fdf1e4}
+.bt-alert+main .hm-inner{padding-top:calc(var(--mast-h) + 80px)}
+@media(max-width:620px){.bt-alert{right:var(--pad)}.bt-alert span{flex:1}}

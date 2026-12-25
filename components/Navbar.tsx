@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, Building2 } from "lucide-react";
+import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, Building2, CloudSun } from "lucide-react";
 import LangSwitch from "./LangSwitch";
 const entries = [
   ["/", "Khám phá", Compass],
@@ -54,6 +54,7 @@ export default function Navbar() {
               );
             })}
             {/* Hai nút này chỉ hiện trong menu trên điện thoại; máy tính đã có ở góc phải. */}
+            <Link href="/tien-ich" className="only-menu"><CloudSun size={16} aria-hidden="true" />{t("Thời tiết, tiện ích")}</Link>
             <Link href="/cua-toi" className="only-menu"><Bookmark size={16} aria-hidden="true" />{t("Danh sách của tôi")}</Link>
             <Link href="/dong-gop" className="only-menu"><Plus size={16} aria-hidden="true" />{t("Ghi lại một nơi")}</Link>
           </nav>

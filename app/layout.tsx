@@ -14,7 +14,7 @@ import AutoGrow from "@/components/AutoGrow";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { getLocale, getT } from "@/lib/i18n/server";
 
-const splashCss = `#splash{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#0f6a43 0%,#0a4a2f 45%,#082f21 100%);color:#fff;transition:opacity .5s ease,visibility .5s}html.standalone #splash{display:flex}#splash.done{opacity:0;visibility:hidden;pointer-events:none}.sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}.sp-logo img{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 40px -8px #000a}.sp-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#f2b84b;animation:sp-spin 1s linear infinite}.sp-name{font:800 26px/1.1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}.sp-name i{font-style:normal;font-weight:500;color:#bcd7c8}.sp-sub{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fc4b1;margin-top:-8px}@keyframes sp-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp-ring{animation-duration:2.6s}}`;
+const splashCss = `#splash{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#c0241c 0%,#8f1313 45%,#4d0c0c 100%);color:#fff;transition:opacity .5s ease,visibility .5s}html.standalone #splash{display:flex}#splash.done{opacity:0;visibility:hidden;pointer-events:none}.sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}.sp-logo img{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 40px -8px #000a}.sp-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#f2b84b;animation:sp-spin 1s linear infinite}.sp-name{font:800 26px/1.1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}.sp-name i{font-style:normal;font-weight:500;color:#bcd7c8}.sp-sub{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fc4b1;margin-top:-8px}@keyframes sp-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp-ring{animation-duration:2.6s}}`;
 const splashJs = `(function(){var d=document.documentElement;d.classList.add("fx");var seen=0;try{seen=sessionStorage.getItem("tb-splash");sessionStorage.setItem("tb-splash","1")}catch(e){}if(/[?&]splash=1/.test(location.search)||(!seen&&(navigator.standalone||matchMedia("(display-mode: standalone)").matches)))d.classList.add("standalone");setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("done")},7000)})();`;
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource/be-vietnam-pro/vietnamese-600.css";
@@ -26,6 +26,8 @@ import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import "./travel.css";
 import "./theme.css";
+import "./tet.css";
+import TetDecor from "@/components/TetDecor";
 import { getSite } from "@/lib/content";
 import { SiteProvider } from "@/lib/site-context";
 
@@ -33,7 +35,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#082f21",
+  themeColor: "#7d1414",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -108,6 +110,7 @@ export default async function RootLayout({
           <div className="sp-sub">{t("Cẩm nang địa phương")}</div>
         </div>
         <SplashGate />
+        <TetDecor />
         <PwaManager />
         <ScrollFX />
         <Suspense>

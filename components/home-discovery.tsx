@@ -6,7 +6,7 @@ import Link from "next/link";
 import Form from "next/form";
 import HeroImg from "@/components/HeroImg";
 import { photo } from "@/lib/img";
-import { CloudSun, ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, MessageCircle, Plus, Search, ShieldCheck, Users } from "lucide-react";
+import { CloudSun, ArrowRight, CalendarDays, ChevronDown, Map as MapIcon, MapPin, Search, ShieldCheck, Users } from "lucide-react";
 import type { Festival, Place } from "@/types/database";
 import type { Summary } from "@/lib/guides";
 import { categories } from "@/lib/categories";
@@ -47,12 +47,10 @@ export default function HomeDiscovery({
         <HeroImg className="hm-bg" src={cover} position={site.banners.home?.crop} alt={t("Thuyền thúng trên biển Bình Minh lúc mặt trời lên")} />
         <div className="hm-shade" />
         <div className="hm-inner">
+          <p className="tet-greet">{t("Chúc mừng năm mới 2027")}</p>
           <h1 id="home-title">{t("Thăng Bình –")}<br />{t("biển xanh, làng quê,")}{" "}<em>{t("di sản.")}</em>
           </h1>
           <p className="hm-sub">{t(site.texts["home-hero"] ?? "")}</p>
-
-          {/* Điện thoại ẩn hàng tab trong khung tìm kiếm nên cần lối vào riêng. */}
-          <Link className="hm-util" href="/tien-ich"><CloudSun size={18} aria-hidden="true" />{t("Thời tiết, tiện ích")}<ArrowRight size={16} aria-hidden="true" /></Link>
 
           <Form className="hm-search" action="/kham-pha" role="search" aria-label={t("Tìm địa điểm ở Thăng Bình")}>
             <div className="hm-search-top">
@@ -208,21 +206,6 @@ export default function HomeDiscovery({
           <Link className="vt-link" href="/cam-nang">{t("Tất cả bài viết")}{" "}<ArrowRight size={16} aria-hidden="true" /></Link>
         </header>
         <GuideGrid items={summaries.slice(0, 8)} preview={{ wide: 1, narrow: 2 }} />
-      </section>
-
-      <section className="home-cta">
-        <div>
-          <h2>{t("Bạn biết thêm một nơi ở Thăng Bình?")}</h2>
-          <p>{t("Chia sẻ một quán ngon, lối ra biển hoặc câu chuyện về làng bạn.")}</p>
-        </div>
-        <div className="home-cta-links">
-          <Link className="btn" href="/dong-gop"><Plus size={17} aria-hidden="true" />{" "}{t("Ghi lại một nơi")}</Link>
-          <Link className="outline" href="/cong-dong">
-            <MessageCircle size={17} aria-hidden="true" />
-            <span className="home-cta-community-label">{t("Xem chia sẻ cộng đồng")}</span>
-            <span className="home-cta-community-short">{t("Cộng đồng")}</span>
-          </Link>
-        </div>
       </section>
     </main>
   );

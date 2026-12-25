@@ -7,6 +7,7 @@ import {
   BookOpen,
   Bookmark,
   Building2,
+  CloudSun,
   Compass,
   Home,
   Info,
@@ -28,6 +29,7 @@ const main = [
 ] as const;
 
 const more = [
+  { href: "/tien-ich", label: "Thời tiết, tiện ích", Icon: CloudSun },
   { href: "/lich-trinh", label: "Lịch trình", Icon: Route },
   { href: "/le-hoi", label: "Lễ hội", Icon: PartyPopper },
   { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed },

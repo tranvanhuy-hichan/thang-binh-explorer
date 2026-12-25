@@ -1,0 +1,32 @@
+/* Giao diện năm mới (Tết): đỏ son, vàng mai. Chỉ đổi màu và thêm trang trí, không đổi bố cục. */
+html:root{--accent:#b3231b;--green:#b3231b;--deep:#4d0c0c;--paper:#fdf7ec;--soft:#f8eddc;--border:#eadcc4;--ink:#2a1712;--muted:#7a6055;--gold:#f5c04a;--gold-d:#e2a12c;--bar-bg:#7d1414}
+.mast{background:rgba(125,20,20,.96);border-bottom:3px solid var(--gold)}
+.mast-over{background:linear-gradient(180deg,rgba(110,14,14,.85),rgba(110,14,14,0));border-bottom-color:transparent}
+.mast nav a{color:#ffe9d2}
+.scrolled .mast-over{background:rgba(125,20,20,.96);border-bottom-color:var(--gold)}
+@media(max-width:1050px){.mast .mast-inner nav.menu-open{background:#7d1414}}
+.float-cta{background:rgba(125,20,20,.96)}
+html .bbar{background:var(--bar-bg);border-top:2px solid var(--gold)}
+.vt-foot{background:#5a0f0f;border-top:4px solid var(--gold)}
+.hm-tab{color:#7d1414}
+a.hm-tab:hover{background:#f1dfc2}
+
+.mast .brand em,.vt-foot .brand em{color:#f6cfae}
+.vt-foot-note,.vt-foot .vt-foot-note{color:#d9ab97}
+.vt-foot-owner strong,.vt-foot-admin{color:#ffe9d2}
+html .bbar a:not(.on){color:#f3cdb4}
+.hm-field{background:#f8eddc}
+.hm-trust{background:#5a0f0fd9}
+
+.tet-greet{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 18px 8px 12px;border:1px solid var(--gold);border-radius:999px;background:#8f1313e0;color:#ffe7a8;font-weight:800;font-size:15px}
+.tet-greet::before{content:"";width:22px;height:22px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%280%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%2872%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28144%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28216%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28288%2012%2012%29%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20fill%3D%22%23d9621e%22/%3E%3C/svg%3E") center/contain no-repeat}
+.vt-foot-brand::after{content:"Chúc mừng năm mới · Xuân Đinh Mùi 2027";display:block;margin-top:12px;color:var(--gold);font-weight:800;font-size:14px}
+html[lang="en"] .vt-foot-brand::after{content:"Happy New Year · Spring 2027"}
+
+.tet-fall{position:fixed;inset:0;z-index:850;overflow:hidden;pointer-events:none}
+.tet-fall i{position:absolute;top:-40px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%280%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%2872%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28144%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28216%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ffc928%22%20transform%3D%22rotate%28288%2012%2012%29%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20fill%3D%22%23d9621e%22/%3E%3C/svg%3E") center/contain no-repeat;opacity:.85;animation:tet-fall linear infinite}
+.tet-fall i.is-peach{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%280%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%2872%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28144%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28216%2012%2012%29%22/%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%226%22%20rx%3D%224.6%22%20ry%3D%225.6%22%20fill%3D%22%23ff8fa3%22%20transform%3D%22rotate%28288%2012%2012%29%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20fill%3D%22%23c92a4b%22/%3E%3C/svg%3E")}
+@keyframes tet-fall{to{transform:translate3d(60px,calc(100dvh + 80px),0) rotate(420deg)}}
+@media(max-width:620px){.tet-fall i:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.tet-fall{display:none}}
+@media print{.tet-fall{display:none}}
