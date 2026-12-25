@@ -39,3 +39,7 @@ export const TripMap = fresh(dynamic(() => import("./TripMap"), {
   ssr: false,
   loading,
 }));
+export const FloodMap = fresh(dynamic(() => import("./FloodMap"), {
+  ssr: false,
+  loading,
+}));

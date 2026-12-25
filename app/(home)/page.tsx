@@ -4,6 +4,8 @@ import { shuffle } from "@/lib/shuffle";
 import { listPlaces } from "@/lib/places";
 import { listFestivals } from "@/lib/festivals";
 import { listItineraries } from "@/lib/content";
+import { isStormOn } from "@/lib/board";
+import StormAlert from "@/components/StormAlert";
 import HomeDiscovery from "@/components/home-discovery";
 export const dynamic = "force-dynamic";
 export default async function Page({
@@ -24,5 +26,6 @@ export default async function Page({
     listSummaries(),
     listItineraries(),
   ]);
-  return <HomeDiscovery summaries={shuffle(summaries)} itineraries={itineraries} all={shuffle(all)} festivals={festivals} />;
+  const isStorm = await isStormOn();
+  return <>{isStorm && <StormAlert />}<HomeDiscovery summaries={shuffle(summaries)} itineraries={itineraries} all={shuffle(all)} festivals={festivals} /></>;
 }

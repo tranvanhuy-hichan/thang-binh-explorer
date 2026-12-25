@@ -1,0 +1,32 @@
+"use client";
+import { useState } from "react";
+import { Layers } from "lucide-react";
+import { useT } from "@/lib/i18n/client";
+import { CircleMarker, MapContainer, Popup } from "react-leaflet";
+import { center } from "@/lib/geo";
+import { Base } from "./base";
+
+export type FloodPin = { id: string; lat: number; lng: number; body: string; when: string };
+
+export default function FloodMap({ pins }: { pins: FloodPin[] }) {
+  const t = useT();
+  const [style, setStyle] = useState<"satellite" | "streets">("satellite");
+  return (
+    <>
+    <button type="button" className="bt-layer" onClick={() => setStyle(style === "satellite" ? "streets" : "satellite")}>
+      <Layers size={16} aria-hidden="true" /> {style === "satellite" ? t("Bản đồ phố") : t("Ảnh vệ tinh")}
+    </button>
+    <MapContainer center={center} zoom={11} scrollWheelZoom={false}>
+      <Base style={style} />
+      {pins.map((pin) => (
+        <CircleMarker key={pin.id} center={[pin.lat, pin.lng]} radius={9} pathOptions={{ color: "white", weight: 2, fillColor: "#1565c0", fillOpacity: 1 }}>
+          <Popup>
+            <strong>{pin.when}</strong>
+            <div>{pin.body}</div>
+          </Popup>
+        </CircleMarker>
+      ))}
+    </MapContainer>
+    </>
+  );
+}

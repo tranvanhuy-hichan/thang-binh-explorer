@@ -5,12 +5,13 @@ import { sql } from "@/lib/db";
 import Sidebar, { type Counts } from "./sidebar";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  let counts: Counts = { places: 0, reports: 0, notes: 0 };
+  let counts: Counts = { places: 0, reports: 0, notes: 0, board: 0 };
   if (connected && (await isAdmin())) {
     const r = await sql<Counts>(
       `select (select count(*) from thangbinh.places where status='pending')::int as places,
         (select count(*) from thangbinh.reports where status='open')::int as reports,
-        (select count(*) from thangbinh.community_notes where status='pending')::int as notes`,
+        (select count(*) from thangbinh.community_notes where status='pending')::int as notes,
+        (select count(*) from thangbinh.board_posts where status='pending' and kind in ('ride','lost','flood') and expires_at>now())::int as board`,
     );
     counts = r.rows[0];
   }

@@ -6,7 +6,7 @@ import { BarChart3, BookOpen, Building2, Clock, ExternalLink, Flag, Menu, X, Has
 import { menu } from "@/lib/admin/menu";
 import { logout } from "../login/actions";
 
-export type Counts = { places: number; reports: number; notes: number };
+export type Counts = { places: number; reports: number; notes: number; board: number };
 const ICONS = { place: MapPin, flag: Flag, chat: MessageCircle, party: PartyPopper, book: BookOpen, route: Route, person: UserRound, quiz: HelpCircle, hash: Hash, clock: Clock, landmark: Landmark, map: Map, office: Building2, tags: Tags, banner: PanelTop, text: TextQuote, images: Images, chart: BarChart3, qr: QrCode, image: Image };
 
 export default function Sidebar({ counts }: { counts: Counts }) {
@@ -14,7 +14,7 @@ export default function Sidebar({ counts }: { counts: Counts }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   const current = menu.flatMap(([, items]) => [...items]).find(([slug]) => path.startsWith("/admin/" + slug))?.[1];
-  const waiting = counts.places + counts.reports + counts.notes;
+  const waiting = counts.places + counts.reports + counts.notes + counts.board;
   return (
     <aside className={"adm-side" + (open ? " open" : "")}>
       <button type="button" className="adm-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>

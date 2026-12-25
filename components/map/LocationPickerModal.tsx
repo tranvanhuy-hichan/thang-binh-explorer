@@ -14,6 +14,10 @@ type Props = {
   point: P | null;
   onClose: () => void;
   onConfirm: (p: P) => void;
+  /** Đổi tiêu đề khi không phải chọn một địa điểm. */
+  title?: string;
+  /** Khi mở từ trong một <dialog>, phải gắn vào chính dialog đó, nếu không sẽ bị nó che mất. */
+  container?: HTMLElement | null;
 };
 
 const PIN =
@@ -68,7 +72,7 @@ function Inner({
   );
 }
 
-export default function LocationPickerModal({ open, point, onClose, onConfirm }: Props) {
+export default function LocationPickerModal({ open, point, onClose, onConfirm, title, container }: Props) {
   const t = useT();
   
   const [mobile, setMobile] = useState(false),
@@ -131,11 +135,11 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
   if (!open) return null;
   const start = point || center;
   return createPortal(
-    <div className="pk" role="dialog" aria-modal="true" aria-label={t("Định vị địa điểm")}>
+    <div className="pk" role="dialog" aria-modal="true" aria-label={title ?? t("Định vị địa điểm")}>
       <div className="pk-box">
         <header className="pk-head">
           <div>
-            <b>{t("Định vị địa điểm")}</b>
+            <b>{title ?? t("Định vị địa điểm")}</b>
             <small>
               {mobile
                 ? t("Kéo bản đồ để ghim nằm đúng vị trí cần chọn.")
@@ -184,6 +188,6 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm }:
             <Check size={17} />{" "}{t("Xác nhận vị trí")}</button>
         </footer>
       </div>
-    </div>, document.body
+    </div>, container ?? document.body
   );
 }
