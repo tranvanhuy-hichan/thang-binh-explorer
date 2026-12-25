@@ -17,10 +17,17 @@ function Avatar({ p, size }: { p: Person; size?: "lg" }) {
   );
 }
 
-export default function PersonCard({ p, i }: { p: Person; i: number }) {
+export default function PersonCard({ p, i, onOpen }: { p: Person; i: number; onOpen: () => void }) {
   return (
+    // Vẫn là thẻ liên kết để mở được ở thẻ mới; bấm thường thì mở hộp thoại.
     <Link
       href={`/gioi-thieu/${p.slug}`}
+      data-dialog
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onOpen();
+      }}
       className="person-card"
       style={{ "--i": i } as React.CSSProperties}
     >

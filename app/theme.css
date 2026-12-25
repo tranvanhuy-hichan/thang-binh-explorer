@@ -835,3 +835,27 @@ main:not(.explorer){animation:none}
   .bbar a svg{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
   .bbar a.on svg{transform:translateY(-1px) scale(1.1)}
 }
+
+/* --- Hộp thoại danh nhân: khung ngang, ảnh cố định bên trái, tiểu sử cuộn bên phải --- */
+dialog.pd{width:min(1040px,calc(100vw - 48px));height:min(700px,calc(100dvh - 48px));max-width:none;max-height:none;padding:0;overflow:hidden;border-radius:14px;background:var(--paper)}
+.pd-box{position:relative;display:grid;grid-template-columns:320px minmax(0,1fr);height:100%}
+.pd-side{overflow-y:auto;padding:24px;border-right:1px solid var(--border);background:#fff}
+.pd-photo{display:block;width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;background:#ece8e1;margin-bottom:16px}
+.pd-side .person-avatar.lg{margin-bottom:16px}
+.pd-side h2{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 8px}
+.pd-side p.person-meta{color:var(--accent);margin:0 0 12px}
+.pd-main{overflow-y:auto;overscroll-behavior:contain;padding:52px 32px 28px;display:flex;flex-direction:column;gap:18px}
+.pd-main>*{flex:none}
+.pd-main p.pd-lead{margin:0;font-size:17px;line-height:1.65}
+.pd-main .person-page-body{margin:0}
+.pd-main .person-page-body p.prose{margin:0;color:#3b3d40}
+.pd-main .person-fig{margin:0}
+.pd-close{position:absolute;top:10px;right:14px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer}
+@media(max-width:768px){
+  dialog.pd{width:calc(100vw - 16px);height:calc(100dvh - 32px)}
+  .pd-box{display:block;overflow-y:auto}
+  .pd-side{border-right:0;border-bottom:1px solid var(--border);padding:16px;overflow:visible}
+  .pd-photo{width:min(240px,100%);margin-left:auto;margin-right:auto}
+  .pd-main{overflow:visible;padding:16px}
+  .pd-close{position:fixed;top:24px;right:18px}
+}

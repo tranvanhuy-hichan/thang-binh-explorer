@@ -28,6 +28,8 @@ export default function NavPending() {
     shown.current = here;
     if (nav.popped) {
       const y = scrolls.current.get(here);
+      // Dùng một lần: đóng hộp thoại cũng là "quay lại", không được kéo về vị trí cũ từ lần trước.
+      scrolls.current.delete(here);
       if (y !== undefined && Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: "instant" });
     }
     if (lastPath.current !== path) {

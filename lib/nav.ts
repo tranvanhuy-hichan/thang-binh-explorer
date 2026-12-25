@@ -28,7 +28,7 @@ export function onPop(listener: () => void) {
 export function readPageLink(event: MouseEvent) {
   const anchor = (event.target as Element).closest?.("a");
   const hasModifier = event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-  if (!anchor?.href || hasModifier || anchor.hasAttribute("download")) {
+  if (!anchor?.href || hasModifier || anchor.hasAttribute("download") || anchor.hasAttribute("data-dialog")) {
     return null;
   }
   if (anchor.target && anchor.target !== "_self") {

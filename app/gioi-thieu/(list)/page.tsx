@@ -5,16 +5,20 @@ import { photo } from "@/lib/img";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CountUp from "@/components/CountUp";
-import PersonCard from "@/components/PersonCard";
+import PeopleGrid from "@/components/PeopleGrid";
 import ThangBinhQuiz from "@/components/ThangBinhQuiz";
-import { getSite, listCulture, listFacts, listPeople, listQuiz, listTimeline } from "@/lib/content";
-export async function generateMetadata() {
+import { getPerson, getSite, listCulture, listFacts, listPeople, listQuiz, listTimeline } from "@/lib/content";
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ nguoi?: string }> }) {
   const t = await getT();
+  const slug = (await searchParams).nguoi;
+  const person = slug ? await getPerson(slug) : undefined;
+  if (person) {
+    return { title: t("{name} · Thăng Bình Quê Tôi", { name: person.name }), description: person.summary };
+  }
   return {
-  title: t("Giới thiệu Thăng Bình · Thăng Bình Quê Tôi"),
-  description:
-    t("Thăng Bình, Quảng Nam: vị trí, lịch sử hình thành và phát triển, văn hóa và sáu xã sau năm 2025."),
-};
+    title: t("Giới thiệu Thăng Bình · Thăng Bình Quê Tôi"),
+    description: t("Thăng Bình, Quảng Nam: vị trí, lịch sử hình thành và phát triển, văn hóa và sáu xã sau năm 2025."),
+  };
 }
 export default async function About() {
   const [t, locale] = await Promise.all([getT(), getLocale()]);
@@ -89,11 +93,7 @@ export default async function About() {
       <section className="ab-sec ab-patriots" data-reveal>
         <h2>{t("Người con Thăng Bình")}</h2>
         <p className="ab-lead">{t(site.texts["about-people"] ?? "")}</p>
-        <div className="person-grid" data-stagger data-reveal>
-          {people.map((p, i) => (
-            <PersonCard key={p.slug} p={p} i={i} />
-          ))}
-        </div>
+        <PeopleGrid people={people} />
         <p className="ab-note">{t("Thông tin tổng hợp từ Wikipedia và các nguồn mở, có thể chưa đầy đủ hoặc còn thiếu chính xác.")}</p>
       </section>
       <section className="ab-sec" data-reveal>
