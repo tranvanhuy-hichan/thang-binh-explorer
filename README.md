@@ -1,21 +1,40 @@
-# Thăng Bình Explorer
+# Thăng Bình Quê Tôi
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+[![Trang web](https://img.shields.io/badge/trang_web-thangbinhquetoi.vercel.app-8a1f1f)](https://thangbinhquetoi.vercel.app) [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)](https://nextjs.org/) [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![License: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 
-**Khám phá Thăng Bình cùng người địa phương.** Trang cộng đồng phi lợi nhuận giới thiệu du lịch, ẩm thực, di tích, lễ hội và cơ quan hành chính của sáu xã Thăng Bình, Thăng An, Thăng Trường, Thăng Điền, Thăng Phú và Đồng Dương (thuộc thành phố Đà Nẵng sau sắp xếp đơn vị hành chính năm 2025). Ai cũng có thể ghi lại một địa điểm; quản trị viên duyệt trước khi đăng.
+**Xem trang: https://thangbinhquetoi.vercel.app**
+
+Trang cộng đồng phi lợi nhuận về sáu xã Thăng Bình, Thăng An, Thăng Trường, Thăng Điền, Thăng Phú và Đồng Dương (thành phố Đà Nẵng): du lịch, ẩm thực, di tích, lễ hội, cùng những tiện ích bà con dùng hằng ngày. Ai cũng có thể ghi lại một địa điểm; quản trị viên duyệt trước khi đăng.
 
 ![Trang chủ](docs/screenshots/01-trang-chu.jpg)
 
 ## Tính năng
 
-- **Khám phá**: lọc theo danh mục (du lịch, ăn uống, vui chơi, di tích), theo xã, tìm kiếm không dấu (hỗ trợ cả tên xã cũ và mới).
-- **Bản đồ**: Leaflet, nền Phố/Vệ tinh/Địa hình/Sáng/Tối, mỗi xã một màu, **gom cụm ghim khi thu nhỏ** và hiện đầy đủ khi phóng to, giới hạn vùng xem quanh Thăng Bình, lớp ranh giới xã hiện tại và xã trước sáp nhập.
-- **Trang địa điểm**: mô tả có mục, thông tin giờ mở cửa/giá, nguồn tham khảo, ghi chú độ chính xác vị trí, ảnh (Cloudinary hoặc ảnh vệ tinh Mapbox khi chưa có ảnh), chỉ đường, báo sai thông tin, chia sẻ ghi chú cộng đồng.
-- **Lễ hội và Giới thiệu**: lịch lễ hội có nguồn, lịch sử, số liệu từng xã, danh nhân.
-- **Cơ quan**: danh bạ 36 cơ quan (UBND, Trung tâm Phục vụ hành chính công, Đảng ủy, HĐND, Công an, Ban Chỉ huy quân sự) kèm điện thoại, địa chỉ; cơ quan đã ghim hiện trên bản đồ với biểu tượng riêng theo loại.
-- **Đóng góp**: biểu mẫu hai cột có xem trước trực tiếp, xã mới/xã cũ dạng chọn phụ thuộc, giờ mở cửa dạng chọn, tải tối đa 3 ảnh.
-- **Quản trị** (`/admin`): thanh bên, giao diện toàn chiều ngang; danh sách, trang thêm và trang sửa riêng cho mọi loại nội dung (tiếng Việt cạnh tiếng Anh); duyệt địa điểm, báo cáo và chia sẻ.
-- Chuyển động khi cuộn, đếm số, parallax; tôn trọng `prefers-reduced-motion`.
+### Khám phá quê
+
+- **Địa điểm**: lọc theo danh mục và xã, tìm kiếm không dấu (hiểu cả tên xã cũ và mới).
+- **Trang địa điểm**: bài viết có nguồn, ảnh, giờ mở cửa và giá, độ chính xác vị trí, chỉ đường, thuyết minh bằng giọng máy, gửi thêm ảnh, báo thông tin sai.
+- **Bản đồ**: nền Địa hình và Vệ tinh, ranh giới sáu xã, ghi Hoàng Sa và Trường Sa (Việt Nam), đường đi và khoảng cách ngay trên bản đồ.
+- **Lễ hội, lịch trình, giới thiệu**: đếm ngược theo âm lịch, thêm vào lịch điện thoại, tự tạo lịch trình rồi chia sẻ, lịch sử và danh nhân.
+
+### Tiện ích hằng ngày (`/tien-ich`)
+
+- **Lịch cúp điện** 7 ngày tới, tự cập nhật lúc 4 giờ sáng.
+- **Bão, lũ**: bão trên Biển Đông, mưa gió 5 ngày, tin bà con báo ngập.
+- **Giá xăng dầu** Petrolimex, **tỷ giá** Vietcombank, thời tiết, ngày âm.
+- **Cơ quan** sáu xã, số khẩn cấp và liên kết dịch vụ công.
+
+### Cộng đồng
+
+- **Bảng tin**: đi chung xe, tìm đồ thất lạc, báo chỗ ngập.
+- **Trợ lý AI** trả lời về địa điểm, lễ hội, cơ quan, lịch cúp điện dựa trên nội dung của trang.
+- **Đóng góp** địa điểm kèm ảnh, có xem trước.
+
+### Quản trị (`/admin`)
+
+Duyệt địa điểm, ảnh, tin, báo cáo (AI gắn cờ bài đáng ngờ); sửa mọi nội dung bằng tiếng Việt và tiếng Anh; bật chế độ mùa bão; thống kê ẩn danh và mã QR đặt tại chỗ.
+
+Trang có bản tiếng Anh (nút VI/EN), giao diện Tết, dùng tốt trên điện thoại và có [ứng dụng Android, iOS](mobile/README.md).
 
 | Khám phá | Địa điểm |
 | --- | --- |
@@ -23,15 +42,24 @@
 | **Bản đồ** | **Lễ hội** |
 | ![Bản đồ](docs/screenshots/04-ban-do.jpg) | ![Lễ hội](docs/screenshots/05-le-hoi.jpg) |
 
-- **Tiếng Anh**: nút VI/EN, hoặc thêm `?lang=en` vào liên kết. Câu giao diện ở `lib/i18n/dict.ts`; bản dịch nội dung ở cột `i18n` trong DB, sửa ngay trong trang sửa từng mục. Chọn ngôn ngữ bằng cookie nên công cụ tìm kiếm chỉ lập chỉ mục bản tiếng Việt.
-- **Đếm ngược lễ hội** theo âm lịch hoặc dương lịch, tải tệp `.ics` thêm vào lịch điện thoại.
-- **Lịch trình**: tự tạo theo thời gian và sở thích, bản đồ đánh số, chia sẻ bằng liên kết, lưu để xem khi mất sóng.
-- **Gần tôi** (`/gan-toi`), **thuyết minh bằng giọng máy** kèm mã QR in đặt tại chỗ, **ảnh hộ chiếu** 6 xã.
-- **Quản trị nội dung**: địa điểm, lễ hội, cẩm nang, lịch trình, danh nhân, câu đố, trang giới thiệu, xã, cơ quan, ảnh đầu trang, đoạn văn, thư viện ảnh; **thống kê** ẩn danh theo ngày và mã QR.
+![Tiện ích](docs/screenshots/06-tien-ich.jpg)
+
+## Nguồn dữ liệu tự động
+
+| Dữ liệu | Nguồn |
+| --- | --- |
+| Lịch cúp điện | Điện lực miền Trung, qua [danang.plus](https://danang.plus) |
+| Bão | [GDACS](https://www.gdacs.org) |
+| Thời tiết, mưa, gió | [Open-Meteo](https://open-meteo.com) |
+| Giá xăng dầu | [Petrolimex](https://www.petrolimex.com.vn) |
+| Tỷ giá | [Vietcombank](https://www.vietcombank.com.vn) |
+| Đường đi | [OSRM](https://project-osrm.org) |
+
+Các nguồn này có thể đổi cách cung cấp; khi không lấy được, trang báo rõ. Cảnh báo bão lũ là tổng hợp tự động, không thay bản tin của cơ quan khí tượng.
 
 ## Công nghệ
 
-Next.js 15 (App Router, server actions, middleware) · React 19 · TypeScript strict · Tailwind CSS 3 + CSS thủ công · Leaflet / React Leaflet / leaflet.markercluster · PostgreSQL (truy vấn trực tiếp bằng `pg`) · Cloudinary (tải ảnh có ký phía máy chủ) · Mapbox (ô nền, ảnh vệ tinh) · lucide-react.
+Next.js 15 (App Router, server actions, middleware) · React 19 · TypeScript strict · Tailwind CSS 3 + CSS thủ công · Leaflet / React Leaflet · PostgreSQL (truy vấn trực tiếp bằng `pg`) · Cloudinary (tải ảnh có ký phía máy chủ) · Esri (bản đồ nền) · Mapbox (ảnh vệ tinh khi địa điểm chưa có ảnh) · Vercel Cron · lucide-react.
 
 ## Bắt đầu nhanh
 
@@ -60,12 +88,14 @@ Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong 
 | `AI_BASE_URL`, `AI_MODELS` | Tùy chọn | Đổi nhà cung cấp AI kiểu OpenAI; mặc định mô hình miễn phí của OpenRouter |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Tùy chọn | Token công khai Mapbox cho ảnh vệ tinh của địa điểm chưa có ảnh |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Tùy chọn | Thông báo đóng góp mới |
+| `CRON_SECRET` | Khi tự cập nhật lịch cúp điện | Bảo vệ `/api/cron/outages` mà Vercel Cron gọi |
+| `NOTIFY_SECRET` | Tùy chọn | Bảo vệ `/api/notify` |
 | `SITE_URL` | Khuyến nghị | URL công khai (Open Graph, cờ Secure của cookie) |
 
 ## Cấu trúc thư mục
 
 ```
-app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, gioi-thieu, co-quan, dong-gop, admin, api)
+app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, lich-trinh, tien-ich, cong-dong, admin, api)
 components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
 lib/            Truy cập DB, khai báo trang quản trị (lib/admin), thời gian, giới hạn tần suất
 db/             schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
