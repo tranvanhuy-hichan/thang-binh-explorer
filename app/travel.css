@@ -1202,7 +1202,7 @@ main.reading{padding-bottom:80px}
   }
   .tb-map-place-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 44px 44px;
     flex: none;
     gap: 8px;
   }
@@ -1214,6 +1214,21 @@ main.reading{padding-bottom:80px}
     border-radius: 10px;
     font-size: 13px;
     white-space: nowrap;
+  }
+  .tb-map-place-actions .rt-action {
+    gap: 6px;
+    transform: none;
+  }
+  .tb-map-place-actions .tb-map-detail {
+    padding: 0;
+  }
+  .tb-map-place-actions .rt-action[aria-pressed="true"] {
+    border-color: #1a73e8;
+    background: #eef5ff;
+    color: #1a73e8;
+  }
+  .tb-map-explorer.has-selection.sheet-1:has(.rt-mini) {
+    --map-sheet-snap: min(256px, 58%);
   }
   .tb-map-place-actions .tb-map-save {
     padding: 0;

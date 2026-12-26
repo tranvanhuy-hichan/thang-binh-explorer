@@ -1,3 +1,4 @@
+import Empty from "../empty";
 import Link from "next/link";
 import { sql, iso } from "@/lib/db";
 import { ago } from "@/lib/time";
@@ -18,7 +19,7 @@ export default async function Page() {
   return (
     <main className="document ad">
       <h1>Báo cáo</h1>
-      {!rows.length && <p>Chưa có báo cáo.</p>}
+      {!rows.length && <Empty icon="flag" title="Chưa có báo cáo" hint="Khi người xem báo một địa điểm sai thông tin, báo cáo sẽ hiện ở đây." />}
       <Paged as="ul" size={20} className="al">
         {rows.map((r) => (
           <li key={r.id} className="al-note">

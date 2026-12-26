@@ -36,6 +36,8 @@ import { useSavedPlaces } from "./place-grid";
 import { ThangBinhMap } from "./map/MapWrapper";
 import { findCommune } from "@/lib/communes";
 import { useSite } from "@/lib/site-context";
+import RouteInfo, { RouteActionButton, RouteSummary } from "./map/RouteInfo";
+import { useRoute } from "./map/useRoute";
 const keys = Object.keys(categories) as PlaceCategory[];
 export function Badge({ place }: { place: Place }) {
   const t = useT();
@@ -111,6 +113,7 @@ export default function ExplorerClient({
   const officeTitle = activeOffices.length === 1 ? activeOffices[0].title : t("{n} cơ quan", { n: activeOffices.length });
   const officeArea = [...new Set(activeOffices.map((office) => t("Xã {name}", { name: office.name })))].join(" · ");
   const location = active ? visitLocation(active) : null;
+  const way = useRoute(active ? { lat: active.lat, lng: active.lng } : null);
   const mapArea = area || suggestedCommune?.name || "";
   const resultCount = [
     !officeMode && t("{n} địa điểm", { n: matches.length }),
@@ -343,9 +346,11 @@ export default function ExplorerClient({
               <div className="tb-map-place-photo"><PlacePhoto place={active} /></div>
               <div><Badge place={active} /><p>{active.short_description}</p></div>
             </div>
+            <RouteSummary state={way} />
             <div className="tb-map-place-actions">
               <a className="btn" href={location.href} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" />{" "}{t("Chỉ đường")}</a>
-              <Link className="outline" href={`/dia-diem/${active.slug}`}>{t("Chi tiết")}{" "}<ArrowUpRight size={15} aria-hidden="true" /></Link>
+              <RouteActionButton state={way} />
+              <Link className="outline tb-map-detail" href={`/dia-diem/${active.slug}`} aria-label={t("Chi tiết")} title={t("Chi tiết")}><ArrowUpRight size={18} aria-hidden="true" /></Link>
               <button className="outline tb-map-save" aria-label={(saved.includes(active.id) ? t("Bỏ lưu ") : t("Lưu ")) + active.name} aria-pressed={saved.includes(active.id)} onClick={() => toggle(active.id)}>
                 <Bookmark size={18} fill={saved.includes(active.id) ? "currentColor" : "none"} />
               </button>
@@ -495,6 +500,7 @@ export default function ExplorerClient({
           selectionRevision={selectionRevision}
           layers={layers}
           setLayers={setLayers}
+          route={way.route}
         />
         {activeOffices.length > 0 && <div className="selection panel tb-map-office-selection">
           <button className="close" onClick={closePlace} aria-label={t("Đóng thông tin cơ quan")}><X size={16} /></button>
@@ -531,6 +537,7 @@ export default function ExplorerClient({
                   {t(location.label)}
                 </a>
               </div>
+              <RouteInfo state={way} />
             </div>
           </div>
         )}

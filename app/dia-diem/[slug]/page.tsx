@@ -22,6 +22,8 @@ import { PlaceMiniMap } from "@/components/map/MapWrapper";
 import { CopyCoords } from "@/components/DetailExtras";
 import { getSite } from "@/lib/content";
 import PlacePhotos from "@/components/PlacePhotos";
+import PlaceSuggest from "@/components/PlaceSuggest";
+import { MAX_PLACE_IMAGES } from "@/lib/suggestions";
 import { photo } from "@/lib/img";
 import type { Place } from "@/types/database";
 
@@ -73,7 +75,7 @@ export default async function Detail({ params }: Props) {
   return (
     <>
     <main className="document pl">
-      <PlacePhotos key={place.id} name={place.name} shots={shots} color={category.color}>
+      <PlacePhotos key={place.id + ":" + place.images.length} name={place.name} shots={shots} color={category.color}>
         <Crumbs path="/dia-diem" label={place.name} />
         <header className="pl-head">
           <p className="pl-tags">
@@ -131,6 +133,7 @@ export default async function Detail({ params }: Props) {
           <div className="pl-map">
             <PlaceMiniMap lat={place.lat} lng={place.lng} name={place.name} category={place.category} directions={location.href} approximate={location.approximate} />
           </div>
+          <PlaceSuggest placeId={place.id} canSendPhoto={place.images.length < MAX_PLACE_IMAGES} />
         </aside>
       </div>
 

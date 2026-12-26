@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import Empty from "./empty";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { photo } from "@/lib/img";
-import { Check, ExternalLink, Pencil, Search, X } from "lucide-react";
+import { Check, EllipsisVertical, ExternalLink, Pencil, Plus, Search, X } from "lucide-react";
 import { normalize } from "@/lib/geo";
 import { moderate } from "./actions";
 import Paged from "@/components/Paged";
@@ -10,7 +11,7 @@ import Paged from "@/components/Paged";
 export type Item = { id: string; title: string; sub: string; image?: string; status?: string; group?: string; href?: string; missingEn: boolean };
 const STATUS: Record<string, string> = { approved: "Đã đăng", pending: "Chờ duyệt / ẩn", rejected: "Từ chối" };
 
-export default function ResourceList({ slug, items, filterStatus, groupAll }: { slug: string; items: Item[]; filterStatus?: boolean; groupAll?: string }) {
+export default function ResourceList({ slug, items, filterStatus, groupAll, canCreate }: { slug: string; items: Item[]; filterStatus?: boolean; groupAll?: string; canCreate?: boolean }) {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
   const [group, setGroup] = useState("");
@@ -21,6 +22,17 @@ export default function ResourceList({ slug, items, filterStatus, groupAll }: { 
   const term = normalize(q);
   const rows = items.filter((x) => (!status || x.status === status) && (!group || x.group === group) && (!onlyMissing || x.missingEn) && normalize(x.title + " " + x.sub).includes(term));
   const missing = items.filter((x) => x.missingEn).length;
+
+  // Chạm ra ngoài thì đóng menu ba chấm đang mở.
+  useEffect(() => {
+    function closeMenus(event: PointerEvent) {
+      for (const menu of document.querySelectorAll<HTMLDetailsElement>(".al-more[open]")) {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", closeMenus);
+    return () => document.removeEventListener("pointerdown", closeMenus);
+  }, []);
 
   async function quick(action: string, id: string) {
     setBusy(true);
@@ -37,6 +49,8 @@ export default function ResourceList({ slug, items, filterStatus, groupAll }: { 
     <>
       <div className="al-filter">
         <label><Search size={16} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm theo tên" aria-label="Tìm" /></label>
+        {/* Điện thoại: nút thêm đứng cạnh ô tìm cho đỡ tốn một hàng. */}
+        {canCreate && <Link className="btn al-add" href={`/admin/${slug}/moi`}><Plus size={16} aria-hidden="true" />Thêm</Link>}
         {groupAll && (
           <select value={group} onChange={(e) => setGroup(e.target.value)} aria-label={groupAll}>
             <option value="">{groupAll} ({items.length})</option>
@@ -52,7 +66,7 @@ export default function ResourceList({ slug, items, filterStatus, groupAll }: { 
         {missing > 0 && <label className="al-check"><input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />Thiếu tiếng Anh ({missing})</label>}
       </div>
       {message && <p role="status">{message}</p>}
-      {!rows.length && <p>Không có mục nào.</p>}
+      {!rows.length && <Empty icon="search" title="Không có mục nào" hint="Thử đổi từ khoá hoặc bộ lọc." />}
       <Paged as="ul" size={20} className={"al" + (items.some((x) => x.image) ? "" : " al-noimg")} resetKey={[q, status, group, onlyMissing].join("|")}>
         {rows.map((x) => {
           const href = `/admin/${slug}/${encodeURIComponent(x.id)}`;
@@ -70,8 +84,15 @@ export default function ResourceList({ slug, items, filterStatus, groupAll }: { 
               <div className="al-actions">
                 {filterStatus && slug === "dia-diem" && x.status === "pending" && (
                   <>
-                    <button className="btn" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={15} />Duyệt</button>
-                    <button className="outline" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={15} />Từ chối</button>
+                    <button className="btn al-quick" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={15} />Duyệt</button>
+                    <button className="outline al-quick" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={15} />Từ chối</button>
+                    <details className="al-more">
+                      <summary aria-label="Duyệt hoặc từ chối" title="Duyệt hoặc từ chối"><EllipsisVertical size={18} aria-hidden="true" /></summary>
+                      <div>
+                        <button type="button" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={16} aria-hidden="true" />Duyệt</button>
+                        <button type="button" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={16} aria-hidden="true" />Từ chối</button>
+                      </div>
+                    </details>
                   </>
                 )}
                 {x.href && <a className="outline" href={x.href} target="_blank" rel="noreferrer" aria-label="Xem trên trang web" title="Xem trên trang web"><ExternalLink size={15} /></a>}

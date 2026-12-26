@@ -4,17 +4,17 @@ import { Layers } from "lucide-react";
 import { useT } from "@/lib/i18n/client";
 import { CircleMarker, MapContainer, Popup } from "react-leaflet";
 import { center } from "@/lib/geo";
-import { Base } from "./base";
+import { Base, type BaseKey } from "./base";
 
 export type FloodPin = { id: string; lat: number; lng: number; body: string; when: string };
 
 export default function FloodMap({ pins }: { pins: FloodPin[] }) {
   const t = useT();
-  const [style, setStyle] = useState<"satellite" | "streets">("streets");
+  const [style, setStyle] = useState<BaseKey>("outdoors");
   return (
     <>
-    <button type="button" className="bt-layer" onClick={() => setStyle(style === "satellite" ? "streets" : "satellite")}>
-      <Layers size={16} aria-hidden="true" /> {style === "satellite" ? t("Bản đồ phố") : t("Ảnh vệ tinh")}
+    <button type="button" className="bt-layer" onClick={() => setStyle(style === "satellite" ? "outdoors" : "satellite")}>
+      <Layers size={16} aria-hidden="true" /> {style === "satellite" ? t("Bản đồ địa hình") : t("Ảnh vệ tinh")}
     </button>
     <MapContainer center={center} zoom={11} scrollWheelZoom={false}>
       <Base style={style} />

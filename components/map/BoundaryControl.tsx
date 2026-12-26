@@ -2,18 +2,22 @@
 import { useT } from "@/lib/i18n/client";
 import { Layers, ChevronUp } from "lucide-react";
 import { useState } from "react";
-import { availableBases, type BaseKey } from "./base";
+import { baseStyles, type BaseKey } from "./base";
 export type LayersState = { current: boolean; old: boolean; fill: boolean };
 export default function BoundaryControl({
   layers,
   change,
   base,
   setBase,
+  roads,
+  setRoads,
 }: {
   layers: LayersState;
   change: (v: LayersState) => void;
   base: BaseKey;
   setBase: (v: BaseKey) => void;
+  roads: boolean;
+  setRoads: (v: boolean) => void;
 }) {
   const t = useT();
   
@@ -26,6 +30,7 @@ export default function BoundaryControl({
         aria-expanded={open}
         aria-controls="tb-map-layers"
         aria-label={t("Lớp bản đồ")}
+        title={t("Lớp bản đồ")}
       >
         <Layers size={18} /> <span>{t("Lớp bản đồ")}</span>
         <ChevronUp
@@ -38,7 +43,7 @@ export default function BoundaryControl({
         <div className="boundary-body" id="tb-map-layers">
           <p className="base-label">{t("Nền bản đồ")}</p>
           <div className="base-pick" role="radiogroup" aria-label={t("Nền bản đồ")}>
-            {availableBases().map((b) => (
+            {baseStyles.map((b) => (
               <button
                 key={b.key}
                 role="radio"
@@ -46,10 +51,16 @@ export default function BoundaryControl({
                 className={base === b.key ? "on" : ""}
                 onClick={() => setBase(b.key)}
               >
-                {t(b.label)}
+                <img src={b.preview} alt="" width={256} height={256} loading="lazy" />
+                <span>{t(b.label)}</span>
               </button>
             ))}
           </div>
+          <label>
+            <span className="road-mark" />
+            {t("Giao thông")}
+            <input type="checkbox" checked={roads} onChange={(e) => setRoads(e.target.checked)} />
+          </label>
           <p className="base-label">{t("Ranh giới")}</p>
           {(["current", "old"] as const).map((k) => (
             <label key={k}>

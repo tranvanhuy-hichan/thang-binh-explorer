@@ -1,3 +1,4 @@
+import { MAX_PLACE_IMAGES } from "@/lib/suggestions";
 import "server-only";
 import { sql } from "@/lib/db";
 import { categories } from "@/lib/categories";
@@ -51,7 +52,7 @@ export async function resources(): Promise<Resource[]> {
           location({ required: true, bounded: false }),
         ] },
         { title: "Tham quan", fields: [t("opening_hours", "Giờ mở cửa", { en: true }), t("price_range", "Khoảng giá", { en: true })] },
-        { title: "Ảnh và nguồn", fields: [{ name: "images", label: "Ảnh địa điểm", type: "images", max: 3 }, sources] },
+        { title: "Ảnh và nguồn", fields: [{ name: "images", label: "Ảnh địa điểm", type: "images", max: MAX_PLACE_IMAGES }, sources] },
         { title: "Người đóng góp và ghi chú", fields: [
           t("contributor_name", "Người đóng góp", { maxLength: 80 }), area("contributor_note", "Lời người đóng góp", { en: true }),
           area("admin_note", "Ghi chú quản trị (chỉ quản trị viên thấy)"),
@@ -84,6 +85,12 @@ export async function resources(): Promise<Resource[]> {
           location(), sources,
         ] },
       ],
+    },
+    {
+      slug: "ghim-ban-do", label: "Ghim trên bản đồ", singular: "ghim", store: content("marker"), keyFrom: "name",
+      title: (d) => s(d.name), sub: (d) => join(d.lat, d.lng),
+      sections: [main([t("name", "Tên hiện trên bản đồ", { required: true, en: true, maxLength: 80 }), position, location({ required: true, bounded: false }),
+        { name: "view", label: "Hiện khi nào", type: "select", options: [["", "Chỉ khi phóng gần"], ["always", "Luôn hiện"]] }])],
     },
     {
       slug: "cam-nang", label: "Cẩm nang", singular: "bài viết", store: { kind: "guides" }, keyFrom: "name",

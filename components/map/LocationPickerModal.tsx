@@ -78,7 +78,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm, t
   
   const [mobile, setMobile] = useState(false),
     [sel, setSel] = useState<P | null>(point),
-    [style, setStyle] = useState<BaseKey>("streets"),
+    [style, setStyle] = useState<BaseKey>("outdoors"),
     [target, setTarget] = useState<P | null>(null),
     [msg, setMsg] = useState(""),
     [locating, setLocating] = useState(false);
@@ -172,7 +172,7 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm, t
             </button>
             <button
               type="button"
-              onClick={() => setStyle(style === "streets" ? "satellite" : "streets")}
+              onClick={() => setStyle(style === "outdoors" ? "satellite" : "outdoors")}
               aria-label={t("Đổi kiểu bản đồ")}
               className={style === "satellite" ? "on" : ""}
             >

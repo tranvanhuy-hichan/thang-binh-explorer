@@ -16,7 +16,7 @@ export default function TripMap({ stops }: { stops: Stop[] }) {
       bounds={L.latLngBounds(points).pad(0.25)}
       scrollWheelZoom={false}
     >
-      <Base style="streets" />
+      <Base />
       <Polyline positions={points} pathOptions={{ color: "#15765c", weight: 3, dashArray: "6 8" }} />
       {stops.map((s, i) => (
         <Marker key={i} position={[s.lat, s.lng]} icon={pin(i + 1)} title={`${i + 1}. ${s.name}`}>

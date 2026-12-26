@@ -81,7 +81,7 @@ export default function NavPending() {
   if (!target) return null;
   const admin = /^\/admin(\/|$)/.test(target);
   return (
-    <div className={"nav-pending" + (admin ? " adm-content" : "") + (target === "/" ? " is-home" : "")}>
+    <div className={"nav-pending" + (admin ? " adm-content" : "") + (target === "/" ? " is-home" : "") + (target === "/login" ? " is-login" : "")}>
       <Skeleton path={target} />
     </div>
   );

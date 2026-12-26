@@ -56,8 +56,7 @@ Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong 
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Khi dùng `/admin` | Tài khoản quản trị |
 | `ADMIN_SESSION_SECRET` | Khi dùng `/admin` | Khóa ký cookie, từ 32 ký tự |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Khi tải ảnh | Cloudinary |
-| `NEXT_PUBLIC_MAPBOX_TOKEN` | Tùy chọn | Token công khai Mapbox cho ô nền và ảnh vệ tinh |
-| `NEXT_PUBLIC_MAP4D_KEY` | Tùy chọn | Thêm nền Map4D |
+| `NEXT_PUBLIC_MAPBOX_TOKEN` | Tùy chọn | Token công khai Mapbox cho ảnh vệ tinh của địa điểm chưa có ảnh |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Tùy chọn | Thông báo đóng góp mới |
 | `SITE_URL` | Khuyến nghị | URL công khai (Open Graph, cờ Secure của cookie) |
 
@@ -145,7 +144,7 @@ Tạo bot qua BotFather, mở cuộc hội thoại hoặc thêm bot vào nhóm q
 
 ### Nguồn bản đồ và ảnh
 
-Khung nhìn địa phương dùng ảnh nền kết xuất từ vector OpenFreeMap để mở bản đồ ngay cả khi dịch vụ raster gián đoạn. Người dùng chọn được nền Phố, Vệ tinh, Địa hình, Sáng, Tối (ô nền raster Mapbox khi có token, OSM/Esri khi không). Mức phục vụ của tile công cộng phụ thuộc nhà cung cấp. [OpenFreeMap](https://openfreemap.org/) · [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright) · [Mapbox](https://www.mapbox.com/about/maps/) · [Chính sách tile OSM](https://operations.osmfoundation.org/policies/tiles/)
+Bản đồ có hai nền Địa hình và Vệ tinh, đều lấy từ Esri và phủ thêm lớp đường. Riêng nền Địa hình khi phóng gần quanh Thăng Bình lấy ảnh đường của OpenStreetMap. Không dùng bản đồ OpenStreetMap hay Mapbox cho vùng biển đảo vì ở đó các nguồn này ghi tên đơn vị hành chính Trung Quốc đặt. Đường đi lấy từ OSRM, thời gian ước tính theo xe máy 40 km/h. [© Esri](https://www.esri.com/) · [© OpenStreetMap contributors, ODbL](https://www.openstreetmap.org/copyright)
 
 Ảnh dưới đây đã được chuyển sang WebP. Ảnh có giấy phép CC BY-SA tiếp tục được phân phối theo cùng giấy phép.
 

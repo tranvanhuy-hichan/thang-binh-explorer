@@ -16,13 +16,18 @@ import type { Place } from "@/types/database";
 import { categories } from "@/lib/categories";
 import BoundaryControl from "./BoundaryControl";
 import type { LayersState } from "./BoundaryControl";
-import { Base, availableBases, type BaseKey } from "./base";
+import { Base, baseStyles, type BaseKey } from "./base";
 import { OfficeLayer } from "./OfficeLayer";
 import PlacePins from "./PlacePins";
 import SmoothWheelZoom from "./SmoothWheelZoom";
 import type { Office } from "@/lib/guides";
 import UserLocation from "./UserLocation";
+import RouteLine from "./RouteLine";
+import SiteMarkers from "./SiteMarkers";
+import type { Route } from "@/lib/route";
 type Props = {
+  /** Đường đi đang xem, từ chỗ người dùng tới điểm đã chọn. */
+  route?: Route | null;
   offices: Office[];
   officeMode: boolean;
   places: Place[];
@@ -36,10 +41,9 @@ type Props = {
   layers: LayersState;
   setLayers: (x: LayersState) => void;
 };
-const DESKTOP_MIN_ZOOM = 11;
-const MOBILE_MIN_ZOOM = 9;
+/** Thu nhỏ được tới mức thấy cả thế giới; không giới hạn vùng kéo bản đồ. */
+const MIN_ZOOM = 3;
 const MOBILE_MAP_QUERY = "(max-width: 1023px)";
-const REGION_BOUNDS: L.LatLngTuple[] = [[15.1, 107.75], [16.4, 108.95]];
 const OVERVIEW_CENTER: L.LatLngTuple = [15.71, 108.365];
 const overviewZoom = () => matchMedia(MOBILE_MAP_QUERY).matches ? 11 : 12;
 /** Mỗi xã một màu riêng để dễ phân biệt. */
@@ -149,14 +153,11 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
   }, [map]);
   const locate = (point: L.LatLngTuple) => {
     onClearSelection();
-    const bounds = L.latLngBounds(REGION_BOUNDS);
     map.stop();
-    map.setMaxBounds(bounds.contains(point) ? bounds : bounds.extend(point).pad(0.12));
     const zoom = Math.max(Math.round(map.getZoom()), 14);
     moveTo(L.latLng(point), zoom, 0);
   };
   useEffect(() => {
-    const viewport = window.matchMedia(MOBILE_MAP_QUERY);
     function updateZoomButtons() {
       const zoom = map.getZoom();
       setZoomLimits({ atMin: zoom <= map.getMinZoom(), atMax: zoom >= map.getMaxZoom() });
@@ -164,16 +165,10 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
       container.style.setProperty("--map-pin-scale", String(Math.max(0.58, Math.min(1, 1 - (14 - zoom) * 0.085))));
       container.classList.toggle("tb-map-wide-view", zoom <= 10);
     }
-    function updateMinZoom() {
-      map.setMinZoom(viewport.matches ? MOBILE_MIN_ZOOM : DESKTOP_MIN_ZOOM);
-      updateZoomButtons();
-    }
     map.on("zoomend", updateZoomButtons);
-    viewport.addEventListener("change", updateMinZoom);
-    updateMinZoom();
+    updateZoomButtons();
     return () => {
       map.off("zoomend", updateZoomButtons);
-      viewport.removeEventListener("change", updateMinZoom);
     };
   }, [map]);
   useEffect(() => {
@@ -214,7 +209,6 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
         onClick={() => {
           onClearSelection();
           map.stop();
-          map.setMaxBounds(REGION_BOUNDS);
           moveTo(L.latLng(OVERVIEW_CENTER), overviewZoom(), 0);
         }}
       >
@@ -244,16 +238,19 @@ export default function ThangBinhMap({
   setLayers,
   offices,
   officeMode,
+  route,
 }: Props) {
   const t = useT();
   
-  const [base, setBase] = useState<BaseKey>("streets");
+  const [base, setBase] = useState<BaseKey>("outdoors");
+  const [hasRoads, setHasRoads] = useState(true);
   const currentBoundaries = useBoundaries("new");
   const oldBoundaries = useBoundaries("old", layers.old);
   useEffect(() => {
     try {
       const v = localStorage.getItem("tb-base-v3");
-      if (availableBases().some((b) => b.key === v)) setBase(v as BaseKey);
+      if (baseStyles.some((b) => b.key === v)) setBase(v as BaseKey);
+      setHasRoads(localStorage.getItem("tb-roads") !== "off");
     } catch {}
   }, []);
   function pickBase(v: BaseKey) {
@@ -262,22 +259,26 @@ export default function ThangBinhMap({
       localStorage.setItem("tb-base-v3", v);
     } catch {}
   }
+  function pickRoads(v: boolean) {
+    setHasRoads(v);
+    try {
+      localStorage.setItem("tb-roads", v ? "on" : "off");
+    } catch {}
+  }
   return (
     <div className="map-frame">
       <MapContainer
         center={OVERVIEW_CENTER}
         zoom={overviewZoom()}
         zoomControl={false}
-        minZoom={DESKTOP_MIN_ZOOM}
+        minZoom={MIN_ZOOM}
         maxZoom={19}
-        maxBounds={REGION_BOUNDS}
-        maxBoundsViscosity={0.9}
         scrollWheelZoom={false}
         zoomSnap={0}
         zoomAnimationThreshold={6}
         bounceAtZoomLimits={false}
       >
-        <Base style={base} />
+        <Base style={base} roads={hasRoads} />
         <SmoothWheelZoom />
         <Marker
           position={[15.752, 108.503]}
@@ -291,10 +292,12 @@ export default function ThangBinhMap({
         />
         <Camera selected={selected} selectedOffices={selectedOffices} selectionRevision={selectionRevision} onClearSelection={onClearSelection} area={area} boundaries={currentBoundaries} />
         <OfficeLayer rows={offices} focus={officeMode && !area} onSelect={onSelectOffices} selected={selectedOffices} />
+        <SiteMarkers />
         <ScaleControl position="bottomleft" imperial={false} />
         {layers.current && <Boundaries kind="new" data={currentBoundaries} isFilled={layers.fill} />}
         {layers.old && <Boundaries kind="old" data={oldBoundaries} isFilled={layers.fill} />}
         <PlacePins places={places} selectedId={selected?.id} onSelect={onSelect} />
+        {route && <RouteLine route={route} bottomRoom={matchMedia("(max-width: 1023px)").matches ? 0.5 : 0} />}
       </MapContainer>
       <div className="map-title panel">
         <span className="map-dot" /> {area ? t("Xã {area}", { area }) : t("Bản đồ Thăng Bình")}
@@ -304,6 +307,8 @@ export default function ThangBinhMap({
         change={setLayers}
         base={base}
         setBase={pickBase}
+        roads={hasRoads}
+        setRoads={pickRoads}
       />
       <div className="north">
         <b>N</b>

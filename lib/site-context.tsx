@@ -2,7 +2,7 @@
 import { createContext, useContext } from "react";
 import type { SiteData } from "./site";
 
-const Ctx = createContext<SiteData>({ communes: [], services: [], banners: {}, texts: {}, images: {} });
+const Ctx = createContext<SiteData>({ communes: [], services: [], banners: {}, texts: {}, images: {}, markers: [] });
 export function SiteProvider({ site, children }: { site: SiteData; children: React.ReactNode }) {
   return <Ctx.Provider value={site}>{children}</Ctx.Provider>;
 }

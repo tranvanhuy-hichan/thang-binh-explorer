@@ -1,3 +1,4 @@
+import Empty from "../empty";
 import { sql, iso } from "@/lib/db";
 import { ago } from "@/lib/time";
 import { boardKinds, boardSides, type BoardKind, type BoardSide } from "@/lib/board-kinds";
@@ -29,7 +30,7 @@ export default async function Page() {
     <main className="document ad">
       <h1>Bảng tin bà con</h1>
       <StormToggle isOn={storm.rows.length > 0} />
-      {!rows.length && <p>Chưa có tin cần quản lý.</p>}
+      {!rows.length && <Empty icon="board" title="Chưa có tin cần quản lý" hint="Tin tìm xe, đồ thất lạc và báo ngập của bà con sẽ hiện ở đây." />}
       <Paged as="ul" size={20} className="al">
         {rows.map((row) => (
           <li key={row.id} className="al-note">

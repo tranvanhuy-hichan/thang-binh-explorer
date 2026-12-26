@@ -19,7 +19,7 @@ export default function Navbar() {
   
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  if (path.startsWith("/admin")) return null;
+  if (path.startsWith("/admin") || path === "/login") return null;
   return (
     <>
       <header className={"mast" + (path === "/" ? " mast-over" : "")}>

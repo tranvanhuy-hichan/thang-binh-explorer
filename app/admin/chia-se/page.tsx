@@ -1,3 +1,4 @@
+import Empty from "../empty";
 import { sql, iso } from "@/lib/db";
 import { ago } from "@/lib/time";
 import { requireAdmin } from "../require";
@@ -15,7 +16,7 @@ export default async function Page() {
   return (
     <main className="document ad">
       <h1>Chia sẻ cộng đồng</h1>
-      {!rows.length && <p>Chưa có chia sẻ cần quản lý.</p>}
+      {!rows.length && <Empty icon="chat" title="Chưa có chia sẻ nào" hint="Lời chia sẻ người xem gửi về một địa điểm sẽ chờ bạn duyệt ở đây." />}
       <Paged as="ul" size={20} className="al">
         {rows.map((n) => (
           <li key={n.id} className="al-note">

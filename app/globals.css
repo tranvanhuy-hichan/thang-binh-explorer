@@ -1784,14 +1784,15 @@ body{background:#fff;color:var(--ink)}
 .chips button{padding:6px 10px;font-size:12px;flex:none}
 .boundary{width:236px}
 .base-label{margin:2px 0 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.base-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.base-pick button{border:1px solid #d6d6d1;background:#fff;border-radius:6px;padding:6px 2px;font-size:12px;font-weight:700;color:var(--ink)}
-.base-pick button:hover{border-color:var(--ink)}
-.base-pick button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.base-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:10px}
+.base-pick button{display:grid;gap:5px;justify-items:center;border:0;background:none;padding:0;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+.base-pick img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid #d6d6d1}
+.base-pick button:hover img{border-color:var(--ink)}
+.base-pick button.on img{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.base-pick button.on{color:var(--accent)}
 .boundary-body{max-height:60vh;overflow:auto}
-@media(max-width:1023px){.boundary{width:210px}.base-pick{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1023px){.boundary{width:210px}}
 .north{top:386px}
-.base-pick button{white-space:nowrap;font-size:11.5px;padding:6px 0}
 .boundary{width:244px}
 @media(max-width:1023px){.north{display:none}}
 .brand{gap:9px}.brand .logo{flex:none;display:block}

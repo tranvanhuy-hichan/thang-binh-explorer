@@ -16,7 +16,7 @@ create table thangbinh.places (
  short_description text not null check(length(trim(short_description)) between 1 and 160), description text not null check(length(trim(description)) between 1 and 10000),
  address_new text not null check(trim(address_new)<>''), commune_new text not null check(trim(commune_new)<>''), commune_old text,
  lat double precision not null check(lat between -90 and 90), lng double precision not null check(lng between -180 and 180),
- price_range text, opening_hours text, images text[] not null default '{}' check(cardinality(images)<=3 and thangbinh.valid_place_images(images)),
+ price_range text, opening_hours text, images text[] not null default '{}' check(cardinality(images)<=12 and thangbinh.valid_place_images(images)),
  contributor_name text not null default 'Người con Thăng Bình', contributor_note text,
  status text not null default 'pending' check(status in ('approved','pending','rejected')), admin_note text,
  created_at timestamptz not null default now(), approved_at timestamptz

@@ -41,7 +41,7 @@ export default async function Page({ params, searchParams }: {
         {!r.noCreate && <Link className="btn" href={`/admin/${r.slug}/moi`}><Plus size={16} /><span>Thêm<span className="al-sing"> {r.singular}</span></span></Link>}
       </header>
       {(await searchParams).da === "luu" && <p className="al-ok" role="status">Đã lưu.</p>}
-      <ResourceList slug={r.slug} items={items} groupAll={r.group?.all} filterStatus={r.store.kind === "places" || r.store.kind === "festivals"} />
+      <ResourceList slug={r.slug} canCreate={!r.noCreate} items={items} groupAll={r.group?.all} filterStatus={r.store.kind === "places" || r.store.kind === "festivals"} />
     </main>
   );
 }

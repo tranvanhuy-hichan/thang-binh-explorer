@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CloudRain } from "lucide-react";
 import { moderatePost, setStorm } from "./actions";
 
 function useRun() {
@@ -32,11 +33,16 @@ export function PostButtons({ id, actions }: { id: string; actions: [action: str
 export function StormToggle({ isOn }: { isOn: boolean }) {
   const { isBusy, error, run } = useRun();
   return (
-    <p>
-      <button className={isOn ? "outline" : "btn"} disabled={isBusy} onClick={() => void run(() => setStorm(!isOn))}>
-        {isOn ? "Tắt chế độ mùa bão" : "Bật chế độ mùa bão"}
+    <>
+      <button type="button" role="switch" aria-checked={isOn} className="sw" disabled={isBusy} onClick={() => void run(() => setStorm(!isOn))}>
+        <CloudRain size={22} aria-hidden="true" />
+        <span>
+          <b>Chế độ mùa bão</b>
+          <small>{isOn ? "Đang bật" : "Đang tắt"}</small>
+        </span>
+        <i aria-hidden="true" />
       </button>
-      {error && <span className="adm-error" role="alert">{error}</span>}
-    </p>
+      {error && <p className="adm-error" role="alert">{error}</p>}
+    </>
   );
 }

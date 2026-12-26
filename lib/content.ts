@@ -8,7 +8,7 @@ import type { Commune } from "./communes";
 import type { Service } from "./offices";
 import type { Itinerary } from "./itineraries";
 import type { Person } from "./people";
-import type { Banner, PhotoCredit, SiteData } from "./site";
+import type { Banner, MapMarker, PhotoCredit, SiteData } from "./site";
 
 export type QuizQuestion = { q: string; options: string[]; answer: number; note: string };
 export type Fact = { n: number; prefix?: string; unit: string; desc: string };
@@ -54,5 +54,6 @@ export const getSite = cache(async (): Promise<SiteData> => {
     else if (type === "text") texts[key] = String(data.value ?? "");
     else if (type === "image" && data.by) images[String(data.image)] = data as PhotoCredit;
   }
-  return { communes: await listCommunes(), services: await listServices(), banners, texts, images };
+  const markers = await of<MapMarker>("marker");
+  return { communes: await listCommunes(), services: await listServices(), banners, texts, images, markers };
 });
