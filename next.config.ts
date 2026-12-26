@@ -11,6 +11,10 @@ const config: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/*/image/upload/**" }],
   },
+  // Trang cơ quan và lịch cúp điện giờ là tab trong Tiện ích.
+  async redirects() {
+    return [{ source: "/co-quan", destination: "/tien-ich?tab=co-quan", permanent: false }];
+  },
   async headers() {
     return [
       {

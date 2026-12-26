@@ -72,7 +72,7 @@ export default async function Article(p: Props) {
       </ul>
       <div className="reading-links">
         <Link href={"/kham-pha?xa=" + g.area}>{t("Khám phá {area} →", { area: g.area })}</Link>
-        <Link href="/co-quan">{t("Liên hệ cơ quan xã →")}</Link>
+        <Link href="/tien-ich?tab=co-quan">{t("Liên hệ cơ quan xã →")}</Link>
         <Link href="/dong-gop">{t("Góp chuyện địa phương →")}</Link>
       </div>
     </main>

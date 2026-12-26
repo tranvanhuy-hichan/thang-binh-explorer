@@ -5,7 +5,7 @@ import { normalize } from "./geo";
 import type { Place } from "@/types/database";
 import type { Summary } from "./guides";
 
-const filterKeys = ["q", "xa", "cat", "view", "sort", "service"] as const;
+const filterKeys = ["q", "xa", "cat", "view", "sort", "service", "tab"] as const;
 type FilterKey = (typeof filterKeys)[number];
 type Query = Pick<URLSearchParams, "get">;
 
@@ -48,11 +48,11 @@ export function updateDiscovery(changes: Partial<Record<FilterKey, string>>) {
 }
 
 export function officeDirectoryHref(services: Service[], area: string, query = "", service = "") {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams({ tab: "co-quan" });
   if (area) params.set("xa", area);
   if (query) params.set("q", query);
   if (services.some(({ code }) => code === service)) params.set("service", service);
-  return params.size ? `/co-quan?${params}` : "/co-quan";
+  return `/tien-ich?${params}`;
 }
 
 export function filterDiscovery(

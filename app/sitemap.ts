@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site-url";
 export const dynamic = "force-dynamic";
 
 /* Không liệt kê khu quản trị, đăng nhập và danh sách riêng của từng máy (/cua-toi). */
-const PAGES = ["/", "/kham-pha", "/ban-do", "/gan-toi", "/gioi-thieu", "/le-hoi", "/lich-trinh", "/cam-nang", "/cong-dong", "/co-quan", "/tien-ich", "/dong-gop"];
+const PAGES = ["/", "/kham-pha", "/ban-do", "/gan-toi", "/gioi-thieu", "/le-hoi", "/lich-trinh", "/cam-nang", "/cong-dong", "/tien-ich", "/dong-gop"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [places, festivals, guides, itineraries, people] = await Promise.all([

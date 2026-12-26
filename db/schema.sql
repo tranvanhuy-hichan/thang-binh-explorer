@@ -55,3 +55,11 @@ create table thangbinh.community_notes (
 create index community_notes_feed on thangbinh.community_notes(status,created_at desc);
 create index community_notes_place on thangbinh.community_notes(place_id,status);
 commit;
+
+-- Lịch cúp điện lấy từ Điện lực miền Trung: chỉ giữ một bản mới nhất, mỗi lần đồng bộ ghi đè.
+create table thangbinh.outage_sync (
+  id int primary key check (id = 1),
+  events jsonb not null,
+  fetched_at timestamptz not null default now()
+);
+alter table thangbinh.outage_sync enable row level security;

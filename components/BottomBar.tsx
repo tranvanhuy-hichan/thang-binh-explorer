@@ -6,12 +6,10 @@ import { useEffect, useState } from "react";
 import {
   BookOpen,
   Bookmark,
-  Building2,
-  CloudSun,
+  LayoutGrid,
   Compass,
   Home,
   Info,
-  LayoutGrid,
   LocateFixed,
   Map as MapIcon,
   PartyPopper,
@@ -29,13 +27,12 @@ const main = [
 ] as const;
 
 const more = [
-  { href: "/tien-ich", label: "Thời tiết, tiện ích", Icon: CloudSun },
+  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid },
   { href: "/lich-trinh", label: "Lịch trình", Icon: Route },
   { href: "/le-hoi", label: "Lễ hội", Icon: PartyPopper },
   { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed },
   { href: "/cong-dong", label: "Cộng đồng", Icon: Users },
   { href: "/cam-nang", label: "Cẩm nang", Icon: BookOpen },
-  { href: "/co-quan", label: "Cơ quan", Icon: Building2 },
   { href: "/cua-toi", label: "Danh sách của tôi", Icon: Bookmark },
 ] as const;
 

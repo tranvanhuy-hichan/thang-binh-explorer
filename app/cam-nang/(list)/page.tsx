@@ -24,7 +24,7 @@ export default async function Page() {
         <div className="reading-links">
           <Link href="/gioi-thieu">{t("Lịch sử vùng đất →")}</Link>
           <Link href="/kham-pha">{t("Tìm theo xã →")}</Link>
-          <Link href="/co-quan">{t("Tra cứu cơ quan →")}</Link>
+          <Link href="/tien-ich?tab=co-quan">{t("Tra cứu cơ quan →")}</Link>
         </div>
       </PageHero>
       <GuideGrid items={shuffle(summaries)} />

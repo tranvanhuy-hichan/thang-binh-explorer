@@ -34,14 +34,15 @@ export default function Footer() {
           <Link href="/gan-toi">{t("Gần tôi")}</Link>
           <Link href="/lich-trinh">{t("Lịch trình gợi ý")}</Link>
           <Link href="/le-hoi">{t("Lễ hội")}</Link>
-          <Link href="/tien-ich">{t("Thời tiết, tiện ích")}</Link>
+          <Link href="/tien-ich">{t("Tiện ích")}</Link>
+          <Link href="/tien-ich?tab=cup-dien">{t("Lịch cúp điện")}</Link>
           <Link href="/cua-toi">{t("Danh sách của tôi")}</Link>
         </div>
         <div>
           <h4>{t("Cộng đồng")}</h4>
           <Link href="/cong-dong">{t("Chia sẻ của mọi người")}</Link>
           <Link href="/dong-gop">{t("Đóng góp địa điểm")}</Link>
-          <Link href="/co-quan">{t("Cơ quan 6 xã")}</Link>
+          <Link href="/tien-ich?tab=co-quan">{t("Cơ quan 6 xã")}</Link>
         </div>
       </div>
       <div className="vt-foot-sos">

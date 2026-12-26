@@ -57,7 +57,7 @@ export default function HomeDiscovery({
               <div className="hm-tabs">
                 <span className="hm-tab on"><MapPin size={15} aria-hidden="true" />{" "}{t("Tìm địa điểm")}</span>
                 <Link className="hm-tab" href="/ban-do"><MapIcon size={15} aria-hidden="true" />{" "}{t("Xem bản đồ")}</Link>
-                <Link className="hm-tab" href="/tien-ich"><CloudSun size={15} aria-hidden="true" />{" "}{t("Thời tiết, tiện ích")}</Link>
+                <Link className="hm-tab" href="/tien-ich"><CloudSun size={15} aria-hidden="true" />{" "}{t("Tiện ích")}</Link>
               </div>
               <div className="hm-suggest">
                 <span>{t("Gợi ý:")}</span>

@@ -23,7 +23,7 @@ export default async function WeatherCard({ weather }: { weather?: Weather | nul
   const span = Math.max(1, Math.max(...data.days.map((day) => day.max)) - lowest);
 
   return (
-    <section className="ti-card ti-weather">
+    <section id="thoi-tiet" className="ti-card ti-weather">
       <div className="ti-w-now">
       <h2>{t("Thời tiết Thăng Bình")}</h2>
       <div className="ti-now">

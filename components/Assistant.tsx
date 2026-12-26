@@ -13,7 +13,7 @@ const SUGGESTIONS = [
   [FileText, "Làm giấy tạm trú ở đâu?"],
 ] as const;
 /** Chỉ biến liên kết nội bộ thành link; mọi thứ khác hiện nguyên dạng chữ. */
-const LINK = /\[([^\]]+)\]\((\/(?:dia-diem|le-hoi|lich-trinh|co-quan)[^\s)]*)\)/g;
+const LINK = /\[([^\]]+)\]\((\/(?:dia-diem|le-hoi|lich-trinh|tien-ich)[^\s)]*)\)/g;
 
 function Answer({ text, onFollow }: { text: string; onFollow: () => void }) {
   const parts = text.replace(/\*\*/g, "").split(LINK);

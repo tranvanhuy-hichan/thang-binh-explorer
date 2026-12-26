@@ -3,13 +3,14 @@ import { listPlaces } from "./places";
 import { listFestivals } from "./festivals";
 import { listItineraries } from "./content";
 import { listOffices } from "./guides";
+import { getOutages } from "./outages";
 import { EMERGENCY } from "./emergency";
 import { categories } from "./categories";
 import { normalize } from "./geo";
 
 const line = (...parts: (string | null | undefined)[]) => "- " + parts.filter(Boolean).join(" | ");
 
-type Topic = "food" | "visit" | "history" | "festival" | "trip" | "office" | "emergency";
+type Topic = "food" | "visit" | "history" | "festival" | "trip" | "office" | "emergency" | "power";
 
 /*
  * Chỉ gửi phần dữ liệu đúng chủ đề để đỡ tốn token. Từ khóa viết không dấu.
@@ -23,6 +24,7 @@ const TOPICS: Record<Topic, RegExp> = {
   trip: /\b(lich trinh|mot ngay|1 ngay|2 ngay|tour|cuoi tuan|itinerary)\b/,
   office: /\b(giay|thu tuc|tam tru|thuong tru|khai sinh|ket hon|cong chung|cong an|ubnd|uy ban|co quan|tram y te|buu dien|so dien thoai|office|police)\b/,
   emergency: /\b(khan cap|cap cuu|cuu hoa|chay|tai nan|cuu nan|113|114|115|emergency)\b/,
+  power: /\b(cup dien|cat dien|mat dien|ngung cap dien|co dien|power cut|outage)\b/,
 };
 const CATEGORY_TOPIC: Record<string, Topic> = { food: "food", tourism: "visit", entertainment: "visit", historical: "history" };
 
@@ -57,6 +59,12 @@ async function knowledge(asked: string, said: string) {
   const detailed = places.filter((p) => wants(CATEGORY_TOPIC[p.category]) || named.includes(p));
   const others = places.filter((p) => !detailed.includes(p));
   const sections: string[] = [];
+  sections.push("## Lịch cúp điện (liên kết chung: [Lịch cúp điện](/tien-ich?tab=cup-dien))");
+  if (found.includes("power")) {
+    const { events, updatedAt } = await getOutages();
+    if (!events.length) sections.push(updatedAt ? "Chưa có lịch cúp điện nào sắp tới." : "Trang chưa lấy được lịch cúp điện.");
+    sections.push(...events.map((e) => line(e.from.slice(0, 16).replace("T", " ") + " đến " + e.to.slice(11, 16), e.areas.join(", "), e.isPostponed ? "đã hoãn" : "")));
+  }
   if (detailed.length) {
     sections.push("## Địa điểm", ...detailed.map((p) => line(link(p.name, "dia-diem", p.slug), categories[p.category]?.label, "xã " + p.commune_new, p.short_description, p.address_new, p.opening_hours, p.price_range)));
   }
@@ -69,7 +77,7 @@ async function knowledge(asked: string, said: string) {
     sections.push("## Lịch trình gợi ý", ...trips.map((trip) => line(link(trip.name, "lich-trinh", trip.slug), trip.duration, trip.intro)));
   }
   if (wants("office")) {
-    sections.push("## Cơ quan (liên kết chung: [Danh bạ cơ quan](/co-quan))", ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)));
+    sections.push("## Cơ quan (liên kết chung: [Danh bạ cơ quan](/tien-ich?tab=co-quan))", ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)));
   }
   if (wants("office") || wants("emergency")) {
     sections.push("## Số khẩn cấp", ...EMERGENCY.map(([number, name]) => line(number, name)));
@@ -80,7 +88,7 @@ async function knowledge(asked: string, said: string) {
 /** Giữ liên kết đúng, sửa liên kết sai phần đầu; liên kết lạ thì chỉ còn chữ. */
 function repairLinks(answer: string, links: Map<string, string>) {
   return answer.replace(/\[([^\]]+)\]\(([^\s)]*)\)/g, (_, name: string, path: string) => {
-    if (path === "/co-quan") return `[${name}](${path})`;
+    if (path.startsWith("/tien-ich?tab=")) return `[${name}](${path})`;
     const known = links.get(path.split("/").filter(Boolean).at(-1) ?? "");
     return known ? `[${name}](${known})` : name;
   });
