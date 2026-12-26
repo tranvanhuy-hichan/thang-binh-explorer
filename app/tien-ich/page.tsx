@@ -28,7 +28,7 @@ export const dynamic = "force-dynamic";
 export default async function Utilities() {
   const t = await getT();
   const [weather, outages, offices] = await Promise.all([getWeather(), getOutages(), listOffices()]);
-  const isLoaded = Boolean(outages.updatedAt);
+  const isLoaded = outages.isFresh;
 
   return (
     <>

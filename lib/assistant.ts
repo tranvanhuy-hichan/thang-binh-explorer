@@ -61,8 +61,8 @@ async function knowledge(asked: string, said: string) {
   const sections: string[] = [];
   sections.push("## Lịch cúp điện (liên kết chung: [Lịch cúp điện](/tien-ich?tab=cup-dien))");
   if (found.includes("power")) {
-    const { events, updatedAt } = await getOutages();
-    if (!events.length) sections.push(updatedAt ? "Chưa có lịch cúp điện nào sắp tới." : "Trang chưa lấy được lịch cúp điện.");
+    const { events, isFresh } = await getOutages();
+    if (!events.length) sections.push(isFresh ? "Chưa có lịch cúp điện nào sắp tới." : "Trang chưa lấy được lịch cúp điện.");
     sections.push(...events.map((e) => line(e.from.slice(0, 16).replace("T", " ") + " đến " + e.to.slice(11, 16), e.areas.join(", "), e.isPostponed ? "đã hoãn" : "")));
   }
   if (detailed.length) {

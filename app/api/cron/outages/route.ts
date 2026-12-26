@@ -4,7 +4,7 @@ import { syncOutages } from "@/lib/outages";
 
 export const maxDuration = 60;
 
-/** Vercel Cron gọi mỗi ngày, kèm CRON_SECRET. Không có khóa thì không ai gọi được. */
+/** Vercel Cron gọi mỗi ngày lúc 4 giờ sáng giờ Việt Nam (21:00 UTC), kèm CRON_SECRET. Không có khóa thì không ai gọi được. */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== "Bearer " + secret) {

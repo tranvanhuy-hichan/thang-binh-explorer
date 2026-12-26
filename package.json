@@ -38,7 +38,7 @@
       "postcss": "8.5.35"
     }
   },
-  "description": "Trang cộng đồng giới thiệu du lịch, ẩm thực, di tích, lễ hội và cơ quan của sáu xã Thăng Bình, Đà Nẵng",
+  "description": "Trang c\u1ed9ng \u0111\u1ed3ng gi\u1edbi thi\u1ec7u du l\u1ecbch, \u1ea9m th\u1ef1c, di t\u00edch, l\u1ec5 h\u1ed9i v\u00e0 c\u01a1 quan c\u1ee7a s\u00e1u x\u00e3 Th\u0103ng B\u00ecnh, \u0110\u00e0 N\u1eb5ng",
   "license": "MIT",
   "keywords": [
     "nextjs",

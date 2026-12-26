@@ -7,6 +7,7 @@ export default async function OutageSource({ updatedAt }: { updatedAt: string })
   return (
     <p className="ti-source">
       {t("Nguồn")}: <a href="https://cskh.cpc.vn/tra-cuu/lich-tam-ngung-cung-cap-dien/khu-vuc" target="_blank" rel="noopener noreferrer">{t("Điện lực miền Trung")}</a>
+      {" "}{t("qua")} <a href="https://danang.plus/lich-cup-dien/thang-binh/" target="_blank" rel="noopener noreferrer">danang.plus</a>
       {time && " · " + t("cập nhật {time}", { time })} · {t("Lịch có thể thay đổi, gọi 19001909 để hỏi.")}
     </p>
   );

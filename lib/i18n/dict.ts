@@ -121,6 +121,7 @@ export const en: Record<string, string> = {
   "Chưa lấy được thời tiết.": "Weather is unavailable.",
   "Tin bà con": "Community posts",
   "Chưa có tin nào. Tìm đồ, báo ngập, tìm xe đi chung đều đăng được.": "No posts yet. Lost items, flood reports and shared rides are welcome.",
+  "qua": "via",
   "Đang trả lời…": "Answering…",
   "Không có chi. Bạn cần gì cứ hỏi nhé.": "You're welcome. Ask me anything else.",
   "Thăng Bình có lễ hội gì?": "What festivals are there in Thang Binh?",
