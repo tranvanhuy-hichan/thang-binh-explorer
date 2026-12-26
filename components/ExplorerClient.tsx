@@ -31,6 +31,7 @@ import type { Place, PlaceCategory } from "@/types/database";
 import { categories } from "@/lib/categories";
 import { visitLocation } from "@/lib/geo";
 import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
+import { useSearchText } from "@/lib/use-search-text";
 import PlacePhoto from "./PlacePhoto";
 import { useSavedPlaces } from "./place-grid";
 import { ThangBinhMap } from "./map/MapWrapper";
@@ -89,6 +90,7 @@ export default function ExplorerClient({
   const params = usePageParams();
   const discovery = discoveryFilters(params, site);
   const { query: q, area, cat, onlySaved: savedView, officeMode, suggestedCommune, sort } = discovery;
+  const [searchText, setSearchText] = useSearchText(q);
   const service = officeMode ? discovery.service : "";
   const { saved, toggle } = useSavedPlaces();
   const [selected, select] = useState<Place | null>(null),
@@ -175,8 +177,8 @@ export default function ExplorerClient({
           type="search"
           aria-label={t("Tìm địa điểm")}
           placeholder={t("Tìm địa điểm hoặc tên xã…")}
-          value={q}
-          onChange={(e) => updateDiscovery({ q: e.target.value })}
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.currentTarget.blur();
@@ -187,7 +189,7 @@ export default function ExplorerClient({
           }}
         />
         {q && (
-          <button onClick={() => updateDiscovery({ q: "" })} aria-label={t("Xóa từ khóa")}>
+          <button onClick={() => setSearchText("")} aria-label={t("Xóa từ khóa")}>
             <X size={14} />
           </button>
         )}

@@ -17,6 +17,7 @@ import Link from "next/link";
 import { officeSearch, filterOffices } from "@/lib/offices";
 import type { Office } from "@/lib/guides";
 import { discoveryFilters, updateDiscovery } from "@/lib/discovery";
+import { useSearchText } from "@/lib/use-search-text";
 import { useSite } from "@/lib/site-context";
 import Paged from "@/components/Paged";
 const icons = [Landmark, FileText, Flag, UsersRound, Shield, Building2];
@@ -27,6 +28,7 @@ export default function Directory({ offices }: { offices: Office[] }) {
   const communeNames = site.communes.map((c) => c.name);
   
   const { query: q, area, service } = discoveryFilters(usePageParams(), site);
+  const [searchText, setSearchText] = useSearchText(q);
   const type = services.some(({ code }) => code === service) ? service : "";
   const matches = filterOffices(offices, q, area, type);
   const mapQuery = new URLSearchParams({
@@ -43,8 +45,8 @@ export default function Directory({ offices }: { offices: Office[] }) {
           <input
             type="search"
             aria-label={t("Tìm cơ quan")}
-            value={q}
-            onChange={(e) => updateDiscovery({ q: e.target.value })}
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
             placeholder={t("Ví dụ: UBND Bình Sa, tạm trú, HĐND…")}
           />
         </label>

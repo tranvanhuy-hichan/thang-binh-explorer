@@ -11,6 +11,7 @@ import { usePageParams } from "@/lib/nav";
 import { Map, Search, Bookmark, MapPin, Building2, ArrowRight, LocateFixed } from "lucide-react";
 import { categories } from "@/lib/categories";
 import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
+import { useSearchText } from "@/lib/use-search-text";
 import type { Place } from "@/types/database";
 import { PlaceGrid, useSavedPlaces } from "@/components/place-grid";
 import { findCommune } from "@/lib/communes";
@@ -30,6 +31,7 @@ export default function Directory({
     { saved, toggle } = useSavedPlaces();
   const filters = discoveryFilters(params, site);
   const { query, area, onlySaved, sort, suggestedCommune } = filters;
+  const [searchText, setSearchText] = useSearchText(query);
   const cat = filters.officeMode ? "" : filters.cat;
   const selectedCommune = findCommune(site.communes, area);
   const credit = selectedCommune?.image ? site.images[selectedCommune.image] : null;
@@ -82,9 +84,9 @@ export default function Directory({
           <input
             aria-label={t("Từ khóa")}
             type="search"
-            value={query}
+            value={searchText}
             placeholder={t("Tên địa điểm, món ngon, tên xã…")}
-            onChange={(e) => updateDiscovery({ q: e.target.value })}
+            onChange={(e) => setSearchText(e.target.value)}
           />
         </label>
         <select
