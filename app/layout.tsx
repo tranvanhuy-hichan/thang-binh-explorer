@@ -33,6 +33,9 @@ import NoZoom from "@/components/NoZoom";
 import { getSite } from "@/lib/content";
 import { SiteProvider } from "@/lib/site-context";
 
+/** Trợ lý AI gọi được từ mọi trang, mô hình miễn phí trả lời chậm. */
+export const maxDuration = 60;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,

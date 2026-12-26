@@ -8,6 +8,7 @@ import { categories } from "@/lib/categories";
 import { oldCommunesOf } from "@/lib/communes";
 import { listCommunes } from "@/lib/content";
 import { notify } from "@/lib/notify";
+import { reviewPost } from "@/lib/ai-review";
 import { getT } from "@/lib/i18n/server";
 import type { PlaceCategory, Report } from "@/types/database";
 export type Result = { ok: boolean; message: string };
@@ -123,8 +124,11 @@ export async function submitNote(f:FormData):Promise<Result>{
  if(!author||author.length>80||body.length<10||body.length>1500||!place_id)return fail(t("Chọn địa điểm, nhập tên và viết chia sẻ từ 10 đến 1.500 ký tự."));
  if(!isUUID(place_id))return fail(t("Địa điểm không hợp lệ."));
  if(limited("note:"+(await clientIp()),10,60*60_000))return fail(t("Bạn gửi quá nhiều chia sẻ. Hãy thử lại sau ít phút."));
- try{const r=await sql(`insert into thangbinh.community_notes(place_id,author,body) select $1::uuid,$2::text,$3::text where exists(select 1 from thangbinh.places where id=$1::uuid and status='approved')`,[place_id,author,body]);
+ let id="";
+ try{const r=await sql<{id:string}>(`insert into thangbinh.community_notes(place_id,author,body) select $1::uuid,$2::text,$3::text where exists(select 1 from thangbinh.places where id=$1::uuid and status='approved') returning id`,[place_id,author,body]);
+ id=r.rows[0]?.id??"";
  if(!r.rowCount)return fail(t("Địa điểm không tồn tại hoặc chưa được duyệt."));}
  catch{return fail(t("Kết nối bị gián đoạn. Hãy thử lại."));}
- after(()=>notify("💬 Chia sẻ chờ duyệt · "+author));return ok;
+ after(()=>notify("💬 Chia sẻ chờ duyệt · "+author));
+ after(()=>reviewPost("community_notes",id,body));return ok;
 }

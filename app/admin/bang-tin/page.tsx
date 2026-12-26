@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 type Row = {
   id: string; kind: BoardKind; side: BoardSide | null; body: string; author: string; phone: string | null;
-  commune: string; image: string | null; status: string; verified: boolean; reports: number; created_at: Date;
+  commune: string; image: string | null; status: string; verified: boolean; reports: number; created_at: Date; ai_flag?: string | null;
 };
 
 function actionsOf(row: Row): [string, string][] {
@@ -42,6 +42,7 @@ export default async function Page() {
             </div>
             <div className="al-badges">
               <em className={"al-" + row.status}>{row.status === "pending" ? "Chờ duyệt" : "Đã đăng"}</em>
+              {row.ai_flag && <em className="al-rejected">AI: {row.ai_flag}</em>}
               {row.reports > 0 && <em className="al-pending">{row.reports} báo xấu</em>}
             </div>
             <div className="al-actions"><PostButtons id={row.id} actions={actionsOf(row)} /></div>

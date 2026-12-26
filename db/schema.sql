@@ -49,6 +49,7 @@ create table thangbinh.community_notes (
  author text not null check(length(trim(author)) between 1 and 80),
  body text not null check(length(trim(body)) between 10 and 1500),
  status text not null default 'pending' check(status in ('pending','approved','rejected')),
+ ai_flag text,
  created_at timestamptz not null default now()
 );
 create index community_notes_feed on thangbinh.community_notes(status,created_at desc);

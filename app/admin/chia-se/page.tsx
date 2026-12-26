@@ -25,7 +25,7 @@ export default async function Page() {
               <span>{ago(iso(n.created_at)!)}</span>
               <p>{n.body}</p>
             </div>
-            <div className="al-badges"><em className={"al-" + n.status}>{n.status === "pending" ? "Chờ duyệt" : "Đã đăng"}</em></div>
+            <div className="al-badges">{n.ai_flag && <em className="al-rejected">AI: {n.ai_flag}</em>}<em className={"al-" + n.status}>{n.status === "pending" ? "Chờ duyệt" : "Đã đăng"}</em></div>
             <div className="al-actions">
               <ModerateButtons id={n.id} actions={n.status === "pending" ? [["publish_note", "Duyệt"], ["reject_note", "Từ chối"]] : [["hide_note", "Ẩn"]]} />
             </div>

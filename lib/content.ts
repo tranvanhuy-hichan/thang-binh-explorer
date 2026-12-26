@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { publicRows } from "./db";
 import { connected } from "./config";
+import { aiReady } from "./ai";
 import { getLocale } from "./i18n/server";
 import { merge } from "./merge";
 import type { Commune } from "./communes";
@@ -55,5 +56,5 @@ export const getSite = cache(async (): Promise<SiteData> => {
     else if (type === "image" && data.by) images[String(data.image)] = data as PhotoCredit;
   }
   const markers = await of<MapMarker>("marker");
-  return { communes: await listCommunes(), services: await listServices(), banners, texts, images, markers };
+  return { communes: await listCommunes(), services: await listServices(), banners, texts, images, markers, hasAssistant: aiReady };
 });

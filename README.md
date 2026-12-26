@@ -56,6 +56,8 @@ Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong 
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Khi dùng `/admin` | Tài khoản quản trị |
 | `ADMIN_SESSION_SECRET` | Khi dùng `/admin` | Khóa ký cookie, từ 32 ký tự |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Khi tải ảnh | Cloudinary |
+| `AI_API_KEY` | Tùy chọn | Bật trợ lý hỏi đáp (nút nổi góc dưới phải) và AI gắn cờ bài cộng đồng |
+| `AI_BASE_URL`, `AI_MODELS` | Tùy chọn | Đổi nhà cung cấp AI kiểu OpenAI; mặc định mô hình miễn phí của OpenRouter |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Tùy chọn | Token công khai Mapbox cho ảnh vệ tinh của địa điểm chưa có ảnh |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Tùy chọn | Thông báo đóng góp mới |
 | `SITE_URL` | Khuyến nghị | URL công khai (Open Graph, cờ Secure của cookie) |

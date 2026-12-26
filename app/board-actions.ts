@@ -6,6 +6,7 @@ import { coordinates } from "@/lib/geo";
 import { listCommunes } from "@/lib/content";
 import { clientIp, limited } from "@/lib/rate";
 import { notify } from "@/lib/notify";
+import { reviewPost } from "@/lib/ai-review";
 import { getT } from "@/lib/i18n/server";
 import {
   BODY_MAX, BODY_MIN, FLOOD_HOURS, KEEP_DAYS, RIDE_AHEAD_DAYS,
@@ -75,17 +76,20 @@ export async function submitPost(form: FormData): Promise<Result> {
 
   // Tin báo ngập hiện ngay vì chờ duyệt thì quá muộn; các tin khác vẫn duyệt trước.
   const status = isFlood ? "approved" : "pending";
+  let id = "";
   try {
-    await sql(
+    const saved = await sql<{ id: string }>(
       `insert into thangbinh.board_posts(kind,side,body,author,phone,commune,image,lat,lng,travel_date,status,expires_at)
-       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
       [kind, side, body, value(form, "author").slice(0, 80), phone || null, commune, image || null,
         lat, lng, travelDate || null, status, expiryOf(kind, travelDate)],
     );
+    id = saved.rows[0]?.id ?? "";
   } catch {
     return fail(t("Kết nối bị gián đoạn. Vui lòng thử lại."));
   }
   after(() => notify((isFlood ? "🌊 Báo ngập (đã hiện ngay)" : "📌 Bảng tin chờ duyệt") + " · " + commune + "\n" + body));
+  after(() => reviewPost("board_posts", id, body));
   return { ok: true, message: "" };
 }
 

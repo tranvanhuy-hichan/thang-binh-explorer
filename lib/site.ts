@@ -12,5 +12,6 @@ export type SiteData = {
   texts: Record<string, string>;
   images: Record<string, PhotoCredit>;
   /** Ghim địa danh trên bản đồ. */
+  hasAssistant: boolean;
   markers: MapMarker[];
 };
