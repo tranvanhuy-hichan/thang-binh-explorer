@@ -1,11 +1,12 @@
 "use client";
 import { useSearchParams } from "next/navigation";
-import { Building2, CloudSun, ExternalLink, LayoutGrid, Phone, Zap } from "lucide-react";
+import { Building2, CloudLightning, CloudSun, ExternalLink, LayoutGrid, Phone, Zap } from "lucide-react";
 import { useT } from "@/lib/i18n/client";
 
 const TABS = [
   { key: "tong-quan", label: "Tổng quan", Icon: LayoutGrid },
   { key: "cup-dien", label: "Cúp điện", Icon: Zap },
+  { key: "bao-lu", label: "Bão lũ", Icon: CloudLightning },
   { key: "co-quan", label: "Cơ quan", Icon: Building2 },
   { key: "hom-nay", label: "Hôm nay", Icon: CloudSun },
   { key: "khan-cap", label: "Khẩn cấp", Icon: Phone },

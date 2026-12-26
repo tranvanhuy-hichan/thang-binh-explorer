@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { CalendarDays, ExternalLink, Megaphone, Phone, Zap } from "lucide-react";
+import StormStatus from "./StormStatus";
+import type { getFuelPrices } from "@/lib/utilities/fuel";
+import type { Level } from "@/lib/utilities/storm";
+import { ExternalLink, Fuel, Megaphone, Phone, Zap } from "lucide-react";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { lunarFromJd } from "@/lib/lunar";
 import { todayJd } from "@/lib/events";
 import { todayInVietnam } from "@/lib/board-kinds";
 import { EMERGENCY } from "@/lib/emergency";
-import { listUpcoming } from "@/lib/upcoming";
 import { skyOf, type Weather } from "@/lib/utilities/weather";
 import { serviceLinks } from "@/lib/utilities/links";
 import type { Outage } from "@/lib/outage-format";
@@ -15,18 +17,19 @@ import { boardKinds } from "@/lib/board-kinds";
 const OUTAGES_SHOWN = 3;
 const SERVICES_SHOWN = 6;
 const POSTS_SHOWN = 3;
+const FUELS_SHOWN = 4;
 
-type Props = { weather: Weather | null; events: Outage[]; isLoaded: boolean };
+type Props = { weather: Weather | null; events: Outage[]; isLoaded: boolean; fuel: Awaited<ReturnType<typeof getFuelPrices>>; stormLevel: Level | null };
 
 /** Tab mở sẵn: mỗi ô một việc hay cần, "Xem thêm" nhảy sang tab tương ứng. */
-export default async function Overview({ weather, events, isLoaded }: Props) {
+export default async function Overview({ weather, events, isLoaded, fuel, stormLevel }: Props) {
   const t = await getT();
   const locale = await getLocale();
   const format = (options: Intl.DateTimeFormatOptions, date: Date) =>
     new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { timeZone: "Asia/Ho_Chi_Minh", ...options }).format(date);
   const dayOf = (day: string) => format({ weekday: "short", day: "2-digit", month: "2-digit" }, new Date(day + "T12:00:00+07:00"));
   const lunar = lunarFromJd(todayJd(), Number(todayInVietnam().slice(0, 4)));
-  const upcoming = await listUpcoming(2);
+  const money = new Intl.NumberFormat(locale === "en" ? "en-GB" : "vi-VN");
   const posts = (await listPosts(null, 1)).posts.slice(0, POSTS_SHOWN);
   const next = events.filter((event) => !event.isPostponed).slice(0, OUTAGES_SHOWN);
   const sky = weather && skyOf(weather.now.code);
@@ -39,10 +42,11 @@ export default async function Overview({ weather, events, isLoaded }: Props) {
 
   return (
     <div className="ov">
+      <div className="ov-wide"><StormStatus level={stormLevel} href="?tab=bao-lu" /></div>
       <section className="ov-card ov-weather">
         {!weather || !sky ? <p>{t("Chưa lấy được thời tiết.")}</p> : (
           <>
-            <header><h2>{t("Thời tiết")}</h2><a href="?tab=hom-nay">{t("Xem thêm")}</a></header>
+            <header><h2>{t("Thời tiết")} <small>{t("{day}/{month} âm lịch", { day: lunar.day, month: lunar.month })}</small></h2><a href="?tab=hom-nay">{t("Xem thêm")}</a></header>
             <div className="ov-now">
               <sky.Icon size={48} aria-hidden="true" />
               <b>{Math.round(weather.now.temperature)}°</b>
@@ -83,13 +87,13 @@ export default async function Overview({ weather, events, isLoaded }: Props) {
       </section>
 
       <section className="ov-card">
-        <header><h2><CalendarDays size={18} aria-hidden="true" />{t("Hôm nay")}</h2><a href="?tab=hom-nay">{t("Xem thêm")}</a></header>
-        <p className="ov-date"><b>{todayInVietnam().slice(8, 10)}/{todayInVietnam().slice(5, 7)}</b><span>{format({ weekday: "long" }, new Date())}<small>{t("{day}/{month} âm lịch", { day: lunar.day, month: lunar.month })}</small></span></p>
+        {head(Fuel, "Giá xăng dầu", "hom-nay")}
+        {!fuel && <div className="ov-empty"><p>{t("Chưa lấy được giá xăng dầu. Vui lòng thử lại sau.")}</p></div>}
         <ul className="ov-list">
-          {upcoming.map(({ festival, when }) => (
-            <li key={festival.slug}>
-              <span><Link href={"/le-hoi/" + festival.slug}><b>{festival.name}</b></Link></span>
-              <em>{when.ongoing ? t("Đang diễn ra") : t("Còn {n} ngày", { n: when.daysLeft })}</em>
+          {fuel?.items.slice(0, FUELS_SHOWN).map((item) => (
+            <li key={item.name}>
+              <span><b>{locale === "en" ? item.english : item.name}</b></span>
+              <em>{money.format(item.zone1)}đ</em>
             </li>
           ))}
         </ul>

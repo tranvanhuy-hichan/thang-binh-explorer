@@ -15,6 +15,10 @@ import { getWeather } from "@/lib/utilities/weather";
 import { serviceLinks } from "@/lib/utilities/links";
 import { listOffices } from "@/lib/guides";
 import { getOutages } from "@/lib/outages";
+import FuelCard from "@/components/utilities/FuelCard";
+import StormPanel from "@/components/utilities/StormPanel";
+import { getFuelPrices } from "@/lib/utilities/fuel";
+import { getStorm } from "@/lib/utilities/storm";
 
 export async function generateMetadata() {
   const t = await getT();
@@ -27,7 +31,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Utilities() {
   const t = await getT();
-  const [weather, outages, offices] = await Promise.all([getWeather(), getOutages(), listOffices()]);
+  const [weather, outages, offices, fuel] = await Promise.all([getWeather(), getOutages(), listOffices(), getFuelPrices()]);
+  const storm = await getStorm(weather);
   const isLoaded = outages.isFresh;
 
   return (
@@ -37,7 +42,8 @@ export default async function Utilities() {
         <h1 className="ut-title">{t("Tiện ích")}</h1>
         <UtilityTabs
           panels={{
-            "tong-quan": <Overview weather={weather} events={outages.events} isLoaded={isLoaded} />,
+            "tong-quan": <Overview weather={weather} events={outages.events} isLoaded={isLoaded} fuel={fuel} stormLevel={storm.level} />,
+            "bao-lu": <StormPanel storm={storm} />,
             "cup-dien": (
               <section className="ti-card">
                 <OutageList events={outages.events} isLoaded={isLoaded} hasSearch />
@@ -54,6 +60,7 @@ export default async function Utilities() {
                 <WeatherCard weather={weather} />
                 <TodayCard weather={weather} />
                 <EventsCard />
+                <FuelCard prices={fuel} />
                 <RatesCard />
               </div>
             ),

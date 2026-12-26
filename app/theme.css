@@ -1441,3 +1441,23 @@ html:has(dialog.ask[open]){overflow:hidden}
   .travel-shell.subpage .ut-panel>section.ti-card{padding:0;border:0;border-radius:0;background:none}
 }
 .ut-outages li:first-child{border-top:0;padding-top:0}
+
+/* Bão lũ */
+.ov-wide{grid-column:1/-1}
+.ov-weather h2 small{margin-left:4px;font-size:12px;font-weight:600;color:#f3cdb4}
+.storm-line{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px;line-height:1.4}
+.storm-line svg{flex:none}
+.storm-line.is-none{background:#e8f3ea;color:#1f5c34}
+.storm-line.is-watch{background:#fdf0d8;color:#7a4b00}
+.storm-line.is-danger{background:#b3231b;color:#fff}
+.storm-line.is-unknown{background:var(--soft);color:var(--muted)}
+.ut-panel .storm h2{display:flex;align-items:center;gap:6px;margin:18px 0 6px}
+.storm-days{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:0;text-align:center}
+.storm-days li{display:grid;justify-items:center;gap:2px;padding:9px 2px;border-radius:8px;background:var(--soft);white-space:nowrap}
+.storm-days strong{font-size:13px}
+.storm-days .storm-wind{display:flex;align-items:center;gap:3px}
+.storm-days li.is-watch{background:#fdf0d8}.storm-days li.is-danger{background:#fbe0dc}
+.storm-days b{margin:4px 0 2px;font-size:18px;font-variant-numeric:tabular-nums}.storm-days i{font-style:normal;font-size:11px;font-weight:600}
+.storm-days small{font-size:11px;color:var(--muted)}
+.storm-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0}
+.storm-links a{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:700;font-size:14px}
