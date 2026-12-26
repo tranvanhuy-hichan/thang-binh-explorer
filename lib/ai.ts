@@ -41,7 +41,9 @@ export async function askAI(messages: AiMessage[], maxTokens: number): Promise<s
         if (response.status === 401 || response.status === 403) return null;
         continue;
       }
-      const reply = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+      const reply = (await response.json()) as { choices?: { message?: { content?: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
+      // Chỉ ghi số token để theo dõi hạn mức, không ghi nội dung.
+      console.info("AI token", model, reply.usage?.prompt_tokens, "+", reply.usage?.completion_tokens);
       const text = reply.choices?.[0]?.message?.content?.trim();
       if (text) return text;
     } catch {

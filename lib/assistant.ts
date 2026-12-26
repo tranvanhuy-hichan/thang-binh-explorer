@@ -5,11 +5,41 @@ import { listItineraries } from "./content";
 import { listOffices } from "./guides";
 import { EMERGENCY } from "./emergency";
 import { categories } from "./categories";
+import { normalize } from "./geo";
 
 const line = (...parts: (string | null | undefined)[]) => "- " + parts.filter(Boolean).join(" | ");
 
-/** Toàn bộ dữ liệu trợ lý được phép dựa vào. Dữ liệu một huyện đủ nhỏ để gửi hết, khỏi phải tìm trước. */
-async function knowledge() {
+type Topic = "food" | "visit" | "history" | "festival" | "trip" | "office" | "emergency";
+
+/*
+ * Chỉ gửi phần dữ liệu đúng chủ đề để đỡ tốn token. Từ khóa viết không dấu.
+ * Nhận dư thì chỉ tốn thêm một ít; không nhận ra chủ đề nào thì gửi hết.
+ */
+const TOPICS: Record<Topic, RegExp> = {
+  food: /\b((?<!cong |thang )an|uong|mon|quan|dac san|cafe|ca phe|nhau|hai san|mi quang|eat|food)\b/,
+  visit: /\b(choi|di dau|tham quan|du lich|canh dep|bien|check ?in|cuoi tuan|visit|beach)\b/,
+  history: /\b(di tich|lich su|chua|dinh|lang|bia|tuong dai|anh hung|nhan vat|nha tho|history|temple|pagoda)\b/,
+  festival: /\b(le hoi|le|tet|festival)\b/,
+  trip: /\b(lich trinh|mot ngay|1 ngay|2 ngay|tour|cuoi tuan|itinerary)\b/,
+  office: /\b(giay|thu tuc|tam tru|thuong tru|khai sinh|ket hon|cong chung|cong an|ubnd|uy ban|co quan|tram y te|buu dien|so dien thoai|office|police)\b/,
+  emergency: /\b(khan cap|cap cuu|cuu hoa|chay|tai nan|cuu nan|113|114|115|emergency)\b/,
+};
+const CATEGORY_TOPIC: Record<string, Topic> = { food: "food", tourism: "visit", entertainment: "visit", historical: "history" };
+
+/** Người hỏi ít khi gõ đủ tên, nên trùng hai chữ liền nhau trong tên là tính. */
+function mentions(question: string, name: string) {
+  const words = normalize(name).split(/[^a-z0-9]+/).filter(Boolean);
+  return words.slice(1).some((word, i) => {
+    const pair = words[i] + " " + word;
+    return pair !== "thang binh" && question.includes(pair);
+  });
+}
+
+/**
+ * Dữ liệu trợ lý được phép dựa vào, lọc theo câu hỏi.
+ * `asked` là các câu hỏi gần đây, `said` là câu trả lời trước (để hiểu "quán đó").
+ */
+async function knowledge(asked: string, said: string) {
   const [places, festivals, trips, offices] = await Promise.all([listPlaces(), listFestivals(), listItineraries(), listOffices()]);
   /** Đường dẫn đúng của từng mã, để sửa khi mô hình chép sai phần đầu. */
   const links = new Map<string, string>();
@@ -17,19 +47,34 @@ async function knowledge() {
     links.set(slug, `/${section}/${slug}`);
     return `[${name}](/${section}/${slug})`;
   }
-  const text = [
-    "## Địa điểm",
-    ...places.map((p) => line(link(p.name, "dia-diem", p.slug), categories[p.category]?.label, "xã " + p.commune_new, p.short_description, p.address_new, p.opening_hours, p.price_range)),
-    "## Lễ hội",
-    ...festivals.map((f) => line(link(f.name, "le-hoi", f.slug), f.when_text, f.location_text, f.summary)),
-    "## Lịch trình gợi ý",
-    ...trips.map((trip) => line(link(trip.name, "lich-trinh", trip.slug), trip.duration, trip.intro)),
-    "## Cơ quan (liên kết chung: [Danh bạ cơ quan](/co-quan))",
-    ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)),
-    "## Số khẩn cấp",
-    ...EMERGENCY.map(([number, name]) => line(number, name)),
-  ].join("\n");
-  return { text, links };
+  const question = normalize(asked);
+  const found = (Object.keys(TOPICS) as Topic[]).filter((topic) => TOPICS[topic].test(question));
+  const isNamed = (name: string, slug: string) => mentions(question, name) || said.includes("/" + slug + ")");
+  const named = places.filter((p) => isNamed(p.name, p.slug));
+  const sendAll = !found.length && !named.length;
+  const wants = (topic: Topic) => sendAll || found.includes(topic);
+
+  const detailed = places.filter((p) => wants(CATEGORY_TOPIC[p.category]) || named.includes(p));
+  const others = places.filter((p) => !detailed.includes(p));
+  const sections: string[] = [];
+  if (detailed.length) {
+    sections.push("## Địa điểm", ...detailed.map((p) => line(link(p.name, "dia-diem", p.slug), categories[p.category]?.label, "xã " + p.commune_new, p.short_description, p.address_new, p.opening_hours, p.price_range)));
+  }
+  // Chỉ tên, để trợ lý không bảo "chưa có" khi người hỏi nhắc tới địa điểm ngoài chủ đề.
+  if (others.length) sections.push("## Địa điểm khác", others.map((p) => link(p.name, "dia-diem", p.slug)).join("; "));
+  if (wants("festival") || wants("visit")) {
+    sections.push("## Lễ hội", ...festivals.map((f) => line(link(f.name, "le-hoi", f.slug), f.when_text, f.location_text, f.summary)));
+  }
+  if (wants("trip") || wants("visit")) {
+    sections.push("## Lịch trình gợi ý", ...trips.map((trip) => line(link(trip.name, "lich-trinh", trip.slug), trip.duration, trip.intro)));
+  }
+  if (wants("office")) {
+    sections.push("## Cơ quan (liên kết chung: [Danh bạ cơ quan](/co-quan))", ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)));
+  }
+  if (wants("office") || wants("emergency")) {
+    sections.push("## Số khẩn cấp", ...EMERGENCY.map(([number, name]) => line(number, name)));
+  }
+  return { text: sections.join("\n"), links };
 }
 
 /** Giữ liên kết đúng, sửa liên kết sai phần đầu; liên kết lạ thì chỉ còn chữ. */
@@ -42,10 +87,11 @@ function repairLinks(answer: string, links: Map<string, string>) {
 }
 
 /** Lời dặn kèm dữ liệu, và hàm sửa liên kết trong câu trả lời. */
-export async function assistantContext() {
-  const { text, links } = await knowledge();
+export async function assistantContext(asked: string, said: string) {
+  const { text, links } = await knowledge(asked, said);
   const prompt = `Bạn là trợ lý của trang "Thăng Bình Quê Tôi" (Thăng Bình, Đà Nẵng, Việt Nam).
 Chỉ trả lời dựa trên DỮ LIỆU bên dưới. Không có trong dữ liệu thì nói là trang chưa có thông tin, không đoán, không bịa số điện thoại, giá hay giờ mở cửa.
+Xưng "mình", gọi người hỏi là "bạn", giọng gần gũi, tự nhiên.
 Trả lời ngắn gọn (dưới 150 từ, liệt kê tối đa 5 mục), bằng ngôn ngữ của người hỏi. Nhắc tới mục nào thì chép nguyên liên kết [Tên](/duong-dan) của mục đó trong dữ liệu, không tự đặt đường dẫn.
 Câu hỏi nối tiếp như "quán đó", "cái đầu tiên" là nói về câu trả lời trước của bạn.
 Chỉ nói chuyện về Thăng Bình; câu hỏi khác thì từ chối lịch sự.

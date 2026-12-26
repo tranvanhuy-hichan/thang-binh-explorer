@@ -1,11 +1,17 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MessageCircle, SendHorizontal, X } from "lucide-react";
+import { FileText, MapPin, MessageCircle, PartyPopper, SendHorizontal, Utensils, X } from "lucide-react";
 import { useT } from "@/lib/i18n/client";
 import { askAssistant, type ChatTurn } from "@/app/assistant-actions";
 
-const SUGGESTIONS = ["Ăn gì ở Thăng Bình?", "Cuối tuần nên đi đâu?", "Làm giấy tạm trú ở đâu?"];
+const GREETING = "Chào bạn, mừng bạn ghé Thăng Bình! Mình là trợ lý AI của trang, có thể kể cho bạn nghe từ tô mì Quảng, chén nước mắm Bình Minh đến đình làng, bãi biển và mùa lễ hội.\n\nBạn muốn tìm chỗ ăn ngon, lên lịch đi chơi cuối tuần, hay đang cần làm giấy tờ, gọi số khẩn cấp? Cứ hỏi tự nhiên, mình chỉ cho.";
+const SUGGESTIONS = [
+  [Utensils, "Ăn gì ở Thăng Bình?"],
+  [MapPin, "Cuối tuần nên đi đâu?"],
+  [PartyPopper, "Thăng Bình có lễ hội gì?"],
+  [FileText, "Làm giấy tạm trú ở đâu?"],
+] as const;
 /** Chỉ biến liên kết nội bộ thành link; mọi thứ khác hiện nguyên dạng chữ. */
 const LINK = /\[([^\]]+)\]\((\/(?:dia-diem|le-hoi|lich-trinh|co-quan)[^\s)]*)\)/g;
 
@@ -34,6 +40,23 @@ export default function Assistant() {
     if (turns.length) end.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [turns, isBusy, error]);
 
+  // Bàn phím điện thoại che bớt màn hình: báo cho CSS phần còn nhìn thấy để khung chat không bị đẩy lên.
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const fit = () => {
+      dialog.current?.style.setProperty("--view-top", view.offsetTop + "px");
+      dialog.current?.style.setProperty("--view-height", view.height + "px");
+    };
+    fit();
+    view.addEventListener("resize", fit);
+    view.addEventListener("scroll", fit);
+    return () => {
+      view.removeEventListener("resize", fit);
+      view.removeEventListener("scroll", fit);
+    };
+  }, []);
+
   async function ask(question: string) {
     if (isBusy || !question.trim()) return;
     const next: ChatTurn[] = [...turns, { role: "user", text: question.trim() }];
@@ -54,20 +77,26 @@ export default function Assistant() {
 
   return (
     <>
-      <button type="button" className="ask-fab" onClick={() => dialog.current?.showModal()} aria-label={t("Hỏi đáp Thăng Bình")} title={t("Hỏi đáp Thăng Bình")}>
+      <button type="button" className="ask-fab" onClick={() => dialog.current?.showModal()} aria-label={t("Trợ lý AI")} title={t("Trợ lý AI")}>
         <MessageCircle size={24} aria-hidden="true" />
       </button>
       {/* Bấm ra nền mờ thì đóng. */}
-      <dialog ref={dialog} className="ask" aria-label={t("Hỏi đáp Thăng Bình")} onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog ref={dialog} className="ask" aria-label={t("Trợ lý AI")} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="ask-panel">
           <header>
-            <b>{t("Hỏi đáp Thăng Bình")}</b>
+            <b>{t("Trợ lý AI")}</b>
             <button type="button" onClick={close} aria-label={t("Đóng")}><X size={20} /></button>
           </header>
           <div className="ask-log" aria-live="polite">
+            <p className="ask-assistant">{t(GREETING)}</p>
             {!turns.length && (
               <div className="ask-hints">
-                {SUGGESTIONS.map((s) => <button type="button" key={s} onClick={() => void ask(t(s))}>{t(s)}</button>)}
+                {SUGGESTIONS.map(([Icon, question]) => (
+                  <button type="button" key={question} onClick={() => void ask(t(question))}>
+                    <Icon size={16} aria-hidden="true" />
+                    {t(question)}
+                  </button>
+                ))}
               </div>
             )}
             {turns.map((turn, i) => (
