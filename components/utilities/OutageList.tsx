@@ -10,7 +10,7 @@ const AREAS_SHOWN = 4;
 const PAGE_SIZE = 8;
 const NOT_LOADED = "Chưa lấy được lịch cúp điện. Xem ở trang Điện lực miền Trung.";
 
-/** Danh sách các đợt cúp, chia trang. */
+/** Danh sách các đợt cúp theo ngày, chia trang. */
 export default function OutageList({ events, isLoaded, hasSearch = false }: { events: Outage[]; isLoaded: boolean; hasSearch?: boolean }) {
   const t = useT();
   const locale = useLocale();
@@ -31,9 +31,11 @@ export default function OutageList({ events, isLoaded, hasSearch = false }: { ev
       )}
       {!matches.length && <p className="ut-empty">{t(!isLoaded ? NOT_LOADED : wanted ? "Không thấy khu vực này trong lịch cúp điện." : "Chưa có lịch cúp điện nào sắp tới.")}</p>}
       <Paged size={PAGE_SIZE} as="ul" resetKey={"cup-dien:" + query}>
-        {matches.map((event) => (
+        {matches.map((event, i) => (
           <li key={event.from + event.to + event.reason + event.areas.join()} className={event.isPostponed ? "is-off" : ""}>
-            <b>{event.from.slice(11, 16)}–{event.to.slice(11, 16)}<span>{dayName(event.from.slice(0, 10))}</span></b>
+            {/* Đầu mỗi trang và mỗi khi sang ngày khác thì ghi lại ngày. */}
+            {(i % PAGE_SIZE === 0 || matches[i - 1].from.slice(0, 10) !== event.from.slice(0, 10)) && <h3>{dayName(event.from.slice(0, 10))}</h3>}
+            <b>{event.from.slice(11, 16)}–{event.to.slice(11, 16)}</b>
             <div>
               {event.areas.length > AREAS_SHOWN && !wanted ? (
                 <details>
