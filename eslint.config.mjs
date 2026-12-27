@@ -11,6 +11,7 @@ const config = [
       "mobile/**",
       "public/**",
       "next-env.d.ts",
+      ".github/**",
       "lib/supabase/**",
       "app/api/notify/**",
       "supabase/**",

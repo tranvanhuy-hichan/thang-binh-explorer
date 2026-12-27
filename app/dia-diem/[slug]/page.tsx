@@ -1,42 +1,21 @@
-import Crumbs from "@/shared/ui/Crumbs";
-import { getT, getLocale } from "@/shared/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Navigation, ExternalLink, Info } from "lucide-react";
-import { getPlace, listPlaces } from "@/modules/dia-diem/queries";
-import { nearby } from "@/shared/lib/near";
-import { dateVN } from "@/shared/lib/time";
-import { categories } from "@/modules/dia-diem/categories";
-import { visitLocation } from "@/shared/lib/geo";
-import { publicNotes } from "@/modules/cong-dong/queries";
-import SaveButton from "@/modules/dia-diem/components/save-button";
-import CheckinButton from "@/modules/dia-diem/components/CheckinButton";
-import PlaceReaction from "@/modules/dia-diem/components/PlaceReaction";
+import { ExternalLink } from "lucide-react";
 import NoteForm from "@/modules/cong-dong/components/note-form";
 import NoteList from "@/modules/cong-dong/components/note-list";
-import ShareLink from "@/shared/ui/share-link";
-import Narration from "@/shared/ui/Narration";
-import ReportModal from "@/modules/dia-diem/components/ReportModal";
-import { paragraphs } from "@/shared/lib/text";
-import { PlaceMiniMap } from "@/modules/ban-do/components/MapWrapper";
-import { CopyCoords } from "@/modules/dia-diem/components/DetailExtras";
-import { getSite } from "@/shared/content/queries";
+import { publicNotes } from "@/modules/cong-dong/queries";
+import { categories } from "@/modules/dia-diem/categories";
+import NearbyPlaces from "@/modules/dia-diem/components/detail/NearbyPlaces";
+import PlaceSidebar from "@/modules/dia-diem/components/detail/PlaceSidebar";
+import PlaceStory from "@/modules/dia-diem/components/detail/PlaceStory";
 import PlacePhotos from "@/modules/dia-diem/components/PlacePhotos";
-import PlaceSuggest from "@/modules/dia-diem/components/PlaceSuggest";
-import { MAX_PLACE_IMAGES } from "@/modules/dia-diem/suggestions";
-import { photo } from "@/shared/lib/img";
-import type { Place } from "@/shared/types/database";
-
-/** Đặt ảnh phụ trước các tiểu mục cho bài đỡ dày chữ; ảnh còn dư thì xếp cuối bài. */
-/** Ô thay ảnh cho gợi ý chưa có ảnh chụp: biểu tượng và màu theo loại địa điểm. */
-function NearIcon({ category }: { category: Place["category"] }) {
-  const { icon: Icon, color, soft } = categories[category];
-  return (
-    <i className="pl-thumb" style={{ color, background: soft }}>
-      <Icon size={34} aria-hidden="true" />
-    </i>
-  );
-}
+import PlaceReaction from "@/modules/dia-diem/components/PlaceReaction";
+import ReportModal from "@/modules/dia-diem/components/ReportModal";
+import { getPlace, listPlaces } from "@/modules/dia-diem/queries";
+import { getSite } from "@/shared/content/queries";
+import { getLocale, getT } from "@/shared/i18n/server";
+import { dateVN } from "@/shared/lib/time";
+import Crumbs from "@/shared/ui/Crumbs";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
@@ -63,15 +42,8 @@ export default async function Detail({ params }: Props) {
   const place = await getPlace((await params).slug);
   if (!place) notFound();
   const [notes, places, site] = await Promise.all([publicNotes(place.id), listPlaces(), getSite()]);
-  const near = nearby(place, places);
   const minutes = Math.ceil(place.description.trim().split(/\s+/).length / 210);
-  const location = visitLocation(place);
   const updated = dateVN(place.approved_at || place.created_at, await getLocale());
-  const facts = [
-    ["Địa chỉ", place.address_new],
-    ["Giờ mở cửa", place.opening_hours],
-    ["Khoảng giá", place.price_range],
-  ].filter((fact): fact is [string, string] => Boolean(fact[1]));
 
   const category = categories[place.category];
   const shots = place.images.map((src) => ({ src, ...site.images[src] }));
@@ -97,29 +69,7 @@ export default async function Detail({ params }: Props) {
 
         <div className="pl-body">
           <div className="pl-main">
-            <article>
-              {paragraphs(place.description).map((text, index) => {
-                if (!text.startsWith("## "))
-                  return (
-                    <p className="prose" key={index}>
-                      {text}
-                    </p>
-                  );
-                const [heading, ...rest] = text.slice(3).split("\n");
-                return (
-                  <div key={index}>
-                    <h2 className="pl-h">{heading}</h2>
-                    {rest.length > 0 && <p className="prose">{rest.join("\n")}</p>}
-                  </div>
-                );
-              })}
-              {place.contributor_note && (
-                <blockquote>
-                  <strong>{t("Ghi chú địa phương")}</strong>
-                  <p>{place.contributor_note}</p>
-                </blockquote>
-              )}
-            </article>
+            <PlaceStory description={place.description} note={place.contributor_note} />
             <p className="credit">
               <span className="avatar">{Array.from(place.contributor_name)[0]?.toUpperCase()}</span>{" "}
               <span>
@@ -165,70 +115,10 @@ export default async function Detail({ params }: Props) {
             </div>
           </div>
 
-          <aside className="pl-card">
-            <div className="pl-actions">
-              <a href={location.href} className="btn pl-go" target="_blank" rel="noreferrer" data-track={place.id}>
-                <Navigation size={16} aria-hidden="true" />
-                {t("Chỉ đường")}
-              </a>
-              <SaveButton id={place.id} name={place.name} />
-              <CheckinButton id={place.id} name={place.name} />
-              <ShareLink title={place.name} />
-              <Narration text={`${place.name}.\n${place.short_description}\n${place.description}`} />
-            </div>
-            <dl>
-              {facts.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{t(label)}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-              {location.approximate ? null : (
-                <div>
-                  <dt>{t("Tọa độ")}</dt>
-                  <dd>
-                    <CopyCoords value={`${place.lat}, ${place.lng}`} />
-                  </dd>
-                </div>
-              )}
-            </dl>
-            <div className="pl-map">
-              <PlaceMiniMap
-                lat={place.lat}
-                lng={place.lng}
-                name={place.name}
-                category={place.category}
-                directions={location.href}
-                approximate={location.approximate}
-              />
-            </div>
-            <PlaceSuggest placeId={place.id} canSendPhoto={place.images.length < MAX_PLACE_IMAGES} />
-          </aside>
+          <PlaceSidebar place={place} />
         </div>
 
-        {near.length > 0 && (
-          <section className="pl-section">
-            <h2>{t("Gợi ý quanh đây")}</h2>
-            <div className="pl-near">
-              {near.map(({ place: suggestion, km }) => (
-                <Link key={suggestion.id} href={`/dia-diem/${suggestion.slug}`}>
-                  {suggestion.images[0] ? (
-                    <img className="pl-thumb" src={photo(suggestion.images[0], 640)} alt="" loading="lazy" />
-                  ) : (
-                    <NearIcon category={suggestion.category} />
-                  )}
-                  <b>{suggestion.name}</b>
-                  <span>
-                    {t(categories[suggestion.category].label)} ·{" "}
-                    {!location.approximate && suggestion.location_precision === "exact"
-                      ? t("cách {v}", { v: km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km` })
-                      : suggestion.commune_new}
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        <NearbyPlaces place={place} places={places} />
       </main>
     </>
   );

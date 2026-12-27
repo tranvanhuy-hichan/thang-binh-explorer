@@ -12,8 +12,6 @@ import { getSite } from "@/shared/content/queries";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();
-  const site = await getSite();
-  const fallback = site.banners["place-default"]?.image;
   return {
     title: t("Lễ hội Thăng Bình · Thăng Bình Quê Tôi"),
     description: t(
