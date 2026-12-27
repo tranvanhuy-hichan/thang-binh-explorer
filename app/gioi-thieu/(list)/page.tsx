@@ -1,14 +1,22 @@
-import Crumbs from "@/components/Crumbs";
-import { getT, getLocale } from "@/lib/i18n/server";
-import HeroImg from "@/components/HeroImg";
-import { photo } from "@/lib/img";
+import Crumbs from "@/shared/ui/Crumbs";
+import { getT, getLocale } from "@/shared/i18n/server";
+import HeroImg from "@/shared/ui/HeroImg";
+import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import CountUp from "@/components/CountUp";
-import PeopleGrid from "@/components/PeopleGrid";
-import { SITE_URL } from "@/lib/site-url";
-import ThangBinhQuiz from "@/components/ThangBinhQuiz";
-import { getPerson, getSite, listCulture, listFacts, listPeople, listQuiz, listTimeline } from "@/lib/content";
+import CountUp from "@/modules/gioi-thieu/components/CountUp";
+import PeopleGrid from "@/modules/gioi-thieu/components/PeopleGrid";
+import { SITE_URL } from "@/shared/lib/site-url";
+import ThangBinhQuiz from "@/modules/gioi-thieu/components/ThangBinhQuiz";
+import {
+  getPerson,
+  getSite,
+  listCulture,
+  listFacts,
+  listPeople,
+  listQuiz,
+  listTimeline,
+} from "@/shared/content/content";
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ nguoi?: string }> }) {
   const t = await getT();
   const slug = (await searchParams).nguoi;

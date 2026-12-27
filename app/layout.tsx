@@ -1,18 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ScrollFX from "@/components/ScrollFX";
-import PwaManager from "@/components/PwaManager";
-import FloatingCta from "@/components/FloatingCta";
-import BottomBar from "@/components/BottomBar";
-import SplashGate from "@/components/SplashGate";
-import TrackView from "@/components/TrackView";
-import NavPending from "@/components/NavPending";
-import PageMotion from "@/components/PageMotion";
-import AutoGrow from "@/components/AutoGrow";
-import { LocaleProvider } from "@/lib/i18n/client";
-import { getLocale, getT } from "@/lib/i18n/server";
+import Navbar from "@/shared/layout/Navbar";
+import Footer from "@/shared/layout/Footer";
+import ScrollFX from "@/shared/layout/ScrollFX";
+import PwaManager from "@/shared/layout/PwaManager";
+import FloatingCta from "@/shared/layout/FloatingCta";
+import BottomBar from "@/shared/layout/BottomBar";
+import SplashGate from "@/shared/layout/SplashGate";
+import TrackView from "@/shared/layout/TrackView";
+import NavPending from "@/shared/layout/NavPending";
+import PageMotion from "@/shared/layout/PageMotion";
+import AutoGrow from "@/shared/layout/AutoGrow";
+import { LocaleProvider } from "@/shared/i18n/client";
+import { getLocale, getT } from "@/shared/i18n/server";
 
 const splashCss = `#splash{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(ellipse at 50% 40%,#c0241c 0%,#8f1313 45%,#4d0c0c 100%);color:#fff;transition:opacity .5s ease,visibility .5s}html.standalone #splash{display:flex}#splash.done{opacity:0;visibility:hidden;pointer-events:none}.sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}.sp-logo img{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 40px -8px #000a}.sp-ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#f2b84b;animation:sp-spin 1s linear infinite}.sp-name{font:800 26px/1.1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.02em;text-align:center}.sp-name i{font-style:normal;font-weight:500;color:#bcd7c8}.sp-sub{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#9fc4b1;margin-top:-8px}@keyframes sp-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp-ring{animation-duration:2.6s}}`;
 const splashJs = `(function(){var d=document.documentElement;d.classList.add("fx");var seen=0;try{seen=sessionStorage.getItem("tb-splash");sessionStorage.setItem("tb-splash","1")}catch(e){}if(/[?&]splash=1/.test(location.search)||(!seen&&(navigator.standalone||matchMedia("(display-mode: standalone)").matches)))d.classList.add("standalone");setTimeout(function(){var s=document.getElementById("splash");if(s)s.classList.add("done")},7000)})();`;
@@ -27,11 +27,11 @@ import "./globals.css";
 import "./travel.css";
 import "./theme.css";
 import "./tet.css";
-import { SITE_URL } from "@/lib/site-url";
-import TetDecor from "@/components/TetDecor";
-import NoZoom from "@/components/NoZoom";
-import { getSite } from "@/lib/content";
-import { SiteProvider } from "@/lib/site-context";
+import { SITE_URL } from "@/shared/lib/site-url";
+import TetDecor from "@/shared/layout/TetDecor";
+import NoZoom from "@/shared/layout/NoZoom";
+import { getSite } from "@/shared/content/content";
+import { SiteProvider } from "@/shared/content/site-context";
 
 /** Trợ lý AI gọi được từ mọi trang, mô hình miễn phí trả lời chậm. */
 export const maxDuration = 60;

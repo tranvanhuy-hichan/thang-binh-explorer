@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { getT } from "@/lib/i18n/server";
-import Crumbs from "@/components/Crumbs";
-import PageHero from "@/components/PageHero";
-import Actions from "@/components/board/Actions";
-import Board, { type BoardTab } from "@/components/board/Board";
-import Emergency from "@/components/board/Emergency";
-import { listPlaces } from "@/lib/places";
-import { publicNotes } from "@/lib/community";
-import { getSite } from "@/lib/content";
-import { isStormOn } from "@/lib/board";
-import { isBoardKind } from "@/lib/board-kinds";
+import { getT } from "@/shared/i18n/server";
+import Crumbs from "@/shared/ui/Crumbs";
+import PageHero from "@/shared/ui/PageHero";
+import Actions from "@/modules/cong-dong/components/Actions";
+import Board, { type BoardTab } from "@/modules/cong-dong/components/Board";
+import Emergency from "@/modules/cong-dong/components/Emergency";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { publicNotes } from "@/modules/cong-dong/community";
+import { getSite } from "@/shared/content/content";
+import { isStormOn } from "@/modules/cong-dong/board";
+import { isBoardKind } from "@/modules/cong-dong/board-kinds";
 
 export const dynamic = "force-dynamic";
 

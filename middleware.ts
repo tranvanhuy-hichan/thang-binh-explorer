@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ADMIN_COOKIE, verifySession } from "@/lib/admin-session";
-import { LANG_COOKIE } from "@/lib/i18n";
+import { ADMIN_COOKIE, verifySession } from "@/modules/quan-tri/session";
+import { LANG_COOKIE } from "@/shared/i18n";
 
 export async function middleware(req: NextRequest) {
   // ?lang=en (mã QR, liên kết chia sẻ): áp dụng ngay cho lượt này và nhớ lại, không chuyển hướng.

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { listItineraries, listPeople } from "@/lib/content";
-import { listFestivals } from "@/lib/festivals";
-import { listSummaries } from "@/lib/guides";
-import { availableTrips } from "@/lib/itineraries";
-import { listPlaces } from "@/lib/places";
-import { SITE_URL } from "@/lib/site-url";
+import { listItineraries, listPeople } from "@/shared/content/content";
+import { listFestivals } from "@/modules/le-hoi/festivals";
+import { listSummaries } from "@/modules/cam-nang/guides";
+import { availableTrips } from "@/modules/lich-trinh/itineraries";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { SITE_URL } from "@/shared/lib/site-url";
 
 // Đọc dữ liệu lúc được hỏi (vẫn qua bộ nhớ đệm) để địa điểm mới duyệt tự có trong sơ đồ.
 export const dynamic = "force-dynamic";

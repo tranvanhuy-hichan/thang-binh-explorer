@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jdFromDate, jdFromLunar, lunarFromJd } from "@/lib/lunar";
+import { jdFromDate, jdFromLunar, lunarFromJd } from "@/shared/lib/lunar";
 
 describe("đổi lịch âm dương", () => {
   it.each([

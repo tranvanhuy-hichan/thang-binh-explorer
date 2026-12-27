@@ -1,13 +1,13 @@
-import { listSummaries } from "@/lib/guides";
+import { listSummaries } from "@/modules/cam-nang/guides";
 import { redirect } from "next/navigation";
-import { shuffle } from "@/lib/shuffle";
-import { listPlaces } from "@/lib/places";
-import { listFestivals } from "@/lib/festivals";
-import { listItineraries } from "@/lib/content";
-import { isStormOn } from "@/lib/board";
-import StormAlert from "@/components/StormAlert";
-import HomeDiscovery from "@/components/home-discovery";
-import { SITE_URL } from "@/lib/site-url";
+import { shuffle } from "@/shared/lib/shuffle";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { listFestivals } from "@/modules/le-hoi/festivals";
+import { listItineraries } from "@/shared/content/content";
+import { isStormOn } from "@/modules/cong-dong/board";
+import StormAlert from "@/modules/trang-chu/components/StormAlert";
+import HomeDiscovery from "@/modules/trang-chu/components/home-discovery";
+import { SITE_URL } from "@/shared/lib/site-url";
 export const dynamic = "force-dynamic";
 /** Tên trang hiện trên kết quả Google; thiếu thì Google lấy tạm "Vercel" theo tên miền. */
 const websiteJsonLd = JSON.stringify({

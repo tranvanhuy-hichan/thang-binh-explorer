@@ -1,9 +1,9 @@
-import Crumbs from "@/components/Crumbs";
+import Crumbs from "@/shared/ui/Crumbs";
 import { notFound } from "next/navigation";
-import { findResource } from "@/lib/admin/resources";
-import { load } from "@/lib/admin/store";
-import { requireAdmin } from "../../require";
-import ResourceForm from "../../resource-form";
+import { findResource } from "@/modules/quan-tri/resources";
+import { load } from "@/modules/quan-tri/store";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import ResourceForm from "@/modules/quan-tri/components/resource-form";
 
 export const dynamic = "force-dynamic";
 

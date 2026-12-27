@@ -1,8 +1,8 @@
-import { getT } from "@/lib/i18n/server";
-import { listPlaces } from "@/lib/places";
-import { listSummaries } from "@/lib/guides";
-import Directory from "./directory";
-import { shuffle } from "@/lib/shuffle";
+import { getT } from "@/shared/i18n/server";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { listSummaries } from "@/modules/cam-nang/guides";
+import Directory from "@/modules/dia-diem/components/directory";
+import { shuffle } from "@/shared/lib/shuffle";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

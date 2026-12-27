@@ -1,9 +1,9 @@
-import HeroImg from "@/components/HeroImg";
+import HeroImg from "@/shared/ui/HeroImg";
 import { redirect } from "next/navigation";
-import { isAdmin } from "@/lib/admin";
-import { adminConfigured } from "@/lib/admin-session";
-import LoginForm from "./sign-in";
-import { getSite } from "@/lib/content";
+import { isAdmin } from "@/modules/quan-tri/auth";
+import { adminConfigured } from "@/modules/quan-tri/session";
+import LoginForm from "@/modules/quan-tri/components/sign-in";
+import { getSite } from "@/shared/content/content";
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const site = await getSite();

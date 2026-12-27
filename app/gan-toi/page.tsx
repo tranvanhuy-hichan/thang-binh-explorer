@@ -1,9 +1,9 @@
-import Crumbs from "@/components/Crumbs";
-import { listPlaces } from "@/lib/places";
-import { getT } from "@/lib/i18n/server";
-import PageHero from "@/components/PageHero";
-import NearMe from "./near-me";
-import { getSite } from "@/lib/content";
+import Crumbs from "@/shared/ui/Crumbs";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { getT } from "@/shared/i18n/server";
+import PageHero from "@/shared/ui/PageHero";
+import NearMe from "@/modules/dia-diem/components/near-me";
+import { getSite } from "@/shared/content/content";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {

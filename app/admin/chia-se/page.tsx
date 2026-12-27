@@ -1,9 +1,9 @@
-import Empty from "../empty";
-import { sql, iso } from "@/lib/db";
-import { ago } from "@/lib/time";
-import { requireAdmin } from "../require";
-import ModerateButtons from "../moderate-buttons";
-import Paged from "@/components/Paged";
+import Empty from "@/modules/quan-tri/components/empty";
+import { sql, iso } from "@/shared/db/db";
+import { ago } from "@/shared/lib/time";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import ModerateButtons from "@/modules/quan-tri/components/moderate-buttons";
+import Paged from "@/shared/ui/Paged";
 
 export const dynamic = "force-dynamic";
 

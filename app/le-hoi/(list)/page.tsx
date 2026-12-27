@@ -1,14 +1,14 @@
-import Crumbs from "@/components/Crumbs";
-import { getT } from "@/lib/i18n/server";
-import HeroImg from "@/components/HeroImg";
-import { photo } from "@/lib/img";
+import Crumbs from "@/shared/ui/Crumbs";
+import { getT } from "@/shared/i18n/server";
+import HeroImg from "@/shared/ui/HeroImg";
+import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import { listFestivals } from "@/lib/festivals";
-import { festivalView } from "@/lib/festival-meta";
-import Countdown from "@/components/Countdown";
-import { nextOccurrence } from "@/lib/events";
-import { getSite } from "@/lib/content";
+import { listFestivals } from "@/modules/le-hoi/festivals";
+import { festivalView } from "@/modules/le-hoi/festival-meta";
+import Countdown from "@/modules/le-hoi/components/Countdown";
+import { nextOccurrence } from "@/modules/le-hoi/events";
+import { getSite } from "@/shared/content/content";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

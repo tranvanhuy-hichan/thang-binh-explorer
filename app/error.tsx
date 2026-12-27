@@ -1,5 +1,5 @@
 "use client";
-import { useT } from "@/lib/i18n/client";
+import { useT } from "@/shared/i18n/client";
 export default function PageError({ reset }: { reset: () => void }) {
   const t = useT();
 

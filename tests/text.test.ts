@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { merge } from "@/lib/merge";
-import { normalizePhone } from "@/lib/phone";
-import { ago } from "@/lib/time";
+import { merge } from "@/shared/lib/merge";
+import { normalizePhone } from "@/shared/lib/phone";
+import { ago } from "@/shared/lib/time";
 
 describe("số điện thoại", () => {
   it("đưa về dạng bắt đầu bằng 0", () => {

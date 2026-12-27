@@ -1,16 +1,16 @@
-import Crumbs from "@/components/Crumbs";
-import { getT } from "@/lib/i18n/server";
+import Crumbs from "@/shared/ui/Crumbs";
+import { getT } from "@/shared/i18n/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import ShareLink from "@/components/share-link";
-import SaveTripButton from "@/components/SaveTripButton";
-import OfflineSave from "@/components/OfflineSave";
-import { TripMap } from "@/components/map/MapWrapper";
-import PlacePhoto from "@/components/PlacePhoto";
-import { listPlaces } from "@/lib/places";
-import { availableTrips } from "@/lib/itineraries";
-import { listItineraries } from "@/lib/content";
+import ShareLink from "@/shared/ui/share-link";
+import SaveTripButton from "@/modules/lich-trinh/components/SaveTripButton";
+import OfflineSave from "@/modules/lich-trinh/components/OfflineSave";
+import { TripMap } from "@/modules/ban-do/components/MapWrapper";
+import PlacePhoto from "@/modules/dia-diem/components/PlacePhoto";
+import { listPlaces } from "@/modules/dia-diem/places";
+import { availableTrips } from "@/modules/lich-trinh/itineraries";
+import { listItineraries } from "@/shared/content/content";
 
 export const dynamic = "force-dynamic";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { planTrip } from "@/lib/planner";
-import type { Place, PlaceCategory } from "@/types/database";
+import { planTrip } from "@/modules/lich-trinh/planner";
+import type { Place, PlaceCategory } from "@/shared/types/database";
 
 function makePlace(id: string, category: PlaceCategory, lat: number, precision: "exact" | "area" = "exact") {
   return { id, category, lat, lng: 108.35, commune_new: "Thăng Bình", location_precision: precision } as Place;

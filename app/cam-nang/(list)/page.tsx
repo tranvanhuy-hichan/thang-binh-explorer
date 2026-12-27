@@ -1,11 +1,11 @@
-import Crumbs from "@/components/Crumbs";
-import { getT } from "@/lib/i18n/server";
+import Crumbs from "@/shared/ui/Crumbs";
+import { getT } from "@/shared/i18n/server";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import GuideGrid from "@/components/guide-grid";
-import { listSummaries } from "@/lib/guides";
-import { getSite } from "@/lib/content";
-import { shuffle } from "@/lib/shuffle";
+import PageHero from "@/shared/ui/PageHero";
+import GuideGrid from "@/modules/cam-nang/components/guide-grid";
+import { listSummaries } from "@/modules/cam-nang/guides";
+import { getSite } from "@/shared/content/content";
+import { shuffle } from "@/shared/lib/shuffle";
 export async function generateMetadata() {
   const t = await getT();
   return { title: t("Cẩm nang Thăng Bình") };

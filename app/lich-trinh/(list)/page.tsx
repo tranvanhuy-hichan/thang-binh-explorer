@@ -1,11 +1,11 @@
-import Crumbs from "@/components/Crumbs";
+import Crumbs from "@/shared/ui/Crumbs";
 import Link from "next/link";
 import { Wand2 } from "lucide-react";
-import { getT } from "@/lib/i18n/server";
-import { listPlaces } from "@/lib/places";
-import TripCards from "@/components/trip-cards";
-import PageHero from "@/components/PageHero";
-import { getSite, listItineraries } from "@/lib/content";
+import { getT } from "@/shared/i18n/server";
+import { listPlaces } from "@/modules/dia-diem/places";
+import TripCards from "@/modules/lich-trinh/components/trip-cards";
+import PageHero from "@/shared/ui/PageHero";
+import { getSite, listItineraries } from "@/shared/content/content";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

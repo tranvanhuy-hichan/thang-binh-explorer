@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupOutages, parseDay } from "@/lib/outage-format";
+import { groupOutages, parseDay } from "@/modules/tien-ich/outage-format";
 
 /** 06:00 và 11:00 ngày 27/12/2026 giờ Việt Nam. */
 const FROM = Date.parse("2026-12-27T06:00:00+07:00") / 1000;

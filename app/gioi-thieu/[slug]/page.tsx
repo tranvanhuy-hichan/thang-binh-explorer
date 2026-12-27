@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPerson } from "@/lib/content";
-import { getT } from "@/lib/i18n/server";
-import { SITE_URL } from "@/lib/site-url";
+import { getPerson } from "@/shared/content/content";
+import { getT } from "@/shared/i18n/server";
+import { SITE_URL } from "@/shared/lib/site-url";
 import About from "../(list)/page";
 
 export const dynamic = "force-dynamic";

@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import Crumbs from "@/components/Crumbs";
+import Crumbs from "@/shared/ui/Crumbs";
 import { notFound } from "next/navigation";
-import { findResource } from "@/lib/admin/resources";
-import { load } from "@/lib/admin/store";
-import { requireAdmin } from "../../require";
-import ResourceForm from "../../resource-form";
+import { findResource } from "@/modules/quan-tri/resources";
+import { load } from "@/modules/quan-tri/store";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import ResourceForm from "@/modules/quan-tri/components/resource-form";
 
 /** Dữ liệu đổi (duyệt nhanh, máy khác sửa) thì dựng lại biểu mẫu, tránh lưu đè bằng bản cũ đang được giữ trong bộ nhớ. */
 const version = (v: unknown) => createHash("sha1").update(JSON.stringify(v)).digest("base64url");

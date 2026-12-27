@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coordinates, normalize, parseMapsURL, pointInPolygon, slugify, visitLocation } from "@/lib/geo";
+import { coordinates, normalize, parseMapsURL, pointInPolygon, slugify, visitLocation } from "@/shared/lib/geo";
 
 describe("chữ tiếng Việt", () => {
   it("bỏ dấu để tìm kiếm", () => {

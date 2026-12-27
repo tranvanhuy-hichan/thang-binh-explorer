@@ -1,10 +1,10 @@
-import Empty from "../empty";
-import { sql, iso } from "@/lib/db";
-import { ago } from "@/lib/time";
-import { boardKinds, boardSides, type BoardKind, type BoardSide } from "@/lib/board-kinds";
-import Paged from "@/components/Paged";
-import { requireAdmin } from "../require";
-import { PostButtons, StormToggle } from "./buttons";
+import Empty from "@/modules/quan-tri/components/empty";
+import { sql, iso } from "@/shared/db/db";
+import { ago } from "@/shared/lib/time";
+import { boardKinds, boardSides, type BoardKind, type BoardSide } from "@/modules/cong-dong/board-kinds";
+import Paged from "@/shared/ui/Paged";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import { PostButtons, StormToggle } from "@/modules/quan-tri/components/board-buttons";
 
 export const dynamic = "force-dynamic";
 

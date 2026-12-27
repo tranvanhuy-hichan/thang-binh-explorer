@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { isAdmin } from "@/lib/admin";
-import { connected } from "@/lib/config";
-import { sql } from "@/lib/db";
-import Sidebar, { type Counts } from "./sidebar";
+import { isAdmin } from "@/modules/quan-tri/auth";
+import { connected } from "@/shared/db/config";
+import { sql } from "@/shared/db/db";
+import Sidebar, { type Counts } from "@/modules/quan-tri/components/sidebar";
 import "./admin.css";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
-import { sql, isUUID } from "@/lib/db";
-import { connected } from "@/lib/config";
-import { clientIp, limited } from "@/lib/rate";
+import { sql, isUUID } from "@/shared/db/db";
+import { connected } from "@/shared/db/config";
+import { clientIp, limited } from "@/shared/lib/rate";
 
 const actions = new Set(["save", "checkin", "want", "worth", "tasty", "directions"]);
 const PUBLIC_PATH =

@@ -1,5 +1,5 @@
-import { getT } from "@/lib/i18n/server";
-import Crumbs from "@/components/Crumbs";
+import { getT } from "@/shared/i18n/server";
+import Crumbs from "@/shared/ui/Crumbs";
 import Link from "next/link";
 export default async function NotFound() {
   const t = await getT();

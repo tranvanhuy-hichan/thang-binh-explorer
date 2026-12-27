@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { sql } from "@/lib/db";
-import { todayJd, isoFromJd } from "@/lib/events";
-import { requireAdmin } from "../require";
+import { sql } from "@/shared/db/db";
+import { todayJd, isoFromJd } from "@/modules/le-hoi/events";
+import { requireAdmin } from "@/modules/quan-tri/require";
 
 export const dynamic = "force-dynamic";
 const num = new Intl.NumberFormat("vi-VN");

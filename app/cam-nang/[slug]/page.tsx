@@ -1,10 +1,10 @@
-import Crumbs from "@/components/Crumbs";
-import { getT } from "@/lib/i18n/server";
+import Crumbs from "@/shared/ui/Crumbs";
+import { getT } from "@/shared/i18n/server";
 import Image from "next/image";
-import { photo } from "@/lib/img";
+import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getGuide } from "@/lib/guides";
+import { getGuide } from "@/modules/cam-nang/guides";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 async function get({ params }: Props) {
