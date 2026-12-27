@@ -21,7 +21,7 @@ import {
 import LangSwitch from "./LangSwitch";
 const entries = [
   ["/", "Khám phá", Compass],
-  ["/ban-do", "Bản đồ", MapIcon],
+  ["/ban-do", "Bản đồ số", MapIcon],
   ["/lich-trinh", "Lịch trình", Route],
   ["/le-hoi", "Lễ hội", PartyPopper],
   ["/gioi-thieu", "Giới thiệu", Info],
@@ -35,9 +35,12 @@ export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   if (path.startsWith("/admin") || path === "/login") return null;
+  let mastClass = "mast";
+  if (path === "/") mastClass = "mast mast-over";
+  if (path === "/ban-do") mastClass = "mast mast-map"; // điện thoại ẩn thanh này để bản đồ full màn hình
   return (
     <>
-      <header className={"mast" + (path === "/" ? " mast-over" : "")}>
+      <header className={mastClass}>
         <div className="mast-inner">
           <Link onClick={() => setOpen(false)} className="brand" href="/">
             <b>{t("Thăng Bình")}</b>

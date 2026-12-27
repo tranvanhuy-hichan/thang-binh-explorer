@@ -2473,27 +2473,30 @@ main.reading {
   overflow: hidden;
 }
 
-/* Điện thoại: trang bản đồ bỏ thanh trên cùng, bản đồ chiếm hết chiều cao. */
+/*
+ * Điện thoại: trang bản đồ bỏ thanh trên cùng, bản đồ chiếm hết chiều cao. Đừng dựa vào việc có
+ * .tb-map-explorer trong trang: Next.js giữ trang cũ (đã ẩn) lại sau khi chuyển sang trang khác.
+ */
 .bsheet-lang {
   display: none;
 }
 @media (max-width: 1023px) {
-  html:has(.tb-map-explorer) {
-    --mast-h: 0px;
-  }
-  html:has(.tb-map-explorer) .mast {
+  .mast.mast-map {
     display: none;
   }
+  main.explorer.tb-map-explorer {
+    --mast-h: 0px;
+  }
   /* Chừa phần tai thỏ khi mở dạng ứng dụng. */
-  html:has(.tb-map-explorer) .tb-map-explorer .filters {
+  main.tb-map-explorer .filters {
     top: calc(9px + env(safe-area-inset-top));
   }
-  html:has(.tb-map-explorer) .bsheet-lang {
+  .bsheet-lang {
     display: flex;
     justify-content: flex-end;
     margin-bottom: 10px;
   }
-  html:has(.tb-map-explorer) .bsheet-lang button {
+  .bsheet-lang button {
     color: var(--ink);
     border-color: currentColor;
   }

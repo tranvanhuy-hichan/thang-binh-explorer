@@ -15,6 +15,7 @@ import BoundaryControl, { type LayersState } from "./BoundaryControl";
 import Camera from "./Camera";
 import { OfficeLayer } from "./OfficeLayer";
 import PlacePins from "./PlacePins";
+import SharpBorders from "./SharpBorders";
 import RouteLine from "./RouteLine";
 import SiteMarkers from "./SiteMarkers";
 import SmoothWheelZoom from "./SmoothWheelZoom";
@@ -78,6 +79,7 @@ export default function ThangBinhMap({
       >
         <Base style={base} roads={hasRoads} />
         <SmoothWheelZoom />
+        <SharpBorders />
         <Marker
           position={[15.752, 108.503]}
           interactive={false}

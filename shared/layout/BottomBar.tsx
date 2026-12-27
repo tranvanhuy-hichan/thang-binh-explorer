@@ -30,7 +30,7 @@ const main = [
     match: (p: string) => p.startsWith("/kham-pha") || p.startsWith("/dia-diem"),
   },
   { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, match: (p: string) => p.startsWith("/gioi-thieu") },
-  { href: "/ban-do", label: "Bản đồ", Icon: MapIcon, match: (p: string) => p.startsWith("/ban-do") },
+  { href: "/ban-do", label: "Bản đồ số", Icon: MapIcon, match: (p: string) => p.startsWith("/ban-do") },
 ] as const;
 
 const more = [
@@ -81,9 +81,11 @@ export default function BottomBar() {
       {open && (
         <div className="bsheet" id="bottom-more" role="dialog" aria-label={t("Menu")}>
           {/* Trang Bản đồ trên điện thoại không có thanh trên cùng, nên đổi ngôn ngữ ở đây. */}
-          <div className="bsheet-lang">
-            <LangSwitch />
-          </div>
+          {path === "/ban-do" && (
+            <div className="bsheet-lang">
+              <LangSwitch />
+            </div>
+          )}
           <Link href="/dong-gop" className="bsheet-cta">
             <PlusCircle size={22} aria-hidden="true" />
             <span>

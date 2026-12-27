@@ -1,7 +1,7 @@
 /** Tên các mục công khai, dùng cho thanh đường dẫn. */
 const SECTIONS: Record<string, string> = {
   "kham-pha": "Khám phá",
-  "ban-do": "Bản đồ",
+  "ban-do": "Bản đồ số",
   "le-hoi": "Lễ hội",
   "lich-trinh": "Lịch trình",
   "gioi-thieu": "Giới thiệu",

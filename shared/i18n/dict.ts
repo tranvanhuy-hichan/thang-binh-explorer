@@ -538,6 +538,7 @@ export const en: Record<string, string> = {
   "Di tích": "Heritage",
   "Lên kế hoạch": "Plan your trip",
   "Bản đồ": "Map",
+  "Bản đồ số": "Digital map",
   "Cơ quan 6 xã": "Offices of the 6 communes",
   "Chia sẻ của mọi người": "Stories from everyone",
   Toolora: "Toolora",

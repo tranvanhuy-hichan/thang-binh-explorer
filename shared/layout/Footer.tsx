@@ -30,7 +30,7 @@ export default function Footer() {
         </div>
         <div>
           <h4>{t("Lên kế hoạch")}</h4>
-          <Link href="/ban-do">{t("Bản đồ")}</Link>
+          <Link href="/ban-do">{t("Bản đồ số")}</Link>
           <Link href="/gan-toi">{t("Gần tôi")}</Link>
           <Link href="/lich-trinh">{t("Lịch trình gợi ý")}</Link>
           <Link href="/le-hoi">{t("Lễ hội")}</Link>
