@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPerson } from "@/shared/content/content.model";
+import { getPerson } from "@/shared/content/content";
 import { getT } from "@/shared/i18n/server";
 import { SITE_URL } from "@/shared/lib/site-url";
 import About from "../(list)/page";

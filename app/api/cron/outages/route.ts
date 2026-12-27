@@ -1,6 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { PUBLIC_TAG } from "@/shared/db/db";
-import { syncOutages } from "@/modules/tien-ich/models/outage.model";
+import { syncOutages } from "@/modules/tien-ich/outages";
 
 export const maxDuration = 60;
 

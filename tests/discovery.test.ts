@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discoveryFilters, discoveryHref, officeDirectoryHref } from "@/modules/dia-diem/models/discovery";
+import { discoveryFilters, discoveryHref, officeDirectoryHref } from "@/modules/dia-diem/discovery";
 
 const ref = { communes: [] };
 

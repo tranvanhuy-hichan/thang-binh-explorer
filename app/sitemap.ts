@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { listItineraries, listPeople } from "@/shared/content/content.model";
-import { listFestivals } from "@/modules/le-hoi/models/festival.model";
-import { listSummaries } from "@/modules/cam-nang/models/guide.model";
-import { availableTrips } from "@/modules/lich-trinh/models/itineraries";
-import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import { listItineraries, listPeople } from "@/shared/content/content";
+import { listFestivals } from "@/modules/le-hoi/festivals";
+import { listSummaries } from "@/modules/cam-nang/guides";
+import { availableTrips } from "@/modules/lich-trinh/itineraries";
+import { listPlaces } from "@/modules/dia-diem/places";
 import { SITE_URL } from "@/shared/lib/site-url";
 
 // Đọc dữ liệu lúc được hỏi (vẫn qua bộ nhớ đệm) để địa điểm mới duyệt tự có trong sơ đồ.

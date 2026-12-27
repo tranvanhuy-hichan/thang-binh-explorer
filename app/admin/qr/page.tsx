@@ -1,8 +1,8 @@
 import QRCode from "qrcode";
 import { headers } from "next/headers";
 import { sql } from "@/shared/db/db";
-import { requireAdmin } from "@/modules/quan-tri/auth/require";
-import PrintButton from "@/modules/quan-tri/views/print-button";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import PrintButton from "@/modules/quan-tri/components/print-button";
 
 export const dynamic = "force-dynamic";
 

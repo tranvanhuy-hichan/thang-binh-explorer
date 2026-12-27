@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { useSite } from "@/shared/content/site-context";
-import Assistant from "@/modules/tro-ly/views/Assistant";
+import Assistant from "@/modules/tro-ly/components/Assistant";
 
 export default function FloatingCta() {
   const t = useT();

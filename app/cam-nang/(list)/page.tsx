@@ -2,9 +2,9 @@ import Crumbs from "@/shared/ui/Crumbs";
 import { getT } from "@/shared/i18n/server";
 import Link from "next/link";
 import PageHero from "@/shared/ui/PageHero";
-import GuideGrid from "@/modules/cam-nang/views/guide-grid";
-import { listSummaries } from "@/modules/cam-nang/models/guide.model";
-import { getSite } from "@/shared/content/content.model";
+import GuideGrid from "@/modules/cam-nang/components/guide-grid";
+import { listSummaries } from "@/modules/cam-nang/guides";
+import { getSite } from "@/shared/content/content";
 import { shuffle } from "@/shared/lib/shuffle";
 export async function generateMetadata() {
   const t = await getT();

@@ -30,7 +30,7 @@ import "./tet.css";
 import { SITE_URL } from "@/shared/lib/site-url";
 import TetDecor from "@/shared/layout/TetDecor";
 import NoZoom from "@/shared/layout/NoZoom";
-import { getSite } from "@/shared/content/content.model";
+import { getSite } from "@/shared/content/content";
 import { SiteProvider } from "@/shared/content/site-context";
 
 /** Trợ lý AI gọi được từ mọi trang, mô hình miễn phí trả lời chậm. */

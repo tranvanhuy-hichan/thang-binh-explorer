@@ -1,11 +1,11 @@
-import Empty from "@/modules/quan-tri/views/empty";
+import Empty from "@/modules/quan-tri/components/empty";
 import Paged from "@/shared/ui/Paged";
 import { iso, sql } from "@/shared/db/db";
 import { photo } from "@/shared/lib/img";
 import { distanceKm } from "@/shared/lib/near";
 import { ago } from "@/shared/lib/time";
-import { requireAdmin } from "@/modules/quan-tri/auth/require";
-import SuggestionButtons from "@/modules/quan-tri/views/suggestion-buttons";
+import { requireAdmin } from "@/modules/quan-tri/require";
+import SuggestionButtons from "@/modules/quan-tri/components/suggestion-buttons";
 
 export const dynamic = "force-dynamic";
 

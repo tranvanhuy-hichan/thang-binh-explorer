@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Building2, ChevronRight, Clock, Hash, Images, Landmark, Map, PanelTop, Tags, TextQuote } from "lucide-react";
-import { settings } from "@/modules/quan-tri/views/menu";
-import { requireAdmin } from "@/modules/quan-tri/auth/require";
+import { settings } from "@/modules/quan-tri/menu";
+import { requireAdmin } from "@/modules/quan-tri/require";
 
 export const dynamic = "force-dynamic";
 const ICONS = {

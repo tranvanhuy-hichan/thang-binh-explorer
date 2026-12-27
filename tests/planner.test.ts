@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planTrip } from "@/modules/lich-trinh/models/planner";
+import { planTrip } from "@/modules/lich-trinh/planner";
 import type { Place, PlaceCategory } from "@/shared/types/database";
 
 function makePlace(id: string, category: PlaceCategory, lat: number, precision: "exact" | "area" = "exact") {

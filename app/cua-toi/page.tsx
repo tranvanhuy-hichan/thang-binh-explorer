@@ -1,6 +1,6 @@
 import { getT } from "@/shared/i18n/server";
-import { listPlaces } from "@/modules/dia-diem/models/place.model";
-import MyList from "@/modules/ca-nhan/views/my-list";
+import { listPlaces } from "@/modules/dia-diem/places";
+import MyList from "@/modules/ca-nhan/components/my-list";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

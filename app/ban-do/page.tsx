@@ -1,7 +1,7 @@
-import { listOffices } from "@/modules/cam-nang/models/guide.model";
+import { listOffices } from "@/modules/cam-nang/guides";
 import { Suspense } from "react";
-import ExplorerClient from "@/modules/ban-do/views/ExplorerClient";
-import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import ExplorerClient from "@/modules/ban-do/components/ExplorerClient";
+import { listPlaces } from "@/modules/dia-diem/places";
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const [all, offices] = await Promise.all([listPlaces(), listOffices()]);
