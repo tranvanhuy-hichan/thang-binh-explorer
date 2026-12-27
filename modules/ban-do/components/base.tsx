@@ -52,6 +52,7 @@ function Outdoors() {
   if (!hasFailed) return <VectorBase onFail={fail} />;
   return (
     <TileLayer
+      noWrap
       crossOrigin="anonymous"
       {...sharpZoom(19, TOPO_MAX_NATIVE_ZOOM)}
       url={tiles("World_Topo_Map")}
@@ -65,6 +66,7 @@ function Satellite({ roads }: { roads: boolean }) {
   return (
     <>
       <TileLayer
+        noWrap
         crossOrigin="anonymous"
         zIndex={1}
         keepBuffer={4}
@@ -77,6 +79,7 @@ function Satellite({ roads }: { roads: boolean }) {
       {roads && (
         <>
           <TileLayer
+            noWrap
             crossOrigin="anonymous"
             url={ROADS_URL}
             zIndex={2}

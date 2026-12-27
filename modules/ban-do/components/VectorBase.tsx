@@ -55,6 +55,7 @@ export default function VectorBase({ onFail }: { onFail: () => void }) {
         pixelRatio: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO),
         // Không làm mờ dần chữ sau mỗi lần phóng, đỡ phải vẽ thêm khung hình.
         fadeDuration: 0,
+        renderWorldCopies: false,
       }).addTo(map);
       map.attributionControl?.addAttribution(ATTRIBUTION);
     }

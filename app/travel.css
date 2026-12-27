@@ -2501,3 +2501,22 @@ main.reading {
     border-color: currentColor;
   }
 }
+
+/* Ghi nguồn bản đồ thu thành nút chữ i; bấm vào thì mở ra. */
+.tb-map-explorer .leaflet-control-attribution:not(.is-open) {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 6px 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: 0 !important;
+  text-align: center;
+  cursor: pointer;
+}
+.tb-map-explorer .leaflet-control-attribution:not(.is-open)::before {
+  content: "i";
+  font:
+    italic 700 11px/18px Georgia,
+    serif;
+}
