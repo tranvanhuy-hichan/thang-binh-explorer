@@ -7,6 +7,7 @@ import type { FeatureCollection } from "geojson";
 import type { Office } from "@/modules/cam-nang/queries";
 import { center } from "@/shared/lib/geo";
 import { Base } from "./base";
+import { groupByDistance } from "@/modules/ban-do/declutter";
 import { isPinZoom } from "./pin-zoom";
 import { createPinCard } from "./pin-card";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -32,6 +33,9 @@ const pinHTML = (code: string, extra: number) => {
     "</span>"
   );
 };
+
+/** Cơ quan cách nhau dưới chừng này điểm ảnh thì gộp chung một ghim. */
+const OFFICE_GAP = 40;
 
 const isPinned = (o: Office): o is Office & { lat: number; lng: number } =>
   typeof o.lat === "number" && typeof o.lng === "number";
@@ -130,12 +134,15 @@ export function OfficeLayer({
   outline = false,
   onSelect,
   selected = [],
+  visibleOnly,
 }: {
   rows: Office[];
   focus?: boolean;
   outline?: boolean;
   onSelect?: (offices: Office[]) => void;
   selected?: Office[];
+  /** Có giá trị thì chỉ vẽ ghim của các cơ quan này; khung nhìn vẫn tính theo rows. */
+  visibleOnly?: Office[];
 }) {
   const t = useT();
 
@@ -148,18 +155,16 @@ export function OfficeLayer({
       card.hide();
     };
   }, [map, card]);
-  const [groupByCommune, setGroupByCommune] = useState(() => map.getZoom() <= 10);
-  const [isZoomedEnough, setZoomedEnough] = useState(() => isPinZoom(map));
+  const [zoom, setZoom] = useState(() => map.getZoom());
+  const groupByCommune = zoom <= 10;
+  const isZoomedEnough = isPinZoom(map);
   const [data, setData] = useState<FeatureCollection>();
   const [failed, fail] = useState(false);
   useEffect(() => {
-    const updateGroups = () => {
-      setGroupByCommune(map.getZoom() <= 10);
-      setZoomedEnough(isPinZoom(map));
-    };
-    map.on("zoomend", updateGroups);
+    const updateZoom = () => setZoom(map.getZoom());
+    map.on("zoomend", updateZoom);
     return () => {
-      map.off("zoomend", updateGroups);
+      map.off("zoomend", updateZoom);
     };
   }, [map]);
   useEffect(() => {
@@ -174,11 +179,25 @@ export function OfficeLayer({
     return () => ctrl.abort();
   }, [focus, outline]);
   const pins = rows.filter(isPinned);
-  // Ở khung nhìn rộng, mỗi xã dùng một ghim chung cho các cơ quan đã có tọa độ.
-  const groups = new Map<string, typeof pins>();
-  for (const o of pins) {
-    const k = groupByCommune ? o.name : o.lat.toFixed(5) + "," + o.lng.toFixed(5);
-    groups.set(k, [...(groups.get(k) ?? []), o]);
+  const drawn = visibleOnly ? visibleOnly.filter(isPinned) : pins;
+  const groups = groupPins(drawn);
+
+  /** Nhìn rộng thì mỗi xã một ghim; phóng gần thì gộp những cơ quan đứng sát nhau trên màn hình. */
+  function groupPins(list: typeof pins): [string, typeof pins][] {
+    if (groupByCommune) {
+      const byCommune = new Map<string, typeof pins>();
+      for (const office of list) byCommune.set(office.name, [...(byCommune.get(office.name) ?? []), office]);
+      return [...byCommune.entries()];
+    }
+    const points = list.map((office) => ({
+      id: office.name + office.code,
+      office,
+      ...map.project([office.lat, office.lng], zoom),
+    }));
+    return groupByDistance(points, OFFICE_GAP).map((members) => [
+      members.map((member) => member.id).join("|"),
+      members.map((member) => member.office),
+    ]);
   }
   const names = Array.from(new Set(rows.map((o) => o.name)))
     .sort()
@@ -210,7 +229,7 @@ export function OfficeLayer({
             />
           ))}
       {(focus || isZoomedEnough) &&
-        Array.from(groups.entries()).map(([k, group]) => (
+        groups.map(([k, group]) => (
           <OfficeMarker
             key={k}
             group={group}

@@ -41,10 +41,11 @@ const LOCAL_STREETS_ZOOM = 15;
 
 export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; roads?: boolean }) {
   const layer = LAYERS[style];
-  preconnect(ESRI_HOST);
+  preconnect(ESRI_HOST, { crossOrigin: "anonymous" });
   return (
     <>
       <TileLayer
+        crossOrigin="anonymous"
         key={style}
         zIndex={1}
         keepBuffer={4}
@@ -58,6 +59,7 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
       {roads && (
         <>
           <TileLayer
+            crossOrigin="anonymous"
             key={"roads-" + style}
             url={ROADS_URL}
             zIndex={2}
@@ -69,6 +71,7 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
           {style === "satellite" && <VectorRoads />}
           {style === "outdoors" && (
             <TileLayer
+              crossOrigin="anonymous"
               url={LOCAL_STREETS_URL}
               bounds={LOCAL_AREA}
               zIndex={3}

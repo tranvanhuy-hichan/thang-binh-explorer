@@ -5,6 +5,33 @@ const OFFLINE_CACHE = "thang-binh-offline";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
+// Ô nền bản đồ đã xem. Tên không theo phiên bản nên cập nhật trang không xóa mất.
+const TILE_CACHE = "thang-binh-tiles";
+const TILE_HOSTS = ["server.arcgisonline.com", "tile.openstreetmap.de"];
+// Khoảng 20 KB một ô, tức tối đa chừng 16 MB.
+const TILE_LIMIT = 800;
+
+/** Cache giữ thứ tự ghi, nên xóa từ đầu là xóa các ô cũ nhất. */
+async function trimTiles(cache) {
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - TILE_LIMIT)).map((key) => cache.delete(key)));
+}
+
+/** Có bản lưu thì trả ngay, đồng thời tải bản mới cho lần sau. */
+async function respondTile(event) {
+  const cache = await caches.open(TILE_CACHE);
+  const cached = await cache.match(event.request);
+  const network = fetch(event.request).then(async (response) => {
+    if (response.ok) {
+      await cache.put(event.request, response.clone()).then(() => trimTiles(cache), () => {});
+    }
+    return response;
+  });
+  if (!cached) return network;
+  event.waitUntil(network.catch(() => {}));
+  return cached;
+}
+
 const PRECACHE_URLS = [
   "/",
   "/manifest.webmanifest",
@@ -44,6 +71,10 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+  if (TILE_HOSTS.includes(url.hostname) && request.destination === "image") {
+    event.respondWith(respondTile(event));
+    return;
+  }
   // Ảnh địa điểm và nền bản đồ được chuyển sang Cloudinary, vẫn lưu khi đã xem để dùng offline.
   const cloudImage = url.origin === "https://res.cloudinary.com" &&
     url.pathname.includes("/image/upload/") && url.pathname.includes("/thangbinh/") &&

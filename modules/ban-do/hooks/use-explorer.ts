@@ -66,7 +66,11 @@ export function useExplorer(all: Place[], offices: Office[]) {
     selectOffices([]);
     updateDiscovery({ q: "", cat: "", xa: "", service: "" });
   }
+  const [isFocusRequested, setFocused] = useState(false);
+  // Đóng thông tin hoặc đổi bộ lọc làm mất mục đang chọn thì mọi ghim hiện lại.
+  const isFocused = isFocusRequested && hasSelection;
   function choose(p: Place, fromMap = false) {
+    setFocused(!fromMap);
     select(p);
     selectOffices([]);
     setSelectionRevision((value) => value + 1);
@@ -77,7 +81,9 @@ export function useExplorer(all: Place[], offices: Office[]) {
       document.getElementById("card-" + p.id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }
-  function chooseOffices(rows: Office[]) {
+  function chooseOffices(rows: Office[], fromMap = false) {
+    // Cơ quan chưa ghim thì không có gì để phóng tới, giữ nguyên các ghim khác.
+    setFocused(!fromMap && rows.some((office) => typeof office.lat === "number"));
     select(null);
     selectOffices(rows);
     setSelectionRevision((value) => value + 1);
@@ -140,6 +146,7 @@ export function useExplorer(all: Place[], offices: Office[]) {
     mobileFilters,
     showFilters,
     selectionRevision,
+    isFocused,
     choose,
     chooseOffices,
     closePlace,

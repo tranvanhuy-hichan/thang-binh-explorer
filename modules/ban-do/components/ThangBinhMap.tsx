@@ -34,6 +34,8 @@ type Props = {
   selectionRevision: number;
   layers: LayersState;
   setLayers: (x: LayersState) => void;
+  /** Chọn từ danh sách: chỉ còn ghim của mục đang chọn. */
+  isFocused: boolean;
 };
 /** Thu nhỏ được tới mức thấy cả thế giới; không giới hạn vùng kéo bản đồ. */
 const MIN_ZOOM = 3;
@@ -52,12 +54,15 @@ export default function ThangBinhMap({
   offices,
   officeMode,
   route,
+  isFocused,
 }: Props) {
   const t = useT();
 
   const { base, hasRoads, pickBase, pickRoads } = useBaseMap();
   const currentBoundaries = useBoundaries("new");
   const oldBoundaries = useBoundaries("old", layers.old);
+  const focusedPlaces = selected ? [selected] : [];
+  const shownPlaces = isFocused ? focusedPlaces : places;
   return (
     <div className="map-frame">
       <MapContainer
@@ -91,12 +96,18 @@ export default function ThangBinhMap({
           area={area}
           boundaries={currentBoundaries}
         />
-        <OfficeLayer rows={offices} focus={officeMode && !area} onSelect={onSelectOffices} selected={selectedOffices} />
+        <OfficeLayer
+          rows={offices}
+          focus={officeMode && !area}
+          onSelect={onSelectOffices}
+          selected={selectedOffices}
+          visibleOnly={isFocused ? selectedOffices : undefined}
+        />
         <SiteMarkers />
         <ScaleControl position="bottomleft" imperial={false} />
         {layers.current && <Boundaries kind="new" data={currentBoundaries} isFilled={layers.fill} />}
         {layers.old && <Boundaries kind="old" data={oldBoundaries} isFilled={layers.fill} />}
-        <PlacePins places={places} selectedId={selected?.id} onSelect={onSelect} />
+        <PlacePins places={shownPlaces} selectedId={selected?.id} onSelect={onSelect} />
         {route && <RouteLine route={route} bottomRoom={matchMedia(MOBILE_MAP_QUERY).matches ? 0.5 : 0} />}
       </MapContainer>
       <div className="map-title panel">

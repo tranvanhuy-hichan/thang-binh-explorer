@@ -10,6 +10,9 @@ import { useT } from "@/shared/i18n/client";
 import type { Place } from "@/shared/types/database";
 import UserLocation from "./UserLocation";
 
+/** Chọn một nơi thì phóng tới mức này: thấy rõ đường, ngõ quanh điểm đó. */
+const SELECTED_ZOOM = 17;
+
 /** Điều khiển khung nhìn: bay tới mục đang chọn, ôm trọn xã đang lọc và các nút phóng to, thu nhỏ. */
 export default function Camera({
   selected,
@@ -107,7 +110,7 @@ export default function Camera({
           ? Math.min(map.getSize().y * 0.3, Math.max(0, (sheet.clientHeight - 60) / 2))
           : 0;
       const currentZoom = Math.round(map.getZoom());
-      const zoom = singlePoint ? Math.max(currentZoom, 15) : currentZoom;
+      const zoom = singlePoint ? Math.max(currentZoom, SELECTED_ZOOM) : currentZoom;
       moveTo(L.latLng(lat, lng), zoom, offset);
     });
     return () => cancelAnimationFrame(frame);

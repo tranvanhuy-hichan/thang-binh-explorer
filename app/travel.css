@@ -2405,3 +2405,17 @@ main.reading {
     grid-template-columns: 1fr;
   }
 }
+
+/* Ghim bị che được thu thành chấm nhỏ, phóng gần sẽ bung ra. Vùng bấm vẫn rộng như ghim thường. */
+.map-marker.is-dot .pin {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  margin: 26px auto 0;
+  scale: 1;
+}
+.map-marker.is-dot .pin > svg,
+.map-marker.is-dot .pin::after,
+.place-label.is-dot-label {
+  display: none;
+}

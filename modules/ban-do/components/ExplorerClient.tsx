@@ -83,12 +83,13 @@ export default function ExplorerClient({ all, offices }: { all: Place[]; offices
           selected={active}
           onSelect={(place) => view.choose(place, true)}
           selectedOffices={activeOffices}
-          onSelectOffices={view.chooseOffices}
+          onSelectOffices={(rows) => view.chooseOffices(rows, true)}
           onClearSelection={view.closePlace}
           selectionRevision={view.selectionRevision}
           layers={view.layers}
           setLayers={view.setLayers}
           route={view.way.route}
+          isFocused={view.isFocused}
         />
         <MapSelection explorer={view} />
       </section>
