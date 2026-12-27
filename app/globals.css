@@ -1137,34 +1137,6 @@ body,
   padding: 6px 7px;
   gap: 3px;
 }
-/* Tên địa điểm kiểu Google Maps: chữ màu viền trắng, không khung. */
-.place-label.leaflet-tooltip {
-  width: max-content;
-  max-width: 120px;
-  white-space: normal;
-  font-family: "Inter Variable", sans-serif;
-  font-weight: 700;
-  font-size: 11.5px;
-  line-height: 14px;
-  border: 0;
-  background: none;
-  padding: 0;
-  box-shadow: none;
-  text-shadow:
-    0 0 2px #fff,
-    0 0 3px #fff,
-    1px 1px 1px #fff,
-    -1px -1px 1px #fff;
-}
-.place-label.leaflet-tooltip::before {
-  display: none;
-}
-.place-label > span {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
 .sea-label {
   font-family: Georgia, serif;
   font-style: italic;

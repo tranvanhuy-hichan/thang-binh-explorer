@@ -1,4 +1,4 @@
-/* Đo trước kích thước tên địa điểm để biết có còn chỗ đặt không. Khớp với .place-label trong CSS. */
+/* Đo trước kích thước tên địa điểm để biết có còn chỗ đặt không. Khớp với .pin-name trong CSS. */
 
 export const LABEL_MAX_WIDTH = 120;
 const LINE_HEIGHT = 14;

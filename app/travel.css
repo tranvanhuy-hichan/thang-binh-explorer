@@ -2406,22 +2406,71 @@ main.reading {
   }
 }
 
-/* Ghim địa điểm nhỏ gọn: vùng bấm đúng bằng hình tròn đang thấy, tránh bấm nhầm. */
+/* Ghim địa điểm nhỏ gọn: vùng bấm đúng bằng phần tròn đang thấy, tránh bấm nhầm. */
 .map-marker.place-pin .pin {
   width: 26px;
   height: 26px;
   border-width: 2px;
   scale: 1;
 }
+/* Chóp nhọn như ghim Google Maps; đầu chóp là đúng vị trí địa điểm. */
 .map-marker.place-pin .pin::after {
-  display: none;
+  width: 9px;
+  height: 9px;
+  bottom: -6px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
 }
 .map-marker.place-pin.active .pin {
   scale: 1.35;
 }
-.map-marker.place-pin.is-hidden,
-.place-label.is-hidden {
+.map-marker.place-pin.is-hidden {
+  visibility: hidden;
+  pointer-events: none !important;
+}
+.map-marker.place-pin:not(.is-hidden) > * {
+  animation: pin-in 0.15s ease-out;
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+  }
+}
+/* Tên địa điểm kiểu Google Maps: chữ màu viền trắng, không khung, không bấm được. */
+.pin-name {
   display: none;
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: max-content;
+  max-width: 120px;
+  font-family: "Inter Variable", sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 14px;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 3px #fff,
+    1px 1px 1px #fff,
+    -1px -1px 1px #fff;
+  pointer-events: none;
+}
+.place-pin.label-right .pin-name,
+.place-pin.label-left .pin-name {
+  display: block;
+}
+.place-pin.label-right .pin-name {
+  left: 28px;
+}
+.place-pin.label-left .pin-name {
+  right: 28px;
+  text-align: right;
+}
+.pin-name > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 /* Điện thoại: trang bản đồ bỏ thanh trên cùng, bản đồ chiếm hết chiều cao. */

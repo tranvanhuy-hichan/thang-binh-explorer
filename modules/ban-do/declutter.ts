@@ -56,6 +56,29 @@ export function layoutPins(points: LabeledPoint[], size: PinSize): Map<string, L
   return layout;
 }
 
+/**
+ * Tính sẵn cách xếp cho từng mức phóng, để lúc phóng chỉ việc tra ra. points dùng tọa độ ở mức 0,
+ * zooms xếp tăng dần. Nơi đã hiện ở mức xa được ưu tiên, nên phóng to thêm thì không bị mất.
+ */
+export function layoutLevels(
+  points: LabeledPoint[],
+  zooms: number[],
+  sizeAt: (zoom: number) => PinSize,
+): Map<number, Map<string, LabelSide | null>> {
+  const levels = new Map<number, Map<string, LabelSide | null>>();
+  let shown = new Set<string>();
+  for (const zoom of zooms) {
+    const scale = 2 ** zoom;
+    const scaled = points.map((point) => ({ ...point, x: point.x * scale, y: point.y * scale }));
+    const kept = scaled.filter((point) => shown.has(point.id));
+    const rest = scaled.filter((point) => !shown.has(point.id));
+    const layout = layoutPins([...kept, ...rest], sizeAt(zoom));
+    levels.set(zoom, layout);
+    shown = new Set(layout.keys());
+  }
+  return levels;
+}
+
 /** Gộp các điểm đứng sát nhau thành một nhóm, quanh điểm đầu tiên của nhóm. */
 export function groupByDistance<T extends ScreenPoint>(points: T[], gap: number): T[][] {
   const groups: T[][] = [];
