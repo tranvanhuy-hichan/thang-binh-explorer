@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { filterOffices } from "@/modules/cam-nang/offices";
 import type { Office } from "@/modules/cam-nang/queries";
-import { useSavedPlaces } from "@/modules/dia-diem/components/place-grid";
+import { useSavedPlaces } from "@/modules/dia-diem/hooks/use-saved-places";
 import {
   discoveryFilters,
   discoveryHref,

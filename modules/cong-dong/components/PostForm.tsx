@@ -4,6 +4,7 @@ import { CheckCircle2, MapPin, Send, X } from "lucide-react";
 import { submitPost } from "@/modules/cong-dong/actions";
 import { LocationPickerModal } from "@/modules/ban-do/components/MapWrapper";
 import { useT } from "@/shared/i18n/client";
+import { useSubmit } from "@/shared/hooks/use-submit";
 import { useSite } from "@/shared/content/site-context";
 import {
   BODY_MAX,
@@ -29,14 +30,12 @@ export default function PostForm({ kind, label, className, children }: Props) {
   const t = useT();
   const site = useSite();
   const dialog = useRef<HTMLDialogElement>(null);
+  const { send, reset, setMessage, isSending, isSent, message } = useSubmit(submitPost);
   const [isOpen, setIsOpen] = useState(false);
   const [point, setPoint] = useState<[number, number] | null>(null);
   const [image, setImage] = useState("");
   const [body, setBody] = useState("");
-  const [message, setMessage] = useState("");
   const [isUploading, setIsUploading] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [isSent, setIsSent] = useState(false);
   const [isPicking, setIsPicking] = useState(false);
   const isFlood = kind === "flood";
   const Icon = boardIcons[kind];
@@ -45,26 +44,13 @@ export default function PostForm({ kind, label, className, children }: Props) {
     setPoint(null);
     setImage("");
     setBody("");
-    setMessage("");
-    setIsSent(false);
+    reset();
     setIsPicking(false);
     setIsOpen(true);
     dialog.current?.showModal();
   }
   function close() {
     dialog.current?.close();
-  }
-  async function send(form: FormData) {
-    setIsSending(true);
-    setMessage("");
-    try {
-      const result = await submitPost(form);
-      if (result.ok) setIsSent(true);
-      else setMessage(result.message);
-    } catch {
-      setMessage(t("Chưa gửi được. Bạn có thể thử lại."));
-    }
-    setIsSending(false);
   }
 
   return (

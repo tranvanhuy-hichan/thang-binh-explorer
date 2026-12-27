@@ -2,7 +2,7 @@
 import { useT } from "@/shared/i18n/client";
 
 import { Bookmark } from "lucide-react";
-import { useSavedPlaces } from "./place-grid";
+import { useSavedPlaces } from "@/modules/dia-diem/hooks/use-saved-places";
 
 export default function SaveButton({ id, name }: { id: string; name: string }) {
   const t = useT();

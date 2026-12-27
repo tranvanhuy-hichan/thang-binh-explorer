@@ -4,6 +4,7 @@ import { CheckCircle2, Send, Store, X } from "lucide-react";
 import { submitProducer } from "@/modules/cho-que/actions";
 import PhotoPicker from "@/modules/cong-dong/components/PhotoPicker";
 import { useT } from "@/shared/i18n/client";
+import { useSubmit } from "@/shared/hooks/use-submit";
 import { useSite } from "@/shared/content/site-context";
 import {
   ADDRESS_MAX,
@@ -18,12 +19,10 @@ export default function ProducerForm({ className }: { className: string }) {
   const t = useT();
   const site = useSite();
   const dialog = useRef<HTMLDialogElement>(null);
+  const { send, reset, isSending, isSent, message } = useSubmit(submitProducer);
   const [isOpen, setIsOpen] = useState(false);
   const [images, setImages] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
   const [isUploading, setIsUploading] = useState(false);
-  const [isSending, setIsSending] = useState(false);
-  const [isSent, setIsSent] = useState(false);
   const [isAgreed, setIsAgreed] = useState(false);
   const label = t("Đăng hộ của tôi");
   // Luôn chừa một ô trống để chọn thêm ảnh cho tới khi đủ số lượng.
@@ -31,8 +30,7 @@ export default function ProducerForm({ className }: { className: string }) {
 
   function open() {
     setImages([]);
-    setMessage("");
-    setIsSent(false);
+    reset();
     setIsAgreed(false);
     setIsOpen(true);
     dialog.current?.showModal();
@@ -44,18 +42,6 @@ export default function ProducerForm({ className }: { className: string }) {
     const next = [...slots];
     next[index] = url;
     setImages(next.filter(Boolean));
-  }
-  async function send(form: FormData) {
-    setIsSending(true);
-    setMessage("");
-    try {
-      const result = await submitProducer(form);
-      if (result.ok) setIsSent(true);
-      else setMessage(result.message);
-    } catch {
-      setMessage(t("Chưa gửi được. Bạn có thể thử lại."));
-    }
-    setIsSending(false);
   }
 
   return (

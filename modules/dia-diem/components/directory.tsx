@@ -19,7 +19,8 @@ import {
 } from "@/modules/dia-diem/discovery";
 import { useSearchText } from "@/shared/lib/use-search-text";
 import type { Place } from "@/shared/types/database";
-import { PlaceGrid, useSavedPlaces } from "./place-grid";
+import { PlaceGrid } from "./place-grid";
+import { useSavedPlaces } from "@/modules/dia-diem/hooks/use-saved-places";
 import { findCommune } from "@/shared/content/communes";
 import { useSite } from "@/shared/content/site-context";
 export default function Directory({ all, summaries }: { all: Place[]; summaries: Summary[] }) {

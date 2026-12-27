@@ -10,7 +10,7 @@ import { categories } from "@/modules/dia-diem/categories";
 import PageHero from "@/shared/ui/PageHero";
 import { visitLocation } from "@/shared/lib/geo";
 import { routeURL } from "@/shared/lib/near";
-import { useSavedPlaces } from "@/modules/dia-diem/components/place-grid";
+import { useSavedPlaces } from "@/modules/dia-diem/hooks/use-saved-places";
 import { useVisitedPlaces } from "@/modules/dia-diem/visited";
 import PlacePhoto from "@/modules/dia-diem/components/PlacePhoto";
 import OfflineSave from "@/modules/lich-trinh/components/OfflineSave";

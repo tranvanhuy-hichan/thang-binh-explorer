@@ -1,20 +1,21 @@
 "use client";
 import { useT } from "@/shared/i18n/client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useSubmit } from "@/shared/hooks/use-submit";
 import { Send, CheckCircle2 } from "lucide-react";
 import { submitNote } from "@/modules/cong-dong/actions";
 import type { Place } from "@/shared/types/database";
 export default function NoteForm({ places, initial }: { places: Pick<Place, "id" | "name">[]; initial?: string }) {
   const t = useT();
 
-  const [busy, setBusy] = useState(false),
-    [message, setMessage] = useState(""),
-    [sent, setSent] = useState(false);
+  const { send, reset, isSending, isSent, message } = useSubmit(submitNote);
   // Trang được giữ lại khi rời đi: gửi xong rồi thì lần sau mở ra là biểu mẫu mới.
-  useEffect(() => () => setSent(false), []);
+  // reset chỉ đổi state nên chỉ cần chạy lúc rời trang.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => reset, []);
   // Đang ở trang của một địa điểm thì không cần hỏi lại địa điểm hay đặt thêm tiêu đề.
   const isPlaceFixed = places.length === 1 && places[0].id === initial;
-  if (sent)
+  if (isSent)
     return (
       <div role="status" className="form-panel">
         <CheckCircle2 />
@@ -24,13 +25,7 @@ export default function NoteForm({ places, initial }: { places: Pick<Place, "id"
             "Bài viết đã vào hàng chờ duyệt. Sau khi được duyệt, bài sẽ xuất hiện tại địa điểm và trong góc cộng đồng.",
           )}
         </p>
-        <button
-          className="outline"
-          onClick={() => {
-            setSent(false);
-            setMessage("");
-          }}
-        >
+        <button className="outline" onClick={reset}>
           {t("Viết chia sẻ khác")}
         </button>
       </div>
@@ -39,21 +34,9 @@ export default function NoteForm({ places, initial }: { places: Pick<Place, "id"
     <form
       id="viet-chia-se"
       className="form-panel note-form"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        if (busy) return;
-        const f = new FormData(e.currentTarget);
-        setBusy(true);
-        setMessage("");
-        try {
-          const r = await submitNote(f);
-          if (r.ok) setSent(true);
-          else setMessage(r.message);
-        } catch {
-          setMessage(t("Chưa gửi được. Bạn có thể thử lại."));
-        } finally {
-          setBusy(false);
-        }
+      onSubmit={(event) => {
+        event.preventDefault();
+        void send(new FormData(event.currentTarget));
       }}
     >
       {!isPlaceFixed && <h2>{t("Viết chia sẻ của bạn")}</h2>}
@@ -96,9 +79,9 @@ export default function NoteForm({ places, initial }: { places: Pick<Place, "id"
           {message}
         </p>
       )}
-      <button disabled={busy || !places.length} className="btn">
+      <button disabled={isSending || !places.length} className="btn">
         <Send size={15} />
-        {busy ? t("Đang gửi…") : t("Gửi chia sẻ")}
+        {isSending ? t("Đang gửi…") : t("Gửi chia sẻ")}
       </button>
     </form>
   );
