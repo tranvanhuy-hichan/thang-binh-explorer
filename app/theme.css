@@ -1465,6 +1465,9 @@ html:has(dialog.ask[open]){overflow:hidden}
 /* --- Chợ quê --- */
 .mk-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;margin:0 calc(var(--pad)*-1) 16px;padding:28px var(--pad);background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}
 .travel-shell.subpage>.mk-hero:first-child{margin-top:-22px}
+/* Thanh đường dẫn cùng nền với phần đầu trang, không để một dải sáng chen giữa. */
+.crumbs:has(+main.mk){background:var(--deep)}
+.crumbs:has(+main.mk) :is(a,li,[aria-current]),.crumbs:has(+main.mk) li+li::before{color:#f6e3cf}
 .mk-hero-copy{display:grid;justify-items:start;gap:12px}
 .travel-shell.subpage .mk-hero h1{margin:0;color:#fff;font-size:clamp(32px,4.2vw,52px);line-height:1.05}
 .mk-hero p{margin:0;max-width:34ch;color:#f6e3cf;font-size:16px;line-height:1.55}
