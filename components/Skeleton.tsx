@@ -112,6 +112,8 @@ function Body({ path }: { path: string }) {
         : <main className="travel-shell subpage" aria-busy="true"><Hero buttons={2} h={260} /><Tiles n={4} image={false} /></main>;
     case "kham-pha":
       return <main className="travel-shell subpage" aria-busy="true"><Hero buttons={2} h={243} /><div className="sk-rows"><Bar w="100%" h={48} r={12} /><Bar w="100%" h={48} r={12} /><Chips /><Bar w={130} h={24} /><Tiles /></div></main>;
+    case "cho-que":
+      return <main className="travel-shell subpage" aria-busy="true"><Hero h={330} /><div className="sk-rows"><Bar w="100%" h={40} r={6} /><Cards n={6} /></div></main>;
     case "cong-dong":
       return <main className="travel-shell subpage" aria-busy="true"><Hero h={170} /><div className="sk-rows"><div className="sk-need"><Bar w={150} h={22} /><div className="sk-half">{times(4).map((i) => <Bar key={i} w="100%" h={60} r={12} />)}</div></div><Chips /><Bar w="100%" h={170} r={14} /></div></main>;
     case "dong-gop":

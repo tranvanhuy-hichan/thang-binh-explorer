@@ -11,14 +11,14 @@ export async function load(r: Resource, id?: string): Promise<Record_[]> {
   const k = r.store.kind;
   const params: unknown[] = [];
   let query: string;
-  if (k === "places" || k === "festivals") {
+  if (k === "places" || k === "festivals" || k === "producers") {
     query = `select id::text, to_jsonb(x) - 'i18n' as data, i18n->'en' as en from thangbinh.${k} x`;
     if (id !== undefined) {
       if (!isUUID(id)) return [];
       query += " where id=$1";
       params.push(id);
     }
-    query += k === "places" ? " order by created_at desc, id limit 5000" : " order by name";
+    query += k === "festivals" ? " order by name" : " order by created_at desc, id limit 5000";
   } else if (r.store.kind === "content") {
     query = `select key as id, data || jsonb_build_object('position', position) as data, i18n->'en' as en from thangbinh.content where type=$1`;
     params.push(r.store.type);

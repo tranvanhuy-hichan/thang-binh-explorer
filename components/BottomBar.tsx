@@ -15,6 +15,7 @@ import {
   PartyPopper,
   PlusCircle,
   Route,
+  Store,
   Users,
   X,
 } from "lucide-react";
@@ -32,6 +33,7 @@ const more = [
   { href: "/le-hoi", label: "Lễ hội", Icon: PartyPopper },
   { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed },
   { href: "/cong-dong", label: "Cộng đồng", Icon: Users },
+  { href: "/cho-que", label: "Chợ quê", Icon: Store },
   { href: "/cam-nang", label: "Cẩm nang", Icon: BookOpen },
   { href: "/cua-toi", label: "Danh sách của tôi", Icon: Bookmark },
 ] as const;

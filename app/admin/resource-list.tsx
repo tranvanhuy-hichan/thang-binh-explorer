@@ -9,6 +9,8 @@ import { moderate } from "./actions";
 import Paged from "@/components/Paged";
 
 export type Item = { id: string; title: string; sub: string; image?: string; status?: string; group?: string; href?: string; missingEn: boolean };
+/** Loại nội dung có nút duyệt nhanh: [hành động duyệt, hành động từ chối]. */
+const QUICK: Record<string, [string, string]> = { "dia-diem": ["approve", "reject"], "cho-que": ["approve_producer", "reject_producer"] };
 const STATUS: Record<string, string> = { approved: "Đã đăng", pending: "Chờ duyệt / ẩn", rejected: "Từ chối" };
 
 export default function ResourceList({ slug, items, filterStatus, groupAll, canCreate }: { slug: string; items: Item[]; filterStatus?: boolean; groupAll?: string; canCreate?: boolean }) {
@@ -82,15 +84,15 @@ export default function ResourceList({ slug, items, filterStatus, groupAll, canC
                 {x.missingEn && <em>Thiếu tiếng Anh</em>}
               </div>
               <div className="al-actions">
-                {filterStatus && slug === "dia-diem" && x.status === "pending" && (
+                {QUICK[slug] && x.status === "pending" && (
                   <>
-                    <button className="btn al-quick" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={15} />Duyệt</button>
-                    <button className="outline al-quick" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={15} />Từ chối</button>
+                    <button className="btn al-quick" disabled={busy} onClick={() => void quick(QUICK[slug][0], x.id)}><Check size={15} />Duyệt</button>
+                    <button className="outline al-quick" disabled={busy} onClick={() => void quick(QUICK[slug][1], x.id)}><X size={15} />Từ chối</button>
                     <details className="al-more">
                       <summary aria-label="Duyệt hoặc từ chối" title="Duyệt hoặc từ chối"><EllipsisVertical size={18} aria-hidden="true" /></summary>
                       <div>
-                        <button type="button" disabled={busy} onClick={() => void quick("approve", x.id)}><Check size={16} aria-hidden="true" />Duyệt</button>
-                        <button type="button" disabled={busy} onClick={() => void quick("reject", x.id)}><X size={16} aria-hidden="true" />Từ chối</button>
+                        <button type="button" disabled={busy} onClick={() => void quick(QUICK[slug][0], x.id)}><Check size={16} aria-hidden="true" />Duyệt</button>
+                        <button type="button" disabled={busy} onClick={() => void quick(QUICK[slug][1], x.id)}><X size={16} aria-hidden="true" />Từ chối</button>
                       </div>
                     </details>
                   </>

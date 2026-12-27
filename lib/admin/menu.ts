@@ -8,7 +8,7 @@ export const settings = [
 /** Mục lục khu quản trị: [đường dẫn, tên, biểu tượng, số chờ xử lý]. */
 export const menu = [
   ["Tổng quan", [["thong-ke", "Thống kê", "chart", null]]],
-  ["Kiểm duyệt", [["dia-diem", "Địa điểm", "place", "places"], ["bao-cao", "Báo cáo", "flag", "reports"], ["gop-y", "Góp vị trí, ảnh", "place", "suggestions"], ["chia-se", "Chia sẻ", "chat", "notes"], ["bang-tin", "Bảng tin", "flag", "board"]]],
+  ["Kiểm duyệt", [["dia-diem", "Địa điểm", "place", "places"], ["bao-cao", "Báo cáo", "flag", "reports"], ["gop-y", "Góp vị trí, ảnh", "place", "suggestions"], ["chia-se", "Chia sẻ", "chat", "notes"], ["bang-tin", "Bảng tin", "flag", "board"], ["cho-que", "Chợ quê", "shop", "producers"]]],
   ["Nội dung", [["le-hoi", "Lễ hội", "party", null], ["cam-nang", "Cẩm nang", "book", null], ["lich-trinh", "Lịch trình", "route", null], ["danh-nhan", "Danh nhân", "person", null], ["cau-do", "Câu đố", "quiz", null], ["ghim-ban-do", "Ghim bản đồ", "pin", null]]],
   ["Hệ thống", [["cai-dat", "Cài đặt hệ thống", "settings", null], ["qr", "Mã QR", "qr", null]]],
 ] as const;

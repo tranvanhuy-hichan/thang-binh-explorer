@@ -6,6 +6,8 @@ import { sql, isUUID, PUBLIC_TAG } from "@/lib/db";
 const ACTIONS: Record<string, string> = {
   approve: "update thangbinh.places set status='approved', approved_at=now() where id=$1 and status='pending'",
   reject: "update thangbinh.places set status='rejected', approved_at=null where id=$1 and status='pending'",
+  approve_producer: "update thangbinh.producers set status='approved' where id=$1 and status='pending'",
+  reject_producer: "update thangbinh.producers set status='rejected' where id=$1 and status='pending'",
   resolved: "update thangbinh.reports set status='resolved' where id=$1 and status='open'",
   dismissed: "update thangbinh.reports set status='dismissed' where id=$1 and status='open'",
   publish_note: "update thangbinh.community_notes set status='approved' where id=$1 and status='pending'",

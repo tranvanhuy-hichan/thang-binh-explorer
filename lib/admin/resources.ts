@@ -1,11 +1,13 @@
 import { MAX_PLACE_IMAGES } from "@/lib/suggestions";
 import "server-only";
+import { ADDRESS_MAX, NAME_MAX, PRICE_MAX, PRODUCER_MAX_IMAGES, PRODUCTS_MAX, RECHECK_DAYS, producerKinds } from "@/lib/producer-kinds";
 import { sql } from "@/lib/db";
 import { categories } from "@/lib/categories";
 import type { Field, Resource, Section, Values } from "./types";
 
 const s = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
 const join = (...parts: unknown[]) => parts.map(s).filter(Boolean).join(" · ");
+const isStale = (d: Values) => d.status === "approved" && Date.now() - Date.parse(s(d.confirmed_at)) > RECHECK_DAYS * 86_400_000;
 const first = (v: unknown) => (Array.isArray(v) ? s(v[0]) : s(v)) || undefined;
 
 const t = (name: string, label: string, extra: Partial<Field> = {}): Field => ({ name, label, type: "text", ...extra });
@@ -56,6 +58,26 @@ export async function resources(): Promise<Resource[]> {
         { title: "Người đóng góp và ghi chú", fields: [
           t("contributor_name", "Người đóng góp", { maxLength: 80 }), area("contributor_note", "Lời người đóng góp", { en: true }),
           area("admin_note", "Ghi chú quản trị (chỉ quản trị viên thấy)"),
+        ] },
+      ],
+    },
+    {
+      slug: "cho-que", label: "Chợ quê", singular: "hộ", store: { kind: "producers" },
+      title: (d) => s(d.name), image: (d) => first(d.images),
+      sub: (d) => join(isStale(d) ? "Cần gọi lại" : "", d.ai_flag ? "AI: " + s(d.ai_flag) : "", d.commune, d.phone, d.products),
+      sections: [
+        main([
+          t("name", "Tên hộ", { required: true, maxLength: NAME_MAX }),
+          area("products", "Món bán", { required: true, maxLength: PRODUCTS_MAX, rows: 2 }),
+          { name: "category", label: "Loại hàng", type: "select", required: true, options: Object.entries(producerKinds) },
+          commune("commune", "Xã"), t("address", "Địa chỉ", { maxLength: ADDRESS_MAX }),
+          t("phone", "Số điện thoại", { required: true, maxLength: 20 }), t("price", "Giá tham khảo", { maxLength: PRICE_MAX }),
+          { name: "images", label: "Ảnh", type: "images", max: PRODUCER_MAX_IMAGES },
+        ]),
+        { title: "Kiểm duyệt", fields: [
+          status,
+          { name: "verified", label: "Đã xác minh", type: "select", required: true, options: [["false", "Chưa"], ["true", "Đã gọi hoặc đến nơi"]],
+            hint: "Lưu khi đang chọn đã xác minh sẽ tính lại hạn gọi 6 tháng." },
         ] },
       ],
     },

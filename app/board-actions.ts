@@ -8,6 +8,8 @@ import { clientIp, limited } from "@/lib/rate";
 import { notify } from "@/lib/notify";
 import { reviewPost } from "@/lib/ai-review";
 import { getT } from "@/lib/i18n/server";
+import { normalizePhone } from "@/lib/phone";
+import { isUploadedImage } from "@/lib/upload-url";
 import {
   BODY_MAX, BODY_MIN, FLOOD_HOURS, KEEP_DAYS, RIDE_AHEAD_DAYS,
   isBoardKind, todayInVietnam, type BoardKind,
@@ -41,8 +43,9 @@ export async function submitPost(form: FormData): Promise<Result> {
   const communes = await listCommunes();
   if (!communes.some((c) => c.name === commune)) return fail(t("Chọn xã."));
 
-  const phone = value(form, "phone").replace(/[\s.-]/g, "");
-  if (phone && !/^(0|\+84)\d{9,10}$/.test(phone)) return fail(t("Số điện thoại chưa đúng."));
+  const rawPhone = value(form, "phone");
+  const phone = normalizePhone(rawPhone);
+  if (rawPhone && !phone) return fail(t("Số điện thoại chưa đúng."));
   if (!isFlood && !phone) return fail(t("Nhập số điện thoại để bà con liên hệ."));
   if (phone && value(form, "consent") !== "yes") return fail(t("Cần đồng ý hiển thị số điện thoại."));
 
@@ -69,8 +72,7 @@ export async function submitPost(form: FormData): Promise<Result> {
   }
 
   const image = value(form, "image");
-  const root = "https://res.cloudinary.com/" + process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME + "/image/upload/";
-  if (image && !image.startsWith(root)) return fail(t("Ảnh tải lên chưa hợp lệ."));
+  if (image && !isUploadedImage(image)) return fail(t("Ảnh tải lên chưa hợp lệ."));
 
   if (limited("board:" + (await clientIp()), 5, HOUR)) return fail(t("Bạn gửi quá nhiều tin. Vui lòng thử lại sau."));
 

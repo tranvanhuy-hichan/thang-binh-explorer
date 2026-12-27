@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, LayoutGrid } from "lucide-react";
+import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, LayoutGrid, Store } from "lucide-react";
 import LangSwitch from "./LangSwitch";
 const entries = [
   ["/", "Khám phá", Compass],
@@ -12,6 +12,7 @@ const entries = [
   ["/le-hoi", "Lễ hội", PartyPopper],
   ["/gioi-thieu", "Giới thiệu", Info],
   ["/cong-dong", "Cộng đồng", Users],
+  ["/cho-que", "Chợ quê", Store],
   ["/tien-ich", "Tiện ích", LayoutGrid],
 ] as const;
 export default function Navbar() {

@@ -8,6 +8,7 @@ import { clean, Invalid } from "@/lib/admin/clean";
 import { fieldsOf, findResource } from "@/lib/admin/resources";
 import { load } from "@/lib/admin/store";
 import type { Values } from "@/lib/admin/types";
+import { normalizePhone } from "@/lib/phone";
 
 export type SaveResult = { error?: string; ok?: string; id?: string };
 
@@ -37,19 +38,26 @@ export async function saveResource(slug: string, id: string, values: { vi: Value
   delete data.position;
   if (r.slug === "cau-do" && Number(data.answer) >= (data.options as string[]).length) return { error: "Đáp án đúng phải là một trong các dòng đã nhập." };
 
+  if (r.slug === "cho-que") {
+    data.phone = normalizePhone(String(data.phone));
+    if (!data.phone) return { error: "Số điện thoại chưa đúng." };
+  }
+
   let created = "";
   try {
     const kind = r.store.kind;
-    if (kind === "places" || kind === "festivals") {
+    if (kind === "places" || kind === "festivals" || kind === "producers") {
       if (kind === "festivals") {
         data.event_days ??= 1;
         data.event_every ??= 1;
         if (data.event_calendar && (!data.event_month || !data.event_day)) return { error: "Đã chọn lịch thì cần nhập cả ngày và tháng." };
         if (data.event_calendar === "lunar" && Number(data.event_day) > 30) return { error: "Tháng âm lịch không quá 30 ngày." };
-      } else {
+      } else if (kind === "places") {
         data.contributor_name ??= "Người con Thăng Bình";
+      } else if (data.verified === "true") {
+        data.confirmed_at = new Date().toISOString();
       }
-      data.sources = JSON.stringify(data.sources);
+      if (kind !== "producers") data.sources = JSON.stringify(data.sources);
       // Tên cột lấy từ khai báo trường của máy chủ, giá trị luôn qua tham số.
       const cols = [...Object.keys(data), "i18n"];
       const params: unknown[] = [...Object.values(data), i18n];
@@ -64,7 +72,7 @@ export async function saveResource(slug: string, id: string, values: { vi: Value
         if (kind === "places") {
           names.push("approved_at");
           marks.push(`case when ${statusAt}='approved' then now() end`);
-        } else {
+        } else if (kind === "festivals") {
           names.push("slug");
           marks.push(`$${cols.length + 1}`);
           const base = slugify(String(data.name)) || "le-hoi";
@@ -105,6 +113,7 @@ export async function saveResource(slug: string, id: string, values: { vi: Value
     }
   } catch (e) {
     console.error("saveResource", slug, e instanceof Error ? e.message : e);
+    if ((e as { code?: string }).code === "23505") return { error: "Đã có mục trùng số điện thoại hoặc mã." };
     return { error: "Không lưu được. Kiểm tra dữ liệu và kết nối." };
   }
   revalidateTag(PUBLIC_TAG);
@@ -117,7 +126,7 @@ export async function deleteResource(slug: string, id: string): Promise<void> {
   const r = await findResource(slug);
   if (!r || r.noDelete || !id) return;
   const kind = r.store.kind;
-  if (kind === "places" || kind === "festivals") await sql(`delete from thangbinh.${kind} where id::text=$1`, [id]);
+  if (kind === "places" || kind === "festivals" || kind === "producers") await sql(`delete from thangbinh.${kind} where id::text=$1`, [id]);
   else if (r.store.kind === "content") await sql("delete from thangbinh.content where type=$1 and key=$2", [r.store.type, id]);
   else await sql(`delete from thangbinh.${kind} where key=$1`, [id]);
   revalidateTag(PUBLIC_TAG);

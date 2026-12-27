@@ -27,7 +27,7 @@ export type Field = {
 export type Section = { title: string; fields: Field[] };
 export type Values = Record<string, unknown>;
 export type Store =
-  | { kind: "places" | "festivals" | "guides" | "offices" }
+  | { kind: "places" | "festivals" | "producers" | "guides" | "offices" }
   | { kind: "content"; type: string };
 export type Resource = {
   slug: string;
