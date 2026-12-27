@@ -1,0 +1,10 @@
+.next
+.next-test
+mobile
+public
+supabase
+lib/supabase
+app/api/notify
+package-lock.json
+next-env.d.ts
+*.md
