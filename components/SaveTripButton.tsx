@@ -6,16 +6,14 @@ import { BookmarkPlus, Check } from "lucide-react";
 
 export default function SaveTripButton({ ids }: { ids: string[] }) {
   const t = useT();
-  
+
   const [msg, setMsg] = useState("");
   const [done, setDone] = useState(false);
 
   function saveAll() {
     try {
       const parsed = JSON.parse(localStorage.getItem("tb-saved") || "[]");
-      const current: string[] = Array.isArray(parsed)
-        ? parsed.filter((x): x is string => typeof x === "string")
-        : [];
+      const current: string[] = Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
       const added = ids.filter((id) => !current.includes(id));
       const next = [...current, ...added];
       localStorage.setItem("tb-saved", JSON.stringify(next));
@@ -39,7 +37,10 @@ export default function SaveTripButton({ ids }: { ids: string[] }) {
       </button>
       {msg && (
         <small role="status">
-          {msg} <Link href="/cua-toi" className="text-link">{t("Xem danh sách →")}</Link>
+          {msg}{" "}
+          <Link href="/cua-toi" className="text-link">
+            {t("Xem danh sách →")}
+          </Link>
         </small>
       )}
     </div>

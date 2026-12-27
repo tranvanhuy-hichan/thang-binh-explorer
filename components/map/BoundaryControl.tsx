@@ -20,7 +20,7 @@ export default function BoundaryControl({
   setRoads: (v: boolean) => void;
 }) {
   const t = useT();
-  
+
   const [open, setOpen] = useState(false);
   return (
     <div className={`boundary panel tb-map-layer-control${open ? " is-open" : ""}`}>
@@ -33,11 +33,7 @@ export default function BoundaryControl({
         title={t("Lớp bản đồ")}
       >
         <Layers size={18} /> <span>{t("Lớp bản đồ")}</span>
-        <ChevronUp
-          size={14}
-          className="tb-layer-chevron"
-          style={{ transform: open ? "" : "rotate(180deg)" }}
-        />
+        <ChevronUp size={14} className="tb-layer-chevron" style={{ transform: open ? "" : "rotate(180deg)" }} />
       </button>
       {open && (
         <div className="boundary-body" id="tb-map-layers">

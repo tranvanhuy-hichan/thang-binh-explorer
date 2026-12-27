@@ -7,7 +7,9 @@ export default function Empty({ icon, title, hint }: { icon: keyof typeof ICONS;
   const Icon = ICONS[icon];
   return (
     <div className="em">
-      <span><Icon size={30} strokeWidth={1.8} aria-hidden="true" /></span>
+      <span>
+        <Icon size={30} strokeWidth={1.8} aria-hidden="true" />
+      </span>
       <b>{title}</b>
       {hint && <p>{hint}</p>}
     </div>

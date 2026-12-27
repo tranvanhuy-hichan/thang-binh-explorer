@@ -10,11 +10,7 @@ function Avatar({ p, size }: { p: Person; size?: "lg" }) {
       </span>
     );
   }
-  return (
-    <span className={"person-avatar" + (size ? " " + size : "")}>
-      {initials(p.name)}
-    </span>
-  );
+  return <span className={"person-avatar" + (size ? " " + size : "")}>{initials(p.name)}</span>;
 }
 
 export default function PersonCard({ p, i, onOpen }: { p: Person; i: number; onOpen: () => void }) {

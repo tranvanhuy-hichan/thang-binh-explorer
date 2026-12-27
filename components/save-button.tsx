@@ -6,7 +6,7 @@ import { useSavedPlaces } from "./place-grid";
 
 export default function SaveButton({ id, name }: { id: string; name: string }) {
   const t = useT();
-  
+
   const { saved, toggle } = useSavedPlaces();
   const isSaved = saved.includes(id);
 

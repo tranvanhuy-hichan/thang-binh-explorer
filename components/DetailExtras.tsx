@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Copy } from "lucide-react";
 export function CopyCoords({ value }: { value: string }) {
   const t = useT();
-  
+
   const [msg, setMsg] = useState("");
   return (
     <button

@@ -10,14 +10,33 @@ import { SITE_URL } from "@/lib/site-url";
 export const dynamic = "force-dynamic";
 
 /* Không liệt kê khu quản trị, đăng nhập và danh sách riêng của từng máy (/cua-toi). */
-const PAGES = ["/", "/kham-pha", "/ban-do", "/gan-toi", "/gioi-thieu", "/le-hoi", "/lich-trinh", "/cam-nang", "/cong-dong", "/cho-que", "/tien-ich", "/dong-gop"];
+const PAGES = [
+  "/",
+  "/kham-pha",
+  "/ban-do",
+  "/gan-toi",
+  "/gioi-thieu",
+  "/le-hoi",
+  "/lich-trinh",
+  "/cam-nang",
+  "/cong-dong",
+  "/cho-que",
+  "/tien-ich",
+  "/dong-gop",
+];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [places, festivals, guides, itineraries, people] = await Promise.all([
-    listPlaces(), listFestivals(), listSummaries(), listItineraries(), listPeople(),
+    listPlaces(),
+    listFestivals(),
+    listSummaries(),
+    listItineraries(),
+    listPeople(),
   ]);
-  const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] =>
-    ({ url: SITE_URL + path, ...(lastModified && { lastModified }) });
+  const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => ({
+    url: SITE_URL + path,
+    ...(lastModified && { lastModified }),
+  });
 
   return [
     ...PAGES.map((path) => entry(path)),

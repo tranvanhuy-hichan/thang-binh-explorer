@@ -1,8 +1,18 @@
 /** Tên các mục công khai, dùng cho thanh đường dẫn. */
 const SECTIONS: Record<string, string> = {
-  "kham-pha": "Khám phá", "ban-do": "Bản đồ", "le-hoi": "Lễ hội", "lich-trinh": "Lịch trình", "gioi-thieu": "Giới thiệu",
-  "cam-nang": "Cẩm nang", "cong-dong": "Cộng đồng", "cho-que": "Chợ quê", "tien-ich": "Tiện ích", "gan-toi": "Gần tôi", "cua-toi": "Danh sách của tôi",
-  "dong-gop": "Ghi lại một nơi", login: "Đăng nhập",
+  "kham-pha": "Khám phá",
+  "ban-do": "Bản đồ",
+  "le-hoi": "Lễ hội",
+  "lich-trinh": "Lịch trình",
+  "gioi-thieu": "Giới thiệu",
+  "cam-nang": "Cẩm nang",
+  "cong-dong": "Cộng đồng",
+  "cho-que": "Chợ quê",
+  "tien-ich": "Tiện ích",
+  "gan-toi": "Gần tôi",
+  "cua-toi": "Danh sách của tôi",
+  "dong-gop": "Ghi lại một nơi",
+  login: "Đăng nhập",
 };
 /** label rỗng nghĩa là chưa biết tên (đang tải). */
 export type Crumb = { label?: string; href?: string };

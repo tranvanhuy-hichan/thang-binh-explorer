@@ -15,7 +15,8 @@ const MIN_IMAGE_WIDTH = 80;
 const HERO = ".pg-hero, .fv-hero, .ab-hero, .hm-hero, .pl-stage";
 const HERO_TEXT = ".pg-hero-in > *, .fv-hero-copy > *, .ab-hero-copy > *, .hm-inner > *, .pl-head > *";
 const PICTURE = "article figure, .person-page-photo, .trip-map";
-const BLOCKS = "main > *, article > *, .person-page-head > div, .person-page-body > *, .detail-main > *, .detail-side > *, .stop-list > li, .destination, .reading-grid > a, .my-list > li, .og";
+const BLOCKS =
+  "main > *, article > *, .person-page-head > div, .person-page-body > *, .detail-main > *, .detail-side > *, .stop-list > li, .destination, .reading-grid > a, .my-list > li, .og";
 
 /** Thẻ hiện nguyên khối, không tách ảnh và nút bên trong. */
 const CARD = ".destination";
@@ -50,14 +51,20 @@ export function getReadyMain() {
 
 function rise(el: Element, delay: number, distance = 22) {
   el.animate(
-    [{ opacity: 0, transform: `translateY(${distance}px)` }, { opacity: 1, transform: "none" }],
+    [
+      { opacity: 0, transform: `translateY(${distance}px)` },
+      { opacity: 1, transform: "none" },
+    ],
     { duration: RISE_MS, delay, easing: EASE, fill: "backwards" },
   );
 }
 
 function slidePicture(el: Element, delay: number) {
   el.animate(
-    [{ opacity: 0, transform: "translateY(56px) scale(1.06)" }, { opacity: 1, transform: "none" }],
+    [
+      { opacity: 0, transform: "translateY(56px) scale(1.06)" },
+      { opacity: 1, transform: "none" },
+    ],
     { duration: RISE_MS + 140, delay, easing: EASE, fill: "backwards" },
   );
 }
@@ -103,7 +110,10 @@ export function startFlight(link: HTMLAnchorElement, path: string) {
   const cutY = (height - card.height / scale) / 2;
   const motion = node.animate(
     [
-      { transform: `translate(${moveX}px, ${moveY}px) scale(${scale})`, clipPath: `inset(${cutY}px ${cutX}px round ${16 / scale}px)` },
+      {
+        transform: `translate(${moveX}px, ${moveY}px) scale(${scale})`,
+        clipPath: `inset(${cutY}px ${cutX}px round ${16 / scale}px)`,
+      },
       { transform: "none", clipPath: `inset(0px 0px round ${radius}px)` },
     ],
     { duration: FLY_MS, easing: EASE, fill: "both" },
@@ -157,7 +167,8 @@ function getBlocks(main: HTMLElement) {
     const isInsideCard = el.parentElement?.closest(CARD) != null;
     const isWrapper = !el.matches(CARD) && el.querySelector(BLOCKS) !== null;
     const hasOwnEffect = el.closest("[data-reveal]") !== null || el.querySelector("[data-reveal]") !== null;
-    const isPicture = el.matches(HERO) || el.closest(HERO) !== null || el.matches(PICTURE) || el.querySelector(PICTURE) !== null;
+    const isPicture =
+      el.matches(HERO) || el.closest(HERO) !== null || el.matches(PICTURE) || el.querySelector(PICTURE) !== null;
     if (!isInsideCard && !isWrapper && !hasOwnEffect && !isPicture) {
       blocks.push(el);
     }

@@ -25,8 +25,20 @@ function previewCount(total: number, columns: number, preview: Preview) {
 }
 
 /** Chia danh sách thành trang. Nhớ trang đang xem để quay lại đúng chỗ; đổi bộ lọc (resetKey) thì về trang 1. */
-export default function Paged({ children, size, as: Tag = "div", className, resetKey = "", preview }: {
-  children: React.ReactNode; size: number; as?: "div" | "ul" | "ol"; className?: string; resetKey?: string; preview?: Preview;
+export default function Paged({
+  children,
+  size,
+  as: Tag = "div",
+  className,
+  resetKey = "",
+  preview,
+}: {
+  children: React.ReactNode;
+  size: number;
+  as?: "div" | "ul" | "ol";
+  className?: string;
+  resetKey?: string;
+  preview?: Preview;
 }) {
   const t = useT();
   const items = Children.toArray(children);
@@ -72,11 +84,21 @@ export default function Paged({ children, size, as: Tag = "div", className, rese
       </Tag>
       {total > 1 && (
         <nav className="pager" aria-label={t("Phân trang")}>
-          <button type="button" disabled={page === 1} onClick={() => go(page - 1)} aria-label={t("Trang trước")}><ChevronLeft size={16} /></button>
-          {numbers(page, total).map((n, i) => n
-            ? <button type="button" key={n} aria-current={n === page ? "page" : undefined} onClick={() => go(n)}>{n}</button>
-            : <span key={"gap" + i}>…</span>)}
-          <button type="button" disabled={page === total} onClick={() => go(page + 1)} aria-label={t("Trang sau")}><ChevronRight size={16} /></button>
+          <button type="button" disabled={page === 1} onClick={() => go(page - 1)} aria-label={t("Trang trước")}>
+            <ChevronLeft size={16} />
+          </button>
+          {numbers(page, total).map((n, i) =>
+            n ? (
+              <button type="button" key={n} aria-current={n === page ? "page" : undefined} onClick={() => go(n)}>
+                {n}
+              </button>
+            ) : (
+              <span key={"gap" + i}>…</span>
+            ),
+          )}
+          <button type="button" disabled={page === total} onClick={() => go(page + 1)} aria-label={t("Trang sau")}>
+            <ChevronRight size={16} />
+          </button>
         </nav>
       )}
     </>

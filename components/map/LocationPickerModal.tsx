@@ -75,7 +75,7 @@ function Inner({
 
 export default function LocationPickerModal({ open, point, onClose, onConfirm, title, container }: Props) {
   const t = useT();
-  
+
   const [mobile, setMobile] = useState(false),
     [sel, setSel] = useState<P | null>(point),
     [style, setStyle] = useState<BaseKey>("outdoors"),
@@ -188,9 +188,11 @@ export default function LocationPickerModal({ open, point, onClose, onConfirm, t
             {msg && <small role="status">{msg}</small>}
           </div>
           <button type="button" className="btn" disabled={!sel} onClick={() => sel && onConfirm(sel)}>
-            <Check size={17} />{" "}{t("Xác nhận vị trí")}</button>
+            <Check size={17} /> {t("Xác nhận vị trí")}
+          </button>
         </footer>
       </div>
-    </div>, container ?? document.body
+    </div>,
+    container ?? document.body,
   );
 }

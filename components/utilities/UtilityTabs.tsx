@@ -39,14 +39,29 @@ export default function UtilityTabs({ panels }: { panels: Record<TabKey, React.R
     >
       <div className="ut-tabs" role="tablist" aria-label={t("Tiện ích")}>
         {TABS.map(({ key, label, Icon }) => (
-          <button type="button" key={key} role="tab" id={"tab-" + key} aria-selected={current === key} aria-controls={"panel-" + key} onClick={() => show(key)}>
+          <button
+            type="button"
+            key={key}
+            role="tab"
+            id={"tab-" + key}
+            aria-selected={current === key}
+            aria-controls={"panel-" + key}
+            onClick={() => show(key)}
+          >
             <Icon size={20} aria-hidden="true" />
             {t(label)}
           </button>
         ))}
       </div>
       {TABS.map(({ key }) => (
-        <div key={key} role="tabpanel" id={"panel-" + key} aria-labelledby={"tab-" + key} hidden={current !== key} className="ut-panel">
+        <div
+          key={key}
+          role="tabpanel"
+          id={"panel-" + key}
+          aria-labelledby={"tab-" + key}
+          hidden={current !== key}
+          className="ut-panel"
+        >
           {panels[key]}
         </div>
       ))}

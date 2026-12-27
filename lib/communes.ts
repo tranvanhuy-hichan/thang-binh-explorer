@@ -11,7 +11,13 @@ export type Commune = {
   intro: string;
 };
 
-const oldList = (c?: Commune) => (c?.old ? c.old.split(",").map((s) => s.trim()).filter(Boolean) : []);
+const oldList = (c?: Commune) =>
+  c?.old
+    ? c.old
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
 
 /** Danh sách xã cũ đã sáp nhập vào một xã mới. */
 export const oldCommunesOf = (communes: Commune[], name: string) => oldList(communes.find((c) => c.name === name));

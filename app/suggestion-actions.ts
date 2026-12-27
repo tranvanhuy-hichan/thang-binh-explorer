@@ -16,12 +16,19 @@ const PHOTO_CREDIT = "Người con Thăng Bình";
 
 async function findPlace(placeId: string) {
   if (!isUUID(placeId)) return null;
-  const { rows } = await sql<{ name: string }>("select name from thangbinh.places where id=$1 and status='approved'", [placeId]);
+  const { rows } = await sql<{ name: string }>("select name from thangbinh.places where id=$1 and status='approved'", [
+    placeId,
+  ]);
   return rows[0] ?? null;
 }
 
 /** Toạ độ góp thì chờ quản trị duyệt, vì sai là người khác đi lạc. */
-export async function suggestLocation(placeId: string, lat: number, lng: number, accuracy: number): Promise<SuggestionResult> {
+export async function suggestLocation(
+  placeId: string,
+  lat: number,
+  lng: number,
+  accuracy: number,
+): Promise<SuggestionResult> {
   const t = await getT();
   if (!connected) return { ok: false, message: t("Chưa kết nối cơ sở dữ liệu nên chưa thể nhận góp ý.") };
   if (!isNearThangBinh(lat, lng)) return { ok: false, message: t("Vị trí này nằm ngoài vùng Thăng Bình.") };
@@ -34,7 +41,10 @@ export async function suggestLocation(placeId: string, lat: number, lng: number,
   try {
     const place = await findPlace(placeId);
     if (!place) return { ok: false, message: t("Địa điểm không hợp lệ.") };
-    await sql("insert into thangbinh.place_suggestions(place_id,kind,lat,lng,accuracy) values($1,'location',$2,$3,$4)", [placeId, lat, lng, Math.round(accuracy)]);
+    await sql(
+      "insert into thangbinh.place_suggestions(place_id,kind,lat,lng,accuracy) values($1,'location',$2,$3,$4)",
+      [placeId, lat, lng, Math.round(accuracy)],
+    );
     after(() => notify("📌 Góp vị trí chờ duyệt\n" + place.name));
   } catch {
     return { ok: false, message: t("Kết nối bị gián đoạn. Vui lòng thử lại.") };

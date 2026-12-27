@@ -3,7 +3,10 @@ export type Outage = { from: string; to: string; areas: string[]; reason: string
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#039": "'", nbsp: " " };
 const textOf = (html: string) =>
-  html.replace(/<[^>]+>/g, "").replace(/&(amp|lt|gt|quot|#039|nbsp);/g, (_, name: string) => ENTITIES[name]).trim();
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(amp|lt|gt|quot|#039|nbsp);/g, (_, name: string) => ENTITIES[name])
+    .trim();
 /** Giờ Việt Nam dạng "2026-12-27T06:00:00" từ mốc giây. */
 const localTime = (seconds: string) => new Date((Number(seconds) + 7 * 3600) * 1000).toISOString().slice(0, 19);
 
@@ -20,14 +23,24 @@ export function parseDay(html: string, day: string): OutageRow[] {
     const station = textOf(cell("tram").split("<span")[0]);
     if (!from || !to || !station) throw new Error("danang.plus đã đổi cách trình bày bảng lịch");
     if (!localTime(from).startsWith(day)) continue;
-    rows.push({ fromDate: localTime(from), toDate: localTime(to), stationName: station, reason: textOf(cell("reason")), statusStr: textOf(cell("badge")) });
+    rows.push({
+      fromDate: localTime(from),
+      toDate: localTime(to),
+      stationName: station,
+      reason: textOf(cell("reason")),
+      statusStr: textOf(cell("badge")),
+    });
   }
   return rows;
 }
 
 /** Lý do gốc kèm cả lệnh thao tác lưới điện; người dân chỉ cần dòng đầu. */
 function shortReason(reason: string) {
-  const first = reason.split("\n").map((line) => line.replace(/^[-*+\s]+/, "").trim()).find((line) => line && !line.endsWith(":")) ?? "";
+  const first =
+    reason
+      .split("\n")
+      .map((line) => line.replace(/^[-*+\s]+/, "").trim())
+      .find((line) => line && !line.endsWith(":")) ?? "";
   return first.length > 160 ? first.slice(0, 157) + "…" : first;
 }
 

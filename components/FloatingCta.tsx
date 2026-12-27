@@ -8,7 +8,7 @@ import Assistant from "./Assistant";
 
 export default function FloatingCta() {
   const t = useT();
-  
+
   const path = usePathname();
   const { hasAssistant } = useSite();
   if (["/ban-do", "/dong-gop", "/admin", "/login"].some((p) => path.startsWith(p))) return null;
@@ -16,8 +16,13 @@ export default function FloatingCta() {
   if (hasAssistant) return <Assistant />;
   return (
     <Link className={"float-cta" + (path === "/" ? " on-home" : "")} href="/dong-gop" aria-label={t("Góp địa điểm")}>
-      <span className="float-cta-icon"><Sparkles size={17} aria-hidden="true" /></span>
-      <span><small>{t("Góp địa điểm")}</small><b>{t("Cùng khám phá Thăng Bình")}</b></span>
+      <span className="float-cta-icon">
+        <Sparkles size={17} aria-hidden="true" />
+      </span>
+      <span>
+        <small>{t("Góp địa điểm")}</small>
+        <b>{t("Cùng khám phá Thăng Bình")}</b>
+      </span>
     </Link>
   );
 }

@@ -9,7 +9,7 @@ import { EMERGENCY } from "@/lib/emergency";
 export default function Footer() {
   const t = useT();
   const site = useSite();
-  
+
   const path = usePathname();
   if (["/ban-do", "/login", "/admin"].some((p) => path.startsWith(p))) return null;
   return (
@@ -49,16 +49,32 @@ export default function Footer() {
       <div className="vt-foot-sos">
         <span>{t("Số khẩn cấp")}</span>
         {EMERGENCY.map(([phone, label]) => (
-          <a key={phone} href={"tel:" + phone}><strong>{phone}</strong>{t(label)}</a>
+          <a key={phone} href={"tel:" + phone}>
+            <strong>{phone}</strong>
+            {t(label)}
+          </a>
         ))}
-        <a href="tel:02361022"><strong>0236 1022</strong>{t("Thủ tục hành chính")}</a>
+        <a href="tel:02361022">
+          <strong>0236 1022</strong>
+          {t("Thủ tục hành chính")}
+        </a>
       </div>
       <div className="vt-foot-note vt-foot-credit">
         <div className="vt-foot-owner">
-          <span>© {new Date().getFullYear()} <a href="https://tranvanhuy.io.vn" target="_blank" rel="noreferrer"><strong>{t("Toolora")}</strong></a></span>
+          <span>
+            © {new Date().getFullYear()}{" "}
+            <a href="https://tranvanhuy.io.vn" target="_blank" rel="noreferrer">
+              <strong>{t("Toolora")}</strong>
+            </a>
+          </span>
           <span>{t("Dự án phi lợi nhuận, phục vụ cộng đồng")}</span>
         </div>
-        <Link href="/login?next=/admin" className="vt-foot-admin" aria-label={t("Đăng nhập quản trị")} title={t("Đăng nhập quản trị")}>
+        <Link
+          href="/login?next=/admin"
+          className="vt-foot-admin"
+          aria-label={t("Đăng nhập quản trị")}
+          title={t("Đăng nhập quản trị")}
+        >
           <ShieldCheck size={18} aria-hidden="true" />
         </Link>
       </div>

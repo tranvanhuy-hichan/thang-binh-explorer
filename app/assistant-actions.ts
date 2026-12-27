@@ -35,7 +35,9 @@ export async function askAssistant(turns: ChatTurn[]): Promise<Result> {
   });
   const last = history.at(-1);
   if (!last || last.role !== "user" || !last.content.trim()) return fail(t("Yêu cầu không hợp lệ."));
-  const plain = normalize(last.content).replace(/[!.?,]+/g, "").trim();
+  const plain = normalize(last.content)
+    .replace(/[!.?,]+/g, "")
+    .trim();
   const smallTalk = SMALL_TALK.find(([pattern]) => pattern.test(plain));
   if (smallTalk) return { ok: true, message: t(smallTalk[1]) };
   const isFirst = history.length === 1;
@@ -43,7 +45,11 @@ export async function askAssistant(turns: ChatTurn[]): Promise<Result> {
   if (saved && saved.until > Date.now()) return { ok: true, message: saved.message };
   if (limited("ask:" + (await clientIp()), 10, HOUR)) return fail(t("Bạn hỏi quá nhiều. Vui lòng thử lại sau."));
 
-  const asked = history.filter((m) => m.role === "user").map((m) => m.content).slice(-2).join(" ");
+  const asked = history
+    .filter((m) => m.role === "user")
+    .map((m) => m.content)
+    .slice(-2)
+    .join(" ");
   const said = history.findLast((m) => m.role === "assistant")?.content ?? "";
   const { prompt, repair } = await assistantContext(asked, said);
   const answer = await askAI([{ role: "system", content: prompt }, ...history], 1500);

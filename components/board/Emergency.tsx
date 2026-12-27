@@ -6,7 +6,10 @@ export default async function Emergency() {
   return (
     <div className="cm-sos">
       {EMERGENCY.map(([number, name]) => (
-        <a key={number} href={"tel:" + number}><b>{number}</b><span>{t(name)}</span></a>
+        <a key={number} href={"tel:" + number}>
+          <b>{number}</b>
+          <span>{t(name)}</span>
+        </a>
       ))}
     </div>
   );

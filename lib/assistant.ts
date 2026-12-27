@@ -22,15 +22,23 @@ const TOPICS: Record<Topic, RegExp> = {
   history: /\b(di tich|lich su|chua|dinh|lang|bia|tuong dai|anh hung|nhan vat|nha tho|history|temple|pagoda)\b/,
   festival: /\b(le hoi|le|tet|festival)\b/,
   trip: /\b(lich trinh|mot ngay|1 ngay|2 ngay|tour|cuoi tuan|itinerary)\b/,
-  office: /\b(giay|thu tuc|tam tru|thuong tru|khai sinh|ket hon|cong chung|cong an|ubnd|uy ban|co quan|tram y te|buu dien|so dien thoai|office|police)\b/,
+  office:
+    /\b(giay|thu tuc|tam tru|thuong tru|khai sinh|ket hon|cong chung|cong an|ubnd|uy ban|co quan|tram y te|buu dien|so dien thoai|office|police)\b/,
   emergency: /\b(khan cap|cap cuu|cuu hoa|chay|tai nan|cuu nan|113|114|115|emergency)\b/,
   power: /\b(cup dien|cat dien|mat dien|ngung cap dien|co dien|power cut|outage)\b/,
 };
-const CATEGORY_TOPIC: Record<string, Topic> = { food: "food", tourism: "visit", entertainment: "visit", historical: "history" };
+const CATEGORY_TOPIC: Record<string, Topic> = {
+  food: "food",
+  tourism: "visit",
+  entertainment: "visit",
+  historical: "history",
+};
 
 /** Người hỏi ít khi gõ đủ tên, nên trùng hai chữ liền nhau trong tên là tính. */
 function mentions(question: string, name: string) {
-  const words = normalize(name).split(/[^a-z0-9]+/).filter(Boolean);
+  const words = normalize(name)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
   return words.slice(1).some((word, i) => {
     const pair = words[i] + " " + word;
     return pair !== "thang binh" && question.includes(pair);
@@ -42,7 +50,12 @@ function mentions(question: string, name: string) {
  * `asked` là các câu hỏi gần đây, `said` là câu trả lời trước (để hiểu "quán đó").
  */
 async function knowledge(asked: string, said: string) {
-  const [places, festivals, trips, offices] = await Promise.all([listPlaces(), listFestivals(), listItineraries(), listOffices()]);
+  const [places, festivals, trips, offices] = await Promise.all([
+    listPlaces(),
+    listFestivals(),
+    listItineraries(),
+    listOffices(),
+  ]);
   /** Đường dẫn đúng của từng mã, để sửa khi mô hình chép sai phần đầu. */
   const links = new Map<string, string>();
   function link(name: string, section: string, slug: string) {
@@ -62,22 +75,53 @@ async function knowledge(asked: string, said: string) {
   sections.push("## Lịch cúp điện (liên kết chung: [Lịch cúp điện](/tien-ich?tab=cup-dien))");
   if (found.includes("power")) {
     const { events, isFresh } = await getOutages();
-    if (!events.length) sections.push(isFresh ? "Chưa có lịch cúp điện nào sắp tới." : "Trang chưa lấy được lịch cúp điện.");
-    sections.push(...events.map((e) => line(e.from.slice(0, 16).replace("T", " ") + " đến " + e.to.slice(11, 16), e.areas.join(", "), e.isPostponed ? "đã hoãn" : "")));
+    if (!events.length)
+      sections.push(isFresh ? "Chưa có lịch cúp điện nào sắp tới." : "Trang chưa lấy được lịch cúp điện.");
+    sections.push(
+      ...events.map((e) =>
+        line(
+          e.from.slice(0, 16).replace("T", " ") + " đến " + e.to.slice(11, 16),
+          e.areas.join(", "),
+          e.isPostponed ? "đã hoãn" : "",
+        ),
+      ),
+    );
   }
   if (detailed.length) {
-    sections.push("## Địa điểm", ...detailed.map((p) => line(link(p.name, "dia-diem", p.slug), categories[p.category]?.label, "xã " + p.commune_new, p.short_description, p.address_new, p.opening_hours, p.price_range)));
+    sections.push(
+      "## Địa điểm",
+      ...detailed.map((p) =>
+        line(
+          link(p.name, "dia-diem", p.slug),
+          categories[p.category]?.label,
+          "xã " + p.commune_new,
+          p.short_description,
+          p.address_new,
+          p.opening_hours,
+          p.price_range,
+        ),
+      ),
+    );
   }
   // Chỉ tên, để trợ lý không bảo "chưa có" khi người hỏi nhắc tới địa điểm ngoài chủ đề.
   if (others.length) sections.push("## Địa điểm khác", others.map((p) => link(p.name, "dia-diem", p.slug)).join("; "));
   if (wants("festival") || wants("visit")) {
-    sections.push("## Lễ hội", ...festivals.map((f) => line(link(f.name, "le-hoi", f.slug), f.when_text, f.location_text, f.summary)));
+    sections.push(
+      "## Lễ hội",
+      ...festivals.map((f) => line(link(f.name, "le-hoi", f.slug), f.when_text, f.location_text, f.summary)),
+    );
   }
   if (wants("trip") || wants("visit")) {
-    sections.push("## Lịch trình gợi ý", ...trips.map((trip) => line(link(trip.name, "lich-trinh", trip.slug), trip.duration, trip.intro)));
+    sections.push(
+      "## Lịch trình gợi ý",
+      ...trips.map((trip) => line(link(trip.name, "lich-trinh", trip.slug), trip.duration, trip.intro)),
+    );
   }
   if (wants("office")) {
-    sections.push("## Cơ quan (liên kết chung: [Danh bạ cơ quan](/tien-ich?tab=co-quan))", ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)));
+    sections.push(
+      "## Cơ quan (liên kết chung: [Danh bạ cơ quan](/tien-ich?tab=co-quan))",
+      ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)),
+    );
   }
   if (wants("office") || wants("emergency")) {
     sections.push("## Số khẩn cấp", ...EMERGENCY.map(([number, name]) => line(number, name)));

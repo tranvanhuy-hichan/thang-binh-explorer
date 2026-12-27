@@ -15,7 +15,9 @@ export default async function PostCard({ post }: { post: BoardPost }) {
 
   return (
     <li className={"cm-post cm-" + post.kind}>
-      <span className="cm-ico" aria-hidden="true"><Icon size={20} /></span>
+      <span className="cm-ico" aria-hidden="true">
+        <Icon size={20} />
+      </span>
       <div className="cm-body">
         <div className="cm-tags">
           <b>{tag}</b>
@@ -23,10 +25,18 @@ export default async function PostCard({ post }: { post: BoardPost }) {
           {post.kind === "flood" && <em>{post.verified ? t("Đã kiểm chứng") : t("Chưa kiểm chứng")}</em>}
         </div>
         <p>{post.body}</p>
-        {post.image && <a href={post.image} target="_blank" rel="noreferrer"><img className="bt-thumb" src={post.image} alt={t("Ảnh kèm tin")} loading="lazy" /></a>}
+        {post.image && (
+          <a href={post.image} target="_blank" rel="noreferrer">
+            <img className="bt-thumb" src={post.image} alt={t("Ảnh kèm tin")} loading="lazy" />
+          </a>
+        )}
         <small>{meta}</small>
         <div className="cm-foot">
-          {post.phone && <a className="btn" href={"tel:" + post.phone}><Phone size={15} aria-hidden="true" /> {t("Gọi {phone}", { phone: post.phone })}</a>}
+          {post.phone && (
+            <a className="btn" href={"tel:" + post.phone}>
+              <Phone size={15} aria-hidden="true" /> {t("Gọi {phone}", { phone: post.phone })}
+            </a>
+          )}
           <ReportPost id={post.id} />
         </div>
       </div>

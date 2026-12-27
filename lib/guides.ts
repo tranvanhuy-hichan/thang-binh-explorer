@@ -6,12 +6,27 @@ import { getLocale } from "./i18n/server";
 import { localize, GUIDE_I18N, OFFICE_I18N } from "./localize";
 
 export type Guide = {
-  slug: string; name: string; area: string; old: string; cat: string; image?: string;
-  intro: string; body: string; links: { url: string; label: string }[];
+  slug: string;
+  name: string;
+  area: string;
+  old: string;
+  cat: string;
+  image?: string;
+  intro: string;
+  body: string;
+  links: { url: string; label: string }[];
 };
 type OfficeRow = {
-  code: string; title: string; about: string; name: string; old: string; address: string;
-  phone?: string; via?: string; label: string; source: string;
+  code: string;
+  title: string;
+  about: string;
+  name: string;
+  old: string;
+  address: string;
+  phone?: string;
+  via?: string;
+  label: string;
+  source: string;
 };
 
 export type Summary = Omit<Guide, "body" | "links">;

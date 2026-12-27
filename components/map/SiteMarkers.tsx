@@ -33,6 +33,12 @@ export default function SiteMarkers() {
   const isClose = (zoom ?? map.getZoom()) >= DETAIL_ZOOM;
   const shown = markers.filter((marker) => marker.view === "always" || isClose);
   return shown.map((marker) => (
-    <Marker key={marker.name + marker.lat + marker.lng} position={[marker.lat, marker.lng]} interactive={false} keyboard={false} icon={markerIcon(marker)} />
+    <Marker
+      key={marker.name + marker.lat + marker.lng}
+      position={[marker.lat, marker.lng]}
+      interactive={false}
+      keyboard={false}
+      icon={markerIcon(marker)}
+    />
   ));
 }

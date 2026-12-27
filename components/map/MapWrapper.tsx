@@ -13,33 +13,51 @@ function fresh<P extends object>(Map: ComponentType<P>) {
   return function FreshMap(props: P) {
     const [run, setRun] = useState(0);
     useLayoutEffect(() => () => setRun((n) => n + 1), []);
-    return <Fragment key={run}><Map {...props} /></Fragment>;
+    return (
+      <Fragment key={run}>
+        <Map {...props} />
+      </Fragment>
+    );
   };
 }
-export const ThangBinhMap = fresh(dynamic(() => import("./ThangBinhMap"), {
-  ssr: false,
-  loading,
-}));
-export const LocationPickerMap = fresh(dynamic(() => import("./LocationPickerMap"), {
-  ssr: false,
-  loading,
-}));
-export const LocationPickerModal = fresh(dynamic(() => import("./LocationPickerModal"), {
-  ssr: false,
-}));
-export const PlaceMiniMap = fresh(dynamic(() => import("./PlaceMiniMap"), {
-  ssr: false,
-  loading,
-}));
-export const OfficeMap = fresh(dynamic(() => import("./OfficeLayer"), {
-  ssr: false,
-  loading,
-}));
-export const TripMap = fresh(dynamic(() => import("./TripMap"), {
-  ssr: false,
-  loading,
-}));
-export const FloodMap = fresh(dynamic(() => import("./FloodMap"), {
-  ssr: false,
-  loading,
-}));
+export const ThangBinhMap = fresh(
+  dynamic(() => import("./ThangBinhMap"), {
+    ssr: false,
+    loading,
+  }),
+);
+export const LocationPickerMap = fresh(
+  dynamic(() => import("./LocationPickerMap"), {
+    ssr: false,
+    loading,
+  }),
+);
+export const LocationPickerModal = fresh(
+  dynamic(() => import("./LocationPickerModal"), {
+    ssr: false,
+  }),
+);
+export const PlaceMiniMap = fresh(
+  dynamic(() => import("./PlaceMiniMap"), {
+    ssr: false,
+    loading,
+  }),
+);
+export const OfficeMap = fresh(
+  dynamic(() => import("./OfficeLayer"), {
+    ssr: false,
+    loading,
+  }),
+);
+export const TripMap = fresh(
+  dynamic(() => import("./TripMap"), {
+    ssr: false,
+    loading,
+  }),
+);
+export const FloodMap = fresh(
+  dynamic(() => import("./FloodMap"), {
+    ssr: false,
+    loading,
+  }),
+);

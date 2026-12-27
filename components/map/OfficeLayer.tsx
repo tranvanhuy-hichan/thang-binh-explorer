@@ -16,23 +16,33 @@ import { Landmark, FileText, Flag, Users, ShieldCheck, Star, MapPin } from "luci
 const KIND: Record<string, { Icon: typeof Landmark; color: string }> = {
   UBND: { Icon: Landmark, color: "#c8202f" },
   HCC: { Icon: FileText, color: "#0f766e" },
-  "ĐU": { Icon: Flag, color: "#b91c1c" },
-  "HĐND": { Icon: Users, color: "#1d4ed8" },
+  ĐU: { Icon: Flag, color: "#b91c1c" },
+  HĐND: { Icon: Users, color: "#1d4ed8" },
   CA: { Icon: ShieldCheck, color: "#15803d" },
   BCHQS: { Icon: Star, color: "#4d5a2b" },
 };
 const pinHTML = (code: string, extra: number) => {
   const { Icon, color } = KIND[code] ?? { Icon: MapPin, color: "#334155" };
   return (
-    '<span style="--c:' + color + '">' + renderToStaticMarkup(<Icon size={17} strokeWidth={2.4} />) +
-    (extra ? "<b>+" + extra + "</b>" : "") + "</span>"
+    '<span style="--c:' +
+    color +
+    '">' +
+    renderToStaticMarkup(<Icon size={17} strokeWidth={2.4} />) +
+    (extra ? "<b>+" + extra + "</b>" : "") +
+    "</span>"
   );
 };
 
 const isPinned = (o: Office): o is Office & { lat: number; lng: number } =>
   typeof o.lat === "number" && typeof o.lng === "number";
 
-function OfficeMarker({ group, communeGroup, active, onSelect, card }: {
+function OfficeMarker({
+  group,
+  communeGroup,
+  active,
+  onSelect,
+  card,
+}: {
   card: ReturnType<typeof createPinCard>;
   group: (Office & { lat: number; lng: number })[];
   communeGroup: boolean;
@@ -40,7 +50,7 @@ function OfficeMarker({ group, communeGroup, active, onSelect, card }: {
   onSelect?: (offices: Office[]) => void;
 }) {
   const t = useT();
-  
+
   const first = group[0];
   const code = communeGroup ? "UBND" : first.code;
   const extra = group.length - 1;
@@ -48,14 +58,20 @@ function OfficeMarker({ group, communeGroup, active, onSelect, card }: {
     ? L.latLngBounds(group.map((office) => [office.lat, office.lng] as L.LatLngTuple)).getCenter()
     : L.latLng(first.lat, first.lng);
   const position = useMemo(() => L.latLng(point.lat, point.lng), [point.lat, point.lng]);
-  const icon = useMemo(() => L.divIcon({
-    className: "office-pin" + (active ? " active" : ""),
-    iconSize: [34, 42],
-    iconAnchor: [17, 40],
-    popupAnchor: [0, -42],
-    html: pinHTML(code, extra),
-  }), [code, extra, active]);
-  const label = communeGroup ? t("{n} cơ quan · Xã {name}", { n: group.length, name: first.name }) : group.map((o) => o.title).join(", ");
+  const icon = useMemo(
+    () =>
+      L.divIcon({
+        className: "office-pin" + (active ? " active" : ""),
+        iconSize: [34, 42],
+        iconAnchor: [17, 40],
+        popupAnchor: [0, -42],
+        html: pinHTML(code, extra),
+      }),
+    [code, extra, active],
+  );
+  const label = communeGroup
+    ? t("{n} cơ quan · Xã {name}", { n: group.length, name: first.name })
+    : group.map((o) => o.title).join(", ");
   function showCard() {
     const { Icon, color } = KIND[code] ?? { Icon: MapPin, color: "#334155" };
     card.show({
@@ -67,35 +83,45 @@ function OfficeMarker({ group, communeGroup, active, onSelect, card }: {
       iconSvg: renderToStaticMarkup(<Icon size={24} />),
     });
   }
-  return <Marker
-    position={position}
-    icon={icon}
-    zIndexOffset={active ? 1000 : 0}
-    eventHandlers={{
-      add: (event) => event.target.getElement()?.setAttribute("aria-label", label),
-      mouseover: showCard,
-      mouseout: card.hide,
-      click: () => {
-        card.hide();
-        onSelect?.(group);
-      },
-    }}
-  >
-    {!onSelect && <Popup maxHeight={220} minWidth={200} maxWidth={260}>
-      <strong>{t("Xã {name}", { name: first.name })}</strong>
-      {group.map((o) => (
-        <div className="office-row" key={o.code + o.name}>
-          <b>{o.title}</b>
-          {o.address && <span>{o.address}</span>}
-          <small>{o.label}</small>
-          {(o.phone || (o as { via?: string }).via) && (
-            <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
-          )}
-          <a href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng} target="_blank" rel="noreferrer">{t("Chỉ đường ↗")}</a>
-        </div>
-      ))}
-    </Popup>}
-  </Marker>;
+  return (
+    <Marker
+      position={position}
+      icon={icon}
+      zIndexOffset={active ? 1000 : 0}
+      eventHandlers={{
+        add: (event) => event.target.getElement()?.setAttribute("aria-label", label),
+        mouseover: showCard,
+        mouseout: card.hide,
+        click: () => {
+          card.hide();
+          onSelect?.(group);
+        },
+      }}
+    >
+      {!onSelect && (
+        <Popup maxHeight={220} minWidth={200} maxWidth={260}>
+          <strong>{t("Xã {name}", { name: first.name })}</strong>
+          {group.map((o) => (
+            <div className="office-row" key={o.code + o.name}>
+              <b>{o.title}</b>
+              {o.address && <span>{o.address}</span>}
+              <small>{o.label}</small>
+              {(o.phone || (o as { via?: string }).via) && (
+                <a href={"tel:" + (o.phone || (o as { via?: string }).via)}>{o.phone || (o as { via?: string }).via}</a>
+              )}
+              <a
+                href={"https://www.google.com/maps/search/?api=1&query=" + o.lat + "," + o.lng}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("Chỉ đường ↗")}
+              </a>
+            </div>
+          ))}
+        </Popup>
+      )}
+    </Marker>
+  );
 }
 /** Chỉ cơ quan đã được ghim vị trí (có lat, lng) mới hiện trên bản đồ. Cơ quan chưa ghim chỉ có trong danh sách. */
 export function OfficeLayer({
@@ -112,7 +138,7 @@ export function OfficeLayer({
   selected?: Office[];
 }) {
   const t = useT();
-  
+
   const map = useMap();
   const card = useMemo(() => createPinCard(map), [map]);
   useEffect(() => {
@@ -132,7 +158,9 @@ export function OfficeLayer({
       setZoomedEnough(isPinZoom(map));
     };
     map.on("zoomend", updateGroups);
-    return () => { map.off("zoomend", updateGroups); };
+    return () => {
+      map.off("zoomend", updateGroups);
+    };
   }, [map]);
   useEffect(() => {
     if (!focus && !outline) return;
@@ -152,7 +180,9 @@ export function OfficeLayer({
     const k = groupByCommune ? o.name : o.lat.toFixed(5) + "," + o.lng.toFixed(5);
     groups.set(k, [...(groups.get(k) ?? []), o]);
   }
-  const names = Array.from(new Set(rows.map((o) => o.name))).sort().join("|");
+  const names = Array.from(new Set(rows.map((o) => o.name)))
+    .sort()
+    .join("|");
   const pinKey = pins.map((o) => o.lat + "," + o.lng).join(";");
   useEffect(() => {
     if (!focus) return;
@@ -179,25 +209,25 @@ export function OfficeLayer({
               style={{ color: "#c8202f", weight: 2, fillOpacity: 0.06 }}
             />
           ))}
-      {(focus || isZoomedEnough) && Array.from(groups.entries()).map(([k, group]) => <OfficeMarker
-        key={k}
-        group={group}
-        communeGroup={groupByCommune && group.length > 1}
-        active={group.some((office) => selected.some((item) => item.name === office.name && item.code === office.code))}
-        onSelect={onSelect}
-        card={card}
-      />)}
+      {(focus || isZoomedEnough) &&
+        Array.from(groups.entries()).map(([k, group]) => (
+          <OfficeMarker
+            key={k}
+            group={group}
+            communeGroup={groupByCommune && group.length > 1}
+            active={group.some((office) =>
+              selected.some((item) => item.name === office.name && item.code === office.code),
+            )}
+            onSelect={onSelect}
+            card={card}
+          />
+        ))}
     </>
   );
 }
 export default function OfficeMap({ rows }: { rows: Office[] }) {
   return (
-    <MapContainer
-      center={center}
-      zoom={11}
-      scrollWheelZoom={false}
-      className="office-map"
-    >
+    <MapContainer center={center} zoom={11} scrollWheelZoom={false} className="office-map">
       <Base />
       <OfficeLayer rows={rows} focus outline />
     </MapContainer>

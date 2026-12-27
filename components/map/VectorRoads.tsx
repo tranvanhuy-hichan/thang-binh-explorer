@@ -76,7 +76,9 @@ export default function VectorRoads() {
           update();
         })
         .catch(() => {}) // không tải được thì vẫn còn ảnh vệ tinh
-        .finally(() => { isLoading = false; });
+        .finally(() => {
+          isLoading = false;
+        });
     }
 
     map.on("zoomend", update);

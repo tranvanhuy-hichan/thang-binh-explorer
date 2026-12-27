@@ -46,7 +46,8 @@ export function readPageLink(event: MouseEvent) {
  * nên không được đọc nhầm tham số của trang đang mở (sẽ mất bộ lọc và số trang đang xem).
  */
 export function usePageParams() {
-  const path = usePathname(), params = useSearchParams();
+  const path = usePathname(),
+    params = useSearchParams();
   const [own, setOwn] = useState({ path, params });
   if (own.path === path && own.params !== params) setOwn({ path, params });
   return own.path === path ? params : own.params;

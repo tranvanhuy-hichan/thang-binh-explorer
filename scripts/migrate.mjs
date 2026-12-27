@@ -9,7 +9,9 @@ const c = new pg.Client({ connectionString: u.toString(), ssl: { rejectUnauthori
 await c.connect();
 try {
   const dir = new URL("../db/migrations/", import.meta.url);
-  for (const f of readdirSync(dir).filter((x) => x.endsWith(".sql")).sort()) {
+  for (const f of readdirSync(dir)
+    .filter((x) => x.endsWith(".sql"))
+    .sort()) {
     await c.query(readFileSync(new URL(f, dir), "utf8"));
     console.log("đã chạy", f);
   }

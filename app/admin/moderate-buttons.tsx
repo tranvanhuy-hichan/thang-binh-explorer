@@ -18,9 +18,15 @@ export default function ModerateButtons({ id, actions }: { id: string; actions: 
   return (
     <>
       {actions.map(([action, label], i) => (
-        <button key={action} className={i === 0 ? "btn" : "outline"} disabled={busy} onClick={() => void run(action)}>{label}</button>
+        <button key={action} className={i === 0 ? "btn" : "outline"} disabled={busy} onClick={() => void run(action)}>
+          {label}
+        </button>
       ))}
-      {error && <span className="adm-error" role="alert">{error}</span>}
+      {error && (
+        <span className="adm-error" role="alert">
+          {error}
+        </span>
+      )}
     </>
   );
 }

@@ -5,7 +5,8 @@ import VectorRoads, { VECTOR_ROADS_ZOOM } from "./VectorRoads";
 
 export type BaseKey = "outdoors" | "satellite";
 /** Ảnh xem trước: một ô của chính nền đó, ở khu Hà Lam. */
-const preview = (layer: string) => `https://server.arcgisonline.com/ArcGIS/rest/services/${layer}/MapServer/tile/14/7466/13123`;
+const preview = (layer: string) =>
+  `https://server.arcgisonline.com/ArcGIS/rest/services/${layer}/MapServer/tile/14/7466/13123`;
 export const baseStyles: { key: BaseKey; label: string; preview: string }[] = [
   { key: "outdoors", label: "Địa hình", preview: preview("World_Topo_Map") },
   { key: "satellite", label: "Vệ tinh", preview: preview("World_Imagery") },
@@ -32,7 +33,10 @@ const ROADS_URL = tiles("Reference/World_Transportation");
  * đảo nguồn này ghi tên Trung Quốc đặt.
  */
 const LOCAL_STREETS_URL = "https://tile.openstreetmap.de/{z}/{x}/{y}.png";
-const LOCAL_AREA: [[number, number], [number, number]] = [[15.3, 107.9], [16.1, 108.75]];
+const LOCAL_AREA: [[number, number], [number, number]] = [
+  [15.3, 107.9],
+  [16.1, 108.75],
+];
 const LOCAL_STREETS_ZOOM = 15;
 
 export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; roads?: boolean }) {
@@ -58,8 +62,8 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
             url={ROADS_URL}
             zIndex={2}
             updateWhenZooming={false}
-        // Trừ nửa mức: tắt đúng lúc lớp phóng gần bật (Leaflet làm tròn mức phóng), không hở khoảng nào.
-        maxZoom={(style === "satellite" ? VECTOR_ROADS_ZOOM : LOCAL_STREETS_ZOOM) - 0.5}
+            // Trừ nửa mức: tắt đúng lúc lớp phóng gần bật (Leaflet làm tròn mức phóng), không hở khoảng nào.
+            maxZoom={(style === "satellite" ? VECTOR_ROADS_ZOOM : LOCAL_STREETS_ZOOM) - 0.5}
             opacity={0.85}
           />
           {style === "satellite" && <VectorRoads />}

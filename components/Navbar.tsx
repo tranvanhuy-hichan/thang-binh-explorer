@@ -3,7 +3,21 @@ import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, PartyPopper, Info, Users, LayoutGrid, Store } from "lucide-react";
+import {
+  Bookmark,
+  Plus,
+  Menu,
+  X,
+  Search,
+  Compass,
+  Map as MapIcon,
+  Route,
+  PartyPopper,
+  Info,
+  Users,
+  LayoutGrid,
+  Store,
+} from "lucide-react";
 import LangSwitch from "./LangSwitch";
 const entries = [
   ["/", "Khám phá", Compass],
@@ -17,7 +31,7 @@ const entries = [
 ] as const;
 export default function Navbar() {
   const t = useT();
-  
+
   const path = usePathname();
   const [open, setOpen] = useState(false);
   if (path.startsWith("/admin") || path === "/login") return null;
@@ -38,9 +52,7 @@ export default function Navbar() {
             {entries.map(([href, text, Icon]) => {
               const active =
                 href === "/"
-                  ? path === "/" ||
-                    path === "/kham-pha" ||
-                    path.startsWith("/dia-diem")
+                  ? path === "/" || path === "/kham-pha" || path.startsWith("/dia-diem")
                   : path.startsWith(href);
               return (
                 <Link
@@ -55,8 +67,14 @@ export default function Navbar() {
               );
             })}
             {/* Hai nút này chỉ hiện trong menu trên điện thoại; máy tính đã có ở góc phải. */}
-            <Link href="/cua-toi" className="only-menu"><Bookmark size={16} aria-hidden="true" />{t("Danh sách của tôi")}</Link>
-            <Link href="/dong-gop" className="only-menu"><Plus size={16} aria-hidden="true" />{t("Ghi lại một nơi")}</Link>
+            <Link href="/cua-toi" className="only-menu">
+              <Bookmark size={16} aria-hidden="true" />
+              {t("Danh sách của tôi")}
+            </Link>
+            <Link href="/dong-gop" className="only-menu">
+              <Plus size={16} aria-hidden="true" />
+              {t("Ghi lại một nơi")}
+            </Link>
           </nav>
           <div
             className="mast-actions"
@@ -68,11 +86,7 @@ export default function Navbar() {
             <Link className="saved-nav search-nav" href="/kham-pha" aria-label={t("Tìm địa điểm")}>
               <Search size={18} />
             </Link>
-            <Link
-              className="saved-nav"
-              href="/cua-toi"
-              aria-label={t("Danh sách của tôi")}
-            >
+            <Link className="saved-nav" href="/cua-toi" aria-label={t("Danh sách của tôi")}>
               <Bookmark size={19} />
             </Link>
             <Link className="contribute-nav" href="/dong-gop">

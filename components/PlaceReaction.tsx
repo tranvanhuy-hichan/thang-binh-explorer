@@ -11,7 +11,7 @@ const items: { key: ReactionKey; label: string; Icon: typeof Heart }[] = [
 
 export default function PlaceReaction({ placeId }: { placeId: string }) {
   const t = useT();
-  
+
   const { picked, toggleReaction } = usePlaceReactions(placeId);
 
   return (

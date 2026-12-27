@@ -22,7 +22,12 @@ import {
 
 const main = [
   { href: "/", label: "Trang chủ", Icon: Home, match: (p: string) => p === "/" },
-  { href: "/kham-pha", label: "Khám phá", Icon: Compass, match: (p: string) => p.startsWith("/kham-pha") || p.startsWith("/dia-diem") },
+  {
+    href: "/kham-pha",
+    label: "Khám phá",
+    Icon: Compass,
+    match: (p: string) => p.startsWith("/kham-pha") || p.startsWith("/dia-diem"),
+  },
   { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, match: (p: string) => p.startsWith("/gioi-thieu") },
   { href: "/ban-do", label: "Bản đồ", Icon: MapIcon, match: (p: string) => p.startsWith("/ban-do") },
 ] as const;
@@ -84,7 +89,9 @@ export default function BottomBar() {
           <div className="bsheet-grid">
             {more.map(({ href, label, Icon }) => (
               <Link key={href} href={href} className={path.startsWith(href) ? "on" : ""}>
-                <span><Icon size={22} aria-hidden="true" /></span>
+                <span>
+                  <Icon size={22} aria-hidden="true" />
+                </span>
                 {t(label)}
               </Link>
             ))}

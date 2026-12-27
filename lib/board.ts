@@ -4,12 +4,22 @@ import { sql, publicRows, iso } from "./db";
 import { BOARD_PAGE_SIZE, type BoardKind, type BoardSide } from "./board-kinds";
 
 export type BoardPost = {
-  id: string; kind: BoardKind; side: BoardSide | null; body: string; author: string;
-  phone: string | null; commune: string; image: string | null;
-  lat: number | null; lng: number | null; travel_date: string | null;
-  verified: boolean; created_at: string;
+  id: string;
+  kind: BoardKind;
+  side: BoardSide | null;
+  body: string;
+  author: string;
+  phone: string | null;
+  commune: string;
+  image: string | null;
+  lat: number | null;
+  lng: number | null;
+  travel_date: string | null;
+  verified: boolean;
+  created_at: string;
 };
-const COLUMNS = "id,kind,side,body,author,phone,commune,image,lat,lng,to_char(travel_date,'DD/MM') as travel_date,verified,created_at";
+const COLUMNS =
+  "id,kind,side,body,author,phone,commune,image,lat,lng,to_char(travel_date,'DD/MM') as travel_date,verified,created_at";
 const LIVE = "status='approved' and kind in ('ride','lost','flood') and expires_at>now()";
 
 function toPost(row: BoardPost): BoardPost {
@@ -51,7 +61,9 @@ export async function listFloods(): Promise<BoardPost[]> {
 export async function isStormOn(): Promise<boolean> {
   if (!connected) return false;
   try {
-    const rows = await publicRows("select 1 as on from thangbinh.board_posts where kind='storm' and status='approved' limit 1");
+    const rows = await publicRows(
+      "select 1 as on from thangbinh.board_posts where kind='storm' and status='approved' limit 1",
+    );
     return rows.length > 0;
   } catch {
     return false;

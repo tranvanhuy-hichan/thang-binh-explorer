@@ -12,7 +12,13 @@ export function getMyPosition(maximumAge = 0): Promise<MyPosition> {
       ({ coords }) => resolve({ lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy }),
       (error) => {
         const denied = error.code === error.PERMISSION_DENIED;
-        reject(new Error(denied ? "Bạn chưa cho phép dùng vị trí. Bật quyền định vị rồi thử lại." : "Chưa lấy được vị trí. Vui lòng thử lại."));
+        reject(
+          new Error(
+            denied
+              ? "Bạn chưa cho phép dùng vị trí. Bật quyền định vị rồi thử lại."
+              : "Chưa lấy được vị trí. Vui lòng thử lại.",
+          ),
+        );
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge },
     );

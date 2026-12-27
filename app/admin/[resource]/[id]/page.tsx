@@ -32,8 +32,17 @@ export default async function Page({ params }: { params: Promise<{ resource: str
     <main className="document ad">
       <Crumbs home={null} items={[{ label: r.label, href: `/admin/${r.slug}` }, { label: name }]} />
       <h1>{name}</h1>
-      <ResourceForm key={record.id + version([record.data, record.en])} slug={r.slug} id={record.id} sections={sections} data={record.data} en={record.en}
-        singular={r.singular} name={name} canDelete={!r.noDelete} />
+      <ResourceForm
+        key={record.id + version([record.data, record.en])}
+        slug={r.slug}
+        id={record.id}
+        sections={sections}
+        data={record.data}
+        en={record.en}
+        singular={r.singular}
+        name={name}
+        canDelete={!r.noDelete}
+      />
     </main>
   );
 }

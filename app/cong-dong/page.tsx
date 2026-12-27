@@ -37,7 +37,10 @@ export default async function Community({ searchParams }: { searchParams: Promis
   const showFlood = tab === "flood" || (isStorm && tab === null);
   const options = places.map(({ id, name }) => ({ id, name }));
   const initialPlace = places.find((p) => p.slug === params.dia_diem)?.id;
-  const recent = places.slice().sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 4);
+  const recent = places
+    .slice()
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, 4);
 
   return (
     <>
@@ -70,9 +73,15 @@ export default async function Community({ searchParams }: { searchParams: Promis
             <div className="cm-card">
               <h3>{t("Địa điểm vừa được giới thiệu")}</h3>
               <ul>
-                {recent.map((p) => <li key={p.id}><Link href={"/dia-diem/" + p.slug}>{p.name}</Link></li>)}
+                {recent.map((p) => (
+                  <li key={p.id}>
+                    <Link href={"/dia-diem/" + p.slug}>{p.name}</Link>
+                  </li>
+                ))}
               </ul>
-              <Link className="outline" href="/dong-gop"><Plus size={15} aria-hidden="true" /> {t("Giới thiệu địa điểm")}</Link>
+              <Link className="outline" href="/dong-gop">
+                <Plus size={15} aria-hidden="true" /> {t("Giới thiệu địa điểm")}
+              </Link>
             </div>
           </aside>
         </div>

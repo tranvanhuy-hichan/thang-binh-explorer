@@ -22,7 +22,10 @@ export type Reviewed = "board_posts" | "community_notes" | "producers";
  */
 export async function reviewPost(table: Reviewed, id: string, body: string) {
   const answer = await askAI(
-    [{ role: "system", content: table === "producers" ? PRODUCER_RULES : RULES }, { role: "user", content: maskPersonal(body) }],
+    [
+      { role: "system", content: table === "producers" ? PRODUCER_RULES : RULES },
+      { role: "user", content: maskPersonal(body) },
+    ],
     600,
   );
   const json = answer?.match(/\{[\s\S]*\}/)?.[0];

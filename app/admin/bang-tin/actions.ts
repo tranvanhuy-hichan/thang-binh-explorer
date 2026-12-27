@@ -31,7 +31,9 @@ export async function setStorm(isOn: boolean) {
   try {
     await sql("delete from thangbinh.board_posts where kind='storm'");
     if (isOn) {
-      await sql("insert into thangbinh.board_posts(kind,body,status,expires_at) values('storm','Chế độ mùa bão đang bật','approved','infinity')");
+      await sql(
+        "insert into thangbinh.board_posts(kind,body,status,expires_at) values('storm','Chế độ mùa bão đang bật','approved','infinity')",
+      );
     }
   } catch {
     return "Không thể lưu thay đổi. Kiểm tra kết nối.";

@@ -65,15 +65,13 @@ export function filterDiscovery(
   const term = normalize(query);
   const matches = (commune: string, fields: (string | null)[]) => {
     const name = findCommune(communes, commune)?.name || commune;
-    return (
-      (!area || name === area) &&
-      (name === suggestedCommune?.name || normalize(fields.join(" ")).includes(term))
-    );
+    return (!area || name === area) && (name === suggestedCommune?.name || normalize(fields.join(" ")).includes(term));
   };
   return {
-    places: places.filter((p) =>
-      (!onlySaved || saved.includes(p.id)) &&
-      matches(p.commune_new, [p.name, p.short_description, p.commune_old, p.commune_new, p.address_new]),
+    places: places.filter(
+      (p) =>
+        (!onlySaved || saved.includes(p.id)) &&
+        matches(p.commune_new, [p.name, p.short_description, p.commune_old, p.commune_new, p.address_new]),
     ),
     stories: onlySaved ? [] : summaries.filter((g) => matches(g.area, [g.name, g.old, g.area, g.intro])),
   };

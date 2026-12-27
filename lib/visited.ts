@@ -8,9 +8,7 @@ const REACTION_KEY = "tb-reactions-v1";
 function readList(key: string): string[] {
   try {
     const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-    return Array.isArray(parsed)
-      ? parsed.filter((v): v is string => typeof v === "string")
-      : [];
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === "string") : [];
   } catch {
     return [];
   }
@@ -32,9 +30,7 @@ export function useVisitedPlaces() {
 
   function toggleVisited(id: string) {
     const current = readList(VISITED_KEY);
-    const next = current.includes(id)
-      ? current.filter((x) => x !== id)
-      : [...current, id];
+    const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
     if (!current.includes(id)) track("checkin", id);
     setVisited(next);
     try {
@@ -66,9 +62,7 @@ export function usePlaceReactions(placeId: string) {
     try {
       const raw = JSON.parse(localStorage.getItem(REACTION_KEY) || "{}");
       const current: ReactionKey[] = Array.isArray(raw?.[placeId]) ? raw[placeId] : [];
-      next = current.includes(key)
-        ? current.filter((k) => k !== key)
-        : [...current, key];
+      next = current.includes(key) ? current.filter((k) => k !== key) : [...current, key];
       raw[placeId] = next;
       if (!current.includes(key)) track(key, placeId);
       localStorage.setItem(REACTION_KEY, JSON.stringify(raw));

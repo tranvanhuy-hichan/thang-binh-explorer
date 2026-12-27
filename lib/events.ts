@@ -5,7 +5,9 @@ const JD_EPOCH = 2440588; // 1/1/1970
 export const isoFromJd = (jd: number) => new Date((jd - JD_EPOCH) * 864e5).toISOString().slice(0, 10);
 export function todayJd(now = new Date()) {
   const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" })
-    .format(now).split("-").map(Number);
+    .format(now)
+    .split("-")
+    .map(Number);
   return jdFromDate(d, m, y);
 }
 
@@ -27,7 +29,12 @@ export function nextOccurrence(
     const start = cal === "lunar" ? jdFromLunar(day, month, y) : jdFromDate(day, month, y);
     const end = start + (f.event_days || 1) - 1;
     if (end >= today)
-      return { start: isoFromJd(start), end: isoFromJd(end), daysLeft: Math.max(0, start - today), ongoing: start <= today };
+      return {
+        start: isoFromJd(start),
+        end: isoFromJd(end),
+        daysLeft: Math.max(0, start - today),
+        ongoing: start <= today,
+      };
   }
   return null;
 }

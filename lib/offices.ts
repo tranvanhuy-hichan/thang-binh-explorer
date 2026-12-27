@@ -6,20 +6,11 @@ export type Service = { code: string; title: string; about: string };
 export function officeSearch(o: Office) {
   return (
     "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(
-      [o.title + " xã " + o.name, o.address, "Đà Nẵng"]
-        .filter(Boolean)
-        .join(", "),
-    )
+    encodeURIComponent([o.title + " xã " + o.name, o.address, "Đà Nẵng"].filter(Boolean).join(", "))
   );
 }
 const clean = (s: string) => normalize(s).replace(/[.\s()-]+/g, "");
-export function filterOffices(
-  offices: Office[],
-  q: string,
-  area: string,
-  type = "",
-) {
+export function filterOffices(offices: Office[], q: string, area: string, type = "") {
   return offices.filter((o) => {
     const text = normalize(
       [
@@ -44,9 +35,7 @@ export function filterOffices(
       (!area || o.name === area) &&
       (!type || o.code === type) &&
       ((/^[0-9]+$/.test(clean(term)) && (o.phone ?? "").includes(clean(term))) ||
-        words.every((word) =>
-          text.split(/[^a-z0-9]+/).some((token) => token === word),
-        ))
+        words.every((word) => text.split(/[^a-z0-9]+/).some((token) => token === word)))
     );
   });
 }

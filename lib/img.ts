@@ -2,7 +2,12 @@
 export function photo(url: string, width: number): string;
 export function photo(url: string | undefined, width: number): string | undefined;
 export function photo(url: string | undefined, width: number) {
-  return url?.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, `$1f_auto,q_auto,c_limit,w_${width}/`) || undefined;
+  return (
+    url?.replace(
+      /^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
+      `$1f_auto,q_auto,c_limit,w_${width}/`,
+    ) || undefined
+  );
 }
 const WIDTHS = [800, 1200, 2000];
 export function photoSet(url?: string) {

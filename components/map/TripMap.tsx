@@ -11,16 +11,14 @@ const pin = (n: number) =>
 export default function TripMap({ stops }: { stops: Stop[] }) {
   const points = stops.map((s) => [s.lat, s.lng] as [number, number]);
   return (
-    <MapContainer
-      key={points.join("|")}
-      bounds={L.latLngBounds(points).pad(0.25)}
-      scrollWheelZoom={false}
-    >
+    <MapContainer key={points.join("|")} bounds={L.latLngBounds(points).pad(0.25)} scrollWheelZoom={false}>
       <Base />
       <Polyline positions={points} pathOptions={{ color: "#15765c", weight: 3, dashArray: "6 8" }} />
       {stops.map((s, i) => (
         <Marker key={i} position={[s.lat, s.lng]} icon={pin(i + 1)} title={`${i + 1}. ${s.name}`}>
-          <Popup>{i + 1}. {s.name}</Popup>
+          <Popup>
+            {i + 1}. {s.name}
+          </Popup>
         </Marker>
       ))}
     </MapContainer>

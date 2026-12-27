@@ -6,7 +6,15 @@ import { useT } from "@/lib/i18n/client";
 import { photo } from "@/lib/img";
 import { initials, type Person } from "@/lib/people";
 
-export default function PersonDialog({ person, closeLabel, onClose }: { person: Person; closeLabel: string; onClose: () => void }) {
+export default function PersonDialog({
+  person,
+  closeLabel,
+  onClose,
+}: {
+  person: Person;
+  closeLabel: string;
+  onClose: () => void;
+}) {
   const t = useT();
   const ref = useRef<HTMLDialogElement>(null);
   // Ảnh đại diện đã hiện ở cột trái nên không lặp lại trong phần ảnh.
@@ -49,7 +57,9 @@ export default function PersonDialog({ person, closeLabel, onClose }: { person: 
             <span className="person-avatar lg">{initials(person.name)}</span>
           )}
           <h2 id="pd-name">{person.name}</h2>
-          <p className="person-meta">{person.years} · {person.role}</p>
+          <p className="person-meta">
+            {person.years} · {person.role}
+          </p>
           {person.photoCredit && <p className="photo-credit">{person.photoCredit}</p>}
         </aside>
         <div className="pd-main" tabIndex={0}>
@@ -69,7 +79,9 @@ export default function PersonDialog({ person, closeLabel, onClose }: { person: 
             </figure>
           ))}
           {person.note && (
-            <p className="area-note"><Info size={15} /> {person.note}</p>
+            <p className="area-note">
+              <Info size={15} /> {person.note}
+            </p>
           )}
           {!!person.sources?.length && (
             <section className="sources">
@@ -78,7 +90,9 @@ export default function PersonDialog({ person, closeLabel, onClose }: { person: 
                 {person.sources.map((s) => (
                   <li key={s.title}>
                     {s.url ? (
-                      <a href={s.url} target="_blank" rel="noreferrer">{s.title} <ExternalLink size={12} /></a>
+                      <a href={s.url} target="_blank" rel="noreferrer">
+                        {s.title} <ExternalLink size={12} />
+                      </a>
                     ) : (
                       s.title
                     )}
@@ -89,7 +103,10 @@ export default function PersonDialog({ person, closeLabel, onClose }: { person: 
           )}
           <p className="ab-note">
             {t("Nếu bạn có tư liệu chính xác hơn về nhân vật này, hoặc thấy chỗ nào cần sửa,")}{" "}
-            <Link className="text-link" href="/cong-dong">{t("hãy chia sẻ ở góc cộng đồng")}</Link>.
+            <Link className="text-link" href="/cong-dong">
+              {t("hãy chia sẻ ở góc cộng đồng")}
+            </Link>
+            .
           </p>
         </div>
       </div>

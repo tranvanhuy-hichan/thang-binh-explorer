@@ -18,21 +18,31 @@ export default function OfflineSave({ paths }: { paths: string[] }) {
         if (!res.ok) throw new Error(path);
         await cache.put(path, res.clone());
         const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-        doc.querySelectorAll("img[src],script[src],link[rel=stylesheet][href]").forEach((el) =>
-          assets.add(el.getAttribute("src") || el.getAttribute("href")!));
+        doc
+          .querySelectorAll("img[src],script[src],link[rel=stylesheet][href]")
+          .forEach((el) => assets.add(el.getAttribute("src") || el.getAttribute("href")!));
         // Ảnh đầu trang có nhiều cỡ: lưu cỡ trình duyệt này sẽ chọn.
         doc.querySelectorAll("img[srcset]").forEach((el) => {
-          const sizes = el.getAttribute("srcset")!.split(", ").map((x) => x.split(" ")).map(([src, w]) => ({ src, w: parseInt(w) }));
+          const sizes = el
+            .getAttribute("srcset")!
+            .split(", ")
+            .map((x) => x.split(" "))
+            .map(([src, w]) => ({ src, w: parseInt(w) }));
           assets.add((sizes.find((x) => x.w >= innerWidth * devicePixelRatio) ?? sizes[sizes.length - 1]).src);
         });
       }
-      await Promise.all([...assets].map(async (src) => {
-        try {
-          const url = new URL(src, location.origin);
-          const res = await fetch(url, { mode: "cors", credentials: url.origin === location.origin ? "same-origin" : "omit" });
-          if (res.ok) await cache.put(url.href, res);
-        } catch {}
-      }));
+      await Promise.all(
+        [...assets].map(async (src) => {
+          try {
+            const url = new URL(src, location.origin);
+            const res = await fetch(url, {
+              mode: "cors",
+              credentials: url.origin === location.origin ? "same-origin" : "omit",
+            });
+            if (res.ok) await cache.put(url.href, res);
+          } catch {}
+        }),
+      );
       setState("done");
     } catch {
       setState("error");
@@ -42,7 +52,11 @@ export default function OfflineSave({ paths }: { paths: string[] }) {
     <>
       <button type="button" className="outline" onClick={save} disabled={state === "busy" || !paths.length}>
         <Download size={15} aria-hidden="true" />
-        {state === "busy" ? t("Đang tải…") : state === "done" ? t("Đã lưu để xem khi mất sóng") : t("Lưu để xem khi mất sóng")}
+        {state === "busy"
+          ? t("Đang tải…")
+          : state === "done"
+            ? t("Đã lưu để xem khi mất sóng")
+            : t("Lưu để xem khi mất sóng")}
       </button>
       {state === "error" && <small role="status">{t("Chưa lưu được. Kiểm tra kết nối rồi thử lại.")}</small>}
     </>

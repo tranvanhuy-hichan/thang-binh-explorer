@@ -5,8 +5,16 @@ import { normalize } from "./geo";
 import { PRODUCER_PAGE_SIZE, type ProducerKind } from "./producer-kinds";
 
 export type Producer = {
-  id: string; name: string; products: string; category: ProducerKind; commune: string;
-  address: string | null; phone: string; price: string | null; images: string[]; verified: boolean;
+  id: string;
+  name: string;
+  products: string;
+  category: ProducerKind;
+  commune: string;
+  address: string | null;
+  phone: string;
+  price: string | null;
+  images: string[];
+  verified: boolean;
 };
 export type ProducerFilter = { q: string; commune: string; category: ProducerKind | null; page: number };
 
@@ -24,7 +32,10 @@ export async function listProducers(filter: ProducerFilter): Promise<{ items: Pr
   const term = normalize(filter.q).replace(/[\\%_]/g, "\\$&");
   const params = [filter.commune, filter.category, term];
   // Lỗi kết nối để trang lỗi xử lý, không hiện danh sách rỗng gây hiểu lầm.
-  const count = await sql<{ total: number }>(`select count(*)::int as total from thangbinh.producers where ${WHERE}`, params);
+  const count = await sql<{ total: number }>(
+    `select count(*)::int as total from thangbinh.producers where ${WHERE}`,
+    params,
+  );
   const rows = await sql<Producer>(
     `select ${COLUMNS} from thangbinh.producers where ${WHERE}
      order by verified desc, created_at desc, id limit $4 offset $5`,

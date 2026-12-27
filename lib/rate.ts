@@ -12,7 +12,5 @@ export function limited(key: string, max: number, windowMs: number) {
 }
 export async function clientIp() {
   const h = await headers();
-  return (h.get("x-forwarded-for") || h.get("x-real-ip") || "local")
-    .split(",")[0]
-    .trim();
+  return (h.get("x-forwarded-for") || h.get("x-real-ip") || "local").split(",")[0].trim();
 }

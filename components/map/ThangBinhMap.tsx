@@ -1,13 +1,7 @@
 "use client";
 import { useT } from "@/lib/i18n/client";
 import L from "leaflet";
-import {
-  MapContainer,
-  Marker,
-  GeoJSON,
-  useMap,
-  ScaleControl,
-} from "react-leaflet";
+import { MapContainer, Marker, GeoJSON, useMap, ScaleControl } from "react-leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
 import { useCallback, useEffect, useState } from "react";
 import { Compass, Plus, Minus, Layers, Navigation2 } from "lucide-react";
@@ -45,7 +39,7 @@ type Props = {
 const MIN_ZOOM = 3;
 const MOBILE_MAP_QUERY = "(max-width: 1023px)";
 const OVERVIEW_CENTER: L.LatLngTuple = [15.71, 108.365];
-const overviewZoom = () => matchMedia(MOBILE_MAP_QUERY).matches ? 11 : 12;
+const overviewZoom = () => (matchMedia(MOBILE_MAP_QUERY).matches ? 11 : 12);
 /** Mỗi xã một màu riêng để dễ phân biệt. */
 const AREA_COLOR: Record<string, string> = {
   "Thăng Bình": "#e11d48",
@@ -76,7 +70,15 @@ function useBoundaries(kind: "new" | "old", enabled = true) {
 /** Độ đậm màu bên trong ranh giới, để nhạt cho nền bản đồ vẫn đọc rõ. Tắt được bằng "Tô màu xã". */
 const FILL_OPACITY = { new: 0.07, old: 0.03 };
 
-function Boundaries({ kind, data, isFilled }: { kind: "new" | "old"; data: FeatureCollection | null; isFilled: boolean }) {
+function Boundaries({
+  kind,
+  data,
+  isFilled,
+}: {
+  kind: "new" | "old";
+  data: FeatureCollection | null;
+  isFilled: boolean;
+}) {
   const map = useMap();
   if (!data) return null;
   return (
@@ -115,14 +117,20 @@ function Boundaries({ kind, data, isFilled }: { kind: "new" | "old"; data: Featu
           l.on("remove", () => label.remove());
         }
         l.on("click", () => {
-          if (l instanceof L.Polygon)
-            map.fitBounds(l.getBounds(), { maxZoom: 14 });
+          if (l instanceof L.Polygon) map.fitBounds(l.getBounds(), { maxZoom: 14 });
         });
       }}
     />
   );
 }
-function Camera({ selected, selectedOffices, selectionRevision, onClearSelection, area, boundaries }: {
+function Camera({
+  selected,
+  selectedOffices,
+  selectionRevision,
+  onClearSelection,
+  area,
+  boundaries,
+}: {
   selected: Place | null;
   selectedOffices: Office[];
   selectionRevision: number;
@@ -131,26 +139,38 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
   boundaries: FeatureCollection | null;
 }) {
   const t = useT();
-  
+
   const map = useMap();
   const [zoomLimits, setZoomLimits] = useState({ atMin: false, atMax: false });
-  const officePoints = selectedOffices.flatMap((office) => typeof office.lat === "number" && typeof office.lng === "number" ? [[office.lat, office.lng] as L.LatLngTuple] : []);
+  const officePoints = selectedOffices.flatMap((office) =>
+    typeof office.lat === "number" && typeof office.lng === "number" ? [[office.lat, office.lng] as L.LatLngTuple] : [],
+  );
   const officeCenter = officePoints.length ? L.latLngBounds(officePoints).getCenter() : null;
   const lat = selected?.lat ?? officeCenter?.lat;
   const lng = selected?.lng ?? officeCenter?.lng;
-  const singlePoint = !!selected || officePoints.length === 1 || (officePoints.length > 1 && officePoints.every(([lat, lng]) => lat === officePoints[0][0] && lng === officePoints[0][1]));
+  const singlePoint =
+    !!selected ||
+    officePoints.length === 1 ||
+    (officePoints.length > 1 &&
+      officePoints.every(([lat, lng]) => lat === officePoints[0][0] && lng === officePoints[0][1]));
 
-  const moveTo = useCallback((point: L.LatLng, zoom: number, offset: number) => {
-    const target = map.unproject(map.project(point, zoom).add([0, offset]), zoom);
-    map.stop();
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      map.setView(target, zoom, { animate: false });
-    } else if (zoom === map.getZoom() && map.project(map.getCenter(), zoom).distanceTo(map.project(target, zoom)) < map.getSize().y) {
-      map.panTo(target, { animate: true, duration: 0.35 });
-    } else {
-      map.flyTo(target, zoom, { duration: 0.55 });
-    }
-  }, [map]);
+  const moveTo = useCallback(
+    (point: L.LatLng, zoom: number, offset: number) => {
+      const target = map.unproject(map.project(point, zoom).add([0, offset]), zoom);
+      map.stop();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        map.setView(target, zoom, { animate: false });
+      } else if (
+        zoom === map.getZoom() &&
+        map.project(map.getCenter(), zoom).distanceTo(map.project(target, zoom)) < map.getSize().y
+      ) {
+        map.panTo(target, { animate: true, duration: 0.35 });
+      } else {
+        map.flyTo(target, zoom, { duration: 0.55 });
+      }
+    },
+    [map],
+  );
   const locate = (point: L.LatLngTuple) => {
     onClearSelection();
     map.stop();
@@ -178,17 +198,26 @@ function Camera({ selected, selectedOffices, selectionRevision, onClearSelection
     const bounds = L.geoJSON(feature).getBounds();
     if (!bounds.isValid()) return;
     const mobile = window.matchMedia(MOBILE_MAP_QUERY).matches;
-    map.fitBounds(bounds, mobile ? {
-      maxZoom: 14, paddingTopLeft: [18, 115], paddingBottomRight: [18, 128], animate: false,
-    } : { maxZoom: 14, padding: [22, 22], animate: false });
+    map.fitBounds(
+      bounds,
+      mobile
+        ? {
+            maxZoom: 14,
+            paddingTopLeft: [18, 115],
+            paddingBottomRight: [18, 128],
+            animate: false,
+          }
+        : { maxZoom: 14, padding: [22, 22], animate: false },
+    );
   }, [area, boundaries, map]);
   useEffect(() => {
     if (typeof lat !== "number" || typeof lng !== "number") return;
     const frame = requestAnimationFrame(() => {
       const sheet = map.getContainer().closest(".tb-map-explorer")?.querySelector(".results");
-      const offset = matchMedia(MOBILE_MAP_QUERY).matches && sheet
-        ? Math.min(map.getSize().y * 0.3, Math.max(0, (sheet.clientHeight - 60) / 2))
-        : 0;
+      const offset =
+        matchMedia(MOBILE_MAP_QUERY).matches && sheet
+          ? Math.min(map.getSize().y * 0.3, Math.max(0, (sheet.clientHeight - 60) / 2))
+          : 0;
       const currentZoom = Math.round(map.getZoom());
       const zoom = singlePoint ? Math.max(currentZoom, 15) : currentZoom;
       moveTo(L.latLng(lat, lng), zoom, offset);
@@ -241,7 +270,7 @@ export default function ThangBinhMap({
   route,
 }: Props) {
   const t = useT();
-  
+
   const [base, setBase] = useState<BaseKey>("outdoors");
   const [hasRoads, setHasRoads] = useState(true);
   const currentBoundaries = useBoundaries("new");
@@ -290,7 +319,14 @@ export default function ThangBinhMap({
             iconSize: [110, 25],
           })}
         />
-        <Camera selected={selected} selectedOffices={selectedOffices} selectionRevision={selectionRevision} onClearSelection={onClearSelection} area={area} boundaries={currentBoundaries} />
+        <Camera
+          selected={selected}
+          selectedOffices={selectedOffices}
+          selectionRevision={selectionRevision}
+          onClearSelection={onClearSelection}
+          area={area}
+          boundaries={currentBoundaries}
+        />
         <OfficeLayer rows={offices} focus={officeMode && !area} onSelect={onSelectOffices} selected={selectedOffices} />
         <SiteMarkers />
         <ScaleControl position="bottomleft" imperial={false} />
@@ -316,7 +352,9 @@ export default function ThangBinhMap({
       </div>
       <div className="legend panel">
         <span>
-          <Layers size={14} />{t("Chú giải")}</span>
+          <Layers size={14} />
+          {t("Chú giải")}
+        </span>
         {Object.values(categories).map((c) => (
           <span key={c.label}>
             <i style={{ background: c.color }} />

@@ -35,7 +35,14 @@ export type Report = {
   status: ReportStatus;
   created_at: string;
 };
-export type CommunityNote = {id:string;place_id:string;author:string;body:string;status:PlaceStatus;created_at:string};
+export type CommunityNote = {
+  id: string;
+  place_id: string;
+  author: string;
+  body: string;
+  status: PlaceStatus;
+  created_at: string;
+};
 export type Festival = {
   id: string;
   slug: string;

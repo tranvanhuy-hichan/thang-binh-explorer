@@ -30,7 +30,13 @@ import {
 import type { Place, PlaceCategory } from "@/types/database";
 import { categories } from "@/lib/categories";
 import { visitLocation } from "@/lib/geo";
-import { discoveryFilters, discoveryHref, filterDiscovery, officeDirectoryHref, updateDiscovery } from "@/lib/discovery";
+import {
+  discoveryFilters,
+  discoveryHref,
+  filterDiscovery,
+  officeDirectoryHref,
+  updateDiscovery,
+} from "@/lib/discovery";
 import { useSearchText } from "@/lib/use-search-text";
 import PlacePhoto from "./PlacePhoto";
 import { useSavedPlaces } from "./place-grid";
@@ -55,34 +61,49 @@ export function Badge({ place }: { place: Place }) {
 function OfficeDetails({ offices }: { offices: Office[] }) {
   const t = useT();
   const { services } = useSite();
-  
-  return <div className="tb-map-office-details">
-    {offices.map((office) => {
-      const phone = office.phone || (office as { via?: string }).via;
-      const directions = typeof office.lat === "number" && typeof office.lng === "number"
-        ? `https://www.google.com/maps/search/?api=1&query=${office.lat},${office.lng}`
-        : officeSearch(office);
-      return <article key={office.name + office.code} className="tb-map-office-card">
-        {offices.length > 1 && <h3>{office.title}</h3>}
-        {office.address && <p><MapPin size={14} /> {office.address}</p>}
-        {office.label && <p>{office.label}</p>}
-        {phone && <p><Phone size={14} /> {phone}</p>}
-        <div className="tb-map-place-actions tb-map-office-actions">
-          <a className="btn" href={directions} target="_blank" rel="noreferrer"><Navigation size={15} />{" "}{t("Chỉ đường")}</a>
-          {phone && <a className="outline" href={`tel:${phone}`}><Phone size={15} />{" "}{t("Gọi điện")}</a>}
-          <Link className="outline" href={officeDirectoryHref(services, office.name, "", office.code)}>{t("Chi tiết")}{" "}<ArrowUpRight size={14} /></Link>
-        </div>
-      </article>;
-    })}
-  </div>;
+
+  return (
+    <div className="tb-map-office-details">
+      {offices.map((office) => {
+        const phone = office.phone || (office as { via?: string }).via;
+        const directions =
+          typeof office.lat === "number" && typeof office.lng === "number"
+            ? `https://www.google.com/maps/search/?api=1&query=${office.lat},${office.lng}`
+            : officeSearch(office);
+        return (
+          <article key={office.name + office.code} className="tb-map-office-card">
+            {offices.length > 1 && <h3>{office.title}</h3>}
+            {office.address && (
+              <p>
+                <MapPin size={14} /> {office.address}
+              </p>
+            )}
+            {office.label && <p>{office.label}</p>}
+            {phone && (
+              <p>
+                <Phone size={14} /> {phone}
+              </p>
+            )}
+            <div className="tb-map-place-actions tb-map-office-actions">
+              <a className="btn" href={directions} target="_blank" rel="noreferrer">
+                <Navigation size={15} /> {t("Chỉ đường")}
+              </a>
+              {phone && (
+                <a className="outline" href={`tel:${phone}`}>
+                  <Phone size={15} /> {t("Gọi điện")}
+                </a>
+              )}
+              <Link className="outline" href={officeDirectoryHref(services, office.name, "", office.code)}>
+                {t("Chi tiết")} <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
 }
-export default function ExplorerClient({
-  all,
-  offices,
-}: {
-  all: Place[];
-  offices: Office[];
-}) {
+export default function ExplorerClient({ all, offices }: { all: Place[]; offices: Office[] }) {
   const t = useT();
   const site = useSite();
   const { services } = site;
@@ -106,13 +127,15 @@ export default function ExplorerClient({
   const swiped = useRef(false);
   const { places: base } = filterDiscovery(all, [], saved, discovery, site);
   const officeResults = filterOffices(offices, q, area, service);
-  const visibleOffices =
-    !savedView && (!cat || officeMode) ? officeResults : [];
+  const visibleOffices = !savedView && (!cat || officeMode) ? officeResults : [];
   const matches = base.filter((p) => !cat || p.category === cat),
     active = matches.find((p) => p.id === selected?.id) || null;
-  const activeOffices = visibleOffices.filter((office) => selectedOffices.some((item) => item.name === office.name && item.code === office.code));
+  const activeOffices = visibleOffices.filter((office) =>
+    selectedOffices.some((item) => item.name === office.name && item.code === office.code),
+  );
   const hasSelection = !!active || activeOffices.length > 0;
-  const officeTitle = activeOffices.length === 1 ? activeOffices[0].title : t("{n} cơ quan", { n: activeOffices.length });
+  const officeTitle =
+    activeOffices.length === 1 ? activeOffices[0].title : t("{n} cơ quan", { n: activeOffices.length });
   const officeArea = [...new Set(activeOffices.map((office) => t("Xã {name}", { name: office.name })))].join(" · ");
   const location = active ? visitLocation(active) : null;
   const way = useRoute(active ? { lat: active.lat, lng: active.lng } : null);
@@ -120,7 +143,9 @@ export default function ExplorerClient({
   const resultCount = [
     !officeMode && t("{n} địa điểm", { n: matches.length }),
     (officeMode || visibleOffices.length > 0) && t("{n} cơ quan", { n: visibleOffices.length }),
-  ].filter(Boolean).join(" · ");
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const directoryHref = officeMode
     ? officeDirectoryHref(services, area, q, service)
     : discoveryHref("/kham-pha", params, { xa: area });
@@ -203,10 +228,7 @@ export default function ExplorerClient({
               <button
                 key={k}
                 title={
-                  t(c?.label || "Tất cả") +
-                  " · " +
-                  base.filter((p) => !k || p.category === k).length +
-                  t(" địa điểm")
+                  t(c?.label || "Tất cả") + " · " + base.filter((p) => !k || p.category === k).length + t(" địa điểm")
                 }
                 aria-pressed={k === cat}
                 className={k === cat ? "on" : ""}
@@ -214,9 +236,7 @@ export default function ExplorerClient({
               >
                 <Icon size={14} />
                 {t(c?.label || "Tất cả")}
-                <small>
-                  {base.filter((p) => !k || p.category === k).length}
-                </small>
+                <small>{base.filter((p) => !k || p.category === k).length}</small>
               </button>
             );
           })}
@@ -226,11 +246,15 @@ export default function ExplorerClient({
               className={officeMode ? "on" : ""}
               onClick={() => updateDiscovery({ cat: "offices", service: "" })}
             >
-              <Landmark size={14} aria-hidden="true" />{" "}{t("Cơ quan")}{" "}<small>{officeResults.length}</small>
+              <Landmark size={14} aria-hidden="true" /> {t("Cơ quan")} <small>{officeResults.length}</small>
             </button>
           )}
         </div>
-        {mapArea && <p className="tb-map-area"><MapPin size={13} aria-hidden="true" />{" "}{t("Xã {mapArea}", { mapArea })}</p>}
+        {mapArea && (
+          <p className="tb-map-area">
+            <MapPin size={13} aria-hidden="true" /> {t("Xã {mapArea}", { mapArea })}
+          </p>
+        )}
         <div id="map-extra-filters" className={"tb-map-extra-filters" + (mobileFilters ? " is-open" : "")}>
           {officeMode && (
             <label className="select-area">
@@ -258,7 +282,11 @@ export default function ExplorerClient({
             >
               <option value="">{t("Tất cả các xã")}</option>
               {Array.from(
-                new Set([...communeNames, ...all.map((p) => findCommune(site.communes, p.commune_new)?.name || p.commune_new), ...(area ? [area] : [])]),
+                new Set([
+                  ...communeNames,
+                  ...all.map((p) => findCommune(site.communes, p.commune_new)?.name || p.commune_new),
+                  ...(area ? [area] : []),
+                ]),
               ).map((name) => (
                 <option key={name}>{name}</option>
               ))}
@@ -270,7 +298,10 @@ export default function ExplorerClient({
     </>
   );
   return (
-    <main ref={explorer} className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}${isListHidden ? " is-list-hidden" : ""}`}>
+    <main
+      ref={explorer}
+      className={`explorer tb-map-explorer sheet-${sheet}${hasSelection ? " has-selection" : ""}${isListHidden ? " is-list-hidden" : ""}`}
+    >
       <aside className="side">
         <h1 className="sr">{savedView ? t("Địa điểm đã lưu") : t("Bản đồ Thăng Bình")}</h1>
         <section className="filters">
@@ -335,42 +366,77 @@ export default function ExplorerClient({
           <div className="tb-map-sheet-heading">
             <div>
               <h2>{active?.name ?? (activeOffices.length ? officeTitle : resultTitle)}</h2>
-              <p>{active ? t("Xã {commune_new}", { commune_new: active.commune_new }) : activeOffices.length ? officeArea : resultCount}</p>
+              <p>
+                {active
+                  ? t("Xã {commune_new}", { commune_new: active.commune_new })
+                  : activeOffices.length
+                    ? officeArea
+                    : resultCount}
+              </p>
             </div>
-            {hasSelection && <button type="button" className="tb-map-dismiss" aria-label={t("Đóng thông tin")} onClick={closePlace}><X size={18} /></button>}
-            <button type="button" className="tb-map-list-toggle" onClick={toggleList} aria-controls="map-results-list" aria-expanded={!hasSelection && sheet > 0}>
+            {hasSelection && (
+              <button type="button" className="tb-map-dismiss" aria-label={t("Đóng thông tin")} onClick={closePlace}>
+                <X size={18} />
+              </button>
+            )}
+            <button
+              type="button"
+              className="tb-map-list-toggle"
+              onClick={toggleList}
+              aria-controls="map-results-list"
+              aria-expanded={!hasSelection && sheet > 0}
+            >
               {sheet === 0 || hasSelection ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               {sheet === 0 || hasSelection ? t("Danh sách") : t("Thu gọn")}
             </button>
           </div>
-          {active && location && <div className="tb-map-place" id="map-place-panel">
-            <div className="tb-map-place-summary">
-              <div className="tb-map-place-photo"><PlacePhoto place={active} /></div>
-              <div><Badge place={active} /><p>{active.short_description}</p></div>
+          {active && location && (
+            <div className="tb-map-place" id="map-place-panel">
+              <div className="tb-map-place-summary">
+                <div className="tb-map-place-photo">
+                  <PlacePhoto place={active} />
+                </div>
+                <div>
+                  <Badge place={active} />
+                  <p>{active.short_description}</p>
+                </div>
+              </div>
+              <RouteSummary state={way} />
+              <div className="tb-map-place-actions">
+                <a className="btn" href={location.href} target="_blank" rel="noreferrer">
+                  <Navigation size={16} aria-hidden="true" /> {t("Chỉ đường")}
+                </a>
+                <RouteActionButton state={way} />
+                <Link
+                  className="outline tb-map-detail"
+                  href={`/dia-diem/${active.slug}`}
+                  aria-label={t("Chi tiết")}
+                  title={t("Chi tiết")}
+                >
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+                <button
+                  className="outline tb-map-save"
+                  aria-label={(saved.includes(active.id) ? t("Bỏ lưu ") : t("Lưu ")) + active.name}
+                  aria-pressed={saved.includes(active.id)}
+                  onClick={() => toggle(active.id)}
+                >
+                  <Bookmark size={18} fill={saved.includes(active.id) ? "currentColor" : "none"} />
+                </button>
+              </div>
             </div>
-            <RouteSummary state={way} />
-            <div className="tb-map-place-actions">
-              <a className="btn" href={location.href} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" />{" "}{t("Chỉ đường")}</a>
-              <RouteActionButton state={way} />
-              <Link className="outline tb-map-detail" href={`/dia-diem/${active.slug}`} aria-label={t("Chi tiết")} title={t("Chi tiết")}><ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <button className="outline tb-map-save" aria-label={(saved.includes(active.id) ? t("Bỏ lưu ") : t("Lưu ")) + active.name} aria-pressed={saved.includes(active.id)} onClick={() => toggle(active.id)}>
-                <Bookmark size={18} fill={saved.includes(active.id) ? "currentColor" : "none"} />
-              </button>
+          )}
+          {activeOffices.length > 0 && (
+            <div className="tb-map-place tb-map-office-panel" id="map-place-panel">
+              <OfficeDetails offices={activeOffices} />
             </div>
-          </div>}
-          {activeOffices.length > 0 && <div className="tb-map-place tb-map-office-panel" id="map-place-panel"><OfficeDetails offices={activeOffices} /></div>}
+          )}
           <div className="list" id="map-results-list">
             <Link className="text-link tb-mobile-directory" href={directoryHref}>
               {officeMode ? t("Mở danh bạ cơ quan") : t("Xem địa điểm và cẩm nang")} <ArrowUpRight size={14} />
             </Link>
             {matches.map((p) => (
-              <article
-                id={"card-" + p.id}
-                key={p.id}
-                className={
-                  "place-card " + (active?.id === p.id ? "chosen" : "")
-                }
-              >
+              <article id={"card-" + p.id} key={p.id} className={"place-card " + (active?.id === p.id ? "chosen" : "")}>
                 <button className="card-body" onClick={() => choose(p)}>
                   <div className="thumb">
                     <PlacePhoto place={p} />
@@ -379,7 +445,7 @@ export default function ExplorerClient({
                     <Badge place={p} />
                     <h3>{p.name}</h3>
                     <div className="address">
-                      <MapPin size={13} />{" "}{t("Xã {commune_new}", { commune_new: p.commune_new })}
+                      <MapPin size={13} /> {t("Xã {commune_new}", { commune_new: p.commune_new })}
                     </div>
                     <p>{p.short_description}</p>
                   </div>
@@ -390,58 +456,78 @@ export default function ExplorerClient({
                   aria-pressed={saved.includes(p.id)}
                   onClick={() => toggle(p.id)}
                 >
-                  <Bookmark
-                    size={15}
-                    fill={saved.includes(p.id) ? "currentColor" : "none"}
-                  />
+                  <Bookmark size={15} fill={saved.includes(p.id) ? "currentColor" : "none"} />
                 </button>
               </article>
             ))}
             {visibleOffices.length > 0 && (
               <p className="of-count">
                 <MapPin size={14} aria-hidden="true" />
-                <b>{visibleOffices.filter((o) => typeof o.lat === "number").length}</b>{t("/{n} cơ quan đã ghim vị trí trên bản đồ", { n: visibleOffices.length })}</p>
+                <b>{visibleOffices.filter((o) => typeof o.lat === "number").length}</b>
+                {t("/{n} cơ quan đã ghim vị trí trên bản đồ", { n: visibleOffices.length })}
+              </p>
             )}
             {communeNames.map((cn) => {
               const rows = visibleOffices.filter((o) => o.name === cn);
               if (!rows.length) return null;
               return (
                 <section className="of-group" key={cn}>
-                  <h3 className="of-gh">{t("Xã {cn}", { cn })}
-                    <small>{t("{n}/{n2} đã ghim", { n: rows.filter((o) => typeof o.lat === "number").length, n2: rows.length })}</small>
+                  <h3 className="of-gh">
+                    {t("Xã {cn}", { cn })}
+                    <small>
+                      {t("{n}/{n2} đã ghim", {
+                        n: rows.filter((o) => typeof o.lat === "number").length,
+                        n2: rows.length,
+                      })}
+                    </small>
                   </h3>
                   {rows.map((o) => {
                     const phone = o.phone || (o as { via?: string }).via || "";
                     const pretty = phone.replace(/^(\d{4})(\d{3,4})(\d{3})$/, "$1 $2 $3");
                     const pinned = typeof o.lat === "number";
                     return (
-                    <div className={"of-row" + (pinned ? " pinned" : "")} key={o.name + o.code}>
-                      <button
-                        className="of-main"
-                        onClick={() => chooseOffices([o])}
-                      >
-                        <span className="of-ico" title={pinned ? t("Đã ghim trên bản đồ") : t("Chưa ghim trên bản đồ")}>
-                          {pinned ? <MapPin size={17} aria-hidden="true" /> : <MapPinOff size={17} aria-hidden="true" />}
-                        </span>
-                        <span className="of-text">
-                          <b>{o.title}</b>
-                          <small>{o.address || o.label}</small>
-                        </span>
-                      </button>
-                      <div className="of-act">
-                        {phone && (
-                          <a className="of-tel" href={"tel:" + phone} aria-label={t("Gọi ") + o.title + t(" xã ") + o.name + " " + phone}>
-                            <Phone size={14} aria-hidden="true" />
-                            <span>{pretty}</span>
-                          </a>
-                        )}
-                        {o.address && (
-                          <a className="of-go" href={officeSearch(o)} target="_blank" rel="noreferrer" aria-label={t("Mở trên Google Maps")} title={t("Mở trên Google Maps")}>
-                            <ArrowUpRight size={15} aria-hidden="true" />
-                          </a>
-                        )}
+                      <div className={"of-row" + (pinned ? " pinned" : "")} key={o.name + o.code}>
+                        <button className="of-main" onClick={() => chooseOffices([o])}>
+                          <span
+                            className="of-ico"
+                            title={pinned ? t("Đã ghim trên bản đồ") : t("Chưa ghim trên bản đồ")}
+                          >
+                            {pinned ? (
+                              <MapPin size={17} aria-hidden="true" />
+                            ) : (
+                              <MapPinOff size={17} aria-hidden="true" />
+                            )}
+                          </span>
+                          <span className="of-text">
+                            <b>{o.title}</b>
+                            <small>{o.address || o.label}</small>
+                          </span>
+                        </button>
+                        <div className="of-act">
+                          {phone && (
+                            <a
+                              className="of-tel"
+                              href={"tel:" + phone}
+                              aria-label={t("Gọi ") + o.title + t(" xã ") + o.name + " " + phone}
+                            >
+                              <Phone size={14} aria-hidden="true" />
+                              <span>{pretty}</span>
+                            </a>
+                          )}
+                          {o.address && (
+                            <a
+                              className="of-go"
+                              href={officeSearch(o)}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={t("Mở trên Google Maps")}
+                              title={t("Mở trên Google Maps")}
+                            >
+                              <ArrowUpRight size={15} aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
                     );
                   })}
                 </section>
@@ -450,17 +536,13 @@ export default function ExplorerClient({
             {!matches.length && !visibleOffices.length && (
               <div className="empty">
                 <Compass />
-                <h3>
-                  {savedView
-                    ? t("Chưa có địa điểm phù hợp")
-                    : t("Chưa tìm thấy địa điểm")}
-                </h3>
+                <h3>{savedView ? t("Chưa có địa điểm phù hợp") : t("Chưa tìm thấy địa điểm")}</h3>
                 <p>
-                  {savedView
-                    ? t("Chạm biểu tượng lưu trên thẻ địa điểm.")
-                    : t("Thử tên xã cũ hoặc một từ khóa khác.")}
+                  {savedView ? t("Chạm biểu tượng lưu trên thẻ địa điểm.") : t("Thử tên xã cũ hoặc một từ khóa khác.")}
                 </p>
-                <button className="outline" onClick={reset}>{t("Xóa bộ lọc")}</button>
+                <button className="outline" onClick={reset}>
+                  {t("Xóa bộ lọc")}
+                </button>
                 <Link href="/dong-gop">{t("Đóng góp địa điểm này")}</Link>
               </div>
             )}
@@ -473,7 +555,7 @@ export default function ExplorerClient({
             : layers.current
               ? t("Đang xem ranh giới xã hiện tại")
               : layers.old
-              ? t("Đang xem ranh giới xã cũ minh họa")
+                ? t("Đang xem ranh giới xã cũ minh họa")
                 : t("Đã ẩn ranh giới xã")}
         </div>
       </aside>
@@ -504,17 +586,21 @@ export default function ExplorerClient({
           setLayers={setLayers}
           route={way.route}
         />
-        {activeOffices.length > 0 && <div className="selection panel tb-map-office-selection">
-          <button className="close" onClick={closePlace} aria-label={t("Đóng thông tin cơ quan")}><X size={16} /></button>
-          <div><h3>{officeTitle}</h3><p>{officeArea}</p><OfficeDetails offices={activeOffices} /></div>
-        </div>}
+        {activeOffices.length > 0 && (
+          <div className="selection panel tb-map-office-selection">
+            <button className="close" onClick={closePlace} aria-label={t("Đóng thông tin cơ quan")}>
+              <X size={16} />
+            </button>
+            <div>
+              <h3>{officeTitle}</h3>
+              <p>{officeArea}</p>
+              <OfficeDetails offices={activeOffices} />
+            </div>
+          </div>
+        )}
         {active && location && (
           <div className="selection panel">
-            <button
-              className="close"
-              onClick={closePlace}
-              aria-label={t("Đóng")}
-            >
+            <button className="close" onClick={closePlace} aria-label={t("Đóng")}>
               <X size={16} />
             </button>
             <div className="selection-photo">
@@ -523,7 +609,8 @@ export default function ExplorerClient({
             <div>
               <Badge place={active} />
               <h3>{active.name}</h3>
-              <p>{t("Xã mới · {commune_new}", { commune_new: active.commune_new })}
+              <p>
+                {t("Xã mới · {commune_new}", { commune_new: active.commune_new })}
                 {active.commune_old && t("　|　Xã cũ · ") + active.commune_old}
               </p>
               <small>
@@ -532,7 +619,8 @@ export default function ExplorerClient({
                 {active.opening_hours || t("Liên hệ")}
               </small>
               <div className="actions">
-                <Link href={"/dia-diem/" + active.slug}>{t("Xem chi tiết")}{" "}<ArrowUpRight size={14} />
+                <Link href={"/dia-diem/" + active.slug}>
+                  {t("Xem chi tiết")} <ArrowUpRight size={14} />
                 </Link>
                 <a href={location.href} target="_blank" rel="noreferrer">
                   <Navigation size={13} />

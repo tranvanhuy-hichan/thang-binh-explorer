@@ -10,11 +10,16 @@ const MOTORBIKE_KMH = 40;
 export type Point = { lat: number; lng: number };
 export type Route = { from: Point; line: [number, number][]; km: number; minutes: number };
 
-type RouterReply = { code: string; routes?: { distance: number; duration: number; geometry: { coordinates: [number, number][] } }[] };
+type RouterReply = {
+  code: string;
+  routes?: { distance: number; duration: number; geometry: { coordinates: [number, number][] } }[];
+};
 
 export async function findRoute(from: Point, to: Point): Promise<Route> {
   const points = `${from.lng},${from.lat};${to.lng},${to.lat}`;
-  const response = await fetch(`${ROUTER}${points}?overview=full&geometries=geojson`, { signal: AbortSignal.timeout(15000) });
+  const response = await fetch(`${ROUTER}${points}?overview=full&geometries=geojson`, {
+    signal: AbortSignal.timeout(15000),
+  });
   if (!response.ok) throw new Error("router");
   const reply = (await response.json()) as RouterReply;
   const best = reply.routes?.[0];

@@ -20,14 +20,22 @@ export default async function EventsCard() {
           return (
             <li key={festival.slug}>
               <Link href={"/le-hoi/" + festival.slug}>
-                <b>{day}<small>/{month}</small></b>
-                <span><strong>{festival.name}</strong><small>{left}</small></span>
+                <b>
+                  {day}
+                  <small>/{month}</small>
+                </b>
+                <span>
+                  <strong>{festival.name}</strong>
+                  <small>{left}</small>
+                </span>
               </Link>
             </li>
           );
         })}
       </ul>
-      <Link className="text-link" href="/le-hoi">{t("Xem tất cả lễ hội")}</Link>
+      <Link className="text-link" href="/le-hoi">
+        {t("Xem tất cả lễ hội")}
+      </Link>
     </section>
   );
 }

@@ -12,7 +12,8 @@ const DELAY = 60;
  * Lớp phủ nằm cố định nên không đụng tới vị trí cuộn của trang đang rời đi.
  */
 export default function NavPending() {
-  const path = usePathname(), query = useSearchParams().toString();
+  const path = usePathname(),
+    query = useSearchParams().toString();
   const here = path + (query ? "?" + query : "");
   const [target, setTarget] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -81,7 +82,14 @@ export default function NavPending() {
   if (!target) return null;
   const admin = /^\/admin(\/|$)/.test(target);
   return (
-    <div className={"nav-pending" + (admin ? " adm-content" : "") + (target === "/" ? " is-home" : "") + (target === "/login" ? " is-login" : "")}>
+    <div
+      className={
+        "nav-pending" +
+        (admin ? " adm-content" : "") +
+        (target === "/" ? " is-home" : "") +
+        (target === "/login" ? " is-login" : "")
+      }
+    >
       <Skeleton path={target} />
     </div>
   );

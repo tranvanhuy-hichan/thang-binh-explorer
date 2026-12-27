@@ -13,11 +13,17 @@ export default async function Page() {
   const [t, places, site] = await Promise.all([getT(), listPlaces(), getSite()]);
   return (
     <>
-    <Crumbs path="/gan-toi" />
-    <main className="travel-shell subpage">
-      <PageHero kicker={t("Quanh đây có gì")} title={t("Gần tôi")} lead={t("Chỗ ăn, chỗ chơi và di tích gần vị trí bạn đang đứng.")} image={site.banners["near"]?.image ?? ""} position={site.banners["near"]?.crop} />
-      <NearMe places={places} />
-    </main>
+      <Crumbs path="/gan-toi" />
+      <main className="travel-shell subpage">
+        <PageHero
+          kicker={t("Quanh đây có gì")}
+          title={t("Gần tôi")}
+          lead={t("Chỗ ăn, chỗ chơi và di tích gần vị trí bạn đang đứng.")}
+          image={site.banners["near"]?.image ?? ""}
+          position={site.banners["near"]?.crop}
+        />
+        <NearMe places={places} />
+      </main>
     </>
   );
 }

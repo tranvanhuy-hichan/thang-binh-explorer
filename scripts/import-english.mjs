@@ -16,7 +16,12 @@ const read = (name) => (existsSync(join(dir, name)) ? JSON.parse(readFileSync(jo
 await c.connect();
 try {
   await c.query("begin");
-  for (const [table, key] of [["places", "slug"], ["festivals", "slug"], ["guides", "key"], ["offices", "key"]]) {
+  for (const [table, key] of [
+    ["places", "slug"],
+    ["festivals", "slug"],
+    ["guides", "key"],
+    ["offices", "key"],
+  ]) {
     let n = 0;
     for (const [id, en] of Object.entries(read(`${table}.en.json`))) {
       const r = await c.query(

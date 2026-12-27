@@ -14,7 +14,10 @@ const FRESH_MS = 30 * 3_600_000;
 
 async function fetchDay(day: string): Promise<OutageRow[]> {
   const [year, month, date] = day.split("-");
-  const response = await fetch(`${SOURCE}?ngay=${date}-${month}-${year}&fragment=1`, { cache: "no-store", signal: AbortSignal.timeout(15_000) });
+  const response = await fetch(`${SOURCE}?ngay=${date}-${month}-${year}&fragment=1`, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
+  });
   if (!response.ok) throw new Error("danang.plus trả lỗi " + response.status);
   return parseDay(await response.text(), day);
 }
@@ -35,7 +38,9 @@ export async function syncOutages() {
 
 /** Các đợt chưa kết thúc. isFresh sai nghĩa là chưa lấy được hoặc lịch đã cũ. */
 export async function getOutages(): Promise<{ events: Outage[]; updatedAt: string; isFresh: boolean }> {
-  const [row] = await publicRows<{ events: Outage[]; fetched_at: string }>("select events,fetched_at from thangbinh.outage_sync where id=1").catch(() => []);
+  const [row] = await publicRows<{ events: Outage[]; fetched_at: string }>(
+    "select events,fetched_at from thangbinh.outage_sync where id=1",
+  ).catch(() => []);
   if (!row) return { events: [], updatedAt: "", isFresh: false };
   // Giờ cúp điện là giờ Việt Nam, không kèm múi giờ, nên so bằng chuỗi cùng dạng.
   const now = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 19);

@@ -38,7 +38,10 @@ export default function SmoothWheelZoom() {
       // Giữ nguyên điểm đang nằm dưới con trỏ trong lúc phóng.
       const offset = cursor.subtract(map.getSize().divideBy(2));
       const center = map.unproject(map.project(anchor, currentZoom).subtract(offset), currentZoom);
-      map._move(map._limitCenter(center, currentZoom, map.options.maxBounds as L.LatLngBounds | undefined), currentZoom);
+      map._move(
+        map._limitCenter(center, currentZoom, map.options.maxBounds as L.LatLngBounds | undefined),
+        currentZoom,
+      );
 
       if (isSettled && performance.now() - lastWheel > IDLE_MS) {
         stop();

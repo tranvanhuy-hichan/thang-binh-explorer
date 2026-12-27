@@ -15,20 +15,12 @@ function Picker({ point, change }: Props) {
     if (point && !map.getBounds().contains(point)) map.panTo(point);
   }, [point, map]);
   return point ? (
-    <CircleMarker
-      center={point}
-      radius={9}
-      pathOptions={{ color: "white", fillColor: "#137458", fillOpacity: 1 }}
-    />
+    <CircleMarker center={point} radius={9} pathOptions={{ color: "white", fillColor: "#137458", fillOpacity: 1 }} />
   ) : null;
 }
 export default function LocationPickerMap(props: Props) {
   return (
-    <MapContainer
-      center={props.point || center}
-      zoom={12}
-      scrollWheelZoom={false}
-    >
+    <MapContainer center={props.point || center} zoom={12} scrollWheelZoom={false}>
       <Base />
       <Picker {...props} />
     </MapContainer>

@@ -48,24 +48,47 @@ export default function PlaceSuggest({ placeId, canSendPhoto }: { placeId: strin
       <b>{t("Bạn đang ở đây? Góp cho người sau")}</b>
       <div className="sg-buttons">
         <button type="button" onClick={sendLocation} disabled={busy !== ""}>
-          <MapPinCheck size={16} aria-hidden="true" />{t("Tôi đang ở đây")}
+          <MapPinCheck size={16} aria-hidden="true" />
+          {t("Tôi đang ở đây")}
         </button>
         {canSendPhoto && (
           <label className={busy !== "" ? "is-off" : undefined}>
-            <ImagePlus size={16} aria-hidden="true" />{t("Gửi ảnh nơi này")}
-            <input type="file" accept="image/*" disabled={busy !== ""} onChange={(event) => { setPhoto(event.target.files?.[0] ?? null); setResult(null); event.target.value = ""; }} />
+            <ImagePlus size={16} aria-hidden="true" />
+            {t("Gửi ảnh nơi này")}
+            <input
+              type="file"
+              accept="image/*"
+              disabled={busy !== ""}
+              onChange={(event) => {
+                setPhoto(event.target.files?.[0] ?? null);
+                setResult(null);
+                event.target.value = "";
+              }}
+            />
           </label>
         )}
       </div>
       {photo && (
         <div className="sg-photo">
           <p>{photo.name}</p>
-          <input value={author} maxLength={80} onChange={(event) => setAuthor(event.target.value)} placeholder={t("Tên người chụp (không bắt buộc)")} aria-label={t("Tên người chụp (không bắt buộc)")} />
-          <button type="button" className="btn" onClick={() => sendPhoto(photo)} disabled={busy !== ""}>{t("Gửi")}</button>
+          <input
+            value={author}
+            maxLength={80}
+            onChange={(event) => setAuthor(event.target.value)}
+            placeholder={t("Tên người chụp (không bắt buộc)")}
+            aria-label={t("Tên người chụp (không bắt buộc)")}
+          />
+          <button type="button" className="btn" onClick={() => sendPhoto(photo)} disabled={busy !== ""}>
+            {t("Gửi")}
+          </button>
         </div>
       )}
       {busy && <p role="status">{busy}</p>}
-      {result && <p role={result.ok ? "status" : "alert"} className={result.ok ? "sg-ok" : "sg-error"}>{result.message}</p>}
+      {result && (
+        <p role={result.ok ? "status" : "alert"} className={result.ok ? "sg-ok" : "sg-error"}>
+          {result.message}
+        </p>
+      )}
     </section>
   );
 }

@@ -59,15 +59,17 @@ export default function PlacePins({
         marker.getElement()?.classList.toggle("active", selection.current === p.id);
         marker.getElement()?.setAttribute("aria-label", label);
       });
-      marker.on("mouseover", () => card.show({
-        position: marker.getLatLng(),
-        kicker: t(c.label),
-        title: p.name,
-        area: t("Xã {commune_new}", { commune_new: p.commune_new }),
-        color: c.color,
-        image: p.images[0] && photo(p.images[0], 160),
-        iconSvg: renderToStaticMarkup(<Icon size={24} />),
-      }));
+      marker.on("mouseover", () =>
+        card.show({
+          position: marker.getLatLng(),
+          kicker: t(c.label),
+          title: p.name,
+          area: t("Xã {commune_new}", { commune_new: p.commune_new }),
+          color: c.color,
+          image: p.images[0] && photo(p.images[0], 160),
+          iconSvg: renderToStaticMarkup(<Icon size={24} />),
+        }),
+      );
       marker.on("mouseout", card.hide);
       marker.on("click", () => {
         card.hide();

@@ -23,9 +23,20 @@ export function PostButtons({ id, actions }: { id: string; actions: [action: str
   return (
     <>
       {actions.map(([action, label], index) => (
-        <button key={action} className={index === 0 ? "btn" : "outline"} disabled={isBusy} onClick={() => void run(() => moderatePost(action, id))}>{label}</button>
+        <button
+          key={action}
+          className={index === 0 ? "btn" : "outline"}
+          disabled={isBusy}
+          onClick={() => void run(() => moderatePost(action, id))}
+        >
+          {label}
+        </button>
       ))}
-      {error && <span className="adm-error" role="alert">{error}</span>}
+      {error && (
+        <span className="adm-error" role="alert">
+          {error}
+        </span>
+      )}
     </>
   );
 }
@@ -34,7 +45,14 @@ export function StormToggle({ isOn }: { isOn: boolean }) {
   const { isBusy, error, run } = useRun();
   return (
     <>
-      <button type="button" role="switch" aria-checked={isOn} className="sw" disabled={isBusy} onClick={() => void run(() => setStorm(!isOn))}>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isOn}
+        className="sw"
+        disabled={isBusy}
+        onClick={() => void run(() => setStorm(!isOn))}
+      >
         <CloudRain size={22} aria-hidden="true" />
         <span>
           <b>Chế độ mùa bão</b>
@@ -42,7 +60,11 @@ export function StormToggle({ isOn }: { isOn: boolean }) {
         </span>
         <i aria-hidden="true" />
       </button>
-      {error && <p className="adm-error" role="alert">{error}</p>}
+      {error && (
+        <p className="adm-error" role="alert">
+          {error}
+        </p>
+      )}
     </>
   );
 }

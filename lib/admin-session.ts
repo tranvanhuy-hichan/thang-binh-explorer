@@ -44,10 +44,7 @@ export async function verifySession(token?: string | null) {
   if (!p || !s || !same(s, await mac(p))) return false;
   try {
     const j = JSON.parse(atob(p.replace(/-/g, "+").replace(/_/g, "/")));
-    return (
-      j.e === process.env.ADMIN_EMAIL!.toLowerCase() &&
-      j.x > Date.now() / 1000
-    );
+    return j.e === process.env.ADMIN_EMAIL!.toLowerCase() && j.x > Date.now() / 1000;
   } catch {
     return false;
   }

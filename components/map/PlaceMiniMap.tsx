@@ -50,7 +50,15 @@ function FollowSize() {
   return null;
 }
 
-function Canvas({ lat, lng, category, approximate = false, style, isFull, route }: Props & { style: BaseKey; isFull: boolean; route: Route | null }) {
+function Canvas({
+  lat,
+  lng,
+  category,
+  approximate = false,
+  style,
+  isFull,
+  route,
+}: Props & { style: BaseKey; isFull: boolean; route: Route | null }) {
   // Trên màn hình cảm ứng, bản đồ nằm giữa trang không bắt thao tác kéo, để vuốt vẫn cuộn được trang.
   const [isTouch] = useState(() => matchMedia("(pointer: coarse)").matches);
   return (
@@ -66,7 +74,14 @@ function Canvas({ lat, lng, category, approximate = false, style, isFull, route 
       <FollowSize />
       {route && <RouteLine route={route} />}
       {isFull && <SmoothWheelZoom />}
-      {approximate && <Circle center={[lat, lng]} radius={APPROXIMATE_RADIUS} interactive={false} pathOptions={{ color: "#15765c", weight: 2, dashArray: "6 6", fillOpacity: 0.1 }} />}
+      {approximate && (
+        <Circle
+          center={[lat, lng]}
+          radius={APPROXIMATE_RADIUS}
+          interactive={false}
+          pathOptions={{ color: "#15765c", weight: 2, dashArray: "6 6", fillOpacity: 0.1 }}
+        />
+      )}
       <Marker position={[lat, lng]} icon={pinIcon(category, approximate)} interactive={false} />
     </MapContainer>
   );
@@ -87,19 +102,35 @@ export default function PlaceMiniMap(props: Props) {
   const isSatellite = style === "satellite";
   const layerLabel = isSatellite ? t("Xem bản đồ địa hình") : t("Xem ảnh vệ tinh");
   const layers = (
-    <button type="button" className="pm-layers" aria-pressed={isSatellite} aria-label={layerLabel} title={layerLabel} onClick={() => setStyle(isSatellite ? "outdoors" : "satellite")}>
+    <button
+      type="button"
+      className="pm-layers"
+      aria-pressed={isSatellite}
+      aria-label={layerLabel}
+      title={layerLabel}
+      onClick={() => setStyle(isSatellite ? "outdoors" : "satellite")}
+    >
       <Layers size={18} aria-hidden="true" />
     </button>
   );
   const directions = (
-    <a className="pm-go" href={props.directions} target="_blank" rel="noreferrer"><Navigation size={16} aria-hidden="true" />{t("Chỉ đường")}</a>
+    <a className="pm-go" href={props.directions} target="_blank" rel="noreferrer">
+      <Navigation size={16} aria-hidden="true" />
+      {t("Chỉ đường")}
+    </a>
   );
 
   return (
     <div className="pm">
       <Canvas key={props.lat + "," + props.lng} {...props} style={style} isFull={false} route={way.route} />
       {layers}
-      <button type="button" className="pm-expand" aria-label={t("Mở rộng bản đồ")} title={t("Mở rộng bản đồ")} onClick={() => setFull(true)}>
+      <button
+        type="button"
+        className="pm-expand"
+        aria-label={t("Mở rộng bản đồ")}
+        title={t("Mở rộng bản đồ")}
+        onClick={() => setFull(true)}
+      >
         <Maximize2 size={18} />
       </button>
       <RouteInfo state={way} />
@@ -107,7 +138,9 @@ export default function PlaceMiniMap(props: Props) {
         <dialog ref={dialog} className="pm-dialog" aria-label={props.name} onClose={() => setFull(false)}>
           <header>
             <b>{props.name}</b>
-            <button type="button" aria-label={t("Đóng")} onClick={() => dialog.current?.close()}><X size={20} /></button>
+            <button type="button" aria-label={t("Đóng")} onClick={() => dialog.current?.close()}>
+              <X size={20} />
+            </button>
           </header>
           <div className="pm pm-full">
             <Canvas {...props} style={style} isFull route={way.route} />

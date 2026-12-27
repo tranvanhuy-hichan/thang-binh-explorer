@@ -4,7 +4,17 @@ import { settings } from "@/lib/admin/menu";
 import { requireAdmin } from "../require";
 
 export const dynamic = "force-dynamic";
-const ICONS = { map: Map, office: Building2, tags: Tags, banner: PanelTop, text: TextQuote, images: Images, hash: Hash, clock: Clock, landmark: Landmark };
+const ICONS = {
+  map: Map,
+  office: Building2,
+  tags: Tags,
+  banner: PanelTop,
+  text: TextQuote,
+  images: Images,
+  hash: Hash,
+  clock: Clock,
+  landmark: Landmark,
+};
 
 export default async function Page() {
   await requireAdmin();

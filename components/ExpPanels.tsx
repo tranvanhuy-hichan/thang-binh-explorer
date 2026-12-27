@@ -7,7 +7,7 @@ type Item = { key: string; title: string; text: string; img: string };
 /** Các tấm ảnh bung ra khi rê chuột hoặc chọn, thay cho lưới thẻ tĩnh. */
 export default function ExpPanels({ items }: { items: Item[] }) {
   const t = useT();
-  
+
   const [on, setOn] = useState(0);
   return (
     <div className="exp-panels" data-reveal>
@@ -30,7 +30,8 @@ export default function ExpPanels({ items }: { items: Item[] }) {
           <div>
             <h3>{it.title}</h3>
             <p>{it.text}</p>
-            <em>{t("Khám phá")}{" "}<ArrowRight size={15} />
+            <em>
+              {t("Khám phá")} <ArrowRight size={15} />
             </em>
           </div>
         </Link>

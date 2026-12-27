@@ -11,8 +11,14 @@ import { getT } from "@/lib/i18n/server";
 import { normalizePhone } from "@/lib/phone";
 import { isUploadedImage } from "@/lib/upload-url";
 import {
-  BODY_MAX, BODY_MIN, FLOOD_HOURS, KEEP_DAYS, RIDE_AHEAD_DAYS,
-  isBoardKind, todayInVietnam, type BoardKind,
+  BODY_MAX,
+  BODY_MIN,
+  FLOOD_HOURS,
+  KEEP_DAYS,
+  RIDE_AHEAD_DAYS,
+  isBoardKind,
+  todayInVietnam,
+  type BoardKind,
 } from "@/lib/board-kinds";
 import type { Result } from "./actions";
 
@@ -68,7 +74,8 @@ export async function submitPost(form: FormData): Promise<Result> {
   if (isFlood) {
     lat = Number(value(form, "lat"));
     lng = Number(value(form, "lng"));
-    if (!value(form, "lat") || !value(form, "lng") || !coordinates(lat, lng)) return fail(t("Chọn vị trí ngập trên bản đồ."));
+    if (!value(form, "lat") || !value(form, "lng") || !coordinates(lat, lng))
+      return fail(t("Chọn vị trí ngập trên bản đồ."));
   }
 
   const image = value(form, "image");
@@ -83,14 +90,28 @@ export async function submitPost(form: FormData): Promise<Result> {
     const saved = await sql<{ id: string }>(
       `insert into thangbinh.board_posts(kind,side,body,author,phone,commune,image,lat,lng,travel_date,status,expires_at)
        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
-      [kind, side, body, value(form, "author").slice(0, 80), phone || null, commune, image || null,
-        lat, lng, travelDate || null, status, expiryOf(kind, travelDate)],
+      [
+        kind,
+        side,
+        body,
+        value(form, "author").slice(0, 80),
+        phone || null,
+        commune,
+        image || null,
+        lat,
+        lng,
+        travelDate || null,
+        status,
+        expiryOf(kind, travelDate),
+      ],
     );
     id = saved.rows[0]?.id ?? "";
   } catch {
     return fail(t("Kết nối bị gián đoạn. Vui lòng thử lại."));
   }
-  after(() => notify((isFlood ? "🌊 Báo ngập (đã hiện ngay)" : "📌 Bảng tin chờ duyệt") + " · " + commune + "\n" + body));
+  after(() =>
+    notify((isFlood ? "🌊 Báo ngập (đã hiện ngay)" : "📌 Bảng tin chờ duyệt") + " · " + commune + "\n" + body),
+  );
   after(() => reviewPost("board_posts", id, body));
   return { ok: true, message: "" };
 }

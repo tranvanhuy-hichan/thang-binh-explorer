@@ -5,7 +5,8 @@ import { FileText, MapPin, MessageCircle, PartyPopper, SendHorizontal, Utensils,
 import { useT } from "@/lib/i18n/client";
 import { askAssistant, type ChatTurn } from "@/app/assistant-actions";
 
-const GREETING = "Chào bạn, mừng bạn ghé Thăng Bình! Mình là trợ lý AI của trang, có thể kể cho bạn nghe từ tô mì Quảng, chén nước mắm Bình Minh đến đình làng, bãi biển và mùa lễ hội.\n\nBạn muốn tìm chỗ ăn ngon, lên lịch đi chơi cuối tuần, hay đang cần làm giấy tờ, gọi số khẩn cấp? Cứ hỏi tự nhiên, mình chỉ cho.";
+const GREETING =
+  "Chào bạn, mừng bạn ghé Thăng Bình! Mình là trợ lý AI của trang, có thể kể cho bạn nghe từ tô mì Quảng, chén nước mắm Bình Minh đến đình làng, bãi biển và mùa lễ hội.\n\nBạn muốn tìm chỗ ăn ngon, lên lịch đi chơi cuối tuần, hay đang cần làm giấy tờ, gọi số khẩn cấp? Cứ hỏi tự nhiên, mình chỉ cho.";
 const SUGGESTIONS = [
   [Utensils, "Ăn gì ở Thăng Bình?"],
   [MapPin, "Cuối tuần nên đi đâu?"],
@@ -20,7 +21,12 @@ function Answer({ text, onFollow }: { text: string; onFollow: () => void }) {
   const nodes: React.ReactNode[] = [];
   for (let i = 0; i < parts.length; i += 3) {
     nodes.push(parts[i]);
-    if (parts[i + 1]) nodes.push(<Link key={i} href={parts[i + 2]} onClick={onFollow}>{parts[i + 1]}</Link>);
+    if (parts[i + 1])
+      nodes.push(
+        <Link key={i} href={parts[i + 2]} onClick={onFollow}>
+          {parts[i + 1]}
+        </Link>,
+      );
   }
   return <>{nodes}</>;
 }
@@ -77,15 +83,28 @@ export default function Assistant() {
 
   return (
     <>
-      <button type="button" className="ask-fab" onClick={() => dialog.current?.showModal()} aria-label={t("Trợ lý AI")} title={t("Trợ lý AI")}>
+      <button
+        type="button"
+        className="ask-fab"
+        onClick={() => dialog.current?.showModal()}
+        aria-label={t("Trợ lý AI")}
+        title={t("Trợ lý AI")}
+      >
         <MessageCircle size={24} aria-hidden="true" />
       </button>
       {/* Bấm ra nền mờ thì đóng. */}
-      <dialog ref={dialog} className="ask" aria-label={t("Trợ lý AI")} onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog
+        ref={dialog}
+        className="ask"
+        aria-label={t("Trợ lý AI")}
+        onClick={(e) => e.target === e.currentTarget && close()}
+      >
         <div className="ask-panel">
           <header>
             <b>{t("Trợ lý AI")}</b>
-            <button type="button" onClick={close} aria-label={t("Đóng")}><X size={20} /></button>
+            <button type="button" onClick={close} aria-label={t("Đóng")}>
+              <X size={20} />
+            </button>
           </header>
           <div className="ask-log" aria-live="polite">
             <p className="ask-assistant">{t(GREETING)}</p>
@@ -105,12 +124,30 @@ export default function Assistant() {
               </p>
             ))}
             {isBusy && <p className="ask-assistant">{t("Đang trả lời…")}</p>}
-            {error && <p className="ask-error" role="alert">{error}</p>}
+            {error && (
+              <p className="ask-error" role="alert">
+                {error}
+              </p>
+            )}
             <div ref={end} />
           </div>
-          <form className="ask-form" onSubmit={(e) => { e.preventDefault(); void ask(text); }}>
-            <input value={text} onChange={(e) => setText(e.target.value)} maxLength={400} aria-label={t("Câu hỏi")} placeholder={t("Bạn muốn hỏi gì?")} />
-            <button type="submit" disabled={isBusy || !text.trim()} aria-label={t("Gửi")}><SendHorizontal size={18} /></button>
+          <form
+            className="ask-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void ask(text);
+            }}
+          >
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              maxLength={400}
+              aria-label={t("Câu hỏi")}
+              placeholder={t("Bạn muốn hỏi gì?")}
+            />
+            <button type="submit" disabled={isBusy || !text.trim()} aria-label={t("Gửi")}>
+              <SendHorizontal size={18} />
+            </button>
           </form>
           <small className="ask-note">{t("AI có thể trả lời sai. Đừng nhập thông tin cá nhân.")}</small>
         </div>

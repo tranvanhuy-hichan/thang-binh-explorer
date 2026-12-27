@@ -3,11 +3,16 @@ const TZ = 7;
 const { floor: INT, sin, PI } = Math;
 
 export function jdFromDate(d: number, m: number, y: number) {
-  const a = INT((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  const a = INT((14 - m) / 12),
+    yy = y + 4800 - a,
+    mm = m + 12 * a - 3;
   return d + INT((153 * mm + 2) / 5) + 365 * yy + INT(yy / 4) - INT(yy / 100) + INT(yy / 400) - 32045;
 }
 function newMoonDay(k: number) {
-  const T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = PI / 180;
+  const T = k / 1236.85,
+    T2 = T * T,
+    T3 = T2 * T,
+    dr = PI / 180;
   let jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
   jd1 += 0.00033 * sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
   const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
@@ -20,13 +25,16 @@ function newMoonDay(k: number) {
   C1 = C1 - 0.0074 * sin(dr * (M - Mpr)) + 0.0004 * sin(dr * (2 * F + M));
   C1 = C1 - 0.0004 * sin(dr * (2 * F - M)) - 0.0006 * sin(dr * (2 * F + Mpr));
   C1 = C1 + 0.001 * sin(dr * (2 * F - Mpr)) + 0.0005 * sin(dr * (2 * Mpr + M));
-  const deltat = T < -11
-    ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
-    : -0.000278 + 0.000265 * T + 0.000262 * T2;
+  const deltat =
+    T < -11
+      ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+      : -0.000278 + 0.000265 * T + 0.000262 * T2;
   return INT(jd1 + C1 - deltat + 0.5 + TZ / 24);
 }
 function sunSector(jdn: number) {
-  const T = (jdn - 2451545.5 - TZ / 24) / 36525, T2 = T * T, dr = PI / 180;
+  const T = (jdn - 2451545.5 - TZ / 24) / 36525,
+    T2 = T * T,
+    dr = PI / 180;
   const M = 357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
   const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
   let DL = (1.9146 - 0.004817 * T - 0.000014 * T2) * sin(dr * M);
@@ -42,7 +50,9 @@ function month11(y: number) {
 }
 function leapOffset(a11: number) {
   const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
-  let i = 1, arc = sunSector(newMoonDay(k + i)), last: number;
+  let i = 1,
+    arc = sunSector(newMoonDay(k + i)),
+    last: number;
   do {
     last = arc;
     i++;
@@ -61,7 +71,7 @@ export function jdFromLunar(day: number, month: number, year: number) {
     const leapOff = leapOffset(a11);
     let leapMonth = leapOff - 2;
     if (leapMonth < 0) leapMonth += 12;
-    if (off >= leapOff || month === leapMonth + 1 && off + 1 > leapOff) off++;
+    if (off >= leapOff || (month === leapMonth + 1 && off + 1 > leapOff)) off++;
   }
   return newMoonDay(k + off) + day - 1;
 }

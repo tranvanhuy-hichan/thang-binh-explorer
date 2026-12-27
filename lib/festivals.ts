@@ -11,7 +11,9 @@ const map = (r: Festival & { created_at: Date | string }, locale: Locale): Festi
   localize<Festival>({ ...r, created_at: iso(r.created_at)! }, locale, FESTIVAL_I18N);
 export const listFestivals = cache(async (): Promise<Festival[]> => {
   if (!connected) return [];
-  const rows = await publicRows(`select ${cols} from thangbinh.festivals where status='approved' order by created_at, name`);
+  const rows = await publicRows(
+    `select ${cols} from thangbinh.festivals where status='approved' order by created_at, name`,
+  );
   const locale = await getLocale();
   return rows.map((row) => map(row, locale));
 });

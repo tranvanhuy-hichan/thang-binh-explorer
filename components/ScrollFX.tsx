@@ -51,10 +51,7 @@ export default function ScrollFX() {
       e.classList.add("in");
       setTimeout(() => e.classList.add("shown"), 2500);
     };
-    if (
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    ) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       document.querySelectorAll("[data-reveal]").forEach(show);
       return;
     }

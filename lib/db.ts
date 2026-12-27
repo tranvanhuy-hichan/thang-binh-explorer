@@ -21,10 +21,7 @@ function pool() {
 }
 /** Luôn truyền giá trị qua params ($1, $2…), không nối chuỗi. Bảng nằm trong schema thangbinh. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function sql<T extends QueryResultRow = any>(
-  text: string,
-  params: unknown[] = [],
-) {
+export function sql<T extends QueryResultRow = any>(text: string, params: unknown[] = []) {
   return pool().query<T>(text, params);
 }
 export const PUBLIC_TAG = "public-content";
@@ -35,16 +32,15 @@ export const PUBLIC_TAG = "public-content";
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const publicRows = <T extends QueryResultRow = any>(text: string, params: unknown[] = []): Promise<T[]> =>
-  unstable_cache(async (p: unknown[]) => (await sql<T>(text, p)).rows, [text], { tags: [PUBLIC_TAG], revalidate: 600 })(params);
-export const isUUID = (v: string) =>
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-export const iso = (d: Date | string | null) =>
-  d === null ? null : new Date(d).toISOString();
+  unstable_cache(async (p: unknown[]) => (await sql<T>(text, p)).rows, [text], { tags: [PUBLIC_TAG], revalidate: 600 })(
+    params,
+  );
+export const isUUID = (v: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+export const iso = (d: Date | string | null) => (d === null ? null : new Date(d).toISOString());
 export const PUBLIC_PLACE_COLUMNS =
   "id,slug,name,category,short_description,description,commune_new,commune_old,address_new,lat,lng,price_range,opening_hours,images,contributor_name,contributor_note,status,created_at,approved_at,sources,location_precision,featured";
 /** Cột cho danh sách: bỏ bài viết dài và nguồn vì chỉ trang chi tiết dùng, nhờ vậy trang danh sách nhẹ hơn nhiều. */
-export const LIST_PLACE_COLUMNS = PUBLIC_PLACE_COLUMNS
-  .replace(",description,", ",'' as description,")
+export const LIST_PLACE_COLUMNS = PUBLIC_PLACE_COLUMNS.replace(",description,", ",'' as description,")
   .replace(",contributor_note,", ",null as contributor_note,")
   .replace(",sources,", ",'[]'::jsonb as sources,");
 type PlaceRow = Omit<Place, "created_at" | "approved_at" | "admin_note"> & {

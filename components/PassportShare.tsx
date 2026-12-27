@@ -26,7 +26,9 @@ export default function PassportShare({ done, visited, total }: { done: Set<stri
     x.fillStyle = "#bcd7c8";
     x.fillText(t("{a}/{b} địa điểm · {c}/6 xã", { a: visited, b: total, c: done.size }), 540, 195);
     communes.forEach((commune, i) => {
-      const cx = 220 + (i % 3) * 320, cy = 420 + Math.floor(i / 3) * 320, on = done.has(commune.name);
+      const cx = 220 + (i % 3) * 320,
+        cy = 420 + Math.floor(i / 3) * 320,
+        on = done.has(commune.name);
       x.beginPath();
       x.arc(cx, cy, 130, 0, Math.PI * 2);
       x.lineWidth = 8;

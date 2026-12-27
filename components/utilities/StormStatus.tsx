@@ -15,5 +15,11 @@ export default async function StormStatus({ level, href }: { level: Level | null
     </>
   );
   const className = "storm-line is-" + (level ?? "unknown");
-  return href ? <a href={href} className={className}>{content}</a> : <p className={className}>{content}</p>;
+  return href ? (
+    <a href={href} className={className}>
+      {content}
+    </a>
+  ) : (
+    <p className={className}>{content}</p>
+  );
 }

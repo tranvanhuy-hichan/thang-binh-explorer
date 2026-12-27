@@ -39,10 +39,16 @@ export default function ThangBinhQuiz({ questions }: { questions: QuizQuestion[]
 
   const rank =
     score === questions.length
-      ? en ? "A true Thăng Bình local!" : "Thổ địa Thăng Bình chính hiệu!"
+      ? en
+        ? "A true Thăng Bình local!"
+        : "Thổ địa Thăng Bình chính hiệu!"
       : score >= 4
-        ? en ? "You know your homeland well" : "Người rất hiểu quê mình"
-        : en ? "A curious visitor — keep exploring!" : "Du khách tò mò — khám phá thêm nhé!";
+        ? en
+          ? "You know your homeland well"
+          : "Người rất hiểu quê mình"
+        : en
+          ? "A curious visitor — keep exploring!"
+          : "Du khách tò mò — khám phá thêm nhé!";
 
   return (
     <section className="tb-quiz" aria-label={en ? "Thăng Bình quiz" : "Đố vui tìm hiểu Thăng Bình"}>
@@ -80,14 +86,7 @@ export default function ThangBinhQuiz({ questions }: { questions: QuizQuestion[]
             {cur.options.map((opt, i) => {
               const isPicked = selected === i;
               const isCorrect = i === cur.answer;
-              const cls =
-                selected === null
-                  ? ""
-                  : isCorrect
-                    ? " is-correct"
-                    : isPicked
-                      ? " is-wrong"
-                      : "";
+              const cls = selected === null ? "" : isCorrect ? " is-correct" : isPicked ? " is-wrong" : "";
               return (
                 <button
                   key={opt}
@@ -98,9 +97,7 @@ export default function ThangBinhQuiz({ questions }: { questions: QuizQuestion[]
                 >
                   <span>{opt}</span>
                   {selected !== null && isCorrect && <CheckCircle2 size={16} />}
-                  {selected !== null && isPicked && !isCorrect && (
-                    <XCircle size={16} />
-                  )}
+                  {selected !== null && isPicked && !isCorrect && <XCircle size={16} />}
                 </button>
               );
             })}
@@ -110,8 +107,12 @@ export default function ThangBinhQuiz({ questions }: { questions: QuizQuestion[]
               <p>{cur.note}</p>
               <button type="button" className="btn" onClick={next}>
                 {idx + 1 >= questions.length
-                  ? en ? "See results" : "Xem kết quả"
-                  : en ? "Next question →" : "Câu tiếp theo →"}
+                  ? en
+                    ? "See results"
+                    : "Xem kết quả"
+                  : en
+                    ? "Next question →"
+                    : "Câu tiếp theo →"}
               </button>
             </div>
           )}

@@ -3,4 +3,7 @@
 const configured = process.env.SITE_URL ?? "";
 const isLocal = /\/\/(localhost|127\.|0\.0\.0\.0)/.test(configured);
 
-export const SITE_URL = (configured && !isLocal ? configured : "https://thangbinhquetoi.vercel.app").replace(/\/+$/, "");
+export const SITE_URL = (configured && !isLocal ? configured : "https://thangbinhquetoi.vercel.app").replace(
+  /\/+$/,
+  "",
+);

@@ -48,56 +48,88 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-  metadataBase: new URL(SITE_URL),
-  // Xác minh quyền sở hữu trang với Google Search Console; gỡ đi là mất xác minh.
-  verification: { google: "l6RmeKIJuxIYnc2CvVVYRUi5uIv3Bjy5A0CzGzUjRCQ" },
-  title: t("Thăng Bình Quê Tôi"),
-  description: t("Bản đồ du lịch, ẩm thực và di sản Thăng Bình, Đà Nẵng."),
-  applicationName: "Thăng Bình Quê Tôi",
-  openGraph: { siteName: "Thăng Bình Quê Tôi", type: "website" },
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Thăng Bình",
-    startupImage: [
-      { url: "/splash/ios-1170x2532.png", media: "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-1179x2556.png", media: "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-1284x2778.png", media: "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-1290x2796.png", media: "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-1125x2436.png", media: "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-828x1792.png", media: "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" },
-      { url: "/splash/ios-1242x2688.png", media: "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" },
-      { url: "/splash/ios-750x1334.png", media: "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" },
-      { url: "/splash/ios-1242x2208.png", media: "(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" }
-    ],
-  },
-  formatDetection: {
-    telephone: false,
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [
-      {
-        url: "/icons/apple-touch-icon.png",
-        sizes: "180x180",
-        type: "image/png",
-      },
-    ],
-  },
-};
+    metadataBase: new URL(SITE_URL),
+    // Xác minh quyền sở hữu trang với Google Search Console; gỡ đi là mất xác minh.
+    verification: { google: "l6RmeKIJuxIYnc2CvVVYRUi5uIv3Bjy5A0CzGzUjRCQ" },
+    title: t("Thăng Bình Quê Tôi"),
+    description: t("Bản đồ du lịch, ẩm thực và di sản Thăng Bình, Đà Nẵng."),
+    applicationName: "Thăng Bình Quê Tôi",
+    openGraph: { siteName: "Thăng Bình Quê Tôi", type: "website" },
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "default",
+      title: "Thăng Bình",
+      startupImage: [
+        {
+          url: "/splash/ios-1170x2532.png",
+          media:
+            "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1179x2556.png",
+          media:
+            "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1284x2778.png",
+          media:
+            "(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1290x2796.png",
+          media:
+            "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1125x2436.png",
+          media:
+            "(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-828x1792.png",
+          media:
+            "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1242x2688.png",
+          media:
+            "(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-750x1334.png",
+          media:
+            "(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)",
+        },
+        {
+          url: "/splash/ios-1242x2208.png",
+          media:
+            "(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)",
+        },
+      ],
+    },
+    formatDetection: {
+      telephone: false,
+    },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [
+        {
+          url: "/icons/apple-touch-icon.png",
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
+    },
+  };
 }
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [t, locale, site] = await Promise.all([getT(), getLocale(), getSite()]);
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -108,42 +140,42 @@ export default async function RootLayout({
       </head>
       <body>
         <LocaleProvider locale={locale}>
-        <SiteProvider site={site}>
-        <div id="splash" aria-hidden="true">
-          <div className="sp-logo">
-            <img src="/icons/splash-logo.png" alt="" width={104} height={104} />
-            <span className="sp-ring" />
-          </div>
-          <div className="sp-name">
-            Thăng Bình <i>Quê Tôi</i>
-          </div>
-          <div className="sp-sub">{t("Cẩm nang địa phương")}</div>
-        </div>
-        <SplashGate />
-        <TetDecor />
-        <NoZoom />
-        <PwaManager />
-        <ScrollFX />
-        <Suspense>
-          <Navbar />
-        </Suspense>
-        {children}
-        <Suspense>
-          <NavPending />
-        </Suspense>
-        <Suspense>
-          <Footer />
-        </Suspense>
-        <Suspense>
-          <FloatingCta />
-        </Suspense>
-        <Suspense>
-          <BottomBar />
-        </Suspense>
-        <TrackView />
-        <PageMotion />
-        <AutoGrow />
-        </SiteProvider>
+          <SiteProvider site={site}>
+            <div id="splash" aria-hidden="true">
+              <div className="sp-logo">
+                <img src="/icons/splash-logo.png" alt="" width={104} height={104} />
+                <span className="sp-ring" />
+              </div>
+              <div className="sp-name">
+                Thăng Bình <i>Quê Tôi</i>
+              </div>
+              <div className="sp-sub">{t("Cẩm nang địa phương")}</div>
+            </div>
+            <SplashGate />
+            <TetDecor />
+            <NoZoom />
+            <PwaManager />
+            <ScrollFX />
+            <Suspense>
+              <Navbar />
+            </Suspense>
+            {children}
+            <Suspense>
+              <NavPending />
+            </Suspense>
+            <Suspense>
+              <Footer />
+            </Suspense>
+            <Suspense>
+              <FloatingCta />
+            </Suspense>
+            <Suspense>
+              <BottomBar />
+            </Suspense>
+            <TrackView />
+            <PageMotion />
+            <AutoGrow />
+          </SiteProvider>
         </LocaleProvider>
       </body>
     </html>

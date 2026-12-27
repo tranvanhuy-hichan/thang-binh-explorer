@@ -56,5 +56,13 @@ export const getSite = cache(async (): Promise<SiteData> => {
     else if (type === "image" && data.by) images[String(data.image)] = data as PhotoCredit;
   }
   const markers = await of<MapMarker>("marker");
-  return { communes: await listCommunes(), services: await listServices(), banners, texts, images, markers, hasAssistant: aiReady };
+  return {
+    communes: await listCommunes(),
+    services: await listServices(),
+    banners,
+    texts,
+    images,
+    markers,
+    hasAssistant: aiReady,
+  };
 });

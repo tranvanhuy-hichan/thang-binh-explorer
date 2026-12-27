@@ -30,12 +30,23 @@ export default function StoryDialog({ places, initial, className, children }: Pr
 
   return (
     <>
-      <button type="button" className={className} onClick={open}>{children}</button>
-      <dialog ref={dialog} className="pf pf-story cm-story" aria-label={t("Kể chuyện quê")} onClose={() => setIsOpen(false)}>
+      <button type="button" className={className} onClick={open}>
+        {children}
+      </button>
+      <dialog
+        ref={dialog}
+        className="pf pf-story cm-story"
+        aria-label={t("Kể chuyện quê")}
+        onClose={() => setIsOpen(false)}
+      >
         <header className="pf-head">
-          <span className="cm-ico" aria-hidden="true"><Icon size={22} /></span>
+          <span className="cm-ico" aria-hidden="true">
+            <Icon size={22} />
+          </span>
           <h2>{t("Kể chuyện quê")}</h2>
-          <button type="button" className="pf-x" aria-label={t("Đóng")} onClick={() => dialog.current?.close()}><X size={20} /></button>
+          <button type="button" className="pf-x" aria-label={t("Đóng")} onClick={() => dialog.current?.close()}>
+            <X size={20} />
+          </button>
         </header>
         {isOpen && <NoteForm places={places} initial={initial} />}
       </dialog>

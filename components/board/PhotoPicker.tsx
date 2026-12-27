@@ -36,7 +36,9 @@ export default function PhotoPicker({ image, onChange, onBusy }: Props) {
       {image && (
         <div className="pf-preview">
           <img src={image} alt={t("Ảnh kèm tin")} />
-          <button type="button" onClick={() => onChange("")}><Trash2 size={15} aria-hidden="true" /> {t("Bỏ ảnh")}</button>
+          <button type="button" onClick={() => onChange("")}>
+            <Trash2 size={15} aria-hidden="true" /> {t("Bỏ ảnh")}
+          </button>
         </div>
       )}
       {!image && (
@@ -63,7 +65,11 @@ export default function PhotoPicker({ image, onChange, onBusy }: Props) {
           {progress !== null && <b>{t("Đang tải ảnh {n}%", { n: progress })}</b>}
         </label>
       )}
-      {error && <p role="alert" className="error">{error}</p>}
+      {error && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

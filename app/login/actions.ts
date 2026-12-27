@@ -8,9 +8,10 @@ const h = (s: string) => createHash("sha256").update(s).digest();
 const eq = (a: string, b: string) => timingSafeEqual(h(a), h(b));
 export async function login(f: FormData): Promise<string> {
   if (!adminConfigured()) return "Chưa cấu hình tài khoản quản trị trong .env.local.";
-  if (limited("login:" + (await clientIp()), 6, 15 * 60_000))
-    return "Bạn thử quá nhiều lần. Vui lòng chờ 15 phút.";
-  const email = String(f.get("email") || "").trim().toLowerCase(),
+  if (limited("login:" + (await clientIp()), 6, 15 * 60_000)) return "Bạn thử quá nhiều lần. Vui lòng chờ 15 phút.";
+  const email = String(f.get("email") || "")
+      .trim()
+      .toLowerCase(),
     password = String(f.get("password") || "");
   // Luôn so sánh cả hai để thời gian phản hồi không lộ email nào đúng.
   const okEmail = eq(email, process.env.ADMIN_EMAIL!.toLowerCase()),

@@ -27,7 +27,8 @@ export function planTrip(places: Place[], { length, interests, commune }: PlanIn
     if (!left.length) break;
     // Phạt loại đã chọn nhiều để đa dạng hơn; chỉ một chỗ ăn mỗi buổi nếu người dùng không chỉ chọn ăn uống.
     const score = (p: Place) =>
-      distanceKm(at, p) + (used.get(p.category) ?? 0) * 6 +
+      distanceKm(at, p) +
+      (used.get(p.category) ?? 0) * 6 +
       (p.category === "food" && chosen.length > 1 && (used.get("food") ?? 0) >= (length === "day" ? 2 : 1) ? 100 : 0);
     const next = left.reduce((a, b) => (score(b) < score(a) ? b : a));
     out.push(next);

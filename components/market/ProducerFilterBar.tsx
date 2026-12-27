@@ -16,15 +16,34 @@ export default function ProducerFilterBar({ q, commune, category }: Props) {
     <Form action="/cho-que" scroll={false} className="mk-filter" key={[q, commune, category].join("|")}>
       <label className="mk-search">
         <Search size={16} aria-hidden="true" />
-        <input type="search" name="q" defaultValue={q} placeholder={t("Tìm món, tên hộ")} aria-label={t("Tìm món, tên hộ")} />
+        <input
+          type="search"
+          name="q"
+          defaultValue={q}
+          placeholder={t("Tìm món, tên hộ")}
+          aria-label={t("Tìm món, tên hộ")}
+        />
       </label>
       <select name="xa" defaultValue={commune} aria-label={t("Xã")} onChange={(event) => submit(event.target)}>
         <option value="">{t("Mọi xã")}</option>
-        {site.communes.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
+        {site.communes.map((c) => (
+          <option key={c.name} value={c.name}>
+            {c.name}
+          </option>
+        ))}
       </select>
-      <select name="loai" defaultValue={category} aria-label={t("Loại hàng")} onChange={(event) => submit(event.target)}>
+      <select
+        name="loai"
+        defaultValue={category}
+        aria-label={t("Loại hàng")}
+        onChange={(event) => submit(event.target)}
+      >
         <option value="">{t("Mọi loại hàng")}</option>
-        {Object.entries(producerKinds).map(([key, name]) => <option key={key} value={key}>{t(name)}</option>)}
+        {Object.entries(producerKinds).map(([key, name]) => (
+          <option key={key} value={key}>
+            {t(name)}
+          </option>
+        ))}
       </select>
     </Form>
   );

@@ -31,7 +31,12 @@ export const dynamic = "force-dynamic";
 
 export default async function Utilities() {
   const t = await getT();
-  const [weather, outages, offices, fuel] = await Promise.all([getWeather(), getOutages(), listOffices(), getFuelPrices()]);
+  const [weather, outages, offices, fuel] = await Promise.all([
+    getWeather(),
+    getOutages(),
+    listOffices(),
+    getFuelPrices(),
+  ]);
   const storm = await getStorm(weather);
   const isLoaded = outages.isFresh;
 
@@ -42,7 +47,15 @@ export default async function Utilities() {
         <h1 className="ut-title">{t("Tiện ích")}</h1>
         <UtilityTabs
           panels={{
-            "tong-quan": <Overview weather={weather} events={outages.events} isLoaded={isLoaded} fuel={fuel} stormLevel={storm.level} />,
+            "tong-quan": (
+              <Overview
+                weather={weather}
+                events={outages.events}
+                isLoaded={isLoaded}
+                fuel={fuel}
+                stormLevel={storm.level}
+              />
+            ),
             "bao-lu": <StormPanel storm={storm} />,
             "cup-dien": (
               <section className="ti-card">
@@ -74,8 +87,13 @@ export default async function Utilities() {
                 <div className="ti-links">
                   {serviceLinks.map(({ title, hint, href, Icon }) => (
                     <a key={href} href={href} target="_blank" rel="noopener noreferrer">
-                      <span aria-hidden="true"><Icon size={20} /></span>
-                      <div><b>{t(title)}</b><small>{t(hint)}</small></div>
+                      <span aria-hidden="true">
+                        <Icon size={20} />
+                      </span>
+                      <div>
+                        <b>{t(title)}</b>
+                        <small>{t(hint)}</small>
+                      </div>
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   ))}

@@ -21,12 +21,20 @@ export type RainDay = { date: string; rain: number; wind: number; level: Level }
 
 type Feature = {
   geometry: { coordinates: [number, number] };
-  properties: { eventname: string; iscurrent: string; todate: string; severitydata?: { severity?: number }; url?: { report?: string } };
+  properties: {
+    eventname: string;
+    iscurrent: string;
+    todate: string;
+    severitydata?: { severity?: number };
+    url?: { report?: string };
+  };
 };
 
 function distanceKm(lat: number, lng: number) {
   const rad = Math.PI / 180;
-  const a = Math.sin(((lat - center[0]) * rad) / 2) ** 2 + Math.cos(center[0] * rad) * Math.cos(lat * rad) * Math.sin(((lng - center[1]) * rad) / 2) ** 2;
+  const a =
+    Math.sin(((lat - center[0]) * rad) / 2) ** 2 +
+    Math.cos(center[0] * rad) * Math.cos(lat * rad) * Math.sin(((lng - center[1]) * rad) / 2) ** 2;
   return Math.round(12742 * Math.asin(Math.sqrt(a)));
 }
 
@@ -63,10 +71,13 @@ function dayLevel(rain: number, wind: number): Level {
 /** level null nghĩa là thiếu dữ liệu và phần lấy được cũng chưa thấy gì đáng lo. */
 export async function getStorm(weather: Weather | null) {
   const typhoons = await getTyphoons();
-  const days: RainDay[] = (weather?.days ?? []).slice(0, 5).map((day) => ({ date: day.date, rain: day.rain, wind: day.wind, level: dayLevel(day.rain, day.wind) }));
+  const days: RainDay[] = (weather?.days ?? [])
+    .slice(0, 5)
+    .map((day) => ({ date: day.date, rain: day.rain, wind: day.wind, level: dayLevel(day.rain, day.wind) }));
   let level: Level | null = typhoons && weather ? "none" : null;
   if (typhoons?.length || days.some((day) => day.level === "watch")) level = "watch";
-  if (typhoons?.some((typhoon) => typhoon.distance <= NEAR_KM) || days.some((day) => day.level === "danger")) level = "danger";
+  if (typhoons?.some((typhoon) => typhoon.distance <= NEAR_KM) || days.some((day) => day.level === "danger"))
+    level = "danger";
   return { level, typhoons, days };
 }
 

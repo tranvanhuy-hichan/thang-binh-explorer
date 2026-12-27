@@ -5,7 +5,8 @@ import { useLocale, useT } from "@/lib/i18n/client";
 
 /** Đọc thuyết minh bằng giọng máy có sẵn trên thiết bị (Web Speech API). */
 export default function Narration({ text }: { text: string }) {
-  const locale = useLocale(), t = useT();
+  const locale = useLocale(),
+    t = useT();
   const [supported, setSupported] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [note, setNote] = useState("");
@@ -38,7 +39,10 @@ export default function Narration({ text }: { text: string }) {
     setNote(voice ? "" : t("Thiết bị chưa có giọng đọc cho ngôn ngữ này."));
     if (!voice) return;
     // Chia câu vì một số trình duyệt ngắt đoạn đọc quá dài.
-    const parts = text.replace(/^## /gm, "").split(/(?<=[.!?…])\s+|\n+/).filter(Boolean);
+    const parts = text
+      .replace(/^## /gm, "")
+      .split(/(?<=[.!?…])\s+|\n+/)
+      .filter(Boolean);
     parts.forEach((part, i) => {
       const u = new SpeechSynthesisUtterance(part);
       u.lang = locale === "en" ? "en-US" : "vi-VN";
@@ -55,7 +59,9 @@ export default function Narration({ text }: { text: string }) {
       <button type="button" className="outline narrate" onClick={toggle} aria-pressed={playing}>
         {playing ? <Square size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
         <span className="nr-long">{playing ? t("Dừng đọc") : t("Nghe thuyết minh")}</span>
-        <span className="nr-short" aria-hidden="true">{playing ? t("Dừng") : t("Nghe")}</span>
+        <span className="nr-short" aria-hidden="true">
+          {playing ? t("Dừng") : t("Nghe")}
+        </span>
       </button>
       {note && <small role="status">{note}</small>}
     </>

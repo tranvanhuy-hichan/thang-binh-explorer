@@ -18,8 +18,7 @@ const ok = { ok: true, message: "" };
 export async function contribute(f: FormData): Promise<Result> {
   const t = await getT();
   if (val(f, "website_url")) return ok;
-  if (!connected)
-    return fail(t("Chưa kết nối cơ sở dữ liệu nên chưa thể nhận địa điểm."));
+  if (!connected) return fail(t("Chưa kết nối cơ sở dữ liệu nên chưa thể nhận địa điểm."));
   if (limited("place:" + (await clientIp()), 5, 60 * 60_000))
     return fail(t("Bạn gửi quá nhiều địa điểm. Vui lòng thử lại sau ít phút."));
   const text = (k: string) => val(f, k);
@@ -52,12 +51,8 @@ export async function contribute(f: FormData): Promise<Result> {
     !coordinates(lat, lng)
   )
     return fail(t("Kiểm tra thông tin bắt buộc và tọa độ."));
-  const root =
-    "https://res.cloudinary.com/" +
-    process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME +
-    "/image/upload/";
-  if (images.length > 3 || images.some((src) => !src.startsWith(root)))
-    return fail(t("Ảnh tải lên chưa hợp lệ."));
+  const root = "https://res.cloudinary.com/" + process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME + "/image/upload/";
+  if (images.length > 3 || images.some((src) => !src.startsWith(root))) return fail(t("Ảnh tải lên chưa hợp lệ."));
   try {
     await sql(
       `insert into thangbinh.places(name,category,short_description,description,address_new,commune_new,commune_old,lat,lng,images,contributor_name,contributor_note,price_range,opening_hours,status)
@@ -88,16 +83,11 @@ export async function contribute(f: FormData): Promise<Result> {
 export async function reportPlace(f: FormData): Promise<Result> {
   const t = await getT();
   if (val(f, "website_url")) return ok;
-  if (!connected)
-    return fail(t("Chưa kết nối cơ sở dữ liệu nên chưa thể nhận báo cáo."));
+  if (!connected) return fail(t("Chưa kết nối cơ sở dữ liệu nên chưa thể nhận báo cáo."));
   const place_id = val(f, "place_id"),
     details = val(f, "details"),
     report_type = val(f, "report_type") as Report["report_type"];
-  if (
-    !["closed", "wrong_address", "wrong_info", "spam"].includes(report_type) ||
-    !details ||
-    details.length > 4000
-  )
+  if (!["closed", "wrong_address", "wrong_info", "spam"].includes(report_type) || !details || details.length > 4000)
     return fail(t("Vui lòng chọn lý do và mô tả sai sót."));
   if (!isUUID(place_id)) return fail(t("Địa điểm không hợp lệ."));
   if (limited("report:" + (await clientIp()), 10, 60 * 60_000))
@@ -116,19 +106,30 @@ export async function reportPlace(f: FormData): Promise<Result> {
   return ok;
 }
 
-export async function submitNote(f:FormData):Promise<Result>{
- const t = await getT();
- if(val(f,"website_url"))return ok;
- if(!connected)return fail(t("Góc cộng đồng chưa kết nối kho dữ liệu. Nội dung của bạn vẫn ở trong biểu mẫu."));
- const author=val(f,"author"),body=val(f,"body"),place_id=val(f,"place_id");
- if(!author||author.length>80||body.length<10||body.length>1500||!place_id)return fail(t("Chọn địa điểm, nhập tên và viết chia sẻ từ 10 đến 1.500 ký tự."));
- if(!isUUID(place_id))return fail(t("Địa điểm không hợp lệ."));
- if(limited("note:"+(await clientIp()),10,60*60_000))return fail(t("Bạn gửi quá nhiều chia sẻ. Hãy thử lại sau ít phút."));
- let id="";
- try{const r=await sql<{id:string}>(`insert into thangbinh.community_notes(place_id,author,body) select $1::uuid,$2::text,$3::text where exists(select 1 from thangbinh.places where id=$1::uuid and status='approved') returning id`,[place_id,author,body]);
- id=r.rows[0]?.id??"";
- if(!r.rowCount)return fail(t("Địa điểm không tồn tại hoặc chưa được duyệt."));}
- catch{return fail(t("Kết nối bị gián đoạn. Hãy thử lại."));}
- after(()=>notify("💬 Chia sẻ chờ duyệt · "+author));
- after(()=>reviewPost("community_notes",id,body));return ok;
+export async function submitNote(f: FormData): Promise<Result> {
+  const t = await getT();
+  if (val(f, "website_url")) return ok;
+  if (!connected) return fail(t("Góc cộng đồng chưa kết nối kho dữ liệu. Nội dung của bạn vẫn ở trong biểu mẫu."));
+  const author = val(f, "author"),
+    body = val(f, "body"),
+    place_id = val(f, "place_id");
+  if (!author || author.length > 80 || body.length < 10 || body.length > 1500 || !place_id)
+    return fail(t("Chọn địa điểm, nhập tên và viết chia sẻ từ 10 đến 1.500 ký tự."));
+  if (!isUUID(place_id)) return fail(t("Địa điểm không hợp lệ."));
+  if (limited("note:" + (await clientIp()), 10, 60 * 60_000))
+    return fail(t("Bạn gửi quá nhiều chia sẻ. Hãy thử lại sau ít phút."));
+  let id = "";
+  try {
+    const r = await sql<{ id: string }>(
+      `insert into thangbinh.community_notes(place_id,author,body) select $1::uuid,$2::text,$3::text where exists(select 1 from thangbinh.places where id=$1::uuid and status='approved') returning id`,
+      [place_id, author, body],
+    );
+    id = r.rows[0]?.id ?? "";
+    if (!r.rowCount) return fail(t("Địa điểm không tồn tại hoặc chưa được duyệt."));
+  } catch {
+    return fail(t("Kết nối bị gián đoạn. Hãy thử lại."));
+  }
+  after(() => notify("💬 Chia sẻ chờ duyệt · " + author));
+  after(() => reviewPost("community_notes", id, body));
+  return ok;
 }

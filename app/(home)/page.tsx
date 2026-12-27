@@ -36,5 +36,16 @@ export default async function Page({
     listItineraries(),
   ]);
   const isStorm = await isStormOn();
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJsonLd }} />{isStorm && <StormAlert />}<HomeDiscovery summaries={shuffle(summaries)} itineraries={itineraries} all={shuffle(all)} festivals={festivals} /></>;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: websiteJsonLd }} />
+      {isStorm && <StormAlert />}
+      <HomeDiscovery
+        summaries={shuffle(summaries)}
+        itineraries={itineraries}
+        all={shuffle(all)}
+        festivals={festivals}
+      />
+    </>
+  );
 }

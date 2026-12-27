@@ -7,8 +7,12 @@ import "server-only";
 const BASE_URL = process.env.AI_BASE_URL || "https://openrouter.ai/api/v1";
 const API_KEY = process.env.AI_API_KEY || "";
 /** Thử lần lượt: mô hình miễn phí hay quá tải nên cần có dự phòng. */
-const MODELS = (process.env.AI_MODELS || "google/gemma-4-31b-it:free,z-ai/glm-5.3:free,nvidia/nemotron-3-ultra-550b-a55b:free")
-  .split(",").map((name) => name.trim()).filter(Boolean);
+const MODELS = (
+  process.env.AI_MODELS || "google/gemma-4-31b-it:free,z-ai/glm-5.3:free,nvidia/nemotron-3-ultra-550b-a55b:free"
+)
+  .split(",")
+  .map((name) => name.trim())
+  .filter(Boolean);
 const TIMEOUT_MS = 25_000;
 /** Quá mốc này thì không thử mô hình nữa, để hàm máy chủ không bị cắt giữa chừng. */
 const GIVE_UP_AFTER_MS = 30_000;
@@ -41,7 +45,10 @@ export async function askAI(messages: AiMessage[], maxTokens: number): Promise<s
         if (response.status === 401 || response.status === 403) return null;
         continue;
       }
-      const reply = (await response.json()) as { choices?: { message?: { content?: string } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } };
+      const reply = (await response.json()) as {
+        choices?: { message?: { content?: string } }[];
+        usage?: { prompt_tokens?: number; completion_tokens?: number };
+      };
       // Chỉ ghi số token để theo dõi hạn mức, không ghi nội dung.
       console.info("AI token", model, reply.usage?.prompt_tokens, "+", reply.usage?.completion_tokens);
       const text = reply.choices?.[0]?.message?.content?.trim();

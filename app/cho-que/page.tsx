@@ -55,19 +55,51 @@ export default async function Market({ searchParams }: { searchParams: Promise<P
         </div>
         {items.length === 0 && (
           <div className="cm-empty">
-            <p>{isFiltered ? t("Không có hộ nào khớp bộ lọc.") : t("Chưa có hộ nào. Bạn làm đặc sản hay trồng nông sản? Đăng hộ của mình.")}</p>
-            {isFiltered && <Link className="outline" href="/cho-que">{t("Xóa bộ lọc")}</Link>}
+            <p>
+              {isFiltered
+                ? t("Không có hộ nào khớp bộ lọc.")
+                : t("Chưa có hộ nào. Bạn làm đặc sản hay trồng nông sản? Đăng hộ của mình.")}
+            </p>
+            {isFiltered && (
+              <Link className="outline" href="/cho-que">
+                {t("Xóa bộ lọc")}
+              </Link>
+            )}
           </div>
         )}
-        {items.length > 0 && <ul className="mk-grid">{items.map((producer) => <ProducerCard key={producer.id} producer={producer} />)}</ul>}
+        {items.length > 0 && (
+          <ul className="mk-grid">
+            {items.map((producer) => (
+              <ProducerCard key={producer.id} producer={producer} />
+            ))}
+          </ul>
+        )}
         {pageCount > 1 && (
           <nav className="bt-pager mk-pager" aria-label={t("Phân trang")}>
-            {filter.page > 1 ? <Link href={hrefOf(filter, filter.page - 1)} aria-label={t("Trang trước")}><ChevronLeft size={16} /></Link> : <span />}
-            <span>{filter.page}/{pageCount}</span>
-            {filter.page < pageCount ? <Link href={hrefOf(filter, filter.page + 1)} aria-label={t("Trang sau")}><ChevronRight size={16} /></Link> : <span />}
+            {filter.page > 1 ? (
+              <Link href={hrefOf(filter, filter.page - 1)} aria-label={t("Trang trước")}>
+                <ChevronLeft size={16} />
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span>
+              {filter.page}/{pageCount}
+            </span>
+            {filter.page < pageCount ? (
+              <Link href={hrefOf(filter, filter.page + 1)} aria-label={t("Trang sau")}>
+                <ChevronRight size={16} />
+              </Link>
+            ) : (
+              <span />
+            )}
           </nav>
         )}
-        <p className="mk-note">{t("Trang chỉ giới thiệu, không bán hàng và không bảo đảm chất lượng. Muốn sửa hoặc gỡ hồ sơ, hãy nhắn quản trị viên.")}</p>
+        <p className="mk-note">
+          {t(
+            "Trang chỉ giới thiệu, không bán hàng và không bảo đảm chất lượng. Muốn sửa hoặc gỡ hồ sơ, hãy nhắn quản trị viên.",
+          )}
+        </p>
       </main>
     </>
   );

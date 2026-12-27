@@ -9,7 +9,14 @@ import { reviewPost } from "@/lib/ai-review";
 import { getT } from "@/lib/i18n/server";
 import { normalizePhone } from "@/lib/phone";
 import { isUploadedImage } from "@/lib/upload-url";
-import { ADDRESS_MAX, NAME_MAX, PRICE_MAX, PRODUCER_MAX_IMAGES, PRODUCTS_MAX, isProducerKind } from "@/lib/producer-kinds";
+import {
+  ADDRESS_MAX,
+  NAME_MAX,
+  PRICE_MAX,
+  PRODUCER_MAX_IMAGES,
+  PRODUCTS_MAX,
+  isProducerKind,
+} from "@/lib/producer-kinds";
 import type { Result } from "./actions";
 
 const HOUR = 60 * 60_000;
@@ -28,7 +35,8 @@ export async function submitProducer(form: FormData): Promise<Result> {
   if (!name || name.length > NAME_MAX) return fail(t("Nhập tên hộ."));
   if (!products || products.length > PRODUCTS_MAX) return fail(t("Ghi món bạn bán."));
   if (address.length > ADDRESS_MAX || price.length > PRICE_MAX) return fail(t("Nội dung quá dài."));
-  if (/https?:|www\./i.test([name, products, address, price].join(" "))) return fail(t("Tin không được chứa đường dẫn."));
+  if (/https?:|www\./i.test([name, products, address, price].join(" ")))
+    return fail(t("Tin không được chứa đường dẫn."));
 
   const category = value(form, "category");
   if (!isProducerKind(category)) return fail(t("Chọn loại hàng."));
@@ -43,7 +51,8 @@ export async function submitProducer(form: FormData): Promise<Result> {
   const images = form.getAll("image").map(String).filter(Boolean);
   if (images.length > PRODUCER_MAX_IMAGES || !images.every(isUploadedImage)) return fail(t("Ảnh tải lên chưa hợp lệ."));
 
-  if (limited("producer:" + (await clientIp()), 3, HOUR)) return fail(t("Bạn gửi quá nhiều tin. Vui lòng thử lại sau."));
+  if (limited("producer:" + (await clientIp()), 3, HOUR))
+    return fail(t("Bạn gửi quá nhiều tin. Vui lòng thử lại sau."));
 
   let id = "";
   try {

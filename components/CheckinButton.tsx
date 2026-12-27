@@ -3,15 +3,9 @@ import { useT } from "@/lib/i18n/client";
 import { CheckCircle2, CircleCheck } from "lucide-react";
 import { useVisitedPlaces } from "@/lib/visited";
 
-export default function CheckinButton({
-  id,
-  name,
-}: {
-  id: string;
-  name: string;
-}) {
+export default function CheckinButton({ id, name }: { id: string; name: string }) {
   const t = useT();
-  
+
   const { visited, toggleVisited } = useVisitedPlaces();
   const done = visited.includes(id);
 

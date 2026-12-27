@@ -5,7 +5,14 @@ import { submitProducer } from "@/app/producer-actions";
 import PhotoPicker from "@/components/board/PhotoPicker";
 import { useT } from "@/lib/i18n/client";
 import { useSite } from "@/lib/site-context";
-import { ADDRESS_MAX, NAME_MAX, PRICE_MAX, PRODUCER_MAX_IMAGES, PRODUCTS_MAX, producerKinds } from "@/lib/producer-kinds";
+import {
+  ADDRESS_MAX,
+  NAME_MAX,
+  PRICE_MAX,
+  PRODUCER_MAX_IMAGES,
+  PRODUCTS_MAX,
+  producerKinds,
+} from "@/lib/producer-kinds";
 
 export default function ProducerForm({ className }: { className: string }) {
   const t = useT();
@@ -53,19 +60,27 @@ export default function ProducerForm({ className }: { className: string }) {
 
   return (
     <>
-      <button type="button" className={className} onClick={open}><Store size={16} aria-hidden="true" /> {label}</button>
+      <button type="button" className={className} onClick={open}>
+        <Store size={16} aria-hidden="true" /> {label}
+      </button>
       <dialog ref={dialog} className="pf mk-form" aria-label={label} onClose={() => setIsOpen(false)}>
         <header className="pf-head">
-          <span className="cm-ico" aria-hidden="true"><Store size={22} /></span>
+          <span className="cm-ico" aria-hidden="true">
+            <Store size={22} />
+          </span>
           <h2>{label}</h2>
-          <button type="button" className="pf-x" aria-label={t("Đóng")} onClick={close}><X size={20} /></button>
+          <button type="button" className="pf-x" aria-label={t("Đóng")} onClick={close}>
+            <X size={20} />
+          </button>
         </header>
         {isOpen && isSent && (
           <div className="pf-done" role="status">
             <CheckCircle2 size={44} aria-hidden="true" />
             <h3>{t("Đã gửi hồ sơ")}</h3>
             <p>{t("Hồ sơ đang chờ duyệt, duyệt xong sẽ hiện ở Chợ quê.")}</p>
-            <button type="button" className="pf-send" onClick={close}>{t("Đóng")}</button>
+            <button type="button" className="pf-send" onClick={close}>
+              {t("Đóng")}
+            </button>
           </div>
         )}
         {isOpen && !isSent && (
@@ -82,21 +97,39 @@ export default function ProducerForm({ className }: { className: string }) {
               </label>
               <label className="pf-field">
                 <span>{t("Món bán")}</span>
-                <textarea name="products" required maxLength={PRODUCTS_MAX} rows={3} placeholder={t("Ví dụ: Bánh tráng nướng, bánh tráng cuốn, làm theo đặt hàng.")} />
+                <textarea
+                  name="products"
+                  required
+                  maxLength={PRODUCTS_MAX}
+                  rows={3}
+                  placeholder={t("Ví dụ: Bánh tráng nướng, bánh tráng cuốn, làm theo đặt hàng.")}
+                />
               </label>
               <div className="pf-row">
                 <label className="pf-field">
                   <span>{t("Loại hàng")}</span>
                   <select name="category" required defaultValue="">
-                    <option value="" disabled>{t("Chọn loại hàng")}</option>
-                    {Object.entries(producerKinds).map(([key, name]) => <option key={key} value={key}>{t(name)}</option>)}
+                    <option value="" disabled>
+                      {t("Chọn loại hàng")}
+                    </option>
+                    {Object.entries(producerKinds).map(([key, name]) => (
+                      <option key={key} value={key}>
+                        {t(name)}
+                      </option>
+                    ))}
                   </select>
                 </label>
                 <label className="pf-field">
                   <span>{t("Xã")}</span>
                   <select name="commune" required defaultValue="">
-                    <option value="" disabled>{t("Chọn xã")}</option>
-                    {site.communes.map((c) => <option key={c.name} value={c.name}>{c.name}</option>)}
+                    <option value="" disabled>
+                      {t("Chọn xã")}
+                    </option>
+                    {site.communes.map((c) => (
+                      <option key={c.name} value={c.name}>
+                        {c.name}
+                      </option>
+                    ))}
                   </select>
                 </label>
               </div>
@@ -115,17 +148,35 @@ export default function ProducerForm({ className }: { className: string }) {
                 </label>
               </div>
               {slots.map((image, index) => (
-                <PhotoPicker key={image || "new"} image={image} onChange={(url) => changeImage(index, url)} onBusy={setIsUploading} />
+                <PhotoPicker
+                  key={image || "new"}
+                  image={image}
+                  onChange={(url) => changeImage(index, url)}
+                  onBusy={setIsUploading}
+                />
               ))}
-              {images.map((image) => <input key={image} type="hidden" name="image" value={image} />)}
+              {images.map((image) => (
+                <input key={image} type="hidden" name="image" value={image} />
+              ))}
               <label className="mk-consent">
-                <input type="checkbox" name="consent" value="yes" required checked={isAgreed} onChange={(event) => setIsAgreed(event.target.checked)} />
+                <input
+                  type="checkbox"
+                  name="consent"
+                  value="yes"
+                  required
+                  checked={isAgreed}
+                  onChange={(event) => setIsAgreed(event.target.checked)}
+                />
                 <span>{t("Tôi đồng ý công khai tên hộ và số điện thoại trên trang.")}</span>
               </label>
               <input className="trap" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             </div>
             <footer className="pf-foot">
-              {message && <p role="alert" className="error">{message}</p>}
+              {message && (
+                <p role="alert" className="error">
+                  {message}
+                </p>
+              )}
               <button className="pf-send" disabled={!isAgreed || isSending || isUploading}>
                 <Send size={16} aria-hidden="true" /> {isSending ? t("Đang gửi…") : t("Gửi hồ sơ")}
               </button>

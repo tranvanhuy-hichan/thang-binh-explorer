@@ -21,7 +21,18 @@ export function skyOf(code: number) {
 export type Weather = {
   now: { temperature: number; feels: number; humidity: number; wind: number; code: number };
   hours: { time: string; temperature: number; rainChance: number; code: number }[];
-  days: { date: string; code: number; max: number; min: number; rain: number; rainChance: number; wind: number; sunrise: string; sunset: string; uv: number }[];
+  days: {
+    date: string;
+    code: number;
+    max: number;
+    min: number;
+    rain: number;
+    rainChance: number;
+    wind: number;
+    sunrise: string;
+    sunset: string;
+    uv: number;
+  }[];
 };
 
 export async function getWeather(): Promise<Weather | null> {
@@ -30,18 +41,25 @@ export async function getWeather(): Promise<Weather | null> {
     longitude: String(center[1]),
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
     hourly: "temperature_2m,precipitation_probability,weather_code",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max",
+    daily:
+      "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max",
     timezone: "Asia/Ho_Chi_Minh",
     forecast_days: "7",
   });
   try {
-    const response = await fetch(URL_BASE + "?" + params, { next: { revalidate: 900 }, signal: AbortSignal.timeout(6000) });
+    const response = await fetch(URL_BASE + "?" + params, {
+      next: { revalidate: 900 },
+      signal: AbortSignal.timeout(6000),
+    });
     if (!response.ok) return null;
     const data = await response.json();
     const { current, hourly, daily } = data;
     // Bắt đầu từ giờ hiện tại, ví dụ "2026-12-25T20".
     const thisHour = String(current.time).slice(0, 13);
-    const first = Math.max(0, hourly.time.findIndex((time: string) => time.startsWith(thisHour)));
+    const first = Math.max(
+      0,
+      hourly.time.findIndex((time: string) => time.startsWith(thisHour)),
+    );
     return {
       now: {
         temperature: Math.round(current.temperature_2m),
