@@ -3,7 +3,4 @@ node_modules/
 .env*
 !.env.example
 *.tsbuildinfo
-supabase/
-lib/supabase/
-app/api/notify/
 .next-test/

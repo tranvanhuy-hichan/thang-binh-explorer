@@ -4,7 +4,6 @@ const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
 
 const config = [
   {
-    // lib/supabase, app/api/notify, supabase: mã Supabase cũ chỉ còn trên máy, không nằm trong git.
     ignores: [
       ".next/**",
       ".next-test/**",
