@@ -1,7 +1,7 @@
 import { BadgeCheck, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
 import { photo } from "@/shared/lib/img";
-import type { Producer } from "@/modules/cho-que/producers";
+import type { Producer } from "@/modules/cho-que/queries";
 import { producerKinds } from "@/modules/cho-que/producer-kinds";
 
 export default async function ProducerCard({ producer }: { producer: Producer }) {

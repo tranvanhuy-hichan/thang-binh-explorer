@@ -1,5 +1,5 @@
 import "server-only";
-import { listPlaces } from "@/modules/dia-diem/places";
+import { listPlaces } from "@/modules/dia-diem/queries";
 import { listFestivals } from "@/modules/le-hoi/festivals";
 import { listItineraries } from "@/shared/content/content";
 import { listOffices } from "@/modules/cam-nang/guides";

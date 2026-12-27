@@ -1,7 +1,9 @@
 import "server-only";
 import { connected } from "@/shared/db/config";
-import { sql, publicRows, iso } from "@/shared/db/db";
+import { sql, publicRows, iso, isUUID } from "@/shared/db/db";
+import type { CommunityNote } from "@/shared/types/database";
 import { BOARD_PAGE_SIZE, type BoardKind, type BoardSide } from "./board-kinds";
+import type { NewNote, NewPost } from "./service";
 
 export type BoardPost = {
   id: string;
@@ -68,4 +70,51 @@ export async function isStormOn(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export async function publicNotes(placeId?: string): Promise<CommunityNote[]> {
+  if (!connected) return [];
+  if (placeId && !isUUID(placeId)) return [];
+  const r = await publicRows(
+    `select n.id,n.place_id,n.author,n.body,n.status,n.created_at from thangbinh.community_notes n join thangbinh.places p on p.id=n.place_id where n.status='approved' and p.status='approved'${placeId ? " and n.place_id=$1" : ""} order by n.created_at desc, n.id limit 40`,
+    placeId ? [placeId] : [],
+  );
+  return r.map((n) => ({ ...n, created_at: iso(n.created_at)! }));
+}
+
+export async function insertPost(post: NewPost): Promise<string> {
+  const saved = await sql<{ id: string }>(
+    `insert into thangbinh.board_posts(kind,side,body,author,phone,commune,image,lat,lng,travel_date,status,expires_at)
+     values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
+    [
+      post.kind,
+      post.side,
+      post.body,
+      post.author,
+      post.phone,
+      post.commune,
+      post.image,
+      post.lat,
+      post.lng,
+      post.travelDate,
+      post.status,
+      post.expiresAt,
+    ],
+  );
+  return saved.rows[0]?.id ?? "";
+}
+
+export async function countPostReport(postId: string): Promise<void> {
+  await sql("update thangbinh.board_posts set reports=reports+1 where id=$1 and status='approved'", [postId]);
+}
+
+/** Chỉ ghi khi địa điểm đã được duyệt. Trả null nếu không có địa điểm đó. */
+export async function insertNote(note: NewNote): Promise<string | null> {
+  const saved = await sql<{ id: string }>(
+    `insert into thangbinh.community_notes(place_id,author,body)
+     select $1::uuid,$2::text,$3::text where exists(select 1 from thangbinh.places where id=$1::uuid and status='approved')
+     returning id`,
+    [note.placeId, note.author, note.body],
+  );
+  return saved.rows[0]?.id ?? null;
 }

@@ -1,5 +1,5 @@
 import { getT } from "@/shared/i18n/server";
-import { listPlaces } from "@/modules/dia-diem/places";
+import { listPlaces } from "@/modules/dia-diem/queries";
 import { listSummaries } from "@/modules/cam-nang/guides";
 import Directory from "@/modules/dia-diem/components/directory";
 import { shuffle } from "@/shared/lib/shuffle";

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, Waves, Wind } from "lucide-react";
 import { getLocale, getT } from "@/shared/i18n/server";
-import { listFloods } from "@/modules/cong-dong/board";
+import { listFloods } from "@/modules/cong-dong/queries";
 import type { Storm } from "@/modules/tien-ich/storm";
 import StormStatus from "./StormStatus";
 

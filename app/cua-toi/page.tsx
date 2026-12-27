@@ -1,5 +1,5 @@
 import { getT } from "@/shared/i18n/server";
-import { listPlaces } from "@/modules/dia-diem/places";
+import { listPlaces } from "@/modules/dia-diem/queries";
 import MyList from "@/modules/ca-nhan/components/my-list";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {

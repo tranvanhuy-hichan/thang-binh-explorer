@@ -2,7 +2,7 @@
 import { useT } from "@/shared/i18n/client";
 import { useEffect, useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
-import { submitNote } from "@/modules/dia-diem/actions";
+import { submitNote } from "@/modules/cong-dong/actions";
 import type { Place } from "@/shared/types/database";
 export default function NoteForm({ places, initial }: { places: Pick<Place, "id" | "name">[]; initial?: string }) {
   const t = useT();

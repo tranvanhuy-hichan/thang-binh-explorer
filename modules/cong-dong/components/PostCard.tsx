@@ -1,7 +1,7 @@
 import { Phone } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
 import { ago } from "@/shared/lib/time";
-import type { BoardPost } from "@/modules/cong-dong/board";
+import type { BoardPost } from "@/modules/cong-dong/queries";
 import { boardKinds, boardSides } from "@/modules/cong-dong/board-kinds";
 import { boardIcons } from "@/modules/cong-dong/board-kinds.icons";
 import ReportPost from "./ReportPost";

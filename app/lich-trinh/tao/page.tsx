@@ -1,5 +1,5 @@
 import Crumbs from "@/shared/ui/Crumbs";
-import { listPlaces } from "@/modules/dia-diem/places";
+import { listPlaces } from "@/modules/dia-diem/queries";
 import { getT } from "@/shared/i18n/server";
 import PageHero from "@/shared/ui/PageHero";
 import Planner from "@/modules/lich-trinh/components/planner";

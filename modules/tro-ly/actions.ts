@@ -4,7 +4,7 @@ import { assistantContext } from "./assistant";
 import { normalize } from "@/shared/lib/geo";
 import { clientIp, limited } from "@/shared/lib/rate";
 import { getT } from "@/shared/i18n/server";
-import type { Result } from "@/modules/dia-diem/actions";
+import type { ActionResult as Result } from "@/shared/lib/form";
 
 export type ChatTurn = { role: "user" | "assistant"; text: string };
 

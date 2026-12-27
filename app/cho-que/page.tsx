@@ -7,7 +7,7 @@ import ProducerFilterBar from "@/modules/cho-que/components/ProducerFilterBar";
 import ProducerForm from "@/modules/cho-que/components/ProducerForm";
 import MarketHero from "@/modules/cho-que/components/MarketHero";
 import { getT } from "@/shared/i18n/server";
-import { listProducers, type ProducerFilter } from "@/modules/cho-que/producers";
+import { listProducers, type ProducerFilter } from "@/modules/cho-que/queries";
 import { PRODUCER_PAGE_SIZE, isProducerKind } from "@/modules/cho-que/producer-kinds";
 
 export const dynamic = "force-dynamic";

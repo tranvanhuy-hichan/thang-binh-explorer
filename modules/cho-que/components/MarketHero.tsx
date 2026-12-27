@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getT } from "@/shared/i18n/server";
 import { photo } from "@/shared/lib/img";
-import { listPlaces } from "@/modules/dia-diem/places";
+import { listPlaces } from "@/modules/dia-diem/queries";
 
 /** Đặc sản tiêu biểu đã có bài và ảnh thật trên trang: [mã địa điểm, tên ngắn, điểm giữ lại khi cắt ảnh]. Địa điểm bị gỡ thì ô ảnh tự ẩn. */
 const SPECIALTIES: [slug: string, label: string, crop?: string][] = [

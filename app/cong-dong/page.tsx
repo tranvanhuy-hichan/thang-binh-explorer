@@ -6,10 +6,10 @@ import PageHero from "@/shared/ui/PageHero";
 import Actions from "@/modules/cong-dong/components/Actions";
 import Board, { type BoardTab } from "@/modules/cong-dong/components/Board";
 import Emergency from "@/modules/cong-dong/components/Emergency";
-import { listPlaces } from "@/modules/dia-diem/places";
-import { publicNotes } from "@/modules/cong-dong/community";
+import { listPlaces } from "@/modules/dia-diem/queries";
+import { publicNotes } from "@/modules/cong-dong/queries";
 import { getSite } from "@/shared/content/content";
-import { isStormOn } from "@/modules/cong-dong/board";
+import { isStormOn } from "@/modules/cong-dong/queries";
 import { isBoardKind } from "@/modules/cong-dong/board-kinds";
 
 export const dynamic = "force-dynamic";

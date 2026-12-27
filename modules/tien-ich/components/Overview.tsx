@@ -11,7 +11,7 @@ import { EMERGENCY } from "@/shared/content/emergency";
 import { skyOf, type Weather } from "@/modules/tien-ich/weather";
 import { serviceLinks } from "@/modules/tien-ich/links";
 import type { Outage } from "@/modules/tien-ich/outage-format";
-import { listPosts } from "@/modules/cong-dong/board";
+import { listPosts } from "@/modules/cong-dong/queries";
 import { boardKinds } from "@/modules/cong-dong/board-kinds";
 
 const OUTAGES_SHOWN = 3;

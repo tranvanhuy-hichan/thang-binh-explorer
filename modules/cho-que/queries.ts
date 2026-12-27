@@ -3,6 +3,7 @@ import { connected } from "@/shared/db/config";
 import { sql } from "@/shared/db/db";
 import { normalize } from "@/shared/lib/geo";
 import { PRODUCER_PAGE_SIZE, type ProducerKind } from "./producer-kinds";
+import type { NewProducer } from "./service";
 
 export type Producer = {
   id: string;
@@ -42,4 +43,23 @@ export async function listProducers(filter: ProducerFilter): Promise<{ items: Pr
     [...params, PRODUCER_PAGE_SIZE, (filter.page - 1) * PRODUCER_PAGE_SIZE],
   );
   return { items: rows.rows, total: count.rows[0].total };
+}
+
+/** Hộ mới vào hàng chờ duyệt. Trả mã bản ghi; trùng số điện thoại thì cơ sở dữ liệu báo lỗi 23505. */
+export async function insertProducer(producer: NewProducer): Promise<string> {
+  const saved = await sql<{ id: string }>(
+    `insert into thangbinh.producers(name,products,category,commune,address,phone,price,images)
+     values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+    [
+      producer.name,
+      producer.products,
+      producer.category,
+      producer.commune,
+      producer.address,
+      producer.phone,
+      producer.price,
+      producer.images,
+    ],
+  );
+  return saved.rows[0].id;
 }

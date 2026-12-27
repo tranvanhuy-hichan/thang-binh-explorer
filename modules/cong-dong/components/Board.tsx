@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, PenLine, Plus, TriangleAlert } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
 import { ago } from "@/shared/lib/time";
-import { listFloods, listPosts } from "@/modules/cong-dong/board";
+import { listFloods, listPosts } from "@/modules/cong-dong/queries";
 import { BOARD_PAGE_SIZE, FLOOD_HOURS, boardKinds, type BoardKind } from "@/modules/cong-dong/board-kinds";
 import { boardIcons } from "@/modules/cong-dong/board-kinds.icons";
 import { FloodMap } from "@/modules/ban-do/components/MapWrapper";
