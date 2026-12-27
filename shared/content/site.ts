@@ -1,5 +1,5 @@
 import type { Commune } from "./communes";
-import type { Service } from "@/modules/cam-nang/offices";
+import type { Service } from "@/modules/cam-nang/models/offices";
 
 export type Banner = { name: string; image?: string; crop?: string; url?: string };
 export type PhotoCredit = { image: string; description: string; by: string; url: string };

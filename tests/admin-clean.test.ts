@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { clean, Invalid } from "@/modules/quan-tri/clean";
-import type { Field } from "@/modules/quan-tri/types";
+import { clean, Invalid } from "@/modules/quan-tri/models/clean";
+import type { Field } from "@/modules/quan-tri/models/types";
 
 const check = { allowed: (url: string) => url.startsWith("https://ok/") };
 

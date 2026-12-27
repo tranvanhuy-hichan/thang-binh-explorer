@@ -1,7 +1,7 @@
 import { getT } from "@/shared/i18n/server";
-import { listPlaces } from "@/modules/dia-diem/places";
-import { listSummaries } from "@/modules/cam-nang/guides";
-import Directory from "@/modules/dia-diem/components/directory";
+import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import { listSummaries } from "@/modules/cam-nang/models/guide.model";
+import Directory from "@/modules/dia-diem/views/directory";
 import { shuffle } from "@/shared/lib/shuffle";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {

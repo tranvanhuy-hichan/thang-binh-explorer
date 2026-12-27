@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { updateDiscovery } from "@/modules/dia-diem/discovery";
+import { updateDiscovery } from "@/modules/dia-diem/models/discovery";
 
 /**
  * Chữ trong ô tìm kiếm, ghi lên địa chỉ trang để chia sẻ được.

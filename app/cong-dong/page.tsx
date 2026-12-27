@@ -3,14 +3,14 @@ import { Plus } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
 import Crumbs from "@/shared/ui/Crumbs";
 import PageHero from "@/shared/ui/PageHero";
-import Actions from "@/modules/cong-dong/components/Actions";
-import Board, { type BoardTab } from "@/modules/cong-dong/components/Board";
-import Emergency from "@/modules/cong-dong/components/Emergency";
-import { listPlaces } from "@/modules/dia-diem/places";
-import { publicNotes } from "@/modules/cong-dong/community";
-import { getSite } from "@/shared/content/content";
-import { isStormOn } from "@/modules/cong-dong/board";
-import { isBoardKind } from "@/modules/cong-dong/board-kinds";
+import Actions from "@/modules/cong-dong/views/Actions";
+import Board, { type BoardTab } from "@/modules/cong-dong/views/Board";
+import Emergency from "@/modules/cong-dong/views/Emergency";
+import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import { publicNotes } from "@/modules/cong-dong/models/note.model";
+import { getSite } from "@/shared/content/content.model";
+import { isStormOn } from "@/modules/cong-dong/models/board.model";
+import { isBoardKind } from "@/modules/cong-dong/models/board-kinds";
 
 export const dynamic = "force-dynamic";
 

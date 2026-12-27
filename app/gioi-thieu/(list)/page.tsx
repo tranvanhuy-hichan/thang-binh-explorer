@@ -4,10 +4,10 @@ import HeroImg from "@/shared/ui/HeroImg";
 import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import CountUp from "@/modules/gioi-thieu/components/CountUp";
-import PeopleGrid from "@/modules/gioi-thieu/components/PeopleGrid";
+import CountUp from "@/modules/gioi-thieu/views/CountUp";
+import PeopleGrid from "@/modules/gioi-thieu/views/PeopleGrid";
 import { SITE_URL } from "@/shared/lib/site-url";
-import ThangBinhQuiz from "@/modules/gioi-thieu/components/ThangBinhQuiz";
+import ThangBinhQuiz from "@/modules/gioi-thieu/views/ThangBinhQuiz";
 import {
   getPerson,
   getSite,
@@ -16,7 +16,7 @@ import {
   listPeople,
   listQuiz,
   listTimeline,
-} from "@/shared/content/content";
+} from "@/shared/content/content.model";
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ nguoi?: string }> }) {
   const t = await getT();
   const slug = (await searchParams).nguoi;

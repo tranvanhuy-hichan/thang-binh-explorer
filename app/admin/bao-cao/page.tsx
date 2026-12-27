@@ -1,9 +1,9 @@
-import Empty from "@/modules/quan-tri/components/empty";
+import Empty from "@/modules/quan-tri/views/empty";
 import Link from "next/link";
 import { sql, iso } from "@/shared/db/db";
 import { ago } from "@/shared/lib/time";
-import { requireAdmin } from "@/modules/quan-tri/require";
-import ModerateButtons from "@/modules/quan-tri/components/moderate-buttons";
+import { requireAdmin } from "@/modules/quan-tri/auth/require";
+import ModerateButtons from "@/modules/quan-tri/views/moderate-buttons";
 import Paged from "@/shared/ui/Paged";
 
 export const dynamic = "force-dynamic";

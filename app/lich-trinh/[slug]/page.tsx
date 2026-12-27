@@ -4,13 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import ShareLink from "@/shared/ui/share-link";
-import SaveTripButton from "@/modules/lich-trinh/components/SaveTripButton";
-import OfflineSave from "@/modules/lich-trinh/components/OfflineSave";
-import { TripMap } from "@/modules/ban-do/components/MapWrapper";
-import PlacePhoto from "@/modules/dia-diem/components/PlacePhoto";
-import { listPlaces } from "@/modules/dia-diem/places";
-import { availableTrips } from "@/modules/lich-trinh/itineraries";
-import { listItineraries } from "@/shared/content/content";
+import SaveTripButton from "@/modules/lich-trinh/views/SaveTripButton";
+import OfflineSave from "@/modules/lich-trinh/views/OfflineSave";
+import { TripMap } from "@/modules/ban-do/views/MapWrapper";
+import PlacePhoto from "@/modules/dia-diem/views/PlacePhoto";
+import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import { availableTrips } from "@/modules/lich-trinh/models/itineraries";
+import { listItineraries } from "@/shared/content/content.model";
 
 export const dynamic = "force-dynamic";
 

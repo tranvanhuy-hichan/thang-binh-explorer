@@ -1,12 +1,12 @@
-import { listSummaries } from "@/modules/cam-nang/guides";
+import { listSummaries } from "@/modules/cam-nang/models/guide.model";
 import { redirect } from "next/navigation";
 import { shuffle } from "@/shared/lib/shuffle";
-import { listPlaces } from "@/modules/dia-diem/places";
-import { listFestivals } from "@/modules/le-hoi/festivals";
-import { listItineraries } from "@/shared/content/content";
-import { isStormOn } from "@/modules/cong-dong/board";
-import StormAlert from "@/modules/trang-chu/components/StormAlert";
-import HomeDiscovery from "@/modules/trang-chu/components/home-discovery";
+import { listPlaces } from "@/modules/dia-diem/models/place.model";
+import { listFestivals } from "@/modules/le-hoi/models/festival.model";
+import { listItineraries } from "@/shared/content/content.model";
+import { isStormOn } from "@/modules/cong-dong/models/board.model";
+import StormAlert from "@/modules/trang-chu/views/StormAlert";
+import HomeDiscovery from "@/modules/trang-chu/views/home-discovery";
 import { SITE_URL } from "@/shared/lib/site-url";
 export const dynamic = "force-dynamic";
 /** Tên trang hiện trên kết quả Google; thiếu thì Google lấy tạm "Vercel" theo tên miền. */

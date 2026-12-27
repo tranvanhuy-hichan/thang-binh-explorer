@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ADMIN_COOKIE, verifySession } from "@/modules/quan-tri/session";
+import { ADMIN_COOKIE, verifySession } from "@/modules/quan-tri/auth/session";
 import { LANG_COOKIE } from "@/shared/i18n";
 
 export async function middleware(req: NextRequest) {

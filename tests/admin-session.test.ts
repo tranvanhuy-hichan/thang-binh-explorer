@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { signSession, verifySession } from "@/modules/quan-tri/session";
+import { signSession, verifySession } from "@/modules/quan-tri/auth/session";
 
 beforeEach(() => {
   vi.stubEnv("ADMIN_EMAIL", "admin@example.com");

@@ -1,5 +1,5 @@
-import { getFestival } from "@/modules/le-hoi/festivals";
-import { nextOccurrence } from "@/modules/le-hoi/events";
+import { getFestival } from "@/modules/le-hoi/models/festival.model";
+import { nextOccurrence } from "@/modules/le-hoi/models/events";
 
 const esc = (s: string) =>
   s
