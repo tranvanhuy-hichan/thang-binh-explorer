@@ -33,88 +33,26 @@ Khoảng 21.000 dòng, Next.js 15 (App Router), PostgreSQL với SQL viết tay.
 - `lib/db.ts` và ba script trong `scripts/` đặt `rejectUnauthorized: false`: kết nối database có mã hóa nhưng không xác minh máy chủ.
 - Giới hạn tần suất lưu trong bộ nhớ. Trên Vercel mỗi tiến trình đếm riêng nên gần như không chặn được spam. README đã ghi hạn chế này.
 
-## Cấu trúc đích
+## Tiến độ (27/12/2026)
 
-Giữ Next.js và cách đặt `app/`, không chuyển sang `src/`. Chỉ tách tầng trong `lib/`:
+Cấu trúc và quy ước hiện hành ghi ở README, mục "Cấu trúc thư mục". Bảng "Cần xử lý" ở trên là hiện trạng **trước** khi sửa.
 
-```text
-app/                 nhận dữ liệu, trả kết quả (trang, server action, route)
-lib/
-  places/            place.service.ts, place.repository.ts, place.types.ts
-  board/             như trên
-  producers/
-  suggestions/
-  admin/
-  utilities/         thời tiết, giá xăng, tỷ giá, bão
-  common/            db, rate-limit, cloudinary, text, time
-components/
-  layout/            Navbar, Footer, BottomBar, Splash
-  places/            thẻ, ảnh, danh sách địa điểm
-  community/         chia sẻ, câu đố, người Thăng Bình
-  board/  map/  market/  utilities/     (đã có)
-```
+Đã làm:
 
-Quy ước:
+- [x] Lint, Prettier, Vitest (50 test), CI cho trang web.
+- [x] Gom code theo module, dùng chung để ở `shared/`.
+- [x] Tách nghiệp vụ, SQL và server action. Không còn SQL trong `app/`.
+- [x] Tách các màn hình lớn thành hook và component.
+- [x] Dời thư mục Supabase cũ ra `~/Data/Backups/`, xóa file không dùng.
 
-1. Action chỉ đọc `FormData`, gọi service, trả `{ ok, message }`.
-2. Service chứa quy tắc nghiệp vụ, không biết `FormData` hay `headers`.
-3. Chỉ repository được viết SQL.
-4. Một file khoảng 250 dòng, một hàm khoảng 40 dòng trở xuống.
-5. Tên file mới dùng kebab-case trong `lib/`, PascalCase cho component.
+Còn lại:
 
-## Các giai đoạn
-
-Mỗi giai đoạn là vài commit nhỏ, xong phải qua `typecheck` và `build`. Không đổi giao diện hay hành vi, trừ giai đoạn 5.
-
-### 1. Lưới an toàn (làm trước tiên)
-
-- [ ] Thêm Prettier và ESLint (`eslint-config-next`), script `lint`, `format`.
-- [ ] Thêm Vitest, test cho hàm thuần: `lunar`, `geo`, `time`, `phone`, `merge`, `discovery`, `planner`, `outage-format`, `admin/clean`, `admin-session`.
-- [ ] CI chạy `lint`, `typecheck`, `test`, `build` cho mỗi push và pull request.
-
-Xong khi: CI xanh trên `main`.
-
-### 2. Dọn dẹp
-
-- [ ] Định dạng toàn bộ mã trong **một commit riêng**, không lẫn thay đổi logic.
-- [ ] Xóa ba biến thừa, bật `noUnusedLocals`.
-- [ ] Xóa thư mục Supabase cũ trên máy và các dòng liên quan trong `.gitignore`, `tsconfig.json`.
-- [ ] Đặt tên rõ cho biến một chữ cái ở các file viết dồn.
-
-Xong khi: không còn dòng nào dồn nhiều lệnh.
-
-### 3. Tách tầng, từng module một
-
-Thứ tự: `producers` (nhỏ, làm mẫu), `suggestions`, `board`, `places` và `actions.ts`, cuối cùng `resource-actions.ts`.
-
-- [ ] Chuyển SQL vào repository, quy tắc vào service.
-- [ ] Gộp giới hạn tần suất về một chỗ; dùng `lib/upload-url.ts` để kiểm tra địa chỉ ảnh.
-- [ ] Chuyển SQL của các trang `app/admin/` vào repository.
-- [ ] Viết test cho service trước khi chuyển `resource-actions.ts`.
-
-Xong khi: không còn `sql(` trong `app/`.
-
-### 4. Tách file lớn và gom component
-
-- [ ] `ExplorerClient.tsx`: bộ lọc, danh sách, bảng chi tiết, hook trạng thái.
-- [ ] `dong-gop/page.tsx`: từng phần của biểu mẫu, hook tải ảnh.
-- [ ] `ThangBinhMap.tsx`, `resource-form.tsx`: tách theo lớp bản đồ, theo loại ô nhập.
-- [ ] Xếp `components/` theo nhóm ở trên.
-
-Xong khi: kiểm tra tay bản đồ, đóng góp, quản trị ở 360px và 1440px.
-
-### 5. Bảo mật và dữ liệu
-
-- [ ] Bật xác minh chứng chỉ database (nạp CA của nhà cung cấp).
-- [ ] Chuyển giới hạn tần suất sang bảng trong PostgreSQL.
+- [ ] Xác minh chứng chỉ database (nạp CA của nhà cung cấp) thay cho `rejectUnauthorized: false`.
+- [ ] Chuyển giới hạn tần suất sang bảng PostgreSQL.
 - [ ] Thêm bảng ghi migration đã chạy. Sao lưu database trước khi áp dụng.
-
-### 6. CSS (làm dần, sau cùng)
-
-- [ ] Gom biến màu, khoảng cách về một file.
-- [ ] Mỗi lần sửa một trang thì chuyển CSS của trang đó sang CSS Module và xóa phần cũ.
-
-Không viết lại toàn bộ CSS một lần: rủi ro vỡ giao diện cao, khó phát hiện.
+- [ ] CSS: còn là các file toàn cục trong `app/`. Chuyển dần sang CSS Module khi sửa từng trang.
+- [ ] `shared/ui/Skeleton.tsx`, `OfficeLayer.tsx`, `shared/i18n/dict.ts` còn dài; đặt lại tên biến ngắn ở các file chưa đụng tới.
+- [ ] Test end-to-end cho gửi biểu mẫu và quản trị.
 
 ## Bảo trì định kỳ
 

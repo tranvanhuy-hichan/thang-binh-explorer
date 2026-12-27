@@ -95,15 +95,28 @@ Mọi nội dung (địa điểm, cẩm nang, lễ hội, cơ quan) nằm trong 
 ## Cấu trúc thư mục
 
 ```
-app/            Trang và server actions (kham-pha, dia-diem, ban-do, le-hoi, lich-trinh, tien-ich, cong-dong, admin, api)
-components/     Giao diện, bản đồ (components/map), hiệu ứng cuộn
-lib/            Truy cập DB, khai báo trang quản trị (lib/admin), thời gian, giới hạn tần suất
-db/             schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
-scripts/        apply-schema, migrate, import-english
-mobile/         Ứng dụng Android và iOS (Capacitor), xem mobile/README.md
-public/         GeoJSON ranh giới xã, biểu tượng ứng dụng
-docs/           Ảnh chụp màn hình
+app/        Đường dẫn của trang: lấy dữ liệu rồi ghép component, không viết SQL
+modules/    Mỗi chức năng một thư mục (dia-diem, ban-do, cho-que, cong-dong, quan-tri…)
+shared/     Phần từ hai module trở lên cùng dùng: db, i18n, layout, ui, lib, content
+db/         schema.sql, migrations (chỉ cấu trúc, không chứa dữ liệu)
+scripts/    apply-schema, migrate, import-english
+tests/      Test cho quy tắc nghiệp vụ và hàm thuần
+mobile/     Ứng dụng Android và iOS (Capacitor), xem mobile/README.md
+public/     GeoJSON ranh giới xã, biểu tượng ứng dụng
+docs/       Kế hoạch và ảnh chụp màn hình
 ```
+
+Trong một module:
+
+| File hoặc thư mục | Làm gì | Không làm |
+| --- | --- | --- |
+| `components/` | Hiển thị | SQL, quy tắc nghiệp vụ |
+| `hooks/` | Trạng thái và thao tác của màn hình | Vẽ giao diện |
+| `actions.ts` | Server action: nhận biểu mẫu, chống spam, trả thông báo | SQL |
+| `service.ts` | Quy tắc nghiệp vụ | Đọc `headers`, viết SQL |
+| `queries.ts` | SQL | Quyết định nghiệp vụ |
+
+Module chỉ cần những file nó thật sự dùng. Chạy `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` trước khi đẩy lên.
 
 ## Dữ liệu và giấy phép
 
