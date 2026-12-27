@@ -1,6 +1,7 @@
 "use client";
 import { TileLayer } from "react-leaflet";
 import { preconnect } from "react-dom";
+import L from "leaflet";
 import VectorRoads, { VECTOR_ROADS_ZOOM } from "./VectorRoads";
 
 export type BaseKey = "outdoors" | "satellite";
@@ -39,6 +40,17 @@ const LOCAL_AREA: [[number, number], [number, number]] = [
 ];
 const LOCAL_STREETS_ZOOM = 15;
 
+/*
+ * Màn hình mật độ cao: detectRetina lấy ảnh sâu hơn một mức cho nét. Leaflet tự trừ 1 vào maxZoom
+ * nhưng không trừ maxNativeZoom, nên phải bù cả hai để không xin quá mức nguồn ảnh có.
+ */
+const RETINA_STEP = L.Browser.retina ? 1 : 0;
+const sharpZoom = (maxZoom: number, maxNativeZoom: number) => ({
+  detectRetina: true,
+  maxZoom: maxZoom + RETINA_STEP,
+  maxNativeZoom: maxNativeZoom - RETINA_STEP,
+});
+
 export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; roads?: boolean }) {
   const layer = LAYERS[style];
   preconnect(ESRI_HOST, { crossOrigin: "anonymous" });
@@ -51,8 +63,7 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
         keepBuffer={4}
         updateWhenZooming={false}
         updateInterval={120}
-        maxZoom={19}
-        maxNativeZoom={layer.maxNativeZoom}
+        {...sharpZoom(19, layer.maxNativeZoom)}
         url={layer.url}
         attribution="Tiles © Esri"
       />
@@ -65,7 +76,7 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
             zIndex={2}
             updateWhenZooming={false}
             // Trừ nửa mức: tắt đúng lúc lớp phóng gần bật (Leaflet làm tròn mức phóng), không hở khoảng nào.
-            maxZoom={(style === "satellite" ? VECTOR_ROADS_ZOOM : LOCAL_STREETS_ZOOM) - 0.5}
+            {...sharpZoom((style === "satellite" ? VECTOR_ROADS_ZOOM : LOCAL_STREETS_ZOOM) - 0.5, 19)}
             opacity={0.85}
           />
           {style === "satellite" && <VectorRoads />}
@@ -77,7 +88,7 @@ export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; ro
               zIndex={3}
               updateWhenZooming={false}
               minZoom={LOCAL_STREETS_ZOOM}
-              maxZoom={19}
+              {...sharpZoom(19, 19)}
               attribution="© OpenStreetMap"
             />
           )}
