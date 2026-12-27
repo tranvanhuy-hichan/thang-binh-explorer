@@ -1,44 +1,33 @@
 "use client";
+import { useCallback, useState } from "react";
 import { TileLayer } from "react-leaflet";
 import { preconnect } from "react-dom";
 import L from "leaflet";
 import VectorRoads, { VECTOR_ROADS_ZOOM } from "./VectorRoads";
+import VectorBase from "./VectorBase";
 
 export type BaseKey = "outdoors" | "satellite";
-/** Ảnh xem trước: một ô của chính nền đó, ở khu Hà Lam. */
-const preview = (layer: string) =>
-  `https://server.arcgisonline.com/ArcGIS/rest/services/${layer}/MapServer/tile/14/7466/13123`;
+/** Ảnh xem trước nền vệ tinh: một ô của chính nền đó, ở khu Hà Lam. */
+const SATELLITE_PREVIEW =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/14/7466/13123";
 export const baseStyles: { key: BaseKey; label: string; preview: string }[] = [
-  { key: "outdoors", label: "Địa hình", preview: preview("World_Topo_Map") },
-  { key: "satellite", label: "Vệ tinh", preview: preview("World_Imagery") },
+  { key: "outdoors", label: "Địa hình", preview: "/images/basemap-outdoors.png" },
+  { key: "satellite", label: "Vệ tinh", preview: SATELLITE_PREVIEW },
 ];
 
 /*
- * Chỉ dùng nền của ESRI: bản đồ phố của OpenStreetMap và Mapbox ghi tên đơn vị hành chính
- * Trung Quốc đặt ở Hoàng Sa, Trường Sa.
+ * Nền ảnh dùng ESRI, nền địa hình dùng vector đã lọc chữ (xem vector-style.ts): bản đồ phố dựng
+ * sẵn của OpenStreetMap và Mapbox ghi tên đơn vị hành chính Trung Quốc đặt ở Hoàng Sa, Trường Sa.
  */
 const ESRI_HOST = "https://server.arcgisonline.com";
 const ESRI = ESRI_HOST + "/ArcGIS/rest/services/";
 const tiles = (layer: string) => ESRI + layer + "/MapServer/tile/{z}/{y}/{x}";
+/** Nền địa hình dạng ảnh, chỉ dùng khi không vẽ được nền vector. */
+const TOPO_MAX_NATIVE_ZOOM = 17;
 /** Mức sâu nhất ESRI còn có ảnh ở vùng này. Sâu hơn thì họ trả ô "Map data not yet available". */
-const LAYERS: Record<BaseKey, { url: string; maxNativeZoom: number }> = {
-  outdoors: { url: tiles("World_Topo_Map"), maxNativeZoom: 17 },
-  satellite: { url: tiles("World_Imagery"), maxNativeZoom: 18 },
-};
+const SATELLITE_MAX_NATIVE_ZOOM = 18;
 /** Lớp đường trong suốt. Chỉ dùng ở mức xa, đúng độ phân giải gốc để không mờ. */
 const ROADS_URL = tiles("Reference/World_Transportation");
-
-/*
- * Đường của nền địa hình ESRI mờ và lệch, nên khi phóng gần quanh Thăng Bình thì lấy ảnh đường của
- * OpenStreetMap (máy chủ của cộng đồng Đức). Chỉ giới hạn trong đất liền quanh đây: ngoài biển
- * đảo nguồn này ghi tên Trung Quốc đặt.
- */
-const LOCAL_STREETS_URL = "https://tile.openstreetmap.de/{z}/{x}/{y}.png";
-const LOCAL_AREA: [[number, number], [number, number]] = [
-  [15.3, 107.9],
-  [16.1, 108.75],
-];
-const LOCAL_STREETS_ZOOM = 15;
 
 /*
  * Màn hình mật độ cao: detectRetina lấy ảnh sâu hơn một mức cho nét. Leaflet tự trừ 1 vào maxZoom
@@ -52,46 +41,51 @@ const sharpZoom = (maxZoom: number, maxNativeZoom: number) => ({
 });
 
 export function Base({ style = "outdoors", roads = true }: { style?: BaseKey; roads?: boolean }) {
-  const layer = LAYERS[style];
+  if (style === "outdoors") return <Outdoors />;
+  return <Satellite roads={roads} />;
+}
+
+/** Nền vector; máy không vẽ được hoặc nguồn lỗi thì quay về nền ảnh. */
+function Outdoors() {
+  const [hasFailed, setHasFailed] = useState(false);
+  const fail = useCallback(() => setHasFailed(true), []);
+  if (!hasFailed) return <VectorBase onFail={fail} />;
+  return (
+    <TileLayer
+      crossOrigin="anonymous"
+      {...sharpZoom(19, TOPO_MAX_NATIVE_ZOOM)}
+      url={tiles("World_Topo_Map")}
+      attribution="Tiles © Esri"
+    />
+  );
+}
+
+function Satellite({ roads }: { roads: boolean }) {
   preconnect(ESRI_HOST, { crossOrigin: "anonymous" });
   return (
     <>
       <TileLayer
         crossOrigin="anonymous"
-        key={style}
         zIndex={1}
         keepBuffer={4}
         updateWhenZooming={false}
         updateInterval={120}
-        {...sharpZoom(19, layer.maxNativeZoom)}
-        url={layer.url}
+        {...sharpZoom(19, SATELLITE_MAX_NATIVE_ZOOM)}
+        url={tiles("World_Imagery")}
         attribution="Tiles © Esri"
       />
       {roads && (
         <>
           <TileLayer
             crossOrigin="anonymous"
-            key={"roads-" + style}
             url={ROADS_URL}
             zIndex={2}
             updateWhenZooming={false}
-            // Trừ nửa mức: tắt đúng lúc lớp phóng gần bật (Leaflet làm tròn mức phóng), không hở khoảng nào.
-            {...sharpZoom((style === "satellite" ? VECTOR_ROADS_ZOOM : LOCAL_STREETS_ZOOM) - 0.5, 19)}
+            // Trừ nửa mức: tắt đúng lúc lớp vector bật (Leaflet làm tròn mức phóng), không hở khoảng nào.
+            {...sharpZoom(VECTOR_ROADS_ZOOM - 0.5, 19)}
             opacity={0.85}
           />
-          {style === "satellite" && <VectorRoads />}
-          {style === "outdoors" && (
-            <TileLayer
-              crossOrigin="anonymous"
-              url={LOCAL_STREETS_URL}
-              bounds={LOCAL_AREA}
-              zIndex={3}
-              updateWhenZooming={false}
-              minZoom={LOCAL_STREETS_ZOOM}
-              {...sharpZoom(19, 19)}
-              attribution="© OpenStreetMap"
-            />
-          )}
+          <VectorRoads />
         </>
       )}
     </>

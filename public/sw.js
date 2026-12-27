@@ -7,8 +7,10 @@ const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 
 // Ô nền bản đồ đã xem. Tên không theo phiên bản nên cập nhật trang không xóa mất.
 const TILE_CACHE = "thang-binh-tiles";
-const TILE_HOSTS = ["server.arcgisonline.com", "tile.openstreetmap.de"];
-// Khoảng 20 KB một ô, tức tối đa chừng 16 MB.
+const TILE_HOSTS = ["server.arcgisonline.com"];
+// Nền vector gồm kiểu nền, ô dữ liệu, phông chữ; thư viện tải bằng fetch nên không xét loại yêu cầu.
+const VECTOR_HOST = "tiles.openfreemap.org";
+// Ô ảnh khoảng 20 KB, ô vector lớn hơn.
 const TILE_LIMIT = 800;
 
 /** Cache giữ thứ tự ghi, nên xóa từ đầu là xóa các ô cũ nhất. */
@@ -71,7 +73,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (TILE_HOSTS.includes(url.hostname) && request.destination === "image") {
+  const isImageTile = TILE_HOSTS.includes(url.hostname) && request.destination === "image";
+  if (isImageTile || url.hostname === VECTOR_HOST) {
     event.respondWith(respondTile(event));
     return;
   }
