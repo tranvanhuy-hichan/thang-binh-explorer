@@ -54,6 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: t("Thăng Bình Quê Tôi"),
   description: t("Bản đồ du lịch, ẩm thực và di sản Thăng Bình, Đà Nẵng."),
   applicationName: "Thăng Bình Quê Tôi",
+  openGraph: { siteName: "Thăng Bình Quê Tôi", type: "website" },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
