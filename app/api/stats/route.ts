@@ -1,4 +1,5 @@
-import { sql, isUUID } from "@/shared/db/db";
+import { isUUID } from "@/shared/db/db";
+import { countEvent } from "@/shared/db/stats";
 import { connected } from "@/shared/db/config";
 import { clientIp, limited } from "@/shared/lib/rate";
 
@@ -17,11 +18,7 @@ export async function POST(req: Request) {
     const { kind, ref } = JSON.parse(raw) as { kind?: string; ref?: string };
     if (typeof kind !== "string" || typeof ref !== "string") return done();
     if (kind === "view" ? !PUBLIC_PATH.test(ref) : !actions.has(kind) || !isUUID(ref)) return done();
-    await sql(
-      `insert into thangbinh.stats_daily(day,kind,ref,count) values((now() at time zone 'Asia/Ho_Chi_Minh')::date,$1,$2,1)
-       on conflict(day,kind,ref) do update set count=thangbinh.stats_daily.count+1`,
-      [kind, ref],
-    );
+    await countEvent(kind, ref);
   } catch {}
   return done();
 }

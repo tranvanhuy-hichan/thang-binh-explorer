@@ -1,6 +1,6 @@
 import { getT } from "@/shared/i18n/server";
 import { listPlaces } from "@/modules/dia-diem/queries";
-import { listSummaries } from "@/modules/cam-nang/guides";
+import { listSummaries } from "@/modules/cam-nang/queries";
 import Directory from "@/modules/dia-diem/components/directory";
 import { shuffle } from "@/shared/lib/shuffle";
 export const dynamic = "force-dynamic";

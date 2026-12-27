@@ -3,7 +3,7 @@ import { listPlaces } from "@/modules/dia-diem/queries";
 import { getT } from "@/shared/i18n/server";
 import PageHero from "@/shared/ui/PageHero";
 import NearMe from "@/modules/dia-diem/components/near-me";
-import { getSite } from "@/shared/content/content";
+import { getSite } from "@/shared/content/queries";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {

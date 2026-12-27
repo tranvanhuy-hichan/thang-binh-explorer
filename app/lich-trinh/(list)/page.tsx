@@ -5,7 +5,7 @@ import { getT } from "@/shared/i18n/server";
 import { listPlaces } from "@/modules/dia-diem/queries";
 import TripCards from "@/modules/lich-trinh/components/trip-cards";
 import PageHero from "@/shared/ui/PageHero";
-import { getSite, listItineraries } from "@/shared/content/content";
+import { getSite, listItineraries } from "@/shared/content/queries";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

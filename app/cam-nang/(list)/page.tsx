@@ -3,8 +3,8 @@ import { getT } from "@/shared/i18n/server";
 import Link from "next/link";
 import PageHero from "@/shared/ui/PageHero";
 import GuideGrid from "@/modules/cam-nang/components/guide-grid";
-import { listSummaries } from "@/modules/cam-nang/guides";
-import { getSite } from "@/shared/content/content";
+import { listSummaries } from "@/modules/cam-nang/queries";
+import { getSite } from "@/shared/content/queries";
 import { shuffle } from "@/shared/lib/shuffle";
 export async function generateMetadata() {
   const t = await getT();

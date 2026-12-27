@@ -18,7 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import type { Festival, Place } from "@/shared/types/database";
-import type { Summary } from "@/modules/cam-nang/guides";
+import type { Summary } from "@/modules/cam-nang/queries";
 import { categories } from "@/modules/dia-diem/categories";
 import { festivalView } from "@/modules/le-hoi/festival-meta";
 import { nextOccurrence } from "@/modules/le-hoi/events";

@@ -5,14 +5,14 @@ import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays, CalendarPlus, MapPin, Award, ExternalLink } from "lucide-react";
-import { getFestival, listFestivals } from "@/modules/le-hoi/festivals";
+import { getFestival, listFestivals } from "@/modules/le-hoi/queries";
 import { festivalView } from "@/modules/le-hoi/festival-meta";
 import { paragraphs } from "@/shared/lib/text";
 import ShareLink from "@/shared/ui/share-link";
 import Narration from "@/shared/ui/Narration";
 import Countdown from "@/modules/le-hoi/components/Countdown";
 import { nextOccurrence } from "@/modules/le-hoi/events";
-import { getSite } from "@/shared/content/content";
+import { getSite } from "@/shared/content/queries";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {

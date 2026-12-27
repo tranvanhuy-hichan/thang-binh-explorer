@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Plus } from "lucide-react";
 import { fieldsOf, findResource } from "@/modules/quan-tri/resources";
-import { load } from "@/modules/quan-tri/store";
+import { load } from "@/modules/quan-tri/resource-queries";
 import { requireAdmin } from "@/modules/quan-tri/require";
 import ResourceList, { type Item } from "@/modules/quan-tri/components/resource-list";
 

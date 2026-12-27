@@ -13,7 +13,7 @@ import OutageSource from "@/modules/tien-ich/components/OutageSource";
 import UtilityTabs from "@/modules/tien-ich/components/UtilityTabs";
 import { getWeather } from "@/modules/tien-ich/weather";
 import { serviceLinks } from "@/modules/tien-ich/links";
-import { listOffices } from "@/modules/cam-nang/guides";
+import { listOffices } from "@/modules/cam-nang/queries";
 import { getOutages } from "@/modules/tien-ich/outages";
 import FuelCard from "@/modules/tien-ich/components/FuelCard";
 import StormPanel from "@/modules/tien-ich/components/StormPanel";

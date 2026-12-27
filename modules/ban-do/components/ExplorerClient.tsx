@@ -2,7 +2,7 @@
 import Crumbs from "@/shared/ui/Crumbs";
 import { useT } from "@/shared/i18n/client";
 import { filterOffices, officeSearch } from "@/modules/cam-nang/offices";
-import type { Office } from "@/modules/cam-nang/guides";
+import type { Office } from "@/modules/cam-nang/queries";
 import { useState, useRef } from "react";
 import { usePageParams } from "@/shared/lib/nav";
 import Link from "next/link";

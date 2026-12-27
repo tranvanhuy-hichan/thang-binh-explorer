@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { officeSearch, filterOffices } from "@/modules/cam-nang/offices";
-import type { Office } from "@/modules/cam-nang/guides";
+import type { Office } from "@/modules/cam-nang/queries";
 import { discoveryFilters, updateDiscovery } from "@/modules/dia-diem/discovery";
 import { useSearchText } from "@/shared/lib/use-search-text";
 import { useSite } from "@/shared/content/site-context";

@@ -1,5 +1,5 @@
+import { loadStatistics } from "@/modules/quan-tri/queries";
 import Link from "next/link";
-import { sql } from "@/shared/db/db";
 import { todayJd, isoFromJd } from "@/modules/le-hoi/events";
 import { requireAdmin } from "@/modules/quan-tri/require";
 
@@ -12,33 +12,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   const span = [7, 30, 90].includes(Number((await searchParams).ngay)) ? Number((await searchParams).ngay) : 30;
   const today = todayJd();
   const from = isoFromJd(today - span + 1);
-  const [daily, pages, places, queue] = await Promise.all([
-    sql<{ day: string; n: number }>(
-      "select to_char(day,'YYYY-MM-DD') as day, sum(count)::int as n from thangbinh.stats_daily where kind='view' and day >= $1 group by day",
-      [from],
-    ),
-    sql<{ ref: string; n: number }>(
-      "select ref, sum(count)::int as n from thangbinh.stats_daily where kind='view' and day >= $1 group by ref order by n desc, ref limit 15",
-      [from],
-    ),
-    sql<{ slug: string; name: string; view: number; save: number; checkin: number; want: number; directions: number }>(
-      `select p.slug, p.name,
-        coalesce(sum(s.count) filter (where s.kind='view'),0)::int as view,
-        coalesce(sum(s.count) filter (where s.kind='save'),0)::int as save,
-        coalesce(sum(s.count) filter (where s.kind='checkin'),0)::int as checkin,
-        coalesce(sum(s.count) filter (where s.kind in ('want','worth','tasty')),0)::int as want,
-        coalesce(sum(s.count) filter (where s.kind='directions'),0)::int as directions
-       from thangbinh.places p join thangbinh.stats_daily s
-         on s.day >= $1 and (s.ref = p.id::text or s.ref = '/dia-diem/' || p.slug)
-       group by p.id order by view desc, save desc, p.name limit 20`,
-      [from],
-    ),
-    sql<{ places: number; notes: number; reports: number }>(
-      `select (select count(*) from thangbinh.places where status='pending')::int as places,
-        (select count(*) from thangbinh.community_notes where status='pending')::int as notes,
-        (select count(*) from thangbinh.reports where status='open')::int as reports`,
-    ),
-  ]);
+  const [daily, pages, places, queue] = await loadStatistics(from);
   const byDay = new Map(daily.rows.map((r) => [r.day, r.n]));
   const series = Array.from({ length: span }, (_, i) => {
     const d = isoFromJd(today - span + 1 + i);

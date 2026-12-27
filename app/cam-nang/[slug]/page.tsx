@@ -4,7 +4,7 @@ import Image from "next/image";
 import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getGuide } from "@/modules/cam-nang/guides";
+import { getGuide } from "@/modules/cam-nang/queries";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamic = "force-dynamic";
 async function get({ params }: Props) {

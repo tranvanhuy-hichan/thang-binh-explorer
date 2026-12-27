@@ -4,11 +4,11 @@ import HeroImg from "@/shared/ui/HeroImg";
 import { photo } from "@/shared/lib/img";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
-import { listFestivals } from "@/modules/le-hoi/festivals";
+import { listFestivals } from "@/modules/le-hoi/queries";
 import { festivalView } from "@/modules/le-hoi/festival-meta";
 import Countdown from "@/modules/le-hoi/components/Countdown";
 import { nextOccurrence } from "@/modules/le-hoi/events";
-import { getSite } from "@/shared/content/content";
+import { getSite } from "@/shared/content/queries";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await getT();

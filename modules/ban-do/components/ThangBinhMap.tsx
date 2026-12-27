@@ -14,7 +14,7 @@ import { Base, baseStyles, type BaseKey } from "./base";
 import { OfficeLayer } from "./OfficeLayer";
 import PlacePins from "./PlacePins";
 import SmoothWheelZoom from "./SmoothWheelZoom";
-import type { Office } from "@/modules/cam-nang/guides";
+import type { Office } from "@/modules/cam-nang/queries";
 import UserLocation from "./UserLocation";
 import RouteLine from "./RouteLine";
 import SiteMarkers from "./SiteMarkers";

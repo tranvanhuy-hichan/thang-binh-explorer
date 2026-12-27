@@ -1,6 +1,6 @@
+import { listPlacesForQr } from "@/modules/quan-tri/queries";
 import QRCode from "qrcode";
 import { headers } from "next/headers";
-import { sql } from "@/shared/db/db";
 import { requireAdmin } from "@/modules/quan-tri/require";
 import PrintButton from "@/modules/quan-tri/components/print-button";
 
@@ -14,9 +14,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     /\/$/,
     "",
   );
-  const { rows } = await sql<{ slug: string; name: string }>(
-    `select slug,name from thangbinh.places where status='approved'${tat_ca ? "" : " and category='historical'"} order by name`,
-  );
+  const rows = await listPlacesForQr(Boolean(tat_ca));
   const items = await Promise.all(
     rows.map(async (r) => {
       const url = `${origin}/dia-diem/${r.slug}${lang === "en" ? "?lang=en" : ""}`;

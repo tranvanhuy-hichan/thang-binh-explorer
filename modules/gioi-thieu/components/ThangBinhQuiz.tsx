@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Award, RotateCcw, CheckCircle2, XCircle } from "lucide-react";
 import { useLocale } from "@/shared/i18n/client";
-import type { QuizQuestion } from "@/shared/content/content";
+import type { QuizQuestion } from "@/shared/content/queries";
 
 export default function ThangBinhQuiz({ questions }: { questions: QuizQuestion[] }) {
   const en = useLocale() === "en";

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { listItineraries, listPeople } from "@/shared/content/content";
-import { listFestivals } from "@/modules/le-hoi/festivals";
-import { listSummaries } from "@/modules/cam-nang/guides";
+import { listItineraries, listPeople } from "@/shared/content/queries";
+import { listFestivals } from "@/modules/le-hoi/queries";
+import { listSummaries } from "@/modules/cam-nang/queries";
 import { availableTrips } from "@/modules/lich-trinh/itineraries";
 import { listPlaces } from "@/modules/dia-diem/queries";
 import { SITE_URL } from "@/shared/lib/site-url";

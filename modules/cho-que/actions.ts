@@ -1,6 +1,6 @@
 "use server";
 import { after } from "next/server";
-import { listCommunes } from "@/shared/content/content";
+import { listCommunes } from "@/shared/content/queries";
 import { connected } from "@/shared/db/config";
 import { getT } from "@/shared/i18n/server";
 import { reviewPost } from "@/shared/lib/ai-review";

@@ -3,7 +3,7 @@ import type { Service } from "@/modules/cam-nang/offices";
 import { categories } from "./categories";
 import { normalize } from "@/shared/lib/geo";
 import type { Place } from "@/shared/types/database";
-import type { Summary } from "@/modules/cam-nang/guides";
+import type { Summary } from "@/modules/cam-nang/queries";
 
 const filterKeys = ["q", "xa", "cat", "view", "sort", "service", "tab"] as const;
 type FilterKey = (typeof filterKeys)[number];

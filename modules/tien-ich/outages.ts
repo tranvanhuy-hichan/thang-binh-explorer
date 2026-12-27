@@ -1,5 +1,5 @@
 import "server-only";
-import { publicRows, sql } from "@/shared/db/db";
+import { readOutages, saveOutages } from "./queries";
 import { todayInVietnam } from "@/modules/cong-dong/board-kinds";
 import { groupOutages, parseDay, type Outage, type OutageRow } from "./outage-format";
 
@@ -29,18 +29,13 @@ export async function syncOutages() {
   // Cả tuần không có dòng nào thì nhiều khả năng trang nguồn đã đổi cách trình bày.
   if (!rows.length) throw new Error("Không đọc được dòng nào từ danang.plus");
   const events = groupOutages(rows);
-  await sql(
-    "insert into thangbinh.outage_sync(id,events) values(1,$1) on conflict (id) do update set events=excluded.events, fetched_at=now()",
-    [JSON.stringify(events)],
-  );
+  await saveOutages(events);
   return { rows: rows.length, events: events.length };
 }
 
 /** Các đợt chưa kết thúc. isFresh sai nghĩa là chưa lấy được hoặc lịch đã cũ. */
 export async function getOutages(): Promise<{ events: Outage[]; updatedAt: string; isFresh: boolean }> {
-  const [row] = await publicRows<{ events: Outage[]; fetched_at: string }>(
-    "select events,fetched_at from thangbinh.outage_sync where id=1",
-  ).catch(() => []);
+  const row = await readOutages();
   if (!row) return { events: [], updatedAt: "", isFresh: false };
   // Giờ cúp điện là giờ Việt Nam, không kèm múi giờ, nên so bằng chuỗi cùng dạng.
   const now = new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 19);

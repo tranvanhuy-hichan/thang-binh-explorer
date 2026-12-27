@@ -1,5 +1,6 @@
+import { loadBoardPosts } from "@/modules/quan-tri/queries";
 import Empty from "@/modules/quan-tri/components/empty";
-import { sql, iso } from "@/shared/db/db";
+import { iso } from "@/shared/db/db";
 import { ago } from "@/shared/lib/time";
 import { boardKinds, boardSides, type BoardKind, type BoardSide } from "@/modules/cong-dong/board-kinds";
 import Paged from "@/shared/ui/Paged";
@@ -40,15 +41,11 @@ function actionsOf(row: Row): [string, string][] {
 
 export default async function Page() {
   await requireAdmin();
-  const { rows } = await sql<Row>(
-    `select * from thangbinh.board_posts where kind in ('ride','lost','flood') and status<>'rejected' and expires_at>now()
-     order by (status='pending') desc, reports desc, created_at desc limit 500`,
-  );
-  const storm = await sql("select 1 from thangbinh.board_posts where kind='storm' and status='approved'");
+  const { rows, isStormOn } = await loadBoardPosts<Row>();
   return (
     <main className="document ad">
       <h1>Bảng tin bà con</h1>
-      <StormToggle isOn={storm.rows.length > 0} />
+      <StormToggle isOn={isStormOn} />
       {!rows.length && (
         <Empty
           icon="board"

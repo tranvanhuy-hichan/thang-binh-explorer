@@ -4,7 +4,7 @@ import L from "leaflet";
 import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, GeoJSON, useMap } from "react-leaflet";
 import type { FeatureCollection } from "geojson";
-import type { Office } from "@/modules/cam-nang/guides";
+import type { Office } from "@/modules/cam-nang/queries";
 import { center } from "@/shared/lib/geo";
 import { Base } from "./base";
 import { isPinZoom } from "./pin-zoom";

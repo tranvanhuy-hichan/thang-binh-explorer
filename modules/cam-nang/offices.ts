@@ -1,4 +1,4 @@
-import type { Office } from "./guides";
+import type { Office } from "./queries";
 import { normalize } from "@/shared/lib/geo";
 /** Loại cơ quan, lấy từ DB (content, type = service). */
 export type Service = { code: string; title: string; about: string };

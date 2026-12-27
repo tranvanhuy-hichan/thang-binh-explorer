@@ -1,8 +1,8 @@
 import "server-only";
 import { listPlaces } from "@/modules/dia-diem/queries";
-import { listFestivals } from "@/modules/le-hoi/festivals";
-import { listItineraries } from "@/shared/content/content";
-import { listOffices } from "@/modules/cam-nang/guides";
+import { listFestivals } from "@/modules/le-hoi/queries";
+import { listItineraries } from "@/shared/content/queries";
+import { listOffices } from "@/modules/cam-nang/queries";
 import { getOutages } from "@/modules/tien-ich/outages";
 import { EMERGENCY } from "@/shared/content/emergency";
 import { categories } from "@/modules/dia-diem/categories";

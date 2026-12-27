@@ -1,9 +1,9 @@
-import { listSummaries } from "@/modules/cam-nang/guides";
+import { listSummaries } from "@/modules/cam-nang/queries";
 import { redirect } from "next/navigation";
 import { shuffle } from "@/shared/lib/shuffle";
 import { listPlaces } from "@/modules/dia-diem/queries";
-import { listFestivals } from "@/modules/le-hoi/festivals";
-import { listItineraries } from "@/shared/content/content";
+import { listFestivals } from "@/modules/le-hoi/queries";
+import { listItineraries } from "@/shared/content/queries";
 import { isStormOn } from "@/modules/cong-dong/queries";
 import StormAlert from "@/modules/trang-chu/components/StormAlert";
 import HomeDiscovery from "@/modules/trang-chu/components/home-discovery";

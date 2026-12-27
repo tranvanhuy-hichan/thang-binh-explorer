@@ -1,6 +1,7 @@
+import { listReports } from "@/modules/quan-tri/queries";
 import Empty from "@/modules/quan-tri/components/empty";
 import Link from "next/link";
-import { sql, iso } from "@/shared/db/db";
+import { iso } from "@/shared/db/db";
 import { ago } from "@/shared/lib/time";
 import { requireAdmin } from "@/modules/quan-tri/require";
 import ModerateButtons from "@/modules/quan-tri/components/moderate-buttons";
@@ -17,10 +18,7 @@ const STATUS: Record<string, string> = { open: "Đang mở", resolved: "Đã x�
 
 export default async function Page() {
   await requireAdmin();
-  const { rows } = await sql(
-    `select r.*, p.name as place from thangbinh.reports r left join thangbinh.places p on p.id=r.place_id
-     order by (r.status='open') desc, r.created_at desc limit 500`,
-  );
+  const rows = await listReports();
   return (
     <main className="document ad">
       <h1>Báo cáo</h1>

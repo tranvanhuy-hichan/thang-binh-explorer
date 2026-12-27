@@ -1,4 +1,4 @@
-import { listOffices } from "@/modules/cam-nang/guides";
+import { listOffices } from "@/modules/cam-nang/queries";
 import { Suspense } from "react";
 import ExplorerClient from "@/modules/ban-do/components/ExplorerClient";
 import { listPlaces } from "@/modules/dia-diem/queries";

@@ -2,7 +2,7 @@
 import { useT } from "@/shared/i18n/client";
 import GuideGrid from "@/modules/cam-nang/components/guide-grid";
 import PageHero from "@/shared/ui/PageHero";
-import type { Summary } from "@/modules/cam-nang/guides";
+import type { Summary } from "@/modules/cam-nang/queries";
 
 import Crumbs from "@/shared/ui/Crumbs";
 import { photo } from "@/shared/lib/img";

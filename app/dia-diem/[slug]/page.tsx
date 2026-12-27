@@ -20,7 +20,7 @@ import ReportModal from "@/modules/dia-diem/components/ReportModal";
 import { paragraphs } from "@/shared/lib/text";
 import { PlaceMiniMap } from "@/modules/ban-do/components/MapWrapper";
 import { CopyCoords } from "@/modules/dia-diem/components/DetailExtras";
-import { getSite } from "@/shared/content/content";
+import { getSite } from "@/shared/content/queries";
 import PlacePhotos from "@/modules/dia-diem/components/PlacePhotos";
 import PlaceSuggest from "@/modules/dia-diem/components/PlaceSuggest";
 import { MAX_PLACE_IMAGES } from "@/modules/dia-diem/suggestions";

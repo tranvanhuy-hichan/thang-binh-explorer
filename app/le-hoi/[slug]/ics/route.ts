@@ -1,4 +1,4 @@
-import { getFestival } from "@/modules/le-hoi/festivals";
+import { getFestival } from "@/modules/le-hoi/queries";
 import { nextOccurrence } from "@/modules/le-hoi/events";
 
 const esc = (s: string) =>

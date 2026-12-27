@@ -16,7 +16,7 @@ import {
   listPeople,
   listQuiz,
   listTimeline,
-} from "@/shared/content/content";
+} from "@/shared/content/queries";
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ nguoi?: string }> }) {
   const t = await getT();
   const slug = (await searchParams).nguoi;

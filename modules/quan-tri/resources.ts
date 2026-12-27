@@ -9,7 +9,7 @@ import {
   RECHECK_DAYS,
   producerKinds,
 } from "@/modules/cho-que/producer-kinds";
-import { sql } from "@/shared/db/db";
+import { loadFormOptions } from "./resource-queries";
 import { categories } from "@/modules/dia-diem/categories";
 import type { Field, Resource, Section, Values } from "./types";
 
@@ -71,14 +71,7 @@ const main = (fields: Field[]): Section => ({ title: "Thông tin", fields });
 
 /** Khai báo mọi loại nội dung quản trị được. Thêm trường mới chỉ cần sửa ở đây. */
 export async function resources(): Promise<Resource[]> {
-  const [{ rows }, places] = await Promise.all([
-    sql<{ type: string; key: string; title: string }>(
-      `select type, key, data->>'title' as title from thangbinh.content where type in ('commune','service') order by type, position, key`,
-    ),
-    sql<{ slug: string; name: string }>(
-      "select slug, name from thangbinh.places where status='approved' order by name",
-    ),
-  ]);
+  const [rows, places] = await loadFormOptions();
   const communes: [string, string][] = rows.filter((r) => r.type === "commune").map((r) => [r.key, r.key]);
   const services: [string, string][] = rows
     .filter((r) => r.type === "service")
@@ -346,7 +339,7 @@ export async function resources(): Promise<Resource[]> {
                 label: "Địa điểm",
                 type: "select",
                 required: true,
-                options: places.rows.map((p): [string, string] => [p.slug, p.name]),
+                options: places.map((p): [string, string] => [p.slug, p.name]),
               },
               t("time", "Khung giờ", { en: true }),
               area("note", "Gợi ý", { en: true, rows: 2 }),

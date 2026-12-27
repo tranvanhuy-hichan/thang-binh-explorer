@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import Crumbs from "@/shared/ui/Crumbs";
 import { notFound } from "next/navigation";
 import { findResource } from "@/modules/quan-tri/resources";
-import { load } from "@/modules/quan-tri/store";
+import { load } from "@/modules/quan-tri/resource-queries";
 import { requireAdmin } from "@/modules/quan-tri/require";
 import ResourceForm from "@/modules/quan-tri/components/resource-form";
 

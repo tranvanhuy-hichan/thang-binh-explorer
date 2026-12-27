@@ -1,5 +1,6 @@
+import { listNotesForReview } from "@/modules/quan-tri/queries";
 import Empty from "@/modules/quan-tri/components/empty";
-import { sql, iso } from "@/shared/db/db";
+import { iso } from "@/shared/db/db";
 import { ago } from "@/shared/lib/time";
 import { requireAdmin } from "@/modules/quan-tri/require";
 import ModerateButtons from "@/modules/quan-tri/components/moderate-buttons";
@@ -9,10 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Page() {
   await requireAdmin();
-  const { rows } = await sql(
-    `select n.*, p.name as place from thangbinh.community_notes n join thangbinh.places p on p.id=n.place_id
-     where n.status<>'rejected' order by (n.status='pending') desc, n.created_at desc limit 500`,
-  );
+  const rows = await listNotesForReview();
   return (
     <main className="document ad">
       <h1>Chia sẻ cộng đồng</h1>

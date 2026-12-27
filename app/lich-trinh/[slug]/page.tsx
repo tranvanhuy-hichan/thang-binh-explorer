@@ -10,7 +10,7 @@ import { TripMap } from "@/modules/ban-do/components/MapWrapper";
 import PlacePhoto from "@/modules/dia-diem/components/PlacePhoto";
 import { listPlaces } from "@/modules/dia-diem/queries";
 import { availableTrips } from "@/modules/lich-trinh/itineraries";
-import { listItineraries } from "@/shared/content/content";
+import { listItineraries } from "@/shared/content/queries";
 
 export const dynamic = "force-dynamic";
 

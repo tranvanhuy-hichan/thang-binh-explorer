@@ -3,7 +3,7 @@ import { useT } from "@/shared/i18n/client";
 import Link from "next/link";
 import Image from "next/image";
 import { photo } from "@/shared/lib/img";
-import type { Summary } from "@/modules/cam-nang/guides";
+import type { Summary } from "@/modules/cam-nang/queries";
 import Paged, { type Preview } from "@/shared/ui/Paged";
 export default function GuideGrid({ items, preview }: { items: Summary[]; preview?: Preview }) {
   const t = useT();

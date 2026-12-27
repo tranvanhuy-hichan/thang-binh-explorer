@@ -1,6 +1,7 @@
+import { listSuggestions } from "@/modules/quan-tri/queries";
 import Empty from "@/modules/quan-tri/components/empty";
 import Paged from "@/shared/ui/Paged";
-import { iso, sql } from "@/shared/db/db";
+import { iso } from "@/shared/db/db";
 import { photo } from "@/shared/lib/img";
 import { distanceKm } from "@/shared/lib/near";
 import { ago } from "@/shared/lib/time";
@@ -28,13 +29,7 @@ const mapsLink = (lat: number, lng: number) => `https://www.google.com/maps/sear
 
 export default async function Page() {
   await requireAdmin();
-  const { rows } = await sql<Row>(
-    `select s.id, s.kind, s.lat, s.lng, s.accuracy, s.image, s.author, s.created_at,
-            p.name, p.slug, p.lat as old_lat, p.lng as old_lng
-     from thangbinh.place_suggestions s join thangbinh.places p on p.id=s.place_id
-     where (s.kind='location' and s.status='pending') or (s.kind='photo' and s.status='approved')
-     order by (s.status='pending') desc, s.created_at desc limit 500`,
-  );
+  const rows = await listSuggestions<Row>();
   return (
     <main className="document ad">
       <h1>Góp vị trí và ảnh</h1>

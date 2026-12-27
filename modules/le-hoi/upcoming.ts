@@ -1,5 +1,5 @@
 import "server-only";
-import { listFestivals } from "./festivals";
+import { listFestivals } from "./queries";
 import { nextOccurrence } from "./events";
 
 /** Lễ hội có ngày cụ thể, gần nhất đứng trước. */
