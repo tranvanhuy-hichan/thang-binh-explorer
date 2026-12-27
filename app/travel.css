@@ -2406,16 +2406,46 @@ main.reading {
   }
 }
 
-/* Ghim bị che được thu thành chấm nhỏ, phóng gần sẽ bung ra. Vùng bấm vẫn rộng như ghim thường. */
-.map-marker.is-dot .pin {
-  width: 12px;
-  height: 12px;
+/* Ghim địa điểm nhỏ gọn: vùng bấm đúng bằng hình tròn đang thấy, tránh bấm nhầm. */
+.map-marker.place-pin .pin {
+  width: 26px;
+  height: 26px;
   border-width: 2px;
-  margin: 26px auto 0;
   scale: 1;
 }
-.map-marker.is-dot .pin > svg,
-.map-marker.is-dot .pin::after,
-.place-label.is-dot-label {
+.map-marker.place-pin .pin::after {
   display: none;
+}
+.map-marker.place-pin.active .pin {
+  scale: 1.35;
+}
+.map-marker.place-pin.is-hidden,
+.place-label.is-hidden {
+  display: none;
+}
+
+/* Điện thoại: trang bản đồ bỏ thanh trên cùng, bản đồ chiếm hết chiều cao. */
+.bsheet-lang {
+  display: none;
+}
+@media (max-width: 1023px) {
+  html:has(.tb-map-explorer) {
+    --mast-h: 0px;
+  }
+  html:has(.tb-map-explorer) .mast {
+    display: none;
+  }
+  /* Chừa phần tai thỏ khi mở dạng ứng dụng. */
+  html:has(.tb-map-explorer) .tb-map-explorer .filters {
+    top: calc(9px + env(safe-area-inset-top));
+  }
+  html:has(.tb-map-explorer) .bsheet-lang {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  html:has(.tb-map-explorer) .bsheet-lang button {
+    color: var(--ink);
+    border-color: currentColor;
+  }
 }

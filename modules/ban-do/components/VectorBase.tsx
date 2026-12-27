@@ -9,6 +9,8 @@ import { prepareStyle } from "../vector-style";
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 const ATTRIBUTION = "OpenFreeMap © OpenMapTiles © OpenStreetMap";
 const MAX_ZOOM = 19;
+/** Màn hình điện thoại thường 3 lần; vẽ tối đa 2 lần là đủ nét mà nhẹ hơn một nửa. */
+const MAX_PIXEL_RATIO = 2;
 
 /** Máy cũ hoặc trình duyệt tắt tăng tốc đồ họa thì không vẽ được nền vector. */
 function canDrawVector() {
@@ -47,7 +49,13 @@ export default function VectorBase({ onFail }: { onFail: () => void }) {
       await import("@maplibre/maplibre-gl-leaflet");
       const style = await loadStyle();
       if (isGone) return;
-      layer = L.maplibreGL({ style, attributionControl: false }).addTo(map);
+      layer = L.maplibreGL({
+        style,
+        attributionControl: false,
+        pixelRatio: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO),
+        // Không làm mờ dần chữ sau mỗi lần phóng, đỡ phải vẽ thêm khung hình.
+        fadeDuration: 0,
+      }).addTo(map);
       map.attributionControl?.addAttribution(ATTRIBUTION);
     }
 

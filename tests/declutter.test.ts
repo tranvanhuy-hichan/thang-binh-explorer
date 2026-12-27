@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByDistance, pickSpaced } from "@/modules/ban-do/declutter";
+import { groupByDistance, layoutPins } from "@/modules/ban-do/declutter";
 
 const points = [
   { id: "a", x: 0, y: 0 },
@@ -8,8 +8,19 @@ const points = [
 ];
 
 describe("giảm rối trên bản đồ", () => {
-  it("giữ ghim ưu tiên, bỏ ghim đè lên nó", () => {
-    expect([...pickSpaced(points, 30)]).toEqual(["a", "c"]);
+  const size = { gap: 30, radius: 13, labelDistance: 15 };
+  const labeled = points.map((point) => ({ ...point, labelWidth: 50, labelHeight: 14 }));
+
+  it("giữ ghim ưu tiên, ẩn ghim đứng quá gần", () => {
+    expect([...layoutPins(labeled, size).keys()]).toEqual(["a", "c"]);
+  });
+
+  it("chuyển tên sang trái khi bên phải đã có ghim, hết chỗ thì bỏ tên", () => {
+    expect(layoutPins(labeled, size).get("a")).toBe("right");
+    const near = [labeled[0], { ...labeled[2], x: 40 }];
+    expect(layoutPins(near, size).get("a")).toBe("left");
+    const squeezed = [labeled[0], { ...labeled[2], x: 40 }, { ...labeled[2], id: "d", x: -40 }];
+    expect(layoutPins(squeezed, size).get("a")).toBeNull();
   });
 
   it("gộp các điểm sát nhau", () => {

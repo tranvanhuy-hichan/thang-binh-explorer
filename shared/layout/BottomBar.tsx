@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import LangSwitch from "./LangSwitch";
 
 const main = [
   { href: "/", label: "Trang chủ", Icon: Home, match: (p: string) => p === "/" },
@@ -79,6 +80,10 @@ export default function BottomBar() {
       {open && <button className="bsheet-scrim" aria-label={t("Đóng menu")} onClick={() => setOpen(false)} />}
       {open && (
         <div className="bsheet" id="bottom-more" role="dialog" aria-label={t("Menu")}>
+          {/* Trang Bản đồ trên điện thoại không có thanh trên cùng, nên đổi ngôn ngữ ở đây. */}
+          <div className="bsheet-lang">
+            <LangSwitch />
+          </div>
           <Link href="/dong-gop" className="bsheet-cta">
             <PlusCircle size={22} aria-hidden="true" />
             <span>
