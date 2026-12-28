@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { Fragment, useLayoutEffect, useState, type ComponentType } from "react";
 import { Map as MapIcon } from "lucide-react";
+import WeatherLoading from "@/modules/tien-ich/components/weather-map/WeatherLoading";
 const loading = () => (
   <div className="map-skeleton">
     <MapIcon size={30} />
@@ -64,6 +65,6 @@ export const FloodMap = fresh(
 export const WeatherMap = fresh(
   dynamic(() => import("@/modules/tien-ich/components/weather-map/WeatherMap"), {
     ssr: false,
-    loading,
+    loading: () => <WeatherLoading />,
   }),
 );

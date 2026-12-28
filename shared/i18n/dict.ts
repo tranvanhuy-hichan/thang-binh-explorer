@@ -918,4 +918,5 @@ export const en: Record<string, string> = {
   "Độ ẩm": "Humidity",
   "Cảm giác": "Feels like",
   "Phóng tới Thăng Bình": "Zoom to Thăng Bình",
+  "Đang tải thời tiết…": "Loading the weather…",
 };

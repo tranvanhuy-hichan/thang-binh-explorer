@@ -15,7 +15,11 @@ export const GRID_BOUNDS: [[number, number], [number, number]] = [
   [GRID.lats[0], GRID.lngs[0]],
   [GRID.lats[GRID.lats.length - 1], GRID.lngs[GRID.lngs.length - 1]],
 ];
+/** Thanh thời gian chạy từng giờ, để số liệu "bây giờ" không trễ. */
+export const STEP_HOURS = 1;
+/** Khoảng tính lượng mưa, cũng là khoảng cách các mốc trong bảng chi tiết. */
 export const FRAME_HOURS = 3;
+const HALF_HOUR_MS = 30 * 60 * 1000;
 
 /** Mỗi mảng ngoài là một mốc thời gian, mảng trong là giá trị tại từng điểm lưới (theo hàng, từ nam lên bắc). */
 export type WeatherGrid = {
@@ -61,11 +65,11 @@ export function compassName(direction: number): string {
   return COMPASS[Math.round(direction / 45) % 8];
 }
 
-/** Mốc đang diễn ra: mốc cuối cùng đã bắt đầu. Giờ trong lưới là giờ Việt Nam. */
+/** Mốc gần giờ hiện tại nhất: 11:52 thì lấy 12:00. Giờ trong lưới là giờ Việt Nam. */
 export function currentFrame(times: string[], now: number): number {
   let current = 0;
   for (let i = 0; i < times.length; i++) {
-    if (Date.parse(times[i] + ":00+07:00") <= now) current = i;
+    if (Date.parse(times[i] + ":00+07:00") <= now + HALF_HOUR_MS) current = i;
   }
   return current;
 }

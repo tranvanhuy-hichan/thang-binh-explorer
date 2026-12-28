@@ -1,6 +1,6 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
-import { FRAME_HOURS, GRID, gridPoints, type WeatherGrid } from "./weather-grid";
+import { FRAME_HOURS, GRID, STEP_HOURS, gridPoints, type WeatherGrid } from "./weather-grid";
 
 const URL_BASE = "https://api.open-meteo.com/v1/forecast";
 const FORECAST_DAYS = 5;
@@ -20,11 +20,11 @@ type Location = {
   };
 };
 
-/** Lấy mỗi 3 giờ một mốc; mưa là tổng 3 giờ kể từ mốc đó. */
+/** Mỗi giờ một mốc; mưa là tổng 3 giờ kể từ mốc đó. */
 function toGrid(locations: Location[]): WeatherGrid {
   const grid: WeatherGrid = { times: [], rain: [], temperature: [], speed: [], direction: [] };
   const hours = locations[0].hourly.time;
-  for (let hour = 0; hour < hours.length; hour += FRAME_HOURS) {
+  for (let hour = 0; hour < hours.length; hour += STEP_HOURS) {
     grid.times.push(hours[hour]);
     grid.rain.push(
       locations.map(({ hourly }) => {
@@ -56,6 +56,10 @@ async function fetchGrid(): Promise<WeatherGrid> {
 }
 
 /** Lỗi thì ném ra, không đệm lại, để lần sau thử tiếp. */
-export const getWeatherGrid = unstable_cache(fetchGrid, ["weather-grid", GRID.lats.join(), GRID.lngs.join()], {
-  revalidate: CACHE_SECONDS,
-});
+export const getWeatherGrid = unstable_cache(
+  fetchGrid,
+  ["weather-grid", String(STEP_HOURS), GRID.lats.join(), GRID.lngs.join()],
+  {
+    revalidate: CACHE_SECONDS,
+  },
+);

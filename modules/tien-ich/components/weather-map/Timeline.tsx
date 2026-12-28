@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Pause, Play } from "lucide-react";
 import { useLocale, useT } from "@/shared/i18n/client";
 
-const PLAY_MS = 900;
+const PLAY_MS = 350;
 
 type Props = {
   times: string[];
