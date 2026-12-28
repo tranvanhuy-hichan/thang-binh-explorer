@@ -71,7 +71,7 @@ const ICONS = { wind: Wind, rain: CloudRain, temperature: Thermometer };
 export default function WeatherMap() {
   const t = useT();
   const { grid, hasFailed, retry } = useWeatherGrid();
-  const [layer, setLayer] = useState<LayerKey>("wind");
+  const [layer, setLayer] = useState<LayerKey>("temperature");
   const [picked, setPicked] = useState<number | null>(null);
   const [isPlaying, setPlaying] = useState(false);
   const [picking, setPicking] = useState<LatLng | null>(null);
