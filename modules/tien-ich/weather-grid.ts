@@ -55,14 +55,6 @@ export function windVector(speed: number, direction: number): { u: number; v: nu
   return { u: -speed * Math.sin(radians), v: -speed * Math.cos(radians) };
 }
 
-/** Điểm lưới gần nhất, cho những giá trị không nội suy được như hướng gió. */
-export function nearest(values: number[], lat: number, lng: number): number | null {
-  const row = locate(GRID.lats, lat);
-  const col = locate(GRID.lngs, lng);
-  if (!row || !col) return null;
-  return values[(row.index + Math.round(row.share)) * GRID.lngs.length + col.index + Math.round(col.share)];
-}
-
 const COMPASS = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
 
 export function compassName(direction: number): string {

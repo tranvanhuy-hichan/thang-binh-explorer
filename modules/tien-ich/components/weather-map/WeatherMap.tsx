@@ -1,14 +1,20 @@
 "use client";
+import type { LatLng, Map as LeafletMap } from "leaflet";
 import { useCallback, useEffect, useState } from "react";
 import { MapContainer, ZoomControl, useMap } from "react-leaflet";
 import { CloudRain, Thermometer, Wind } from "lucide-react";
 import { useT } from "@/shared/i18n/client";
 import { Base } from "@/modules/ban-do/components/base";
+import { useBoundaries } from "@/modules/ban-do/components/Boundaries";
+import SharpBorders from "@/modules/ban-do/components/SharpBorders";
+import SmoothWheelZoom from "@/modules/ban-do/components/SmoothWheelZoom";
 import MapCredits from "@/modules/ban-do/components/MapCredits";
 import SiteMarkers from "@/modules/ban-do/components/SiteMarkers";
 import { GRID_BOUNDS, currentFrame, sample, type WeatherGrid } from "@/modules/tien-ich/weather-grid";
 import FieldLayer from "./FieldLayer";
 import WindLayer from "./WindLayer";
+import HomeButton from "./HomeButton";
+import CommuneLayer from "./CommuneLayer";
 import CityLabels from "./CityLabels";
 import PointInfo from "./PointInfo";
 import Timeline from "./Timeline";
@@ -68,6 +74,9 @@ export default function WeatherMap() {
   const [layer, setLayer] = useState<LayerKey>("wind");
   const [picked, setPicked] = useState<number | null>(null);
   const [isPlaying, setPlaying] = useState(false);
+  const [picking, setPicking] = useState<LatLng | null>(null);
+  const [map, setMap] = useState<LeafletMap | null>(null);
+  const communes = useBoundaries("new");
   const change = useCallback((next: number) => setPicked(next), []);
   const first = grid ? currentFrame(grid.times, Date.now()) : 0;
   const frame = picked ?? first;
@@ -82,34 +91,42 @@ export default function WeatherMap() {
   return (
     <div className="wm">
       <MapContainer
+        ref={setMap}
         center={VIEW}
         zoom={ZOOM}
         maxZoom={13}
         zoomSnap={0}
+        scrollWheelZoom={false}
         zoomControl={false}
         maxBounds={GRID_BOUNDS}
         maxBoundsViscosity={1}
       >
         <Base />
         <FitData />
+        <SmoothWheelZoom />
+        <SharpBorders />
         <MapCredits />
         <ZoomControl position="bottomleft" />
         <SiteMarkers />
         {values && <FieldLayer layer={layer} values={values} />}
         {grid && <WindLayer speed={grid.speed[frame]} direction={grid.direction[frame]} />}
+        <CommuneLayer data={communes} layer={layer} time={grid?.times[frame]} onPick={setPicking} />
         <CityLabels read={read} />
-        {grid && <PointInfo grid={grid} frame={frame} />}
+        <PointInfo at={picking} onPick={setPicking} time={grid?.times[frame]} communes={communes} />
       </MapContainer>
-      <div className="wm-layers sec-tabs" role="group" aria-label={t("Lớp bản đồ")}>
-        {(Object.keys(LAYERS) as LayerKey[]).map((key) => {
-          const Icon = ICONS[key];
-          return (
-            <button type="button" key={key} aria-pressed={layer === key} onClick={() => setLayer(key)}>
-              <Icon size={16} aria-hidden="true" />
-              <span>{t(LAYERS[key].label)}</span>
-            </button>
-          );
-        })}
+      <div className="wm-side">
+        <div className="wm-layers sec-tabs" role="group" aria-label={t("Lớp bản đồ")}>
+          {(Object.keys(LAYERS) as LayerKey[]).map((key) => {
+            const Icon = ICONS[key];
+            return (
+              <button type="button" key={key} aria-pressed={layer === key} onClick={() => setLayer(key)}>
+                <Icon size={16} aria-hidden="true" />
+                <span>{t(LAYERS[key].label)}</span>
+              </button>
+            );
+          })}
+        </div>
+        {map && communes && <HomeButton map={map} communes={communes} />}
       </div>
       <div className="wm-bottom">
         <div className="wm-legend">

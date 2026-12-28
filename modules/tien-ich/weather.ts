@@ -1,22 +1,13 @@
 import "server-only";
-import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Sun } from "lucide-react";
 import { center } from "@/shared/lib/geo";
+
+export { skyOf } from "./sky";
 
 /** Dự báo của Open-Meteo: miễn phí cho mục đích phi thương mại, không cần khóa, phải ghi nguồn (CC BY 4.0). */
 const URL_BASE = "https://api.open-meteo.com/v1/forecast";
 const HOURS_SHOWN = 12;
 export const HEAVY_RAIN_MM = 50;
 export const STRONG_WIND_KMH = 40;
-
-export function skyOf(code: number) {
-  if (code === 0) return { label: "Trời quang", Icon: Sun };
-  if (code <= 2) return { label: "Ít mây", Icon: CloudSun };
-  if (code === 3) return { label: "Nhiều mây", Icon: Cloud };
-  if (code <= 48) return { label: "Sương mù", Icon: CloudFog };
-  if (code <= 57) return { label: "Mưa phùn", Icon: CloudDrizzle };
-  if (code >= 95) return { label: "Dông", Icon: CloudLightning };
-  return { label: "Có mưa", Icon: CloudRain };
-}
 
 export type Weather = {
   now: { temperature: number; feels: number; humidity: number; wind: number; code: number };

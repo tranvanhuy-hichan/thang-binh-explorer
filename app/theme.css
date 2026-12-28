@@ -7292,10 +7292,12 @@ html.has-bbar .wx {
 .wm .leaflet-overlay-pane {
   mix-blend-mode: multiply;
 }
+.wm .leaflet-wind-pane {
+  z-index: 450;
+  pointer-events: none;
+}
 .wm-wind {
   position: absolute;
-  inset: 0;
-  z-index: 450;
   pointer-events: none;
 }
 .wm-city span {
@@ -7451,12 +7453,32 @@ html.has-bbar .wx {
   color: #fff;
   cursor: pointer;
 }
-.wm-layers {
+.wm-side {
   position: absolute;
   top: calc(var(--crumb-h) + 20px);
   right: var(--pad);
   z-index: 1000;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+.wm-layers {
   flex-direction: column;
+  justify-self: stretch;
+}
+.wm-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--wx-panel);
+  color: #fff;
+  font: 700 13px/1 inherit;
+  cursor: pointer;
 }
 .wm-layers button {
   justify-content: flex-start;
@@ -7558,6 +7580,7 @@ html.has-bbar .wx {
   .wx-now small,
   .wx-more span,
   .wm-layers span,
+  .wm-home span,
   .wm-days,
   .wx-panel .storm-line.is-none {
     display: none;
@@ -7598,8 +7621,12 @@ html.has-bbar .wx {
     width: 32px;
     margin: 0;
   }
-  .wm-layers {
+  .wm-side {
     right: 8px;
+  }
+  .wm-home {
+    width: 38px;
+    padding: 0;
   }
   .wm-layers button {
     justify-content: center;
@@ -7730,5 +7757,141 @@ html.has-bbar .wx {
   .wx-drawer {
     height: auto;
     max-height: 62%;
+  }
+}
+
+/* Ranh giới xã trên bản đồ thời tiết: nét trắng cho nổi trên nền màu, không chặn thao tác chạm xem số liệu. */
+.wm .wm-communes path {
+  stroke: #fff;
+  stroke-width: 2px;
+  pointer-events: none !important;
+}
+.wm .area-label span {
+  filter: none;
+  color: #fff !important;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000a;
+}
+.wm-no-names .area-label {
+  display: none;
+}
+
+/* Ghim số liệu trong từng xã: viên nhỏ có đuôi nhọn chỉ đúng chỗ. */
+.wm-pin span {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 6px #0007;
+}
+.wm-pin span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top: 6px solid #fff;
+  border-bottom: 0;
+}
+.wm-pin span.is-rain svg {
+  color: #1565c0;
+}
+.wm-pin span.is-temperature svg {
+  color: var(--accent);
+}
+
+/* Ô dự báo khi chạm vào bản đồ. */
+.wm-pop .leaflet-popup-content-wrapper {
+  border-radius: 6px;
+  background: rgba(14, 24, 32, 0.96);
+  color: #fff;
+}
+.wm-pop .leaflet-popup-tip {
+  background: rgba(14, 24, 32, 0.96);
+}
+.wm-pop .leaflet-popup-content {
+  margin: 10px 12px;
+  line-height: 1.3;
+}
+.wm-pop .leaflet-popup-content p {
+  margin: 8px 0 0;
+}
+.wm-pop a.leaflet-popup-close-button {
+  color: #fff;
+}
+.wm-pop header {
+  display: grid;
+  padding-right: 18px;
+}
+.wm-pop header b {
+  font-size: 14px;
+}
+.wm-pop header small,
+.wm-pop dt,
+.wm-pop-next small {
+  color: #a9bac7;
+  font-size: 11px;
+}
+.wm-pop-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  color: var(--gold);
+}
+.wm-pop-now b {
+  font-size: 30px;
+  line-height: 1;
+  color: #fff;
+}
+.wm-pop-now span {
+  color: #fff;
+  font-size: 13px;
+}
+.wm-pop-facts,
+.wm-pop-next {
+  display: grid;
+  margin: 0;
+  padding: 7px 0 0;
+  border-top: 1px solid #ffffff2e;
+  list-style: none;
+}
+.wm-pop-facts {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  padding-bottom: 7px;
+}
+.wm-pop-facts dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.wm-pop-next {
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+.wm-pop-next li {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 12px;
+}
+@media (max-width: 768px) {
+  .wm-pin span {
+    gap: 2px;
+    padding: 2px 5px;
+    font-size: 10.5px;
   }
 }

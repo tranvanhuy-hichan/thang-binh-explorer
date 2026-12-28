@@ -2529,7 +2529,7 @@ main.reading {
     height: 40px;
     margin: 0;
   }
-  main.wx :is(.wx-panel, .wm-layers) {
+  main.wx :is(.wx-panel, .wm-side) {
     top: calc(8px + env(safe-area-inset-top));
   }
   main.wx .wx-panel {

@@ -912,4 +912,10 @@ export const en: Record<string, string> = {
   "Chi tiết và tin bão lũ": "Details and storm news",
   "Lịch cúp điện, cơ quan xã, số khẩn cấp và dịch vụ bà con Thăng Bình hay dùng.":
     "Power cuts, commune offices, emergency numbers and services Thăng Bình residents use.",
+  "Gió giật": "Gusts",
+  "Mưa 3 giờ": "Rain, 3 h",
+  "Khả năng mưa": "Rain chance",
+  "Độ ẩm": "Humidity",
+  "Cảm giác": "Feels like",
+  "Phóng tới Thăng Bình": "Zoom to Thăng Bình",
 };
