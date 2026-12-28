@@ -11,7 +11,7 @@ export default function Footer() {
   const site = useSite();
 
   const path = usePathname();
-  if (["/ban-do", "/login", "/admin"].some((p) => path.startsWith(p))) return null;
+  if (["/ban-do", "/thoi-tiet", "/login", "/admin"].some((p) => path.startsWith(p))) return null;
   return (
     <footer className="vt-foot">
       <div className="vt-foot-in">
@@ -34,6 +34,7 @@ export default function Footer() {
           <Link href="/gan-toi">{t("Gần tôi")}</Link>
           <Link href="/lich-trinh">{t("Lịch trình gợi ý")}</Link>
           <Link href="/le-hoi">{t("Lễ hội")}</Link>
+          <Link href="/thoi-tiet">{t("Thời tiết")}</Link>
           <Link href="/tien-ich">{t("Tiện ích")}</Link>
           <Link href="/tien-ich?tab=cup-dien">{t("Lịch cúp điện")}</Link>
           <Link href="/cua-toi">{t("Danh sách của tôi")}</Link>

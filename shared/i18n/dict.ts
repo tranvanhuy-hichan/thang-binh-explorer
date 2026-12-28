@@ -888,4 +888,28 @@ export const en: Record<string, string> = {
   "Mặt trời lặn": "Sunset",
   "Thời tiết, bão lũ, lịch cúp điện và danh bạ bà con Thăng Bình hay dùng.":
     "Weather, storms, power cuts and contacts Thăng Bình residents use.",
+  Mưa: "Rain",
+  "Nhiệt độ": "Temperature",
+  "Đang tải dự báo…": "Loading forecast…",
+  "Chưa lấy được bản đồ thời tiết.": "Could not load the weather map.",
+  "Thử lại": "Try again",
+  "Tạm dừng": "Pause",
+  "Chạy dự báo": "Play forecast",
+  "Thời điểm dự báo": "Forecast time",
+  "Mưa {n} mm trong 3 giờ": "Rain {n} mm over 3 hours",
+  "Gió {speed} km/h hướng {direction}": "Wind {speed} km/h from {direction}",
+  Bắc: "North",
+  "Đông Bắc": "Northeast",
+  Đông: "East",
+  "Đông Nam": "Southeast",
+  Nam: "South",
+  "Tây Nam": "Southwest",
+  Tây: "West",
+  "Tây Bắc": "Northwest",
+  "Thời tiết, bão lũ · Thăng Bình Quê Tôi": "Weather and storms · Thăng Bình Quê Tôi",
+  "Bản đồ gió, mưa, nhiệt độ miền Trung và Biển Đông, dự báo Thăng Bình và tin bão lũ.":
+    "Wind, rain and temperature map of central Vietnam and the East Sea, Thăng Bình forecast and storm news.",
+  "Chi tiết và tin bão lũ": "Details and storm news",
+  "Lịch cúp điện, cơ quan xã, số khẩn cấp và dịch vụ bà con Thăng Bình hay dùng.":
+    "Power cuts, commune offices, emergency numbers and services Thăng Bình residents use.",
 };

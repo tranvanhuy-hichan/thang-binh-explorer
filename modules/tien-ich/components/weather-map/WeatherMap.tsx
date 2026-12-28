@@ -1,0 +1,144 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import { MapContainer, ZoomControl, useMap } from "react-leaflet";
+import { CloudRain, Thermometer, Wind } from "lucide-react";
+import { useT } from "@/shared/i18n/client";
+import { Base } from "@/modules/ban-do/components/base";
+import MapCredits from "@/modules/ban-do/components/MapCredits";
+import SiteMarkers from "@/modules/ban-do/components/SiteMarkers";
+import { GRID_BOUNDS, currentFrame, sample, type WeatherGrid } from "@/modules/tien-ich/weather-grid";
+import FieldLayer from "./FieldLayer";
+import WindLayer from "./WindLayer";
+import CityLabels from "./CityLabels";
+import PointInfo from "./PointInfo";
+import Timeline from "./Timeline";
+import { LAYERS, legendGradient, type LayerKey } from "./layers";
+
+const VIEW: [number, number] = [15.5, 110.5];
+const ZOOM = 5.3;
+
+/**
+ * Không cho thu nhỏ quá mức vùng có dữ liệu lấp kín khung.
+ * Bản đồ nằm trong tab có thể bị ẩn, hiện lại phải đo lại cỡ.
+ */
+function FitData() {
+  const map = useMap();
+  useEffect(() => {
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+      const { x, y } = map.getSize();
+      if (!x || !y) return;
+      map.setMinZoom(map.getBoundsZoom(GRID_BOUNDS, true));
+      // Đổi mức thu nhỏ không tự kéo khung nhìn về trong vùng dữ liệu.
+      map.panInsideBounds(GRID_BOUNDS, { animate: false });
+    });
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
+
+function useWeatherGrid() {
+  const [grid, setGrid] = useState<WeatherGrid | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      const response = await fetch("/api/weather-grid", { signal: controller.signal });
+      if (!response.ok) throw new Error("weather-grid " + response.status);
+      setGrid((await response.json()).data);
+    }
+    setHasFailed(false);
+    load().catch(() => {
+      if (!controller.signal.aborted) setHasFailed(true);
+    });
+    return () => controller.abort();
+  }, [attempt]);
+  return { grid, hasFailed, retry: () => setAttempt((n) => n + 1) };
+}
+
+const SUFFIX: Record<LayerKey, string> = { wind: " km/h", rain: " mm", temperature: "°" };
+
+const ICONS = { wind: Wind, rain: CloudRain, temperature: Thermometer };
+
+export default function WeatherMap() {
+  const t = useT();
+  const { grid, hasFailed, retry } = useWeatherGrid();
+  const [layer, setLayer] = useState<LayerKey>("wind");
+  const [picked, setPicked] = useState<number | null>(null);
+  const [isPlaying, setPlaying] = useState(false);
+  const change = useCallback((next: number) => setPicked(next), []);
+  const first = grid ? currentFrame(grid.times, Date.now()) : 0;
+  const frame = picked ?? first;
+  const values = { rain: grid?.rain, wind: grid?.speed, temperature: grid?.temperature }[layer]?.[frame];
+  const read = (lat: number, lng: number) => {
+    const value = values ? sample(values, lat, lng) : null;
+    if (value === null) return "";
+    return Math.round(value) + SUFFIX[layer];
+  };
+  const { stops, unit } = LAYERS[layer];
+
+  return (
+    <div className="wm">
+      <MapContainer
+        center={VIEW}
+        zoom={ZOOM}
+        maxZoom={13}
+        zoomSnap={0}
+        zoomControl={false}
+        maxBounds={GRID_BOUNDS}
+        maxBoundsViscosity={1}
+      >
+        <Base />
+        <FitData />
+        <MapCredits />
+        <ZoomControl position="bottomleft" />
+        <SiteMarkers />
+        {values && <FieldLayer layer={layer} values={values} />}
+        {grid && <WindLayer speed={grid.speed[frame]} direction={grid.direction[frame]} />}
+        <CityLabels read={read} />
+        {grid && <PointInfo grid={grid} frame={frame} />}
+      </MapContainer>
+      <div className="wm-layers sec-tabs" role="group" aria-label={t("Lớp bản đồ")}>
+        {(Object.keys(LAYERS) as LayerKey[]).map((key) => {
+          const Icon = ICONS[key];
+          return (
+            <button type="button" key={key} aria-pressed={layer === key} onClick={() => setLayer(key)}>
+              <Icon size={16} aria-hidden="true" />
+              <span>{t(LAYERS[key].label)}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="wm-bottom">
+        <div className="wm-legend">
+          <span>{stops[0][0]}</span>
+          <i style={{ background: legendGradient(layer) }} />
+          <span>
+            {stops[stops.length - 1][0]} {unit}
+          </span>
+        </div>
+        {!grid && !hasFailed && <p className="wm-state">{t("Đang tải dự báo…")}</p>}
+        {hasFailed && (
+          <p className="wm-state">
+            {t("Chưa lấy được bản đồ thời tiết.")}{" "}
+            <button type="button" onClick={retry}>
+              {t("Thử lại")}
+            </button>
+          </p>
+        )}
+        {grid && (
+          <Timeline
+            times={grid.times}
+            first={first}
+            frame={frame}
+            isPlaying={isPlaying}
+            onChange={change}
+            onPlay={setPlaying}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

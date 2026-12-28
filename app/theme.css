@@ -6642,7 +6642,8 @@ html:has(dialog.ask[open]) {
   color: var(--muted);
 }
 .sec-tabs a[aria-current="page"],
-.sec-tabs button[aria-selected="true"] {
+.sec-tabs button[aria-selected="true"],
+.sec-tabs button[aria-pressed="true"] {
   background: #fff;
   color: var(--accent);
 }
@@ -7263,4 +7264,471 @@ dialog.pf .mk-consent input {
   margin: 10px 0 0;
   color: #cfe3d8;
   font-size: 13.5px;
+}
+
+/* ---- Trang thời tiết: bản đồ kín màn hình, mọi ô nổi phía trên ---- */
+.wx {
+  --wx-panel: rgba(14, 24, 32, 0.9);
+  position: relative;
+  z-index: 0;
+  height: calc(100dvh - var(--mast-h));
+  overflow: hidden;
+  background: #6d7f8c;
+}
+html.has-bbar .wx {
+  height: calc(100dvh - var(--mast-h) - var(--bar-h, 0px) - var(--safe-b, 0px));
+}
+.wm,
+.wm .leaflet-container,
+.wm .map-skeleton {
+  width: 100%;
+  height: 100%;
+}
+.wm {
+  position: absolute;
+  inset: 0;
+}
+/* Nhân màu lớp dự báo với nền để bờ biển và tên nước vẫn hiện qua. */
+.wm .leaflet-overlay-pane {
+  mix-blend-mode: multiply;
+}
+.wm-wind {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+}
+.wm-city span {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 6px #000a;
+}
+.wm-city b {
+  font-size: 12px;
+  font-weight: 700;
+}
+.sec-bar.is-over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  background: linear-gradient(rgba(4, 18, 13, 0.65), rgba(4, 18, 13, 0));
+  text-shadow: 0 1px 3px #000a;
+}
+.sec-bar.is-over .crumbs :is(a, li, [aria-current]),
+.sec-bar.is-over .crumbs li + li::before {
+  color: #fff;
+}
+.sec-bar.is-over .sec-tabs,
+.wm-layers {
+  background: var(--wx-panel);
+  text-shadow: none;
+}
+.sec-bar.is-over .sec-tabs :is(a, button),
+.wm-layers button {
+  color: #fff;
+}
+.sec-bar.is-over .sec-tabs :is(a[aria-current="page"], button[aria-selected="true"]),
+.wm-layers button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--accent);
+}
+.wx-panel {
+  position: absolute;
+  top: calc(var(--crumb-h) + 20px);
+  left: var(--pad);
+  z-index: 1000;
+  width: 290px;
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--wx-panel);
+  color: #fff;
+}
+.wx-now {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wx-now > b {
+  font-size: 34px;
+  line-height: 1;
+}
+.wx-now span {
+  display: grid;
+  font-size: 13.5px;
+}
+.wx-now small {
+  color: #c3d0da;
+}
+.wx-days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 10px 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #ffffff2e;
+  list-style: none;
+  text-align: center;
+}
+.wx-days li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #c3d0da;
+}
+.wx-days b {
+  color: #fff;
+}
+.wx-panel .storm-line {
+  margin: 0;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.wx-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 700 13px/1 inherit;
+  cursor: pointer;
+}
+.wx-drawer {
+  position: absolute;
+  top: calc(var(--crumb-h) + 20px);
+  bottom: 110px;
+  left: calc(var(--pad) + 302px);
+  z-index: 1002;
+  width: min(420px, calc(100% - var(--pad) * 2 - 302px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px #0006;
+}
+.wx-drawer > section {
+  margin: 0 0 10px !important;
+}
+.wx-drawer .ti-weather {
+  display: block;
+}
+.wx-drawer .ti-hours {
+  display: flex;
+  overflow-x: auto;
+}
+.wx-drawer .ti-hours li {
+  flex: 0 0 62px;
+}
+.wx-close {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 0 6px auto;
+  border: 0;
+  border-radius: 4px;
+  background: var(--wx-panel);
+  color: #fff;
+  cursor: pointer;
+}
+.wm-layers {
+  position: absolute;
+  top: calc(var(--crumb-h) + 20px);
+  right: var(--pad);
+  z-index: 1000;
+  flex-direction: column;
+}
+.wm-layers button {
+  justify-content: flex-start;
+  gap: 8px;
+  height: 34px;
+}
+.wm-bottom {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 28px;
+  z-index: 1000;
+}
+.wm-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(320px, 100%);
+  margin: 0 0 6px auto;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--wx-panel);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.wm-legend i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+}
+.wm-time,
+.wm-state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--wx-panel);
+  color: #fff;
+}
+.wm-time > button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.wm-track {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+.wm-track input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.wm-days {
+  display: flex;
+  font-size: 11.5px;
+  color: #c3d0da;
+}
+.wm-days i {
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 4px;
+  border-left: 1px solid #ffffff40;
+  font-style: normal;
+  white-space: nowrap;
+}
+.wm-time > b {
+  flex: none;
+  min-width: 124px;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wm .leaflet-bottom.leaflet-left {
+  bottom: 96px;
+  left: calc(var(--pad) - 10px);
+}
+.wm .leaflet-control-attribution {
+  font-size: 10px;
+}
+/* Điện thoại: chỉ giữ thứ cần nhìn, chừa tối đa chỗ cho bản đồ. */
+@media (max-width: 768px) {
+  .wm .leaflet-control-zoom,
+  .sec-bar.is-over .crumbs ol,
+  .wx-days,
+  .wx-now small,
+  .wx-more span,
+  .wm-layers span,
+  .wm-days,
+  .wx-panel .storm-line.is-none {
+    display: none;
+  }
+  /* Ô thời tiết thành một dòng; chỉ khi có cảnh báo mới nở thêm dòng bão lũ. */
+  .wx-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 4px;
+    left: 8px;
+    width: auto;
+    max-width: calc(100% - 64px);
+    padding: 4px 6px 4px 10px;
+  }
+  .wx-now {
+    gap: 6px;
+  }
+  .wx-now svg {
+    width: 20px;
+    height: 20px;
+  }
+  .wx-now > b {
+    font-size: 20px;
+  }
+  .wx-now strong {
+    font-size: 12.5px;
+  }
+  .wx-panel .storm-line {
+    order: 1;
+    width: 210px;
+    margin-bottom: 2px;
+    padding: 5px 6px;
+    font-size: 11.5px;
+  }
+  .wx-more {
+    justify-content: center;
+    width: 32px;
+    margin: 0;
+  }
+  .wm-layers {
+    right: 8px;
+  }
+  .wm-layers button {
+    justify-content: center;
+    width: 34px;
+    padding: 0;
+  }
+  /* Thanh thời gian một dòng, chừa góc phải cho nút ghi nguồn. */
+  .wm-bottom {
+    left: 8px;
+    right: 34px;
+    bottom: 6px;
+  }
+  .wm-legend {
+    display: none;
+  }
+  .wm-time,
+  .wm-state {
+    gap: 8px;
+    padding: 4px 8px 4px 4px;
+    font-size: 11px;
+  }
+  .wm-time > button {
+    width: 28px;
+    height: 28px;
+  }
+  .wm-time > b {
+    min-width: 0;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .wm .leaflet-control-attribution {
+    font-size: 9px;
+  }
+  .wx-drawer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 72%;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+/* Bảng chi tiết trên bản đồ: thu nhỏ thẻ thời tiết, bỏ khung lồng khung. */
+.wx-drawer .ti-card {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: none;
+  box-shadow: none;
+}
+.wx-drawer .ti-card h2 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+}
+.wx-drawer .storm > h2 {
+  margin-top: 10px;
+}
+.wx-drawer .ti-w-now,
+.wx-drawer .ti-w-week {
+  padding: 10px;
+}
+.wx-drawer .ti-w-now {
+  border-radius: 6px;
+}
+.wx-drawer .ti-w-week {
+  padding-inline: 2px;
+}
+.wx-drawer .ti-now {
+  gap: 10px;
+}
+.wx-drawer .ti-now > svg {
+  width: 32px;
+  height: 32px;
+}
+.wx-drawer .ti-now > b {
+  font-size: 34px;
+}
+.wx-drawer .ti-now div {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 10px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.wx-drawer .ti-now strong {
+  font-size: 14px;
+}
+.wx-drawer .ti-now div > span:last-child {
+  grid-column: 1 / -1;
+}
+.wx-drawer .ti-sun {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.wx-drawer .ti-hours {
+  gap: 4px;
+  padding-top: 8px;
+}
+.wx-drawer .ti-hours li {
+  flex-basis: 48px;
+  gap: 2px;
+  padding: 5px 2px;
+  border-radius: 4px;
+  font-size: 11.5px;
+}
+.wx-drawer .ti-hours b {
+  font-size: 13px;
+}
+.wx-drawer .ti-days li {
+  grid-template-columns: 76px 18px 30px 26px minmax(30px, 1fr) 26px;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 12.5px;
+}
+.wx-drawer .ti-source {
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+.wx-close {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+}
+@media (max-width: 768px) {
+  .wx-drawer {
+    height: auto;
+    max-height: 62%;
+  }
 }

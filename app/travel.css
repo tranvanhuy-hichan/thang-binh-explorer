@@ -2502,8 +2502,54 @@ main.reading {
   }
 }
 
+/* Điện thoại: trang thời tiết cũng bỏ thanh trên, các ô nổi tự chừa tai thỏ. */
+@media (max-width: 768px) {
+  .mast.mast-weather {
+    display: none;
+  }
+  main.wx {
+    --mast-h: 0px;
+  }
+  /* Cho đỡ rối, hàng trên cùng chỉ còn nút quay lại, thẳng hàng với ô thời tiết; thanh dưới đã có mục Tiện ích. */
+  main.wx .sec-bar.is-over {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 8px;
+    right: auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 6px;
+    background: var(--wx-panel);
+  }
+  main.wx .sec-bar .sec-tabs {
+    display: none;
+  }
+  main.wx .sec-bar .crumbs-back {
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+  main.wx :is(.wx-panel, .wm-layers) {
+    top: calc(8px + env(safe-area-inset-top));
+  }
+  main.wx .wx-panel {
+    left: 54px;
+    min-height: 40px;
+    max-width: calc(100% - 108px);
+  }
+  .bsheet-lang {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+  }
+  .bsheet-lang button {
+    color: var(--ink);
+    border-color: currentColor;
+  }
+}
+
 /* Ghi nguồn bản đồ thu thành nút chữ i; bấm vào thì mở ra. */
-.tb-map-explorer .leaflet-control-attribution:not(.is-open) {
+:is(.tb-map-explorer, .wm) .leaflet-control-attribution:not(.is-open) {
   width: 18px;
   height: 18px;
   margin: 0 6px 6px 0;
@@ -2514,7 +2560,7 @@ main.reading {
   text-align: center;
   cursor: pointer;
 }
-.tb-map-explorer .leaflet-control-attribution:not(.is-open)::before {
+:is(.tb-map-explorer, .wm) .leaflet-control-attribution:not(.is-open)::before {
   content: "i";
   font:
     italic 700 11px/18px Georgia,

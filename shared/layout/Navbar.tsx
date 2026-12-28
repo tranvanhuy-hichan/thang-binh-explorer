@@ -10,7 +10,7 @@ const entries = [
   { href: "/ban-do", label: "Bản đồ số", Icon: MapIcon, paths: ["/ban-do", "/gan-toi"] },
   { href: "/le-hoi", label: "Lễ hội & Lịch trình", Icon: Route, paths: ["/le-hoi", "/lich-trinh"] },
   { href: "/cong-dong", label: "Cộng đồng", Icon: Users, paths: ["/cong-dong", "/cho-que"] },
-  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid, paths: ["/tien-ich"] },
+  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid, paths: ["/tien-ich", "/thoi-tiet"] },
   { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, paths: ["/gioi-thieu"] },
 ] as const;
 export default function Navbar() {
@@ -22,6 +22,7 @@ export default function Navbar() {
   let mastClass = "mast";
   if (path === "/") mastClass = "mast mast-over";
   if (path === "/ban-do") mastClass = "mast mast-map"; // điện thoại ẩn thanh này để bản đồ full màn hình
+  if (path === "/thoi-tiet") mastClass = "mast mast-weather"; // như trang bản đồ, nhưng chỉ ẩn ở cỡ điện thoại
   return (
     <>
       <header className={mastClass}>

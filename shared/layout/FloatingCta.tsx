@@ -11,7 +11,7 @@ export default function FloatingCta() {
 
   const path = usePathname();
   const { hasAssistant } = useSite();
-  if (["/ban-do", "/dong-gop", "/admin", "/login"].some((p) => path.startsWith(p))) return null;
+  if (["/ban-do", "/thoi-tiet", "/dong-gop", "/admin", "/login"].some((p) => path.startsWith(p))) return null;
   // Bật AI thì nút trợ lý thay cho nút góp địa điểm (vẫn còn ở thanh trên và trong menu).
   if (hasAssistant) return <Assistant />;
   return (

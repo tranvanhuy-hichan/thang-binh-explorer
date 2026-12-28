@@ -1,43 +1,36 @@
+import { redirect } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
 import Emergency from "@/modules/cong-dong/components/Emergency";
-import WeatherCard from "@/modules/tien-ich/components/WeatherCard";
 import Directory from "@/modules/tien-ich/components/Directory";
 import OutageList from "@/modules/tien-ich/components/OutageList";
 import OutageSource from "@/modules/tien-ich/components/OutageSource";
 import UtilityTabs from "@/modules/tien-ich/components/UtilityTabs";
-import { getWeather } from "@/modules/tien-ich/weather";
 import { serviceLinks } from "@/modules/tien-ich/links";
 import { listOffices } from "@/modules/cam-nang/queries";
 import { getOutages } from "@/modules/tien-ich/outages";
-import StormPanel from "@/modules/tien-ich/components/StormPanel";
-import { getStorm } from "@/modules/tien-ich/storm";
 
 export async function generateMetadata() {
   const t = await getT();
   return {
     title: t("Tiện ích · Thăng Bình Quê Tôi"),
-    description: t("Thời tiết, bão lũ, lịch cúp điện và danh bạ bà con Thăng Bình hay dùng."),
+    description: t("Lịch cúp điện, cơ quan xã, số khẩn cấp và dịch vụ bà con Thăng Bình hay dùng."),
   };
 }
 export const dynamic = "force-dynamic";
 
-export default async function Utilities() {
+/** Thời tiết và bão lũ đã tách thành trang riêng, link cũ chuyển sang đó. */
+const MOVED_TABS = ["thoi-tiet", "bao-lu", "hom-nay"];
+
+export default async function Utilities({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const { tab = "" } = await searchParams;
+  if (MOVED_TABS.includes(tab)) redirect("/thoi-tiet");
   const t = await getT();
-  const [weather, outages, offices] = await Promise.all([getWeather(), getOutages(), listOffices()]);
-  const storm = await getStorm(weather);
+  const [outages, offices] = await Promise.all([getOutages(), listOffices()]);
 
   return (
     <UtilityTabs
       panels={{
-        "thoi-tiet": (
-          <>
-            <div className="ti-grid">
-              <WeatherCard weather={weather} />
-            </div>
-            <StormPanel storm={storm} />
-          </>
-        ),
         "cup-dien": (
           <section className="ti-card">
             <OutageList events={outages.events} isLoaded={outages.isFresh} hasSearch />

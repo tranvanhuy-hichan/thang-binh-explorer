@@ -33,7 +33,12 @@ const main = [
     Icon: Users,
     match: (p: string) => p.startsWith("/cong-dong") || p.startsWith("/cho-que"),
   },
-  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid, match: (p: string) => p.startsWith("/tien-ich") },
+  {
+    href: "/tien-ich",
+    label: "Tiện ích",
+    Icon: LayoutGrid,
+    match: (p: string) => p.startsWith("/tien-ich") || p === "/thoi-tiet",
+  },
 ] as const;
 
 const more = [
@@ -82,8 +87,8 @@ export default function BottomBar() {
       {open && <button className="bsheet-scrim" aria-label={t("Đóng menu")} onClick={() => setOpen(false)} />}
       {open && (
         <div className="bsheet" id="bottom-more" role="dialog" aria-label={t("Menu")}>
-          {/* Trang Bản đồ trên điện thoại không có thanh trên cùng, nên đổi ngôn ngữ ở đây. */}
-          {path === "/ban-do" && (
+          {/* Trang Bản đồ và Thời tiết trên điện thoại không có thanh trên cùng, nên đổi ngôn ngữ ở đây. */}
+          {(path === "/ban-do" || path === "/thoi-tiet") && (
             <div className="bsheet-lang">
               <LangSwitch />
             </div>

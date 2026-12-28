@@ -9,6 +9,7 @@ const SECTIONS: Record<string, string> = {
   "cong-dong": "Cộng đồng",
   "cho-que": "Chợ quê",
   "tien-ich": "Tiện ích",
+  "thoi-tiet": "Thời tiết",
   "gan-toi": "Gần tôi",
   "cua-toi": "Danh sách của tôi",
   "dong-gop": "Ghi lại một nơi",

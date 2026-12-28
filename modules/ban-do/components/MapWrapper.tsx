@@ -61,3 +61,9 @@ export const FloodMap = fresh(
     loading,
   }),
 );
+export const WeatherMap = fresh(
+  dynamic(() => import("@/modules/tien-ich/components/weather-map/WeatherMap"), {
+    ssr: false,
+    loading,
+  }),
+);

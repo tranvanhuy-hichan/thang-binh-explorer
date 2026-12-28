@@ -21,6 +21,7 @@ const PAGES = [
   "/cam-nang",
   "/cong-dong",
   "/cho-que",
+  "/thoi-tiet",
   "/tien-ich",
   "/dong-gop",
 ];
