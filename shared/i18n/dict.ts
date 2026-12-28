@@ -919,4 +919,7 @@ export const en: Record<string, string> = {
   "Cảm giác": "Feels like",
   "Phóng tới Thăng Bình": "Zoom to Thăng Bình",
   "Đang tải thời tiết…": "Loading the weather…",
+  "Đang chờ dự báo mới": "Waiting for a new forecast",
+  "Dự báo đang tạm gián đoạn": "The forecast is temporarily unavailable",
+  "Bạn thử lại sau ít phút nhé.": "Please try again in a few minutes.",
 };

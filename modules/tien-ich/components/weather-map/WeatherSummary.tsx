@@ -1,3 +1,4 @@
+import { CloudOff } from "lucide-react";
 import { getLocale, getT } from "@/shared/i18n/server";
 import { skyOf, type Weather } from "@/modules/tien-ich/weather";
 import type { Level } from "@/modules/tien-ich/storm";
@@ -11,7 +12,16 @@ export default async function WeatherSummary({ weather, level }: { weather: Weat
   const locale = await getLocale();
   const weekday = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", { weekday: "short", timeZone: "UTC" });
   if (!weather) {
-    return <p>{t("Chưa lấy được dự báo. Vui lòng thử lại sau.")}</p>;
+    return (
+      <div className="wx-now">
+        <CloudOff size={34} aria-hidden="true" />
+        <b>--°</b>
+        <span>
+          <strong>Thăng Bình</strong>
+          <small>{t("Đang chờ dự báo mới")}</small>
+        </span>
+      </div>
+    );
   }
   const sky = skyOf(weather.now.code);
   return (

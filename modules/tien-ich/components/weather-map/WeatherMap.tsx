@@ -2,7 +2,7 @@
 import type { LatLng, Map as LeafletMap } from "leaflet";
 import { useCallback, useEffect, useState } from "react";
 import { MapContainer, ZoomControl, useMap } from "react-leaflet";
-import { CloudRain, Thermometer, Wind } from "lucide-react";
+import { CloudOff, CloudRain, RotateCw, Thermometer, Wind } from "lucide-react";
 import { useT } from "@/shared/i18n/client";
 import { Base } from "@/modules/ban-do/components/base";
 import { useBoundaries } from "@/modules/ban-do/components/Boundaries";
@@ -115,35 +115,45 @@ export default function WeatherMap() {
         <PointInfo at={picking} onPick={setPicking} time={grid?.times[frame]} communes={communes} />
       </MapContainer>
       <div className="wm-side">
-        <div className="wm-layers sec-tabs" role="group" aria-label={t("Lớp bản đồ")}>
-          {(Object.keys(LAYERS) as LayerKey[]).map((key) => {
-            const Icon = ICONS[key];
-            return (
-              <button type="button" key={key} aria-pressed={layer === key} onClick={() => setLayer(key)}>
-                <Icon size={16} aria-hidden="true" />
-                <span>{t(LAYERS[key].label)}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* Không có dữ liệu thì đổi lớp cũng không thấy gì, nên ẩn luôn. */}
+        {!hasFailed && (
+          <div className="wm-layers sec-tabs" role="group" aria-label={t("Lớp bản đồ")}>
+            {(Object.keys(LAYERS) as LayerKey[]).map((key) => {
+              const Icon = ICONS[key];
+              return (
+                <button type="button" key={key} aria-pressed={layer === key} onClick={() => setLayer(key)}>
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{t(LAYERS[key].label)}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         {map && communes && <HomeButton map={map} communes={communes} />}
       </div>
       <div className="wm-bottom">
-        <div className="wm-legend">
-          <span>{stops[0][0]}</span>
-          <i style={{ background: legendGradient(layer) }} />
-          <span>
-            {stops[stops.length - 1][0]} {unit}
-          </span>
-        </div>
+        {grid && (
+          <div className="wm-legend">
+            <span>{stops[0][0]}</span>
+            <i style={{ background: legendGradient(layer) }} />
+            <span>
+              {stops[stops.length - 1][0]} {unit}
+            </span>
+          </div>
+        )}
         {!grid && !hasFailed && <p className="wm-state">{t("Đang tải dự báo…")}</p>}
         {hasFailed && (
-          <p className="wm-state">
-            {t("Chưa lấy được bản đồ thời tiết.")}{" "}
+          <div className="wm-offline" role="alert">
+            <CloudOff size={28} aria-hidden="true" />
+            <p>
+              <strong>{t("Dự báo đang tạm gián đoạn")}</strong>
+              <span>{t("Bạn thử lại sau ít phút nhé.")}</span>
+            </p>
             <button type="button" onClick={retry}>
-              {t("Thử lại")}
+              <RotateCw size={16} aria-hidden="true" />
+              {t("Tải lại")}
             </button>
-          </p>
+          </div>
         )}
         {grid && (
           <Timeline

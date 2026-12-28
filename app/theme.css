@@ -8007,3 +8007,45 @@ html.has-bbar .wx {
     animation: none;
   }
 }
+
+/* ---- Khi chưa lấy được dự báo ---- */
+.wm-offline {
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  gap: 12px;
+  max-width: 460px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  background: rgba(14, 24, 32, 0.92);
+  color: #fff;
+}
+.wm-offline > svg {
+  flex: none;
+}
+.wm-offline p {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+}
+.wm-offline strong {
+  font-size: 14px;
+}
+.wm-offline button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #14222e;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
