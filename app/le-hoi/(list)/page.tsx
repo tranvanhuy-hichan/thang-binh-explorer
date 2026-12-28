@@ -1,4 +1,4 @@
-import Crumbs from "@/shared/ui/Crumbs";
+import SectionTabs from "@/shared/layout/SectionTabs";
 import { getT } from "@/shared/i18n/server";
 import HeroImg from "@/shared/ui/HeroImg";
 import { photo } from "@/shared/lib/img";
@@ -31,7 +31,7 @@ export default async function Page() {
   const lead = first && festivalView(first, fallback);
   return (
     <>
-      <Crumbs path="/le-hoi" />
+      <SectionTabs group="plan" current="/le-hoi" />
       <main className="fv">
         <section className="fv-hero">
           <HeroImg src={site.banners.festivals?.image} position={site.banners.festivals?.crop} />

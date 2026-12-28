@@ -1,4 +1,4 @@
-import Crumbs from "@/shared/ui/Crumbs";
+import SectionTabs from "@/shared/layout/SectionTabs";
 import Link from "next/link";
 import { Wand2 } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
@@ -16,7 +16,7 @@ export default async function Page() {
   const [site, itineraries, places] = await Promise.all([getSite(), listItineraries(), listPlaces()]);
   return (
     <>
-      <Crumbs path="/lich-trinh" />
+      <SectionTabs group="plan" current="/lich-trinh" />
       <main className="travel-shell subpage">
         <PageHero
           kicker={t("Cẩm nang địa phương")}

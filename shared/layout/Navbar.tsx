@@ -3,31 +3,15 @@ import { useT } from "@/shared/i18n/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
-  Bookmark,
-  Plus,
-  Menu,
-  X,
-  Search,
-  Compass,
-  Map as MapIcon,
-  Route,
-  PartyPopper,
-  Info,
-  Users,
-  LayoutGrid,
-  Store,
-} from "lucide-react";
+import { Bookmark, Plus, Menu, X, Search, Compass, Map as MapIcon, Route, Info, Users, LayoutGrid } from "lucide-react";
 import LangSwitch from "./LangSwitch";
 const entries = [
-  ["/", "Khám phá", Compass],
-  ["/ban-do", "Bản đồ số", MapIcon],
-  ["/lich-trinh", "Lịch trình", Route],
-  ["/le-hoi", "Lễ hội", PartyPopper],
-  ["/gioi-thieu", "Giới thiệu", Info],
-  ["/cong-dong", "Cộng đồng", Users],
-  ["/cho-que", "Chợ quê", Store],
-  ["/tien-ich", "Tiện ích", LayoutGrid],
+  { href: "/", label: "Khám phá", Icon: Compass, paths: ["/kham-pha", "/dia-diem", "/cam-nang"] },
+  { href: "/ban-do", label: "Bản đồ số", Icon: MapIcon, paths: ["/ban-do", "/gan-toi"] },
+  { href: "/le-hoi", label: "Lễ hội & Lịch trình", Icon: Route, paths: ["/le-hoi", "/lich-trinh"] },
+  { href: "/cong-dong", label: "Cộng đồng", Icon: Users, paths: ["/cong-dong", "/cho-que"] },
+  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid, paths: ["/tien-ich"] },
+  { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, paths: ["/gioi-thieu"] },
 ] as const;
 export default function Navbar() {
   const t = useT();
@@ -52,11 +36,8 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             aria-label={t("Điều hướng chính")}
           >
-            {entries.map(([href, text, Icon]) => {
-              const active =
-                href === "/"
-                  ? path === "/" || path === "/kham-pha" || path.startsWith("/dia-diem")
-                  : path.startsWith(href);
+            {entries.map(({ href, label, Icon, paths }) => {
+              const active = path === href || paths.some((prefix) => path.startsWith(prefix));
               return (
                 <Link
                   key={href}
@@ -65,7 +46,7 @@ export default function Navbar() {
                   className={active ? "current" : ""}
                 >
                   <Icon size={16} aria-hidden="true" />
-                  {t(text)}
+                  {t(label)}
                 </Link>
               );
             })}

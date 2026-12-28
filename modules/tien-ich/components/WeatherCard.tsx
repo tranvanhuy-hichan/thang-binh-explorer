@@ -1,7 +1,9 @@
-import Link from "next/link";
-import { Droplets, TriangleAlert, Wind } from "lucide-react";
+import { Droplets, Sunrise, Sunset, Wind } from "lucide-react";
 import { getLocale, getT } from "@/shared/i18n/server";
-import { HEAVY_RAIN_MM, STRONG_WIND_KMH, getWeather, skyOf, type Weather } from "@/modules/tien-ich/weather";
+import { lunarFromJd } from "@/shared/lib/lunar";
+import { todayJd } from "@/modules/le-hoi/events";
+import { todayInVietnam } from "@/modules/cong-dong/board-kinds";
+import { skyOf, type Weather } from "@/modules/tien-ich/weather";
 
 function dayName(date: string, locale: string) {
   const format = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "vi-VN", {
@@ -13,10 +15,9 @@ function dayName(date: string, locale: string) {
   return format.format(new Date(date));
 }
 
-export default async function WeatherCard({ weather }: { weather?: Weather | null }) {
+export default async function WeatherCard({ weather: data }: { weather: Weather | null }) {
   const t = await getT();
   const locale = await getLocale();
-  const data = weather === undefined ? await getWeather() : weather;
   if (!data) {
     return (
       <section className="ti-card">
@@ -26,7 +27,8 @@ export default async function WeatherCard({ weather }: { weather?: Weather | nul
     );
   }
   const sky = skyOf(data.now.code);
-  const bad = data.days.find((day) => day.rain >= HEAVY_RAIN_MM || day.wind >= STRONG_WIND_KMH);
+  const lunar = lunarFromJd(todayJd(), Number(todayInVietnam().slice(0, 4)));
+  const today = data.days[0];
 
   // Thanh nhiệt độ mỗi ngày vẽ theo cùng một thang của cả tuần để so sánh được.
   const lowest = Math.min(...data.days.map((day) => day.min));
@@ -48,16 +50,11 @@ export default async function WeatherCard({ weather }: { weather?: Weather | nul
             </span>
           </div>
         </div>
-        {bad && (
-          <Link className="ti-alert" href="/cong-dong?tin=flood#bang-tin">
-            <TriangleAlert size={18} aria-hidden="true" />
-            {t("Dự báo {day}: mưa {rain} mm, gió {wind} km/h. Xem điểm ngập và số khẩn cấp.", {
-              day: dayName(bad.date, locale),
-              rain: bad.rain,
-              wind: bad.wind,
-            })}
-          </Link>
-        )}
+        <p className="ti-sun">
+          {t("{day}/{month} âm lịch", { day: lunar.day, month: lunar.month })} ·{" "}
+          <Sunrise size={14} aria-label={t("Mặt trời mọc")} /> {today.sunrise}{" "}
+          <Sunset size={14} aria-label={t("Mặt trời lặn")} /> {today.sunset}
+        </p>
         <ol className="ti-hours" aria-label={t("Theo giờ")}>
           {data.hours.map((hour) => {
             const icon = skyOf(hour.code);

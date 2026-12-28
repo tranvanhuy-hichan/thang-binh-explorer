@@ -6,7 +6,7 @@ import { producerKinds } from "@/modules/cho-que/producer-kinds";
 
 export default async function ProducerCard({ producer }: { producer: Producer }) {
   const t = await getT();
-  const [cover, ...others] = producer.images;
+  const [cover] = producer.images;
   const where = [producer.address, producer.commune].filter(Boolean).join(", ");
   return (
     <li className="mk-card">
@@ -30,15 +30,6 @@ export default async function ProducerCard({ producer }: { producer: Producer })
         <small>
           <MapPin size={13} aria-hidden="true" /> {where}
         </small>
-        {others.length > 0 && (
-          <div className="mk-more">
-            {others.map((src) => (
-              <a key={src} href={src} target="_blank" rel="noreferrer">
-                <img src={photo(src, 160)} alt={producer.name} loading="lazy" />
-              </a>
-            ))}
-          </div>
-        )}
         <div className="mk-actions">
           <a className="btn" href={"tel:" + producer.phone}>
             <Phone size={15} aria-hidden="true" /> {producer.phone}

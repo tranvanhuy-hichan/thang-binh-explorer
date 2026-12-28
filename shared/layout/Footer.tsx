@@ -43,7 +43,7 @@ export default function Footer() {
           <Link href="/cong-dong">{t("Chia sẻ của mọi người")}</Link>
           <Link href="/cho-que">{t("Chợ quê")}</Link>
           <Link href="/dong-gop">{t("Đóng góp địa điểm")}</Link>
-          <Link href="/tien-ich?tab=co-quan">{t("Cơ quan 6 xã")}</Link>
+          <Link href="/tien-ich?tab=danh-ba">{t("Cơ quan 6 xã")}</Link>
         </div>
       </div>
       <div className="vt-foot-sos">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { getT } from "@/shared/i18n/server";
-import Crumbs from "@/shared/ui/Crumbs";
+import SectionTabs from "@/shared/layout/SectionTabs";
 import PageHero from "@/shared/ui/PageHero";
 import Actions from "@/modules/cong-dong/components/Actions";
 import Board, { type BoardTab } from "@/modules/cong-dong/components/Board";
@@ -44,7 +44,7 @@ export default async function Community({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <Crumbs path="/cong-dong" />
+      <SectionTabs group="community" current="/cong-dong" />
       <main className="travel-shell subpage cm">
         <PageHero
           title={t("Góc người Thăng Bình")}

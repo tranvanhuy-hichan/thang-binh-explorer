@@ -1,5 +1,6 @@
 "use client";
 import { useT } from "@/shared/i18n/client";
+import SectionTabs from "@/shared/layout/SectionTabs";
 import Crumbs from "./Crumbs";
 
 /** Khung chờ của từng trang. Dùng lại đúng lớp bố cục của trang thật để nội dung vào không bị xô lệch. */
@@ -405,7 +406,6 @@ function Body({ path }: { path: string }) {
     case "cho-que":
       return (
         <main className="travel-shell subpage" aria-busy="true">
-          <Hero h={330} />
           <div className="sk-rows">
             <Bar w="100%" h={40} r={6} />
             <Cards n={6} />
@@ -468,23 +468,43 @@ function Body({ path }: { path: string }) {
   }
 }
 
+const SECTION_GROUPS: Record<string, "plan" | "community"> = {
+  "/lich-trinh": "plan",
+  "/le-hoi": "plan",
+  "/cong-dong": "community",
+  "/cho-que": "community",
+};
+
 export default function Skeleton({ path }: { path: string }) {
   const t = useT();
   const parts = path.split("/").filter(Boolean);
   if (parts[0] === "admin") return <AdminSkeleton rest={parts.slice(1)} />;
   // Trang địa điểm đặt đường dẫn đè lên ảnh bìa, khung chờ không chừa thêm một dòng phía trên.
   const isPlacePage = parts[0] === "dia-diem" && parts.length > 1;
+  // Các trang dùng hàng tab thay cho thanh đường dẫn thì khung chờ cũng vậy, để không giật.
+  const group = SECTION_GROUPS[path];
   return (
     <>
       <span className="sr" role="status">
         {t("Đang tải nội dung")}
       </span>
-      {parts.length > 0 && parts[0] !== "ban-do" && parts[0] !== "login" && !isPlacePage && (
-        <Crumbs
-          path={parts[1] === "tao" ? "/lich-trinh" : path}
-          label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined}
-        />
+      {group && <SectionTabs group={group} current={path} />}
+      {path === "/tien-ich" && (
+        <div className="sec-bar">
+          <Crumbs path={path} />
+        </div>
       )}
+      {!group &&
+        path !== "/tien-ich" &&
+        parts.length > 0 &&
+        parts[0] !== "ban-do" &&
+        parts[0] !== "login" &&
+        !isPlacePage && (
+          <Crumbs
+            path={parts[1] === "tao" ? "/lich-trinh" : path}
+            label={parts[1] === "tao" ? "Tạo lịch trình của bạn" : undefined}
+          />
+        )}
       <Body path={path} />
     </>
   );

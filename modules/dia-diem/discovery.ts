@@ -48,7 +48,7 @@ export function updateDiscovery(changes: Partial<Record<FilterKey, string>>) {
 }
 
 export function officeDirectoryHref(services: Service[], area: string, query = "", service = "") {
-  const params = new URLSearchParams({ tab: "co-quan" });
+  const params = new URLSearchParams({ tab: "danh-ba" });
   if (area) params.set("xa", area);
   if (query) params.set("q", query);
   if (services.some(({ code }) => code === service)) params.set("service", service);

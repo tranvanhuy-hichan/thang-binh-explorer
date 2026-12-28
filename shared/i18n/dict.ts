@@ -879,10 +879,13 @@ export const en: Record<string, string> = {
   "Nội dung quá dài.": "The text is too long.",
   "Chọn loại hàng.": "Choose a type of goods.",
   "Số điện thoại này đã đăng ký một hộ.": "This phone number already has a listing.",
-  "Đặc sản và nông sản của sáu xã Thăng Bình. Gọi thẳng cho hộ bán.":
-    "Specialties and farm produce from the six Thăng Bình communes. Call sellers directly.",
-  "Nước mắm Bình Minh": "Bình Minh fish sauce",
-  "Kiệu Tất Viên": "Tất Viên pickling shallots",
-  "Tiêu thơm Bình Quế": "Bình Quế pepper",
-  "Khoai lang Trà Đóa": "Trà Đóa sweet potatoes",
+  "Lễ hội & Lịch trình": "Festivals & trips",
+  Thêm: "More",
+  "Bảng tin": "Board",
+  "Thời tiết & bão lũ": "Weather & storms",
+  "Danh bạ": "Directory",
+  "Mặt trời mọc": "Sunrise",
+  "Mặt trời lặn": "Sunset",
+  "Thời tiết, bão lũ, lịch cúp điện và danh bạ bà con Thăng Bình hay dùng.":
+    "Weather, storms, power cuts and contacts Thăng Bình residents use.",
 };

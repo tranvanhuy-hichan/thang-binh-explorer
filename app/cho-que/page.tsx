@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Crumbs from "@/shared/ui/Crumbs";
+import SectionTabs from "@/shared/layout/SectionTabs";
 import ProducerCard from "@/modules/cho-que/components/ProducerCard";
 import ProducerFilterBar from "@/modules/cho-que/components/ProducerFilterBar";
 import ProducerForm from "@/modules/cho-que/components/ProducerForm";
-import MarketHero from "@/modules/cho-que/components/MarketHero";
+import { marketHref } from "@/modules/cho-que/market-href";
 import { getT } from "@/shared/i18n/server";
 import { listProducers, type ProducerFilter } from "@/modules/cho-que/queries";
 import { PRODUCER_PAGE_SIZE, isProducerKind } from "@/modules/cho-que/producer-kinds";
@@ -17,22 +17,12 @@ export async function generateMetadata() {
   return { title: t("Chợ quê · Thăng Bình Quê Tôi") };
 }
 
-type Params = { q?: string; xa?: string; loai?: string; trang?: string };
+type Params = { q?: string; loai?: string; trang?: string };
 
 function filterOf(params: Params): ProducerFilter {
   const category = params.loai && isProducerKind(params.loai) ? params.loai : null;
   const page = Math.max(1, Math.floor(Number(params.trang)) || 1);
-  return { q: String(params.q ?? "").slice(0, 80), commune: String(params.xa ?? ""), category, page };
-}
-
-function hrefOf(filter: ProducerFilter, page: number) {
-  const params = new URLSearchParams();
-  if (filter.q) params.set("q", filter.q);
-  if (filter.commune) params.set("xa", filter.commune);
-  if (filter.category) params.set("loai", filter.category);
-  if (page > 1) params.set("trang", String(page));
-  const query = params.toString();
-  return "/cho-que" + (query ? "?" + query : "");
+  return { q: String(params.q ?? "").slice(0, 80), category, page };
 }
 
 export default async function Market({ searchParams }: { searchParams: Promise<Params> }) {
@@ -41,16 +31,16 @@ export default async function Market({ searchParams }: { searchParams: Promise<P
   const { items, total } = await listProducers(filter);
   const pageCount = Math.max(1, Math.ceil(total / PRODUCER_PAGE_SIZE));
   // Địa chỉ cũ trỏ quá trang cuối (hộ đã bị gỡ) thì về trang đầu.
-  if (items.length === 0 && filter.page > 1) redirect(hrefOf(filter, 1));
-  const isFiltered = Boolean(filter.q || filter.commune || filter.category);
+  if (items.length === 0 && filter.page > 1) redirect(marketHref(filter.q, filter.category ?? "", 1));
+  const isFiltered = Boolean(filter.q || filter.category);
 
   return (
     <>
-      <Crumbs path="/cho-que" />
+      <SectionTabs group="community" current="/cho-que" />
       <main className="travel-shell subpage mk">
-        <MarketHero />
+        <h1 className="sr">{t("Chợ quê")}</h1>
         <div className="mk-bar">
-          <ProducerFilterBar q={filter.q} commune={filter.commune} category={filter.category ?? ""} />
+          <ProducerFilterBar q={filter.q} category={filter.category ?? ""} />
           <ProducerForm className="mk-cta" />
         </div>
         {items.length === 0 && (
@@ -77,7 +67,7 @@ export default async function Market({ searchParams }: { searchParams: Promise<P
         {pageCount > 1 && (
           <nav className="bt-pager mk-pager" aria-label={t("Phân trang")}>
             {filter.page > 1 ? (
-              <Link href={hrefOf(filter, filter.page - 1)} aria-label={t("Trang trước")}>
+              <Link href={marketHref(filter.q, filter.category ?? "", filter.page - 1)} aria-label={t("Trang trước")}>
                 <ChevronLeft size={16} />
               </Link>
             ) : (
@@ -87,7 +77,7 @@ export default async function Market({ searchParams }: { searchParams: Promise<P
               {filter.page}/{pageCount}
             </span>
             {filter.page < pageCount ? (
-              <Link href={hrefOf(filter, filter.page + 1)} aria-label={t("Trang sau")}>
+              <Link href={marketHref(filter.q, filter.category ?? "", filter.page + 1)} aria-label={t("Trang sau")}>
                 <ChevronRight size={16} />
               </Link>
             ) : (

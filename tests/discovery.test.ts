@@ -21,6 +21,6 @@ describe("bộ lọc khám phá", () => {
   });
 
   it("chỉ nhận mã dịch vụ có trong danh sách", () => {
-    expect(officeDirectoryHref([], "", "", "khong-co")).toBe("/tien-ich?tab=co-quan");
+    expect(officeDirectoryHref([], "", "", "khong-co")).toBe("/tien-ich?tab=danh-ba");
   });
 });

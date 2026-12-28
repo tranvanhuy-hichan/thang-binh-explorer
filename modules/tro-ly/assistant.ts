@@ -119,7 +119,7 @@ async function knowledge(asked: string, said: string) {
   }
   if (wants("office")) {
     sections.push(
-      "## Cơ quan (liên kết chung: [Danh bạ cơ quan](/tien-ich?tab=co-quan))",
+      "## Cơ quan (liên kết chung: [Danh bạ cơ quan](/tien-ich?tab=danh-ba))",
       ...offices.map((o) => line(o.title, "xã " + o.name, o.about, o.address, o.phone)),
     );
   }

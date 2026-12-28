@@ -13,7 +13,7 @@ const config: NextConfig = {
   },
   // Trang cơ quan và lịch cúp điện giờ là tab trong Tiện ích.
   async redirects() {
-    return [{ source: "/co-quan", destination: "/tien-ich?tab=co-quan", permanent: false }];
+    return [{ source: "/co-quan", destination: "/tien-ich?tab=danh-ba", permanent: false }];
   },
   async headers() {
     return [

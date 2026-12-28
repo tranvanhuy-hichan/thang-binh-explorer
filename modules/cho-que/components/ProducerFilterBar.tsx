@@ -1,20 +1,20 @@
 "use client";
 import Form from "next/form";
+import Link from "next/link";
 import { Search } from "lucide-react";
 import { useT } from "@/shared/i18n/client";
-import { useSite } from "@/shared/content/site-context";
 import { producerKinds } from "@/modules/cho-que/producer-kinds";
+import { marketHref } from "@/modules/cho-que/market-href";
 
-type Props = { q: string; commune: string; category: string };
+type Props = { q: string; category: string };
 
-/** Gửi bằng GET nên bộ lọc nằm trên địa chỉ trang; không gửi ?trang= nên đổi lọc là về trang 1. */
-export default function ProducerFilterBar({ q, commune, category }: Props) {
+/** Lọc bằng địa chỉ trang; không mang theo ?trang= nên đổi lọc là về trang 1. */
+export default function ProducerFilterBar({ q, category }: Props) {
   const t = useT();
-  const site = useSite();
-  const submit = (element: HTMLSelectElement) => element.form?.requestSubmit();
+  const kinds = [["", "Tất cả"], ...Object.entries(producerKinds)];
   return (
-    <Form action="/cho-que" scroll={false} className="mk-filter" key={[q, commune, category].join("|")}>
-      <label className="mk-search">
+    <div className="mk-filter">
+      <Form action="/cho-que" scroll={false} className="mk-search" key={q}>
         <Search size={16} aria-hidden="true" />
         <input
           type="search"
@@ -23,28 +23,15 @@ export default function ProducerFilterBar({ q, commune, category }: Props) {
           placeholder={t("Tìm món, tên hộ")}
           aria-label={t("Tìm món, tên hộ")}
         />
-      </label>
-      <select name="xa" defaultValue={commune} aria-label={t("Xã")} onChange={(event) => submit(event.target)}>
-        <option value="">{t("Mọi xã")}</option>
-        {site.communes.map((c) => (
-          <option key={c.name} value={c.name}>
-            {c.name}
-          </option>
-        ))}
-      </select>
-      <select
-        name="loai"
-        defaultValue={category}
-        aria-label={t("Loại hàng")}
-        onChange={(event) => submit(event.target)}
-      >
-        <option value="">{t("Mọi loại hàng")}</option>
-        {Object.entries(producerKinds).map(([key, name]) => (
-          <option key={key} value={key}>
+        {category && <input type="hidden" name="loai" value={category} />}
+      </Form>
+      <nav className="mk-kinds" aria-label={t("Loại hàng")}>
+        {kinds.map(([key, name]) => (
+          <Link key={key} href={marketHref(q, key)} scroll={false} aria-current={category === key ? "true" : undefined}>
             {t(name)}
-          </option>
+          </Link>
         ))}
-      </select>
-    </Form>
+      </nav>
+    </div>
   );
 }

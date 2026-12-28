@@ -8,41 +8,43 @@ import {
   Bookmark,
   LayoutGrid,
   Compass,
-  Home,
   Info,
   LocateFixed,
   Map as MapIcon,
-  PartyPopper,
+  Menu,
   PlusCircle,
   Route,
-  Store,
   Users,
   X,
 } from "lucide-react";
 import LangSwitch from "./LangSwitch";
 
 const main = [
-  { href: "/", label: "Trang chủ", Icon: Home, match: (p: string) => p === "/" },
   {
-    href: "/kham-pha",
+    href: "/",
     label: "Khám phá",
     Icon: Compass,
-    match: (p: string) => p.startsWith("/kham-pha") || p.startsWith("/dia-diem"),
+    match: (p: string) => p === "/" || p.startsWith("/kham-pha") || p.startsWith("/dia-diem"),
   },
-  { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, match: (p: string) => p.startsWith("/gioi-thieu") },
   { href: "/ban-do", label: "Bản đồ số", Icon: MapIcon, match: (p: string) => p.startsWith("/ban-do") },
+  {
+    href: "/cong-dong",
+    label: "Cộng đồng",
+    Icon: Users,
+    match: (p: string) => p.startsWith("/cong-dong") || p.startsWith("/cho-que"),
+  },
+  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid, match: (p: string) => p.startsWith("/tien-ich") },
 ] as const;
 
 const more = [
-  { href: "/tien-ich", label: "Tiện ích", Icon: LayoutGrid },
-  { href: "/lich-trinh", label: "Lịch trình", Icon: Route },
-  { href: "/le-hoi", label: "Lễ hội", Icon: PartyPopper },
-  { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed },
-  { href: "/cong-dong", label: "Cộng đồng", Icon: Users },
-  { href: "/cho-que", label: "Chợ quê", Icon: Store },
-  { href: "/cam-nang", label: "Cẩm nang", Icon: BookOpen },
-  { href: "/cua-toi", label: "Danh sách của tôi", Icon: Bookmark },
+  { href: "/le-hoi", label: "Lễ hội & Lịch trình", Icon: Route, paths: ["/le-hoi", "/lich-trinh"] },
+  { href: "/gioi-thieu", label: "Giới thiệu", Icon: Info, paths: ["/gioi-thieu"] },
+  { href: "/gan-toi", label: "Gần tôi", Icon: LocateFixed, paths: ["/gan-toi"] },
+  { href: "/cam-nang", label: "Cẩm nang", Icon: BookOpen, paths: ["/cam-nang"] },
+  { href: "/cua-toi", label: "Danh sách của tôi", Icon: Bookmark, paths: ["/cua-toi"] },
 ] as const;
+
+const isUnder = (path: string, paths: readonly string[]) => paths.some((prefix) => path.startsWith(prefix));
 
 function Tab({ item, path }: { item: (typeof main)[number]; path: string }) {
   const t = useT();
@@ -74,7 +76,7 @@ export default function BottomBar() {
   }, [open]);
 
   if (hidden) return null;
-  const inMore = more.some((m) => path.startsWith(m.href));
+  const inMore = more.some((m) => isUnder(path, m.paths));
   return (
     <>
       {open && <button className="bsheet-scrim" aria-label={t("Đóng menu")} onClick={() => setOpen(false)} />}
@@ -94,8 +96,8 @@ export default function BottomBar() {
             </span>
           </Link>
           <div className="bsheet-grid">
-            {more.map(({ href, label, Icon }) => (
-              <Link key={href} href={href} className={path.startsWith(href) ? "on" : ""}>
+            {more.map(({ href, label, Icon, paths }) => (
+              <Link key={href} href={href} className={isUnder(path, paths) ? "on" : ""}>
                 <span>
                   <Icon size={22} aria-hidden="true" />
                 </span>
@@ -106,8 +108,9 @@ export default function BottomBar() {
         </div>
       )}
       <nav className="bbar" aria-label={t("Điều hướng nhanh")}>
-        <Tab item={main[0]} path={path} />
-        <Tab item={main[1]} path={path} />
+        {main.map((item) => (
+          <Tab key={item.href} item={item} path={path} />
+        ))}
         <button
           type="button"
           className={"bmore" + (open || inMore ? " on" : "")}
@@ -115,11 +118,9 @@ export default function BottomBar() {
           aria-controls="bottom-more"
           onClick={() => setOpen(!open)}
         >
-          <span className="bmore-dot">{open ? <X aria-hidden="true" /> : <LayoutGrid aria-hidden="true" />}</span>
-          <span>{t("Menu")}</span>
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          <span>{t("Thêm")}</span>
         </button>
-        <Tab item={main[2]} path={path} />
-        <Tab item={main[3]} path={path} />
       </nav>
     </>
   );
