@@ -1,7 +1,8 @@
 "use client";
+import L from "leaflet";
 import type { LatLng, Map as LeafletMap } from "leaflet";
 import { useCallback, useEffect, useState } from "react";
-import { MapContainer, ZoomControl, useMap } from "react-leaflet";
+import { MapContainer, Marker, ZoomControl, useMap } from "react-leaflet";
 import { CloudOff, CloudRain, RotateCw, Thermometer, Wind } from "lucide-react";
 import { useT } from "@/shared/i18n/client";
 import { Base } from "@/modules/ban-do/components/base";
@@ -14,6 +15,7 @@ import { GRID_BOUNDS, currentFrame, sample, type WeatherGrid } from "@/modules/t
 import FieldLayer from "./FieldLayer";
 import WindLayer from "./WindLayer";
 import HomeButton from "./HomeButton";
+import MyLocationButton from "./MyLocationButton";
 import CommuneLayer from "./CommuneLayer";
 import CityLabels from "./CityLabels";
 import PointInfo from "./PointInfo";
@@ -22,6 +24,7 @@ import { LAYERS, legendGradient, type LayerKey } from "./layers";
 
 const VIEW: [number, number] = [15.5, 110.5];
 const ZOOM = 5.3;
+const MY_DOT = L.divIcon({ className: "wm-me", iconSize: [16, 16] });
 
 /**
  * Không cho thu nhỏ quá mức vùng có dữ liệu lấp kín khung.
@@ -76,6 +79,7 @@ export default function WeatherMap() {
   const [isPlaying, setPlaying] = useState(false);
   const [picking, setPicking] = useState<LatLng | null>(null);
   const [map, setMap] = useState<LeafletMap | null>(null);
+  const [me, setMe] = useState<LatLng | null>(null);
   const communes = useBoundaries("new");
   const change = useCallback((next: number) => setPicked(next), []);
   const first = grid ? currentFrame(grid.times, Date.now()) : 0;
@@ -111,6 +115,7 @@ export default function WeatherMap() {
         {values && <FieldLayer layer={layer} values={values} />}
         {grid && <WindLayer speed={grid.speed[frame]} direction={grid.direction[frame]} />}
         <CommuneLayer data={communes} layer={layer} time={grid?.times[frame]} onPick={setPicking} />
+        {me && <Marker position={me} icon={MY_DOT} eventHandlers={{ click: () => setPicking(me) }} />}
         <CityLabels read={read} />
         <PointInfo at={picking} onPick={setPicking} time={grid?.times[frame]} communes={communes} />
       </MapContainer>
@@ -130,6 +135,7 @@ export default function WeatherMap() {
           </div>
         )}
         {map && communes && <HomeButton map={map} communes={communes} />}
+        {map && <MyLocationButton map={map} onFound={setMe} onArrive={setPicking} />}
       </div>
       <div className="wm-bottom">
         {grid && (

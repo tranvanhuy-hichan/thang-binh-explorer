@@ -8049,3 +8049,23 @@ html.has-bbar .wx {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ---- Vị trí của người xem trên bản đồ thời tiết ---- */
+.wm-me {
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1a73e8;
+}
+.wm-home:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+.wm-me-note {
+  max-width: 220px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--wx-panel);
+  color: #fff;
+  font-size: 13px;
+}

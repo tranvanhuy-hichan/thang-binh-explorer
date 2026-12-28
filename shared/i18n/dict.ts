@@ -922,4 +922,6 @@ export const en: Record<string, string> = {
   "Đang chờ dự báo mới": "Waiting for a new forecast",
   "Dự báo đang tạm gián đoạn": "The forecast is temporarily unavailable",
   "Bạn thử lại sau ít phút nhé.": "Please try again in a few minutes.",
+  "Đang định vị…": "Locating…",
+  "Bạn đang ở ngoài vùng bản đồ thời tiết.": "You are outside the weather map area.",
 };
